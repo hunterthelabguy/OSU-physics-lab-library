@@ -31,6 +31,11 @@ GENERATED = ["index.qmd", "404.qmd", "courses", "how-this-site-works", "labs",
              os.path.join("sims", "index.qmd")]
 WARNING = re.compile(r"^\s*\[?(WARN|WARNING)\b", re.I | re.M)
 QUARTO_VERSION = "1.10.18"
+# Lab pages that carry the sticky contents column (showcase 2026-11-30, a
+# prototype of D-0141's page table of contents): tools/filters/contents.lua
+# writes it, site/contents.js marks the section in view. The handout's own
+# Markdown is not touched.
+CONTENTS_PROTOTYPE = {"ph211-uncertainty-handout"}
 
 
 def check_version(reported):
@@ -130,6 +135,10 @@ def generate():
                 "css": [up + "/themes/" + theme + ".css"],
                 "library-url": render.LIBRARY_URL,
             }
+            if doc_id in CONTENTS_PROTOTYPE:
+                front["filters"].append(up + "/tools/filters/contents.lua")
+                front["include-after-body"] = {
+                    "text": '<script src="{}/site/contents.js" defer></script>'.format(up)}
             if published:
                 # The page sits one folder below the media; Quarto copies
                 # what `resources` lists, and nothing it is not told of.

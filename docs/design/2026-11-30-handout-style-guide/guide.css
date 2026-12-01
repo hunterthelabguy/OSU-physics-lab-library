@@ -1,0 +1,43 @@
+/* The style guide preview's own marks, on top of themes/modern.css and
+   site/site.css (showcase 2026-11-30). Theme tokens only, so both colour
+   schemes follow. */
+
+/* "Proposed": an outlined label in the heading colour, never orange text
+   (OSU-branding: no small orange text on white). */
+.proposed {
+  display: inline-block; vertical-align: .1em;
+  padding: 0 .45em; margin-right: .15em;
+  border: 1px solid var(--heading); border-radius: 999px;
+  color: var(--heading);
+  font-size: .72em; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  line-height: 1.5;
+}
+
+/* Source and inline code: the markup a writer types. */
+code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  font-size: .9em;
+}
+pre {
+  background: var(--tint); border: 1px solid var(--rule); border-radius: 6px;
+  padding: .75rem 1rem; overflow-x: auto; margin: 0 0 1rem;
+  line-height: 1.45;
+}
+pre code { font-size: .875rem; }
+
+/* A block's three lines read as a definition: the bold lead in the
+   heading colour. */
+.contents-body p > strong:first-child { color: var(--heading); }
+
+/* The example under each specimen, quiet and close to it. */
+.contents-body p > em:only-child { color: var(--quiet); font-size: .9rem; }
+.question + p, .checkpoint + p, .action + p, .hint + p, .box + p { margin-top: -.75rem; }
+
+/* Tables span the column, header row quiet and small. */
+.contents-body table { width: 100%; }
+.contents-body th { text-align: left; color: var(--quiet); font-size: .85rem; letter-spacing: .04em; }
+
+@media print {
+  .proposed { border-color: #000; color: #000; }
+  pre { background: none; }
+}

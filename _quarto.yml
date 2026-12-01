@@ -28,6 +28,8 @@ project:
     - site/brand/OSU_horizontal_2C_W_over_B.png
     # The course pages' Download all script (D-0067).
     - site/download-all.js
+    # The page contents script (showcase 2026-11-30; tools/filters/contents.lua).
+    - site/contents.js
 
 website:
   title: "Physics Lab Library"
