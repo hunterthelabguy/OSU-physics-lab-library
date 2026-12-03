@@ -20,9 +20,10 @@ D-0185: the custom property `ContentTypeId` passes too. SharePoint writes it
 into a file kept in a document library; its value names the library's
 content type, not a person. Such a file also carries `customXml` parts: a
 form template, the content type's schema, and a properties record. The
-schema declares person fields (`SharedWithUsers`, `DisplayName`) without
-holding anyone; a properties record that fills one in stops the strip
-(`PERSON_VALUE`).
+schema declares fields without holding anyone, and passes. D-0213: a
+properties record passes only when every field in it is empty or nil
+(`custom_xml_refusal`); any filled field stops the strip, whatever its
+name. Both are known by their parsed root element.
 
 D-0133: `--redact LIST` names a UTF-8 file, kept outside the repo, of
 passages that must never be committed (one per line). In every XML part
@@ -34,6 +35,7 @@ unless it is redacted, since no original may carry one (D-0104).
 """
 
 import hashlib
+import xml.etree.ElementTree as ET
 import re
 from xml.sax.saxutils import escape
 import sys
@@ -58,8 +60,12 @@ APP_FIELDS = {"AppVersion", "DocSecurity", "HyperlinksChanged", "LinksUpToDate",
 # What SharePoint adds that names no one (D-0185).
 SHAREPOINT_FIELDS = {"ContentTypeId"}
 CUSTOM_XML = re.compile(r"^customXml/item\d+\.xml$")
-SCHEMA = b"contentTypeSchema"
-PERSON_VALUE = re.compile(rb"<(\w+:)?(DisplayName|AccountId|UserInfo)\b")
+# D-0213 (amends D-0185): parts are known by their parsed root element, and
+# a properties record passes only when every field in it is empty or nil.
+SCHEMA_ROOT = "{http://schemas.microsoft.com/office/2006/metadata/contentType}contentTypeSchema"
+RECORD_ROOT = "{http://schemas.microsoft.com/office/2006/metadata/properties}properties"
+XSI_NIL = "{http://www.w3.org/2001/XMLSchema-instance}nil"
+PERSON_VALUE = re.compile(rb"<([\w.-]+:)?(DisplayName|AccountId|UserInfo)\b")
 PROPERTY_NAME = re.compile(rb'<property\b[^>]*\bname="([^"]*)"')
 AUTHOR = re.compile(rb'\sw:author="')
 EXIF = b"Exif\x00\x00"
@@ -75,6 +81,31 @@ def element(tag):
     return re.compile(r"<{0}(\s[^>]*)?/>|<{0}(\s[^>]*)?>.*?</{0}>".format(t), re.S)
 
 
+def custom_xml_refusal(data):
+    """Why a customXml item stops the strip, or None (D-0185, D-0213).
+
+    The content type's schema declares fields and holds no one, so it
+    passes. A properties record passes only when every field is empty or
+    nil: an allowlist, since SharePoint can fill fields of any name. Any
+    other item stops if it holds a person element, as before."""
+    try:
+        root = ET.fromstring(data)
+    except ET.ParseError:
+        return "a customXml item this tool cannot read"
+    if root.tag == SCHEMA_ROOT:
+        return None
+    if root.tag == RECORD_ROOT:
+        filled = sorted({e.tag.rsplit("}", 1)[-1] for e in root.iter() if e is not root
+                         and ((e.text or "").strip() or (e.tail or "").strip()
+                              or set(e.attrib) - {XSI_NIL})})
+        if filled:
+            return "a SharePoint properties record with filled fields: " + ", ".join(filled)
+        return None
+    if PERSON_VALUE.search(data):
+        return "a customXml item that names a person"
+    return None
+
+
 def refusals(z):
     found = []
     for name in z.namelist():
@@ -85,9 +116,8 @@ def refusals(z):
                            - APP_FIELDS - SHAREPOINT_FIELDS)
             if other:
                 found.append(f"{name}: custom properties {', '.join(other)}")
-        elif (CUSTOM_XML.match(name) and SCHEMA not in z.read(name)
-              and PERSON_VALUE.search(z.read(name))):
-            found.append(f"{name}: a SharePoint properties record that names a person")
+        elif CUSTOM_XML.match(name) and (why := custom_xml_refusal(z.read(name))):
+            found.append(f"{name}: {why}")
         elif name.startswith("word/") and name.endswith(".xml") and AUTHOR.search(z.read(name)):
             found.append(f"{name}: a revision or comment author (w:author)")
         elif name.lower().endswith((".jpg", ".jpeg")) and EXIF in z.read(name)[:65536]:

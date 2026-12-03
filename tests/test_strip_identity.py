@@ -89,35 +89,71 @@ class Strip(unittest.TestCase):
         with zipfile.ZipFile(self.dir / "out.docx") as z:
             self.assertEqual(z.read("docProps/custom.xml"), custom)
 
-    def test_sharepoint_content_type_passes_when_it_names_no_one(self):
-        # D-0185: the instructor notes kept in a SharePoint library. The
-        # schema declares person fields; the properties record fills none.
-        extra = {
-            "docProps/custom.xml":
-                b'<Properties><property name="ContentTypeId"/></Properties>',
-            "customXml/item1.xml":
-                b'<ct:contentTypeSchema><xsd:element name="UserInfo"/>'
-                b'<xsd:element name="DisplayName"/></ct:contentTypeSchema>',
-            "customXml/item2.xml":
-                b'<p:properties><documentManagement/></p:properties>',
-        }
-        path = self.write("sharepoint.docx", {**self.parts, **extra})
-        strip_identity.strip(path, self.dir / "out.docx")
-        with zipfile.ZipFile(self.dir / "out.docx") as z:
-            for name, data in extra.items():
-                self.assertEqual(z.read(name), data)
+    # D-0185 as amended by D-0213: SharePoint's parts in the namespaces it
+    # writes, as in the instructor notes' originals.
+    CT = b'xmlns:ct="http://schemas.microsoft.com/office/2006/metadata/contentType"'
+    P = (b'xmlns:p="http://schemas.microsoft.com/office/2006/metadata/properties" '
+         b'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"')
+    CONTENT_TYPE = b'<Properties><property name="ContentTypeId"/></Properties>'
 
-    def test_sharepoint_properties_naming_a_person_stop_it(self):
-        record = (b'<p:properties><documentManagement><SharedWithUsers><UserInfo>'
-                  b'<DisplayName>A</DisplayName></UserInfo></SharedWithUsers>'
-                  b'</documentManagement></p:properties>')
-        path = self.write("shared.docx", {
+    def record(self, fields):
+        return (b'<?xml version="1.0"?><p:properties ' + self.P
+                + b'><documentManagement>' + fields + b'</documentManagement></p:properties>')
+
+    def sharepoint(self, record, custom=None):
+        return self.write("sharepoint.docx", {
             **self.parts,
-            "docProps/custom.xml": b'<Properties><property name="ContentTypeId"/></Properties>',
+            "docProps/custom.xml": custom or self.CONTENT_TYPE,
+            "customXml/item1.xml":
+                b'<ct:contentTypeSchema ' + self.CT + b'><xsd:schema '
+                b'xmlns:xsd="http://www.w3.org/2001/XMLSchema"><xsd:element name="UserInfo"/>'
+                b'<xsd:element name="DisplayName"/></xsd:schema></ct:contentTypeSchema>',
             "customXml/item2.xml": record})
+
+    def assertStops(self, path, *words):
         with self.assertRaises(SystemExit) as stop:
             strip_identity.strip(path, self.dir / "out.docx")
-        self.assertIn("customXml/item2.xml", str(stop.exception))
+        for w in words:
+            self.assertIn(w, str(stop.exception))
+
+    def test_sharepoint_content_type_passes_when_it_names_no_one(self):
+        # The schema declares person fields; the record's fields are empty
+        # or nil, as SharePoint writes them for a file shared with no one.
+        record = self.record(
+            b'<_activity xmlns="urn:x" xsi:nil="true"/><SharedWithUsers xmlns="urn:x">'
+            b'<UserInfo><DisplayName/><AccountId xsi:nil="true"/></UserInfo></SharedWithUsers>')
+        path = self.sharepoint(record)
+        strip_identity.strip(path, self.dir / "out.docx")
+        with zipfile.ZipFile(path) as src, zipfile.ZipFile(self.dir / "out.docx") as z:
+            for name in ("docProps/custom.xml", "customXml/item1.xml", "customXml/item2.xml"):
+                self.assertEqual(z.read(name), src.read(name))
+
+    def test_sharepoint_properties_naming_a_person_stop_it(self):
+        self.assertStops(self.sharepoint(self.record(
+            b'<SharedWithUsers><UserInfo><DisplayName>A</DisplayName></UserInfo>'
+            b'</SharedWithUsers>')), "customXml/item2.xml", "DisplayName")
+
+    def test_any_filled_field_stops_it_whatever_its_name(self):
+        # An allowlist (D-0213): the reviewer's bypasses of D-0185's denylist.
+        for fields, word in (
+                (b'<SharedWithDetails>a login</SharedWithDetails>', "SharedWithDetails"),
+                (b'<Owner_x0020_Name xmlns="urn:x">A</Owner_x0020_Name>', "Owner_x0020_Name"),
+                (b'<n-1:UserInfo xmlns:n-1="urn:x"><n-1:AccountId>7</n-1:AccountId>'
+                 b'</n-1:UserInfo>', "AccountId"),
+                (b'<Note>contentTypeSchema</Note>', "Note"),
+                (b'<AccountId xsi:nil="false">7</AccountId>', "AccountId"),
+                (b'<Owner who="A"/>', "Owner")):
+            with self.subTest(field=word):
+                self.assertStops(self.sharepoint(self.record(fields)), "customXml/item2.xml", word)
+
+    def test_an_unreadable_custom_xml_item_stops_it(self):
+        self.assertStops(self.sharepoint(b'<p:properties><documentManagement>'),
+                         "customXml/item2.xml", "cannot read")
+
+    def test_content_type_with_another_property_stops_it(self):
+        self.assertStops(self.sharepoint(
+            self.record(b''), b'<Properties><property name="ContentTypeId"/>'
+            b'<property name="Author"/></Properties>'), "Author")
 
     def test_revision_author_stops_it(self):
         doc = self.parts["word/document.xml"].replace(
