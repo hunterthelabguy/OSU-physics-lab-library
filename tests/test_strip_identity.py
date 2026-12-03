@@ -89,6 +89,104 @@ class Strip(unittest.TestCase):
         with zipfile.ZipFile(self.dir / "out.docx") as z:
             self.assertEqual(z.read("docProps/custom.xml"), custom)
 
+    # D-0185 as amended by D-0213: what SharePoint adds is removed, never
+    # read. The parts as SharePoint writes them (the instructor notes'
+    # originals, read 2026-12-03); the record here names someone, which must
+    # leave no trace.
+    FORMS = (b'<?mso-contentType?><FormTemplates '
+             b'xmlns="http://schemas.microsoft.com/sharepoint/v3/contenttype/forms">'
+             b'<Display>DocumentLibraryForm</Display></FormTemplates>')
+    SCHEMA = (b'<?xml version="1.0" encoding="utf-8"?><ct:contentTypeSchema '
+              b'xmlns:ct="http://schemas.microsoft.com/office/2006/metadata/contentType">'
+              b'<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">'
+              b'<xsd:element name="UserInfo"/></xsd:schema></ct:contentTypeSchema>')
+    RECORD = (b'<?xml version="1.0" encoding="utf-8"?><p:properties '
+              b'xmlns:p="http://schemas.microsoft.com/office/2006/metadata/properties">'
+              b'<documentManagement><SharedWithUsers><UserInfo><DisplayName>Pat Example'
+              b'</DisplayName></UserInfo></SharedWithUsers></documentManagement></p:properties>')
+    OTHER = (b'<?xml version="1.0" encoding="UTF-8"?><go:gDocsCustomXmlDataStorage '
+             b'xmlns:go="http://customooxmlschemas.google.com/">x</go:gDocsCustomXmlDataStorage>')
+    CUSTOM_PROPS = (b'<?xml version="1.0"?><Properties xmlns="http://schemas.openxmlformats.org/'
+                    b'officeDocument/2006/custom-properties" xmlns:vt="http://schemas.openxmlformats'
+                    b'.org/officeDocument/2006/docPropsVTypes"><property fmtid="{D5CDD505}" pid="2" '
+                    b'name="ContentTypeId"><vt:lpwstr>0x0101</vt:lpwstr></property></Properties>')
+
+    def sharepoint(self, record=RECORD, custom=CUSTOM_PROPS):
+        parts = dict(self.parts)
+        items = {"1": self.FORMS, "2": self.SCHEMA, "3": self.OTHER, "4": record}
+        rels = parts["word/_rels/document.xml.rels"].decode("utf-8")
+        types = parts["[Content_Types].xml"].decode("utf-8")
+        for n, body in items.items():
+            parts[f"customXml/item{n}.xml"] = body
+            parts[f"customXml/itemProps{n}.xml"] = b'<ds:datastoreItem ds:itemID="{X}"/>'
+            parts[f"customXml/_rels/item{n}.xml.rels"] = (
+                f'<Relationships><Relationship Id="rId1" Type="customXmlProps" '
+                f'Target="itemProps{n}.xml"/></Relationships>').encode("utf-8")
+            rels = rels.replace("</Relationships>", f'<Relationship Id="rIdC{n}" Type="customXml" '
+                                f'Target="../customXml/item{n}.xml"/></Relationships>')
+            types = types.replace("</Types>", f'<Override PartName="/customXml/itemProps{n}.xml" '
+                                  f'ContentType="customXmlProperties"/></Types>')
+        parts["word/_rels/document.xml.rels"] = rels.encode("utf-8")
+        parts["[Content_Types].xml"] = types.encode("utf-8")
+        parts["docProps/custom.xml"] = custom
+        return self.write("sharepoint.docx", parts)
+
+    def assertStops(self, path, *words):
+        with self.assertRaises(SystemExit) as stop:
+            strip_identity.strip(path, self.dir / "out.docx")
+        for w in words:
+            self.assertIn(w, str(stop.exception))
+
+    def test_sharepoint_parts_are_removed_and_nothing_of_them_is_left(self):
+        path = self.sharepoint()
+        strip_identity.strip(path, self.dir / "out.docx")
+        with zipfile.ZipFile(path) as src, zipfile.ZipFile(self.dir / "out.docx") as z:
+            names = set(z.namelist())
+            for n in ("1", "2", "4"):
+                for part in (f"customXml/item{n}.xml", f"customXml/itemProps{n}.xml",
+                             f"customXml/_rels/item{n}.xml.rels"):
+                    self.assertNotIn(part, names)
+            # Google Docs' item is not SharePoint's: kept, with its parts.
+            for part in ("customXml/item3.xml", "customXml/itemProps3.xml",
+                         "customXml/_rels/item3.xml.rels"):
+                self.assertEqual(z.read(part), src.read(part))
+            rels = z.read("word/_rels/document.xml.rels")
+            types = z.read("[Content_Types].xml")
+            for n in ("1", "2", "4"):
+                self.assertNotIn(f"customXml/item{n}.xml".encode(), rels)
+                self.assertNotIn(f"customXml/itemProps{n}.xml".encode(), types)
+            self.assertIn(b"customXml/item3.xml", rels)
+            self.assertIn(b"customXml/itemProps3.xml", types)
+            self.assertNotIn(b"ContentTypeId", z.read("docProps/custom.xml"))
+            self.assertFalse([p for p in names if b"Pat Example" in z.read(p)])
+            for part in names - {"docProps/core.xml", "docProps/app.xml", "docProps/custom.xml",
+                                 "word/_rels/document.xml.rels", "[Content_Types].xml"}:
+                self.assertEqual(z.read(part), src.read(part), part)
+
+    def test_a_record_is_removed_whatever_it_holds(self):
+        # Nothing in a SharePoint part is read, so nothing in one can stop it.
+        for record in (self.RECORD.replace(b"<documentManagement>", b"<documentManagement><!-- x -->"),
+                       self.RECORD.decode("utf-8").replace("utf-8", "UTF-16").encode("utf-16")):
+            with self.subTest(record=record[:40]):
+                strip_identity.strip(self.sharepoint(record), self.dir / "out.docx")
+                with zipfile.ZipFile(self.dir / "out.docx") as z:
+                    self.assertNotIn("customXml/item4.xml", z.namelist())
+
+    def test_another_custom_xml_item_naming_a_person_stops_it(self):
+        for body in (b'<r xmlns:n-1="urn:x"><n-1:UserInfo/></r>',
+                     '<?xml version="1.0" encoding="UTF-16"?><r><UserInfo/></r>'.encode("utf-16")):
+            with self.subTest(body=body[:30]):
+                path = self.write("other.docx", {**self.parts, "customXml/item7.xml": body})
+                self.assertStops(path, "customXml/item7.xml", "names a person")
+
+    def test_an_unreadable_custom_xml_item_stops_it(self):
+        self.assertStops(self.sharepoint(b'<p:properties><documentManagement>'),
+                         "customXml/item4.xml", "cannot read")
+
+    def test_content_type_with_another_property_stops_it(self):
+        self.assertStops(self.sharepoint(custom=self.CUSTOM_PROPS.replace(
+            b"</Properties>", b'<property name="Author"/></Properties>')), "Author")
+
     def test_revision_author_stops_it(self):
         doc = self.parts["word/document.xml"].replace(
             b"<w:body>", b'<w:body><w:p><w:ins w:id="1" w:author="Someone"/></w:p>', 1)
