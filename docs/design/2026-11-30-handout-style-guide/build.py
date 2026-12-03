@@ -11,6 +11,10 @@ Writes, beside this file:
                             OSU header, and the sticky contents column
   box-options.html          the color coding and box options (2026-12-03),
                             built the same way with options.css on top
+  lab3-option-c.html,       PH 211 Lab 3's page drawn in option C and in the
+  lab3-option-c2.html       two-level C (2026-12-03), from its own source and
+                            media, as its HTML download is; needs the lab's
+                            media built first (tools/quarto_build.py)
 
 Neither is published: nothing in _quarto.yml or tools/quarto_build.py names
 this folder. Needs PANDOC (Quarto's bundled Pandoc), as the build does.
@@ -48,6 +52,33 @@ def docx():
               "-o", p(HERE, "handout-style-guide.docx")])
 
 
+def site_meta():
+    url = render.LIBRARY_URL
+    return ["-M", "homehref=" + url, "-M", "indexhref=" + url + "courses/",
+            "-M", "methodhref=" + url + render.METHOD_PATH,
+            "-M", "simshref=" + url + "sims/",
+            "-M", "logo=" + url + render.SITE_LOGO_URL]
+
+
+def lab_option(wrap, out, doc_id="ph211-uncertainty-handout"):
+    """A lab's page in one option: the download's own Pandoc run (its
+    pictures and figures), plus the contents column, the site header and
+    options.css, the whole body wrapped in the option's class."""
+    doc = render.converted_documents()[doc_id]
+    downloads.pandoc(doc, render.body_after_front_matter(doc["path"]),
+                     ["--lua-filter", p(FILTERS, "contents.lua"),
+                      "--lua-filter", p(HERE, "guide.lua"),
+                      "-M", "options-css=" + p(HERE, "options.css"),
+                      "-M", "wrap-class=" + wrap,
+                      "-M", "contents-js=" + p(ROOT, "site", "contents.js"),
+                      "-t", "html5", "--standalone", "--embed-resources", "--mathml",
+                      "--template", p(ROOT, "tools", "template.html"),
+                      "-M", "title=" + doc["meta"]["title"],
+                      "-M", "css=" + p(ROOT, "themes", downloads.THEME + ".css"),
+                      "-M", "chromecss=" + p(ROOT, "site", "site.css")]
+                     + site_meta() + ["-o", p(HERE, out)])
+
+
 def html(source=SOURCE, out="handout-style-guide.html", extra=()):
     url = render.LIBRARY_URL
     site = ["-M", "homehref=" + url, "-M", "indexhref=" + url + "courses/",
@@ -72,4 +103,7 @@ if __name__ == "__main__":
     html()
     html(p(HERE, "box-options.md"), "box-options.html",
          ["-M", "options-css=" + p(HERE, "options.css")])
-    print("wrote handout-style-guide.docx, handout-style-guide.html and box-options.html")
+    lab_option("opt-c", "lab3-option-c.html")
+    lab_option("opt-c2", "lab3-option-c2.html")
+    print("wrote the guide's .docx and .html, box-options.html, "
+          "lab3-option-c.html and lab3-option-c2.html")

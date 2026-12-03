@@ -861,23 +861,23 @@ margin: 0 0 .35rem;
 .opt-b .hint::before { color: #0d5257; }
 .opt-b .box { background: #fff; border: 2px solid #003b5c; }
 
-.opt-c .question, .opt-c .checkpoint, .opt-c .hint, .opt-c .action, .opt-c .box {
+:is(.opt-c, .opt-c2) .question, :is(.opt-c, .opt-c2) .checkpoint, .opt-c .hint, .opt-c .action, :is(.opt-c, .opt-c2) .box {
 background: #fff; border: 2px solid; border-radius: 6px;
 padding: 0 1.1rem .9rem; margin: 1.5rem 0; overflow: hidden;
 }
-.opt-c .question { border-color: #d73f09; }
-.opt-c .checkpoint { border-color: #ffb500; }
+:is(.opt-c, .opt-c2) .question { border-color: #d73f09; }
+:is(.opt-c, .opt-c2) .checkpoint { border-color: #ffb500; }
 .opt-c .hint { border-color: #006a8e; }
 .opt-c .action { border-color: #4a773c; }
-.opt-c .box { border-color: #003b5c; }
-.opt-c .question-label, .opt-c .checkpoint-label, .opt-c .hint::before,
-.opt-c .action::before, .opt-c .box > h4:first-child {
+:is(.opt-c, .opt-c2) .box { border-color: #003b5c; }
+:is(.opt-c, .opt-c2) .question-label, :is(.opt-c, .opt-c2) .checkpoint-label, .opt-c .hint::before,
+.opt-c .action::before, :is(.opt-c, .opt-c2) .box > :is(h3, h4):first-child {
 display: block; margin: 0 -1.1rem .75rem; padding: .4rem 1.1rem;
 }
-.opt-c .question-label { background: #d73f09; }
-.opt-c .checkpoint-label { background: #ffb500; }
-.opt-c .question-label p { color: #fff; font-weight: 700; margin: 0; }
-.opt-c .checkpoint-label p { color: #000; font-weight: 700; margin: 0; }
+:is(.opt-c, .opt-c2) .question-label { background: #d73f09; }
+:is(.opt-c, .opt-c2) .checkpoint-label { background: #ffb500; }
+:is(.opt-c, .opt-c2) .question-label p { color: #fff; font-weight: 700; margin: 0; }
+:is(.opt-c, .opt-c2) .checkpoint-label p { color: #000; font-weight: 700; margin: 0; }
 .opt-c .hint::before { background: #006a8e; color: #fff; }
 .opt-c .action::before {
 content: "Things to do"; background: #4a773c; color: #fff;
@@ -885,8 +885,15 @@ font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: upper
 }
 .opt-c .action ul { margin: 0; }
 .opt-c .action li:last-child { margin-bottom: 0; }
-.opt-c .box > h4:first-child { background: #003b5c; color: #fff; font-size: 1rem; }
-.opt-c .question > :last-child, .opt-c .checkpoint > :last-child { margin-bottom: 0; }
+:is(.opt-c, .opt-c2) .box > :is(h3, h4):first-child { background: #003b5c; color: #fff; font-size: 1rem; }
+:is(.opt-c, .opt-c2) .question > :last-child, :is(.opt-c, .opt-c2) .checkpoint > :last-child { margin-bottom: 0; }
+
+.opt-c2 .hint { border-left: 4px solid #006a8e; background: #fff; }
+.opt-c2 .hint::before { color: #006a8e; }
+
+@media (min-width: 64rem) {
+main:has(> [class^="opt-"] > .contents-layout) { max-width: calc(68ch + 17rem); }
+}
 
 @media (prefers-color-scheme: dark) {
 :root:not([data-theme="light"]) .opt-a .question,
@@ -900,13 +907,20 @@ font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: upper
 :root:not([data-theme="light"]) .opt-b .hint { background: #0d5257; color: #fff; border-left-color: #b8dde1; }
 :root:not([data-theme="light"]) .opt-b .hint::before { color: #b8dde1; }
 :root:not([data-theme="light"]) .opt-b .box { background: transparent; border-color: #c6dae7; }
-:root:not([data-theme="light"]) .opt-c .question,
-:root:not([data-theme="light"]) .opt-c .checkpoint,
+:root:not([data-theme="light"]) :is(.opt-c, .opt-c2) .question,
+:root:not([data-theme="light"]) :is(.opt-c, .opt-c2) .checkpoint,
 :root:not([data-theme="light"]) .opt-c .hint,
 :root:not([data-theme="light"]) .opt-c .action,
-:root:not([data-theme="light"]) .opt-c .box { background: transparent; }
+:root:not([data-theme="light"]) :is(.opt-c, .opt-c2) .box { background: transparent; }
+:root:not([data-theme="light"]) .opt-c2 .question,
+:root:not([data-theme="light"]) .opt-c2 .checkpoint,
+:root:not([data-theme="light"]) .opt-c2 .hint,
+:root:not([data-theme="light"]) .opt-c2 .box { background: transparent; }
+:root:not([data-theme="light"]) .opt-c2 .hint { border-left-color: #b8dde1; }
+:root:not([data-theme="light"]) .opt-c2 .hint::before { color: #b8dde1; }
+:root:not([data-theme="light"]) .opt-c2 .box { border-color: #b8dde1; }
 
-:root:not([data-theme="light"]) .opt-c .box { border-color: #b8dde1; }
+:root:not([data-theme="light"]) :is(.opt-c, .opt-c2) .box { border-color: #b8dde1; }
 }
 </style>
 <script>

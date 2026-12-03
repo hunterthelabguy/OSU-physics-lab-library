@@ -52,6 +52,12 @@ function Pandoc(doc)
   end
   if not FORMAT:match("html") then return doc end
   local js = pandoc.utils.stringify(doc.meta["contents-js"] or "")
+  -- A lab page drawn in one option (build.py's lab_option): the whole body
+  -- in a div of the option's class, so options.css reaches it.
+  local wrap = pandoc.utils.stringify(doc.meta["wrap-class"] or "")
+  if wrap ~= "" then
+    doc.blocks = { pandoc.Div(doc.blocks, pandoc.Attr("", { wrap })) }
+  end
   -- guide-css, then options-css (box-options.md's mockup) when given.
   for _, key in ipairs({ "guide-css", "options-css" }) do
     local css = pandoc.utils.stringify(doc.meta[key] or "")
