@@ -7,7 +7,9 @@ box, a SYMBOL field, a drawn figure, an anchored picture; the last two from
 tests/figure_fixture.py).
 """
 
+import contextlib
 import hashlib
+import io
 import os
 import struct
 import subprocess
@@ -30,6 +32,13 @@ PH211 = ROOT / "curriculum" / "ph211" / "ph211-team-building-handout.md"
 MATH = (r"Inline $v_{0} = \frac{d}{t}$ and $\vec{F}$, then"
         "\n\n$$x(t) = x_{0} + v_{0}t + \\frac{1}{2}at^{2}$$\n\n"
         r"and $\left| E \right|$ last.")
+
+# D-0167: a declared equation is excused its text and structure, one
+# position each; its kind and the count are still compared.
+STAR = "Then $y = a*b$ and $c$."
+TIMES = r"Then $y = a \times b$ and $c$."
+SUM = "$$\\sum_{}^{}F_{i} = 0$$\n"
+PLAIN_SUM = "$$\\sum F_{i} = 0$$\n"
 
 W_NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
 M_NS = 'xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"'
@@ -189,6 +198,56 @@ class WordCheck(unittest.TestCase):
     def test_unknown_symbol_font_character_stops(self):
         with self.assertRaises(SystemExit):
             self.check("Steps.", "Steps.\n\nSelect “A” ? “B”.\n", symbol_run("\u00a5"))
+
+    def ruled(self, original, converted, ledger="D-0167"):
+        return ("ruled_equations:\n  - original: \"" + original + "\"\n"
+                "    converted: \"" + converted + "\"\n"
+                + (f"    ledger: \"{ledger}\"\n" if ledger else ""))
+
+    def test_a_declared_sign_passes(self):
+        # Spaced as Word's text may print: the check normalizes both.
+        n, problems = self.check(STAR, TIMES, front=self.ruled("y = a*b", "y = a×b"))
+        self.assertEqual(problems, [])
+        self.assertEqual(n["equations"], 2)
+
+    def test_a_dropped_nary_undeclared_fails_and_names_its_text(self):
+        self.assertFails(SUM, PLAIN_SUM, "reads '∑Fi=0'")
+
+    def test_a_declaration_that_matches_nothing_fails(self):
+        self.assertFails(STAR, TIMES, "matches no equation",
+                         front=self.ruled("y=a*b", "y=a·b"))
+
+    def test_a_needless_declaration_fails(self):
+        self.assertFails(STAR, STAR, "passes undeclared",
+                         front=self.ruled("y=a*b", "y=a*b"))
+
+    def test_a_declaration_excuses_one_position(self):
+        twice = STAR + "\n\nAgain $y = a*b$.\n"
+        _, problems = self.check(twice, twice.replace("a*b", r"a \times b"),
+                                 front=self.ruled("y=a*b", "y=a×b"))
+        self.assertTrue(any("equation 3:" in p for p in problems), problems)
+        self.assertFalse(any("equation 1:" in p for p in problems), problems)
+
+    def test_kind_is_still_compared(self):
+        _, problems = self.check(STAR, r"Then $$y = a \times b$$ and $c$.",
+                                 front=self.ruled("y=a*b", "y=a×b"))
+        self.assertTrue(any("original inline, converted display" in p for p in problems),
+                        problems)
+        self.assertFalse(any("original text" in p for p in problems), problems)
+
+    def test_a_declaration_needs_a_ledger(self):
+        self.assertFails(STAR, TIMES, "lacks a ledger reference",
+                         front=self.ruled("y=a*b", "y=a×b", ledger=None))
+
+    def test_two_like_declarations_excuse_two_positions(self):
+        one = self.ruled("∑Fi=0", "∑Fi=0")
+        twice = one + one.split("\n", 1)[1]
+        _, problems = self.check(SUM + "\n" + SUM, PLAIN_SUM + "\n" + PLAIN_SUM, front=twice)
+        self.assertEqual(problems, [])
+
+    def test_a_declaration_must_match_both_texts(self):
+        self.assertFails(STAR, TIMES, "matches no equation",
+                         front=self.ruled("y=a+b", "y=a×b"))
 
 
 LONG = "words " * 16
@@ -352,6 +411,105 @@ class FiguresAndFiles(unittest.TestCase):
         _, problems = self.check(fx.paragraph("Caption words.", fx.anchored_picture()),
                                  "Before.\n\n" + self.PICTURE + "\nCaption words.\n", self.front())
         self.assertTrue(any("[picture]" in p for p in problems), problems)
+
+
+class PdfText(unittest.TestCase):
+    """D-0160: a PDF's text layer, as pdftotext writes it, made up here."""
+
+    TEXT = ("7\nA Title\n1. First step • Keep a car of mass \U0001d45a moving. "
+            "• Use \U0001d707\U0001d458.\n2. Second step\n")
+
+    def test_list_markers_dropped_and_math_runs_are_equations(self):
+        chars, eqs = check_unchanged.pdf_text_content(self.TEXT)
+        words = [w for w, _ in check_unchanged.tokens(chars)]
+        E = check_unchanged.EQUATION
+        self.assertEqual(words, ["7", "A", "Title", "First", "step", "Keep", "a", "car", "of",
+                                 "mass", E, "moving.", "Use", E, ".", "Second", "step"])
+        self.assertEqual([e["norm"] for e in eqs], ["m", "μk"])
+        self.assertTrue(all(e["kind"] == "inline" and e["shape"] is None for e in eqs))
+
+    def test_no_bold_compared(self):
+        chars, _ = check_unchanged.pdf_text_content(self.TEXT)
+        self.assertTrue(all(state is None for _, state in check_unchanged.tokens(chars)))
+
+    def test_text_only_equations_skip_structure(self):
+        o = [{"kind": "inline", "text": "vo", "norm": "vo", "shape": None}]
+        c = [{"kind": "inline", "text": "vo", "norm": "vo", "shape": (1,), "tex": "v_o"}]
+        self.assertEqual(check_unchanged.compare_equations(o, c), [])
+        c[0]["norm"] = "v0"
+        self.assertTrue(check_unchanged.compare_equations(o, c))
+
+    def test_a_needless_declaration_on_a_pdf_equation_fails(self):
+        o = [{"kind": "inline", "text": "vo", "norm": "vo", "shape": None}]
+        c = [{"kind": "inline", "text": "vo", "norm": "vo", "shape": (1,), "tex": "v_o"}]
+        problems = check_unchanged.apply_ruled_equations(
+            o, c, [{"original": "vo", "converted": "vo", "ledger": "D-0167"}])
+        self.assertTrue(any("needless" in p for p in problems), problems)
+
+
+class Rebaselined(unittest.TestCase):
+    """D-0195: from a handout's first ruled change, the Word checks skip it."""
+
+    def lab(self, d, status):
+        md = Path(d) / "lab.md"
+        md.write_text('---\nsource_file: "missing.docx"\nstatus: ' + status
+                      + '\n---\n\nWords.\n', encoding="utf-8", newline="\n")
+        return md
+
+    def run_main(self, md):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = check_unchanged.main([str(md)])
+        return code, out.getvalue()
+
+    def test_ruled_change_is_skipped(self):
+        with tempfile.TemporaryDirectory() as d:
+            md = self.lab(d, "ruled-change")
+            code, out = self.run_main(md)
+        self.assertEqual(code, 0)
+        self.assertEqual(out, check_unchanged.SKIP.format(md) + "\n")
+
+    def test_converted_is_still_checked(self):
+        # The original is missing, so a file that is checked fails to read it.
+        with tempfile.TemporaryDirectory() as d, self.assertRaises((OSError, SystemExit)):
+            self.run_main(self.lab(d, "converted"))
+
+    def test_status_forms(self):
+        with tempfile.TemporaryDirectory() as d:
+            for status, want in (('"ruled-change"', True), ("ruled-change   # D-0195", True),
+                                 ("converted", False), ("checked", False)):
+                with self.subTest(status=status):
+                    self.assertEqual(check_unchanged.rebaselined(self.lab(d, status)), want)
+            plain = Path(d) / "plain.md"
+            plain.write_text("No front matter.\nstatus: ruled-change\n", encoding="utf-8")
+            self.assertFalse(check_unchanged.rebaselined(plain))
+
+    # D-0198 (3): every re-baselined file, with the ruling that changed it
+    # first. Setting `status: ruled-change` switches both Word checks off, so
+    # it edits this list in the same diff.
+    REBASELINED = {
+        "curriculum/ph211/ph211-describing-an-experiment-handout.md": "D-0169",
+        "curriculum/ph211/ph211-uncertainty-handout.md": "D-0192",
+        "curriculum/ph212/ph212-data-analysis-handout.md": "D-0184",
+        "curriculum/ph21x/ph21x-lab-handbook.md": "D-0197",
+    }
+
+    def test_rebaselined_files_are_pinned(self):
+        found = {p.relative_to(ROOT).as_posix() for p in sorted((ROOT / "curriculum").rglob("*.md"))
+                 if check_unchanged.rebaselined(p)}
+        self.assertEqual(found, set(self.REBASELINED))
+
+    LISTS = ("ruled_omissions:", "ruled_additions:", "ruled_equations:")
+
+    def test_no_ruled_change_file_keeps_a_list(self):
+        # D-0195 (3), D-0200: a ruled change keeps no front-matter list of
+        # changed passages; nothing reads one once the Word checks skip it.
+        kept = []
+        for path in self.REBASELINED:
+            lines = (ROOT / path).read_text(encoding="utf-8").split("\n")
+            front = lines[1:lines.index("---", 1)]
+            kept += [(path, line) for line in front if line.startswith(self.LISTS)]
+        self.assertEqual(kept, [])
 
 
 if __name__ == "__main__":

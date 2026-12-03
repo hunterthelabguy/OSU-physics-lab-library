@@ -2,18 +2,17 @@
 
 Once the old build's entry point, this is now a module with no command line:
 tools/quarto_build.py, tools/quarto_chrome.py, tools/downloads.py and
-tools/make_reference_docx.py import it. It holds the banner wording, the
-presentation notes and footnotes, the document nav's metadata, the course
-index and the course pages, the "How this site works" page's footnote,
-the sims and their bar, and the redirect stubs.
+tools/make_reference_docx.py import it. It holds the document nav's
+metadata, the course index and the course pages, the sims and their bar,
+and the redirect stubs.
 
 One presentation, modern, renders the Markdown source (D-0108, amending
 ledger 28): it drops the original Word page settings and follows
 docs/presentation-evidence.md. The faithful presentation was retired, its
 address redirecting. Nothing is ever copied into a second file.
 Output is plain static files with relative links, so any host serves them
-(ledger 39). Every page carries the draft banner and asks search engines not
-to index the site (ledger 37).
+(ledger 39). Every page asks search engines not to index the site (ledger 37);
+no page carries a draft banner (D-0156).
 
 Requires Pandoc in PANDOC (Quarto's bundled binary, D-0044) or on PATH.
 """
@@ -34,6 +33,11 @@ THEMES = ("modern",)
 # text as a visible caption Word does not have (D-0118). _quarto.yml's
 # `from` and tools/check_unchanged.py's FROM say the same (tested).
 FROM = "markdown-smart-implicit_figures"
+# The library's address, the one place it is written for content (D-0165):
+# a link to a lab's own file (front matter `files:`) points here in every
+# output, so a saved Word, HTML or PDF download still reaches it. A move to
+# another host changes this line.
+LIBRARY_URL = "https://osu-physics-labs.pages.dev/"
 
 # Official logo files, committed byte for byte (DECISIONS D-0014, D-0020).
 BRAND = os.path.join(ROOT, "site", "brand")
@@ -50,30 +54,7 @@ def png_data_uri(path):
     with open(path, "rb") as fh:
         return "data:image/png;base64," + base64.b64encode(fh.read()).decode("ascii")
 
-# The draft banner, mandatory on every page while the license is open
-# (ledger 37). Owner-reviewed wording; change it here only.
-BANNER_MAIN = "Draft: license pending, not for distribution."
-BANNER_DETAIL = (
-    "An unlisted working draft of the OSU introductory physics lab "
-    "curriculum, shared for comment. The license for this material is not "
-    "settled, so please do not pass these pages on or share the link."
-)
-
-THEME_NOTE = {
-    "modern": (
-        "This page drops the Word page settings and sets typography from the "
-        "reading research and WCAG 2.2 SC 1.4.8. The words are the original "
-        "authors', unchanged; graded questions are marked by a labeled block "
-        "rather than by bold."
-    ),
-}
-
-# The footnote on the "How this site works" page (D-0072). The landing
-# page's footnote named the old build and was not carried (D-0038).
-METHOD_FOOTNOTE = ("This page's source is site/how-this-site-works.md in the "
-                   "project's repository; ledger numbers refer to the dated "
-                   "decision ledger kept there.")
-# Its address; the old one, /how-this-was-made/, redirects here.
+# The "How this site works" page's address; the old one, /how-this-was-made/, redirects here.
 METHOD_PATH = "how-this-site-works/"
 
 
@@ -122,19 +103,21 @@ def up(depth):
     return "../" * depth if depth else ""
 
 
-def document_extras(theme, depth=3):
-    """The document nav's metadata: the course index link."""
-    return [
-        "-M", "uphref=" + up(depth) + "courses/",
-        "-M", "uplabel=Course index",
-    ]
+def document_extras(theme, depth=3, course=None):
+    """The document nav's metadata: the link up to the lab's own course page,
+    "PH 211 labs" (D-0170), or the course index for a document no course
+    page lists (a course-wide document, D-0160). `course` is the document's
+    front-matter course, "PH211"."""
+    for listed in courses_meta()["courses"] if course else []:
+        if course_slug(listed) == "".join(course.split()).lower():
+            return ["-M", "uphref=" + up(depth) + "courses/" + course_slug(listed) + "/",
+                    "-M", "uplabel=" + listed["code"] + " labs"]
+    return ["-M", "uphref=" + up(depth) + "courses/", "-M", "uplabel=Course index"]
 
 
 def site_vars(depth):
     r = up(depth)
     return [
-        "-M", "bannermain=" + BANNER_MAIN,
-        "-M", "bannerdetail=" + BANNER_DETAIL,
         "-M", "homehref=" + (r or "./"),
         "-M", "indexhref=" + r + "courses/",
         "-M", "methodhref=" + r + METHOD_PATH,
@@ -185,14 +168,11 @@ COURSE_INDEX_INTRO = "Choose a course to see its labs."
 
 
 def lab_count(course, docs):
-    """A tile's count line, from site/courses.md and the converted documents."""
-    listed, done = len(course.get("labs") or []), len(converted_labs(course, docs))
+    """A tile's count line: the labs on the site (D-0170)."""
+    done = len(converted_labs(course, docs))
     if not done:
-        return "No labs converted yet"
-    labs = "lab" if listed == 1 else "labs"
-    if done == listed:
-        return "{} {}".format(listed, labs)
-    return "{} {} listed, {} converted".format(listed, labs, done)
+        return "No labs yet"
+    return "{} {}".format(done, "lab" if done == 1 else "labs")
 
 
 def course_tiles(courses, docs):
@@ -257,22 +237,6 @@ def lab_table(labs, docs, depth):
             "</tbody>\n</table>".format(head, "\n".join(rows)))
 
 
-# Before launch only: the labs not yet converted, collapsed under the table
-# (the owner's "5 collapsed", 2026-10-06). Every listed lab is to be
-# converted by launch, and then this renders nothing.
-PENDING_SUMMARY = "Not yet converted ({})"
-
-
-def pending_labs(course, docs, depth):
-    """The collapse of a course's unconverted labs, or "" when there is none."""
-    pending = [lab for lab in course.get("labs") or [] if lab.get("document") not in docs]
-    if not pending:
-        return ""
-    return ('<details class="lab-pending">\n<summary>{}</summary>\n{}\n</details>'
-            .format(html.escape(PENDING_SUMMARY.format(len(pending))),
-                    lab_table(pending, docs, depth)))
-
-
 def raw_html(fragment):
     """A raw HTML block, so Pandoc passes it as written; read as Markdown,
     inline HTML would be wrapped in a paragraph."""
@@ -287,7 +251,7 @@ DOWNLOAD_FORMATS = (("docx", "Word"), ("html", "HTML"), ("pdf", "PDF"), ("md", "
 # dialog's title name the course and say files; the note says what the zip
 # holds; the formats are grouped as the handouts they apply to.
 DOWNLOAD_LABEL = "Download {} files"
-DOWNLOAD_NOTE = "One zip, a folder per lab. Only converted labs are included."
+DOWNLOAD_NOTE = "One zip, a folder per lab."
 DOWNLOAD_HANDOUTS = "Handouts"
 # The control is hidden under this many files (the owner's "6 hide").
 DOWNLOAD_MIN_FILES = 2
@@ -350,19 +314,38 @@ def download_all(course, docs, depth):
             note=e(DOWNLOAD_NOTE), handouts=e(DOWNLOAD_HANDOUTS), boxes="\n".join(boxes))
 
 
+# A converted document for every PH 21X course, no course's lab (D-0160):
+# its front matter's `course`, and the course index's heading for them.
+COURSE_WIDE = "PH21X"
+COURSE_WIDE_HEADING = "For every course"
+
+
+def course_wide(docs):
+    """The course-wide documents, in curriculum order."""
+    return [(doc_id, doc) for doc_id, doc in docs.items()
+            if doc["meta"].get("course") == COURSE_WIDE]
+
+
 def course_index_markdown(meta, docs):
-    """The course index (D-0069): the chooser, one tile per course."""
-    return "\n".join(["# Course index\n", COURSE_INDEX_INTRO + "\n",
-                      raw_html(course_tiles(meta["courses"], docs))])
+    """The course index (D-0069): the chooser, one tile per course, then
+    the course-wide documents linked under their own heading (D-0160)."""
+    parts = ["# Course index\n", COURSE_INDEX_INTRO + "\n",
+             raw_html(course_tiles(meta["courses"], docs))]
+    shared = course_wide(docs)
+    if shared:
+        parts.append("## " + COURSE_WIDE_HEADING + "\n")
+        parts.append("\n".join("- [{}]({})".format(
+            doc["meta"]["title"], up(1) + "labs/" + doc_id + "/modern/")
+            for doc_id, doc in shared) + "\n")
+    return "\n".join(parts)
 
 
 def course_page_markdown(course, docs, depth=2):
     """One course's page (D-0069 to D-0071): a heading row of its h1 and the
-    course download, the intro from site/courses.md, its converted labs as
-    one table, and before launch the labs not yet converted, collapsed. A
-    course with no labs shows its note instead of the intro."""
+    course download, then the labs on the site as one table. A course with
+    no labs shows its note. Since D-0170 a student sees no list of labs not
+    yet on the site, and no note on where the list is quoted from."""
     e = html.escape
-    labs = course.get("labs") or []
     control = download_all(course, docs, depth)
     # The heading row is a fenced div, which Quarto writes as a <section>
     # holding the h1 and taking its id. A raw <div> before the "#" heading
@@ -372,22 +355,11 @@ def course_page_markdown(course, docs, depth=2):
     if control:
         head += "\n" + raw_html(control)
     parts = [head + ":::\n"]
-    if labs:
-        parts.append(body_after_front_matter(os.path.join(ROOT, "site", "courses.md")))
     if course.get("note"):
         parts.append('<p class="course-note">{}</p>\n'.format(e(course["note"])))
     done = converted_labs(course, docs)
     if done:
         parts.append(raw_html(lab_table(done, docs, depth)))
-    pending = pending_labs(course, docs, depth)
-    if pending:
-        parts.append(raw_html(pending))
-    if labs and course.get("source_note"):
-        parts.append(
-            '<p class="course-note">Lab numbers, titles and descriptions for '
-            "{} are quoted from {}. They are quoted, not converted: the "
-            "content-unchanged check covers converted documents only.</p>\n"
-            .format(e(course["code"]), e(course["source_note"])))
     if control:
         parts.append('<script src="{}site/download-all.js" defer></script>\n'
                      .format(up(depth)))
@@ -395,10 +367,7 @@ def course_page_markdown(course, docs, depth=2):
 
 
 def redirect_page(out, target, label="Continue to the lab"):
-    """A plain meta-refresh stub, so a trimmed or old URL still lands somewhere.
-
-    It carries the banner too, so no page on the site is without it.
-    """
+    """A plain meta-refresh stub, so a trimmed or old URL still lands somewhere."""
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(
@@ -407,9 +376,8 @@ def redirect_page(out, target, label="Continue to the lab"):
             '<meta name="robots" content="noindex, nofollow">\n'
             '<meta http-equiv="refresh" content="0; url={0}">\n'
             "<title>Redirecting</title>\n</head>\n<body>\n"
-            "<p>{1}</p>\n"
-            '<p><a href="{0}">{2}</a>.</p>\n'
-            "</body>\n</html>\n".format(target, html.escape(BANNER_MAIN), html.escape(label)))
+            '<p><a href="{0}">{1}</a>.</p>\n'
+            "</body>\n</html>\n".format(target, html.escape(label)))
     return out
 
 
@@ -417,10 +385,9 @@ def redirect_page(out, target, label="Continue to the lab"):
 # disk, so the site chrome is injected into the copy that is published and the
 # source file is never touched. It has to be small: the sim's layout is ruled
 # to fit a 1280x720 laptop without page scrolling, and every pixel here is
-# taken from that budget. So it carries ledger 37's sentence and nothing more,
-# not the longer note the other pages show. The bar is Paddletail Black with
-# the O over W logo (D-0005, D-0020) and the draft sentence in Luminance
-# (D-0022). The sim's own Content Security Policy is `default-src 'none'`
+# taken from that budget. So it carries the logo and two links and nothing
+# more (no draft sentence since D-0156). The bar is Paddletail Black with the
+# O over W logo (D-0005, D-0020). The sim's own Content Security Policy is `default-src 'none'`
 # with inline styles allowed, so an inline <style> works and anything fetched
 # would not; the logo travels as a data: URI for the same reason.
 SIM_CHROME = """<style>
@@ -434,14 +401,12 @@ SIM_CHROME = """<style>
 /* content-box: the sim sets border-box globally, which would shrink the
    22px logo height by the padding instead of adding the padding outside it. */
 .lib-bar img {{ display: block; height: 22px; width: auto; padding: 6px 6px 6px 0; box-sizing: content-box; }}
-.lib-bar .lib-draft {{ background: #ffb500; color: #000; font-weight: 700; padding: 0 .4rem; }}
 .lib-bar a {{ color: #fff; }}
 .lib-bar .lib-links {{ display: flex; gap: 1rem; margin-left: auto; }}
 @media print {{ .lib-bar {{ display: none; }} }}
 </style>
 <div class="lib-bar">
 <a href="https://oregonstate.edu"><img src="{logo}" alt="Oregon State University"></a>
-<span class="lib-draft">{banner}</span>
 <span class="lib-links"><a href="{home}">Library home</a><a href="{sims}">Sims</a></span>
 </div>
 """
@@ -467,11 +432,10 @@ def sims():
 
 
 def render_sim(sim_id, sim, site):
-    """Publish a sim page with the banner and a way back, source untouched."""
+    """Publish a sim page with a way back, source untouched."""
     out = os.path.join(site, "sims", sim_id, "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    chrome = SIM_CHROME.format(banner=html.escape(BANNER_MAIN),
-                               logo=png_data_uri(SIM_LOGO),
+    chrome = SIM_CHROME.format(logo=png_data_uri(SIM_LOGO),
                                home=up(2), sims=up(1))
     text, count = BODY_TAG.subn(lambda m: m.group(1) + "\n" + chrome,
                                 sim["text"], count=1)
@@ -492,14 +456,12 @@ def sims_index_markdown(found):
     parts = ["# Sims\n",
              "Small tools students use during a lab. Each one is a single "
              "page that runs in the browser, keeps nothing, and sends "
-             "nothing. Which lab each sim belongs to is not recorded here "
-             "yet.\n"]
+             "nothing.\n"]
     items = []
     for sim_id, sim in found.items():
         items.append(
             '<li class="converted">\n'
             '<p class="lab-title"><a href="{}/">{}</a></p>\n'
-            '<p class="lab-state">Runs in the browser. Nothing is stored and '
-            "nothing is sent.</p>\n</li>".format(e(sim_id), e(sim["title"])))
+            "</li>".format(e(sim_id), e(sim["title"])))
     parts.append('<ul class="lab-list">\n' + "\n".join(items) + "\n</ul>\n")
     return "\n".join(parts)

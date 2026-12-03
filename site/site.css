@@ -3,14 +3,14 @@
 @font-face { font-family: "Open Sans"; font-style: italic; font-weight: 400; src: url("fonts/OpenSans-Italic.woff2") format("woff2"); }
 @font-face { font-family: "Open Sans"; font-style: italic; font-weight: 700; src: url("fonts/OpenSans-BoldItalic.woff2") format("woff2"); }
 
-/* Site chrome: the draft banner, navigation, landing page, and course index.
+/* Site chrome: navigation, landing page, and course index.
    Document pages load this on top of their presentation theme
    (themes/modern.css), which owns the document body;
    nothing here restyles document content.
 
    Colors from the OSU palette (OSU-branding/OSU-style-guide.md in the sandbox, not
    in this repo). Star Canvas for headings and links (11.8:1 on white),
-   Beaver Orange for the draft banner and accents only. */
+   Beaver Orange for accents only. */
 
 :root {
   --chrome-ink: #000;
@@ -19,7 +19,6 @@
   --chrome-accent: #d73f09;    /* Beaver Orange */
   --chrome-rule: #a7aca2;   /* Coastline */
   --chrome-quiet: #0d5257;     /* Rogue Wave, 8.9:1 on white */
-  --chrome-warn: #ffb500;     /* Luminance, black text 11.86:1 (D-0022) */
   /* Two widths, deliberately. The reading measure is the evidence review's
      number (WCAG 2.2 SC 1.4.8 bounds a line at 80 characters) and governs
      anything anyone reads as prose. The shell is the page frame: 72rem here,
@@ -58,34 +57,8 @@
   }
 }
 
-/* Draft banner: every page, top of every page (ledger 37). */
-.draft-banner {
-  background: var(--chrome-warn);
-  color: #000;
-  font-family: "Open Sans", ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  font-size: .9375rem;
-  line-height: 1.5;
-  font-weight: 400;
-  padding: .5rem 1rem;
-  margin: 0;
-  text-align: center;
-}
-
-/* One line by default (D-0030); the detail opens in place, no script. */
-.draft-banner summary { cursor: pointer; list-style: none; }
-.draft-banner summary::-webkit-details-marker { display: none; }
-.draft-banner .draft-more { text-decoration: underline; text-underline-offset: .15em; margin-left: .5rem; }
-.draft-banner details[open] .draft-more { display: none; }
-.draft-banner summary:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
-
-.draft-banner .draft-detail {
-  font-size: .9rem;
-  max-width: 70ch;
-  margin: .25rem auto 0;
-}
-
-/* Navigation above and below the document. */
-.site-nav, .site-foot {
+/* Navigation above the document. */
+.site-nav {
   font-family: "Open Sans", ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: .9rem;
   line-height: 1.5;
@@ -103,12 +76,7 @@
 .site-nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: baseline; }
 .site-nav .spacer { flex: 1 1 auto; }
 
-.site-foot {
-  margin-top: 2rem;
-  padding-bottom: 2.5rem;
-}
-
-.site-nav a, .site-foot a, .site-page a { color: var(--chrome-heading); }
+.site-nav a, .site-page a { color: var(--chrome-heading); }
 
 /* Site pages: landing, course index, course pages, how this was made, sims.
    Their shell is 96rem (D-0070, amending LEDGER 56's 72rem); the header and
@@ -159,7 +127,7 @@ body.site-page.courses main {
     [prose-end] minmax(0, 1fr) [full-end];
 }
 body.site-page.courses main > h1, body.site-page main > .course-head, body.site-page main > .course-tiles,
-body.site-page main > .lab-table, body.site-page main > .lab-pending { grid-column: full; }
+body.site-page main > .lab-table { grid-column: full; }
 
 /* A course page's heading row (D-0071): the h1, and the course download
    right of it at the shell's edge; under it when the two do not fit. */
@@ -203,13 +171,14 @@ body.site-page .button.primary { background: var(--chrome-accent); border-color:
 body.site-page .button:hover, body.site-page .button:focus-visible { text-decoration: underline; text-underline-offset: .15em; }
 body.site-page .button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
-/* Landing links as cards, two across when there is room (D-0031). */
+/* Landing links as cards (D-0031): stacked, then the three in one row when
+   there is room (D-0170; two across left the third alone). */
 body.site-page .link-cards ul {
   list-style: none; padding: 0; margin: 0 0 var(--space-2);
   display: grid; gap: var(--space-2); grid-template-columns: minmax(0, 1fr);
 }
-@media (min-width: 40rem) {
-  body.site-page .link-cards ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 48rem) {
+  body.site-page .link-cards ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 body.site-page .link-cards li {
   margin: 0; padding: var(--space-3);
@@ -333,17 +302,6 @@ body.site-page .lab-table .lab-prefix {
   }
 }
 
-/* Before launch only: the labs not yet converted, collapsed under the
-   table, no script. The summary is a quiet outlined control at least 44 px
-   tall, keeping its disclosure triangle. */
-body.site-page .lab-pending { margin: 0 0 var(--space-2); }
-body.site-page .lab-pending > summary {
-  width: fit-content; padding: var(--space-1) var(--space-2);
-  border: 1px solid var(--chrome-quiet); border-radius: 6px;
-  color: var(--chrome-quiet); font-weight: 700; cursor: pointer;
-}
-body.site-page .lab-pending[open] > summary { margin-bottom: var(--space-2); }
-
 .lab-state {
   font-size: .85rem;
   color: var(--chrome-quiet);
@@ -359,6 +317,18 @@ body.site-page .lab-pending[open] > summary { margin-bottom: var(--space-2); }
 :root { --logo-h: 48px; }
 
 .osu-inner { max-width: var(--chrome-shell); margin: 0 auto; padding: 0 1rem; }
+
+/* Skip link (D-0166): hidden until the keyboard reaches it, then shown at
+   the top left over the header (WCAG 2.4.1, 2.4.7). */
+.skip-link {
+  position: absolute; left: .5rem; top: .5rem; z-index: 100;
+  width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.skip-link:focus {
+  width: auto; height: auto; overflow: visible; clip-path: none;
+  padding: .5rem 1rem; background: #fff; color: #000;
+  outline: 3px solid var(--chrome-heading); outline-offset: 2px;
+}
 
 .osu-header, .osu-foot {
   font-family: "Open Sans", ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -563,14 +533,13 @@ body:where(.quarto-light) {
 .quarto-light .table > :not(caption) > * > * { padding: var(--cell-pad); border-bottom-width: 1px; }
 /* quarto-only: end */
 
-/* Print: TAs and students print handouts. Paper gets the words, a running
-   header with the draft status, and page numbers; none of the screen chrome.
+/* Print: TAs and students print handouts. Paper gets the words, the department
+   line, and page numbers; none of the screen chrome.
    Graded blocks are kept whole by each theme's own print rules, since this
    file does not restyle document content. */
 @page {
   size: letter;
   margin: .75in;
-  @top-right { content: "DRAFT: license pending"; font: 8pt ui-sans-serif, system-ui, sans-serif; }
   @bottom-left { content: "Department of Physics, Oregon State University"; font: 8pt ui-sans-serif, system-ui, sans-serif; }
   @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt ui-sans-serif, system-ui, sans-serif; }
 }
@@ -580,13 +549,8 @@ body:where(.quarto-light) {
 @page landscape { size: letter landscape; }
 
 @media print {
-  .site-nav, .site-foot .print-hide { display: none; }
+  .site-nav { display: none; }
   .osu-header, .osu-foot { display: none; }
-  .draft-banner {
-    background: none; color: #000; border: 1px solid #000;
-    font-size: 9pt; padding: 2pt 6pt; margin: 0 0 12pt;
-  }
-  .draft-banner .draft-detail, .draft-banner .draft-more { display: none; }
   body.site-page main > .hero { background: none; box-shadow: none; clip-path: none; color: #000; margin: 0 0 12pt; padding: 0; display: block; }
   body.site-page .hero h1, body.site-page .hero .lead { color: #000; }
   body.site-page .hero > p { display: none; }

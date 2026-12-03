@@ -29,11 +29,12 @@ import downloads                          # noqa: E402
 import figure_fixture as fx               # noqa: E402
 import media                              # noqa: E402
 import render                             # noqa: E402
-from render import BANNER_MAIN, BANNER_DETAIL  # noqa: E402
 from test_quarto_site import converted, question_numbers, split_figures  # noqa: E402
 import test_quarto_site                   # noqa: E402
 
 LABELS = {"docx": "Word", "html": "HTML", "pdf": "PDF", "md": "Markdown"}
+# Course-wide documents are no lab and may hold no question (D-0160).
+COURSE_WIDE = {doc_id for doc_id, _ in render.course_wide(render.converted_documents())}
 
 # The modern page's values that the Word file follows (D-0057): the light
 # scheme's colors, the body's size and line height, and the paragraph and
@@ -45,7 +46,8 @@ MODERN_BODY = {"font-size": float(re.search(r"font-size:\s*([\d.]+)rem", _BODY).
                "line-height": float(re.search(r"line-height:\s*([\d.]+);", _BODY).group(1))}
 MODERN_P_GAP = float(re.search(r"\np\s*\{\s*margin:\s*0 0 ([\d.]+)rem;", _MODERN).group(1))
 MODERN_LI_GAP = float(re.search(r"\nli\s*\{\s*margin:\s*0 0 ([\d.]+)rem;", _MODERN).group(1))
-FOOTER_NEW = "Downloads carry the same draft notice as these pages."
+# D-0156: the footer sentence and the banner it pointed at are gone.
+FOOTER_GONE = "Downloads carry the same draft notice as these pages."
 FOOTER_OLD = "are not wired up in this draft"
 # The owner's words for every download, in place of the logo (chat, 2026-10-01).
 PHYSICS = "Department of Physics, Oregon State University"
@@ -102,7 +104,7 @@ class Links(unittest.TestCase):
     """D-0053: the approved links on modern pages only, outside <main>."""
 
     def site_nav(self, text):
-        m = re.search(r'<nav class="site-nav">.*?</nav>', text, re.S)
+        m = re.search(r'<nav class="site-nav" aria-label="This page">.*?</nav>', text, re.S)
         self.assertIsNotNone(m, "no site-nav")
         return m.group(0)
 
@@ -129,7 +131,7 @@ class Links(unittest.TestCase):
 
     def test_links_outside_main(self):
         for doc_id, _ in converted():
-            main = re.search(r"<main>.*?</main>", page(doc_id, "modern"), re.S).group(0)
+            main = re.search(r"<main id=\"content\">.*?</main>", page(doc_id, "modern"), re.S).group(0)
             with self.subTest(doc=doc_id):
                 self.assertNotIn(" download=", main)
 
@@ -138,7 +140,7 @@ class Links(unittest.TestCase):
             for theme in ("modern",):
                 text = flat(page(doc_id, theme))
                 with self.subTest(doc=doc_id, theme=theme):
-                    self.assertIn(FOOTER_NEW, text)
+                    self.assertNotIn(FOOTER_GONE, text)
                     self.assertNotIn(FOOTER_OLD, text)
                     # D-0116: the one-source point lives on "How this site works" only.
                     self.assertNotIn("drift apart", text)
@@ -179,6 +181,31 @@ class MarkdownAndWord(unittest.TestCase):
     def docx(self, doc_id):
         return QSITE / "labs" / doc_id / (doc_id + ".docx")
 
+    def test_lab3_word_links_to_the_handbook(self):
+        # D-0190: a saved Word file still reaches the handbook.
+        with zipfile.ZipFile(QSITE / "labs" / "ph211-uncertainty-handout"
+                             / "ph211-uncertainty-handout.docx") as z:
+            rels = z.read("word/_rels/document.xml.rels").decode("utf-8")
+        for address in ("plot-elements", "linearization"):
+            self.assertIn('Target="' + render.LIBRARY_URL + "labs/ph21x-lab-handbook/modern/#"
+                          + address + '"', rels)
+
+    def test_lab3_html_download_links_to_the_handbook(self):
+        # D-0190: the HTML download too.
+        text = (QSITE / "labs" / "ph211-uncertainty-handout"
+                / "ph211-uncertainty-handout.html").read_text(encoding="utf-8")
+        for address in ("plot-elements", "linearization"):
+            self.assertIn('href="' + render.LIBRARY_URL + "labs/ph21x-lab-handbook/modern/#"
+                          + address + '"', text)
+
+    def test_lab3_pdf_links_to_the_handbook(self):
+        # D-0190 (2) names the PDF: Chrome writes each link as a /URI action.
+        pdf = (QSITE / "labs" / "ph211-uncertainty-handout"
+               / "ph211-uncertainty-handout.pdf").read_bytes()
+        for address in ("plot-elements", "linearization"):
+            self.assertIn((render.LIBRARY_URL + "labs/ph21x-lab-handbook/modern/#"
+                           + address).encode("ascii"), pdf)
+
     def test_markdown_is_the_source_byte_for_byte(self):
         for doc_id, source in converted():
             with self.subTest(doc=doc_id):
@@ -203,35 +230,31 @@ class MarkdownAndWord(unittest.TestCase):
         return m.group(0)
 
     def test_word_body_is_the_modern_words(self):
-        # D-0057: the draft notice moved to the page header, so the body is
-        # the modern words alone (the body's banner paragraphs are gone).
-        # Equations are compared apart (D-0113).
+        # D-0057: the body is the modern words alone; D-0156: no draft
+        # notice anywhere in the file. Equations are compared apart (D-0113).
         for doc_id, source in converted():
             with self.subTest(doc=doc_id):
                 got, _, _ = read_words(str(self.docx(doc_id)))
                 want, math, api = read_words(str(source), "-f", render.FROM,
                                              "--lua-filter", str(FILTER), "-M", "theme=modern")
                 self.assertEqual(got, want)
-                self.assertIn("Question", got)
-                self.assertNotIn(flat(BANNER_DETAIL), flat(" ".join(got)))
+                if doc_id not in COURSE_WIDE:
+                    self.assertIn("Question", got)
+                self.assertNotIn("license pending", flat(" ".join(got)).lower())
                 same_equations(self, math, api, self.docx(doc_id))
 
-    def test_word_header_is_the_draft_notice(self):
-        # D-0057: BANNER_MAIN, the approved words, on every page, [9] pt
-        # bold and centered, the size and weight of the PDF's banner box.
+    def test_word_has_no_draft_header(self):
+        # D-0156: the page header that carried the draft notice (D-0057) is
+        # gone, and no part of the file says the license is pending.
         for doc_id, _ in converted():
             with self.subTest(doc=doc_id):
                 body = self.part(doc_id, "word/document.xml")
-                self.assertRegex(body, r'<w:headerReference\b[^>]*\bw:type="default"')
-                headers = self.parts(doc_id, r"word/header\d*\.xml")
-                self.assertEqual(len(headers), 1)
-                text = "".join(re.findall(r"<w:t[^>]*>([^<]*)</w:t>", headers[0]))
-                self.assertEqual(text, BANNER_MAIN)
-                self.assertIn('<w:pStyle w:val="Header"', headers[0])
-                self.assertNotIn("<w:rPr>", headers[0], "formatting belongs on the Header style")
-                header = self.style(doc_id, "Header")
-                for want in (r'<w:jc w:val="center"', r"<w:b\s*/>", r'<w:sz w:val="18"'):
-                    self.assertRegex(header, want)
+                self.assertNotIn("<w:headerReference", body)
+                self.assertEqual(self.parts(doc_id, r"word/header\d*\.xml"), [])
+                with zipfile.ZipFile(self.docx(doc_id)) as z:
+                    for name in z.namelist():
+                        if name.endswith((".xml", ".rels")):
+                            self.assertNotIn("license pending", z.read(name).decode("utf-8").lower(), name)
 
     def test_word_footer_names_the_department_and_counts_pages(self):
         for doc_id, _ in converted():
@@ -302,7 +325,7 @@ class MarkdownAndWord(unittest.TestCase):
                     self.assertEqual(len(re.findall(r"<w:tc>", tbl)), 1)
                     self.assertTrue(any(texts[1:]), "the checkpoint's words are in the box")
                 self.assertEqual(len(boxes), count)
-                self.assertGreater(count, 0)
+                self.assertTrue(count or doc_id in COURSE_WIDE)
                 for n, (tbl, styles, texts) in zip(numbers, boxes):
                     self.assertEqual(len(re.findall(r"<w:tc>", tbl)), 1)
                     self.assertEqual(styles[0], "QuestionLabel")
@@ -380,6 +403,30 @@ class MarkdownAndWord(unittest.TestCase):
         self.assertIn("Question 1", question)
         self.assertRegex(question, r'<w:shd\b(?=[^>]*\bw:fill="{}")'.format(MODERN_ROOT["--tint"].lstrip("#").upper()))
 
+    def test_word_box_after_a_table_keeps_its_own_table(self):
+        # D-0179: Word joins two tables that touch, so a box right after a
+        # table gets before it the same gap paragraph that follows it.
+        body = "| a | b |\n|---|---|\n| 1 | 2 |\n\n::: {.question #a}\n**Why?**\n:::\n"
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "probe.docx"
+            subprocess.run([PANDOC, "-f", "markdown-smart", "-t", "docx", "--lua-filter", str(FILTER),
+                            "-M", "theme=modern", *downloads.box_colours(),
+                            "--reference-doc", downloads.REFERENCE_DOCX, "-o", str(out)],
+                           input=body, check=True, capture_output=True, encoding="utf-8")
+            with zipfile.ZipFile(out) as z:
+                doc = z.read("word/document.xml").decode("utf-8")
+        self.assertEqual(len(re.findall(r"<w:tbl>", doc)), 2)
+        between = re.search(r"</w:tbl>\s*(.*?)\s*<w:tbl>", doc, re.S).group(1)
+        gap_after_box = re.findall(r"</w:tbl>\s*(<w:p>.*?</w:p>)", doc, re.S)[-1]
+        self.assertEqual(between, gap_after_box)
+
+    def test_word_tables_never_touch(self):
+        # D-0179: Word joins two tables with no paragraph between them into
+        # one (PH 211 Lab 3's stopwatch table drew one character wide).
+        for doc_id, _ in converted():
+            with self.subTest(doc=doc_id):
+                self.assertNotRegex(self.part(doc_id, "word/document.xml"), r"</w:tbl>\s*<w:tbl[\s>]")
+
     def test_word_box_without_its_colours_fails(self):
         # The filter never guesses a colour: a Word render without them stops.
         r = subprocess.run([PANDOC, "-f", "markdown-smart", "-t", "docx", "--lua-filter", str(FILTER),
@@ -447,6 +494,8 @@ HTML_CAPS = {
     "ph211-hypothesis-testing-handout": 330_000,  # 295,331 bytes, pass 3
     "ph211-team-building-handout": 190_000,
     "ph211-uncertainty-handout": 320_000,  # 284,044 bytes, pass 3
+    "ph21x-lab-handbook": 190_000,  # 169,306 bytes, D-0188
+    "ph21x-problem-solving-strategy": 190_000,  # 164,146 bytes, D-0160
     "ph212-capstone-handout": 390_000,  # 345,602 bytes, pass 4
     "ph212-data-analysis-handout": 210_000,  # 188,615 bytes, pass 4
     "ph212-designing-experiments-handout": 380_000,  # 343,116 bytes, pass 3
@@ -455,8 +504,10 @@ HTML_CAPS = {
     "ph212-sharing-and-comparing-handout": 360_000,  # 324,578 bytes, pass 4
     "ph213-analysis-and-testing-handout": 490_000,  # 438,893 bytes, pass 5
     "ph213-capstone-handout": 390_000,  # 346,500 bytes, pass 5
+    "ph213-data-analysis-handout": 200_000,  # 179,609 bytes, pass 5
     "ph213-data-taking-handout": 240_000,  # 211,252 bytes, pass 5
     "ph213-hypothesis-testing-handout": 1_820_000,  # 1,650,026 bytes, its photograph embedded (D-0092)
+    "ph213-model-building-handout": 420_000,  # 380,830 bytes, pass 5
 }
 
 
@@ -487,11 +538,13 @@ class Html(unittest.TestCase):
                 for chrome in ('class="osu-header"', 'class="site-nav"', 'class="osu-foot"'):
                     self.assertNotIn(chrome, text)
 
-    def test_banner_department_and_noindex(self):
+    def test_no_banner_department_and_noindex(self):
+        # D-0156: no draft banner; the department line and noindex stay.
         for doc_id, _ in converted():
             text = self.download(doc_id)
             with self.subTest(doc=doc_id):
-                self.assertIn(BANNER_MAIN, flat(text))
+                self.assertNotIn("draft-banner", text)
+                self.assertNotIn("license pending", flat(text).lower())
                 self.assertIn(PHYSICS, flat(text))
                 self.assertIn('<meta name="robots" content="noindex', text)
 
@@ -518,9 +571,9 @@ class Html(unittest.TestCase):
             return re.sub(r'\bsrc="[^"]*"', 'src=""', text)
         for doc_id, _ in converted():
             want, want_figures = split_figures(
-                re.search(r"<main>\n(.*?)</main>", page(doc_id, "modern"), re.S).group(1))
+                re.search(r"<main id=\"content\">\n(.*?)</main>", page(doc_id, "modern"), re.S).group(1))
             got, got_figures = split_figures(
-                re.search(r"<main>\n(.*?)</main>", self.download(doc_id), re.S).group(1))
+                re.search(r"<main id=\"content\">\n(.*?)</main>", self.download(doc_id), re.S).group(1))
             with self.subTest(doc=doc_id):
                 self.assertEqual(src(got), src("<p>{}</p>\n{}".format(PHYSICS, want)))
                 self.assertEqual([test_quarto_site.words(f) for f in got_figures],
@@ -542,12 +595,15 @@ class MediaDownloads(unittest.TestCase):
     ID = "fixture-lab"
     SOURCE = ('---\nid: "fixture-lab"\ntitle: "Fixture"\nsource_file: "{original}"\n'
               'source_sha256: "{digest}"\nimages:\n  - file: "fixture-lab-media/square.png"\n'
-              '    source_part: "word/media/fixture.png"\n    sha256: "{sha}"\n---\n\n'
+              '    source_part: "word/media/fixture.png"\n    sha256: "{sha}"\n'
+              'files:\n  - file: "fixture-lab-media/data.gambl"\n    sha256: "{data_sha}"\n---\n\n'
               "# Fixture\n\nBefore $v_{{0}} = \\frac{{d}}{{t}}$.\n\nWords.\n\n"
               '![{figure}](fixture-lab-media/panel.svg){{.drawn drawings="501"}}\n\n'
-              "Caption words.\n\n"
+              "[Caption words.](fixture-lab-media/data.gambl)\n\n"
               '![{picture}](fixture-lab-media/square.png){{width="1.0000in" height="0.5000in"'
               ' crop="10000 20000 5000 0"}}\n')
+    DATA = b"made-up data file\n"
+    FILE_URL = render.LIBRARY_URL + "labs/fixture-lab/fixture-lab-media/data.gambl"
 
     @classmethod
     def setUpClass(cls):
@@ -557,10 +613,12 @@ class MediaDownloads(unittest.TestCase):
         digest, image = fx.original(root, PANDOC, "# Fixture\n\nBefore $v_{0} = \\frac{d}{t}$.\n", xml)
         (root / "fixture-lab-media").mkdir()
         (root / "fixture-lab-media" / "square.png").write_bytes(image)
+        (root / "fixture-lab-media" / "data.gambl").write_bytes(cls.DATA)
         source = root / "fixture-lab.md"
         source.write_text(cls.SOURCE.format(
             original=(root / "original.docx").as_posix(), digest=digest,
-            sha=hashlib.sha256(image).hexdigest(), figure=fx.FIGURE_ALT, picture=fx.PICTURE_ALT),
+            sha=hashlib.sha256(image).hexdigest(), data_sha=hashlib.sha256(cls.DATA).hexdigest(),
+            figure=fx.FIGURE_ALT, picture=fx.PICTURE_ALT),
             encoding="utf-8", newline="\n")
         cls.source = source
         cls.doc = {"path": str(source), "meta": render.pandoc_meta(str(source)),
@@ -580,11 +638,47 @@ class MediaDownloads(unittest.TestCase):
         self.assertEqual(problems, [])
 
     def test_published_media(self):
-        # The picture and the figure's SVG; the PNG is for Word only.
-        self.assertEqual(self.published, ["square.png", "panel.svg"])
+        # The picture, the figure's SVG and the lab's file; the PNG is for
+        # Word only.
+        self.assertEqual(self.published, ["square.png", "panel.svg", "data.gambl"])
         self.assertEqual(media.published(self.doc), self.published)
         folder = Path(downloads.media_dir(self.doc))
         self.assertTrue((folder / "panel.png").is_file())
+        self.assertEqual((folder / "data.gambl").read_bytes(), self.DATA)
+
+    def test_a_changed_file_stops_the_build(self):
+        # D-0165: the bytes are the ones read and ruled, pinned by sha256.
+        doc = dict(self.doc, meta=dict(self.doc["meta"], files=[
+            {"file": "fixture-lab-media/data.gambl", "sha256": "0" * 64}]))
+        with tempfile.TemporaryDirectory() as out, self.assertRaises(SystemExit):
+            media.build(doc, out, downloads.CHROME)
+
+    def test_a_changed_image_stops_the_build(self):
+        # D-0198 (4): a picture's bytes are pinned too, since the word check
+        # that compared pictures skips a ruled-change file.
+        images = [dict(self.doc["meta"]["images"][0], sha256="0" * 64)]
+        doc = dict(self.doc, meta=dict(self.doc["meta"], images=images))
+        with tempfile.TemporaryDirectory() as out, self.assertRaises(SystemExit):
+            media.build(doc, out, downloads.CHROME)
+
+    def test_word_links_the_file_at_the_library(self):
+        # D-0165: a saved Word file still reaches the file.
+        with zipfile.ZipFile(self.docx) as z:
+            rels = z.read("word/_rels/document.xml.rels").decode("utf-8")
+        self.assertIn('Target="{}"'.format(self.FILE_URL), rels)
+
+    def test_html_links_the_file_at_the_library(self):
+        text = self.html.read_text(encoding="utf-8")
+        self.assertIn('href="{}"'.format(self.FILE_URL), text)
+
+    def test_page_links_the_file_at_the_library(self):
+        # The page uses the same address, so Chrome's PDF of it does too.
+        out = subprocess.run([PANDOC, str(self.source), "-f", render.FROM, "-t", "html",
+                              "--lua-filter", str(downloads.MEDIA_FILTER), "-M", "media-prefix=../",
+                              "-M", "library-url=" + render.LIBRARY_URL,
+                              "-M", "media-dir=" + downloads.media_dir(self.doc).replace(os.sep, "/")],
+                             check=True, capture_output=True, encoding="utf-8").stdout
+        self.assertIn('href="{}"'.format(self.FILE_URL), out)
 
     def word_pictures(self):
         with zipfile.ZipFile(self.docx) as z:
@@ -642,19 +736,41 @@ class MediaDownloads(unittest.TestCase):
         # The lab page sits one folder below the media (labs/<id>/modern/).
         out = subprocess.run([PANDOC, str(self.source), "-f", render.FROM, "-t", "html",
                               "--lua-filter", str(downloads.MEDIA_FILTER), "-M", "media-prefix=../",
+                              "-M", "library-url=" + render.LIBRARY_URL,
                               "-M", "media-dir=" + downloads.media_dir(self.doc).replace(os.sep, "/")],
                              check=True, capture_output=True, encoding="utf-8").stdout
         self.assertIn('src="../fixture-lab-media/square.png"', out)
 
+    def test_figure_label_names_the_group(self):
+        # D-0166: a figure's label names the inline SVG as a group, so a
+        # screen reader hears what its drawn parts show; Word gets it first
+        # in the PNG's alt text.
+        text = self.source.read_text(encoding="utf-8").replace(
+            'drawings="501"', 'drawings="501" label="Arrows & boxes"')
+        args = ["-f", render.FROM, "--lua-filter", str(downloads.MEDIA_FILTER),
+                "-M", "library-url=" + render.LIBRARY_URL,
+                "-M", "media-dir=" + downloads.media_dir(self.doc).replace(os.sep, "/")]
+        page = subprocess.run([PANDOC, "-t", "html"] + args, input=text, check=True,
+                              capture_output=True, encoding="utf-8").stdout
+        self.assertIn('<svg role="group" aria-label="Arrows &amp; boxes" xmlns=', page)
+        with tempfile.TemporaryDirectory() as out:
+            docx = Path(out) / "label.docx"
+            subprocess.run([PANDOC, "-o", str(docx)] + args, input=text, check=True,
+                           capture_output=True, encoding="utf-8")
+            with zipfile.ZipFile(docx) as z:
+                doc = z.read("word/document.xml").decode("utf-8")
+        self.assertRegex(doc, r'descr="Arrows &amp; boxes {}'.format(re.escape(fx.FIGURE_ALT)))
+
 
 def pdf_text(path):
-    return subprocess.run([PDFTOTEXT, "-layout", str(path), "-"], check=True,
+    # -enc UTF-8: poppler's Windows build writes Latin-1 by default (D-0160).
+    return subprocess.run([PDFTOTEXT, "-layout", "-enc", "UTF-8", str(path), "-"], check=True,
                           capture_output=True, text=True, encoding="utf-8").stdout
 
 
 class LandscapePages(unittest.TestCase):
     """Pass 4: a `::: landscape` block is a landscape page of its own in
-    Word and in print, the draft header and the footer on it (a made-up
+    Word and in print, the footer on it and no draft header (a made-up
     lab and page, D-0119 call 4)."""
 
     SOURCE = ('---\nid: "landscape-lab"\ntitle: "Landscape"\n---\n\n# Landscape\n\n'
@@ -687,7 +803,7 @@ class LandscapePages(unittest.TestCase):
         self.assertIn('<w:pgSz w:w="15840" w:h="12240" w:orient="landscape" />', block)
         self.assertNotIn("landscape", own)
         for s in sections:
-            self.assertIn("<w:headerReference", s)
+            self.assertNotIn("<w:headerReference", s)
             self.assertIn("<w:footerReference", s)
         # The table, and only it, lies in the landscape section.
         at = [m.start() for m in re.finditer(r"<w:sectPr\b", self.xml)]
@@ -716,7 +832,7 @@ class LandscapePages(unittest.TestCase):
         for i, pg in enumerate(pages, 1):
             self.assertIn(PHYSICS, flat(pg))
             self.assertIn("Page {} of 3".format(i), flat(pg))
-            self.assertIn("DRAFT: license pending", flat(pg))
+            self.assertNotIn("license pending", flat(pg).lower())
 
 
 class Pdf(unittest.TestCase):
@@ -733,7 +849,7 @@ class Pdf(unittest.TestCase):
             with self.subTest(doc=doc_id):
                 self.assertEqual(self.path(doc_id).read_bytes()[:5], b"%PDF-")
 
-    def test_banner_running_header_title_and_footer(self):
+    def test_no_banner_title_and_footer(self):
         for doc_id, source in converted():
             title = re.search(r"^# (.+)$", source.read_text(encoding="utf-8"), re.M).group(1)
             raw = self.text(doc_id)
@@ -741,8 +857,8 @@ class Pdf(unittest.TestCase):
             # The footer's own line, so the phrase in a lab's text cannot count.
             footers = re.findall(re.escape(PHYSICS) + r"[ \t]+Page (\d+) of (\d+)", raw)
             with self.subTest(doc=doc_id):
-                self.assertIn(BANNER_MAIN, text)
-                self.assertIn("DRAFT: license pending", text)
+                self.assertNotIn("license pending", text.lower())
+                self.assertNotIn("draft:", text.lower())
                 self.assertIn(flat(title), text)
                 self.assertTrue(footers, "no department footer beside 'Page N of M'")
                 total = int(footers[0][1])
@@ -764,6 +880,88 @@ class DecorativePictures(unittest.TestCase):
     def test_named_picture_unchanged(self):
         tag = '<img role="img" aria-label="A cart on a ramp" src="a" alt="A cart on a ramp">'
         self.assertEqual(downloads.without_empty_image_role(tag), tag)
+
+
+
+class FunctionGroups(unittest.TestCase):
+    """D-0181: a function's name, U+2061 and its bracketed argument in one
+    mrow, the grouping MathCAT reads as "cosine of (...)" (made-up markup)."""
+
+    NAME = '<mrow><mi mathvariant="normal">{}</mi><mo>\u2061</mo></mrow>'
+    OPEN = '<mo stretchy="{}" form="prefix">(</mo>'
+    CLOSE = '<mo stretchy="{}" form="postfix">)</mo>'
+
+    def grouped(self, name, arg, apply="\u2061"):
+        return ('<mrow><mi mathvariant="normal">' + name + '</mi><mo>' + apply + '</mo>'
+                + arg + '</mrow>')
+
+    def bare(self, inner='<mi>x</mi>'):
+        return self.OPEN.format("false") + inner + self.CLOSE.format("false")
+
+    def test_fenced_argument_joins_its_function(self):
+        arg = '<mrow>' + self.OPEN.format("true") + '<mi>x</mi>' + self.CLOSE.format("true") + '</mrow>'
+        got = downloads.grouped_functions(
+            '<math><mrow><mi>A</mi>' + self.NAME.format("cos") + arg + '<mo>+</mo></mrow></math>')
+        self.assertEqual(got, '<math><mrow><mi>A</mi>' + self.grouped("cos", arg)
+                         + '<mo>+</mo></mrow></math>')
+
+    def test_bare_brackets_are_wrapped_and_joined(self):
+        got = downloads.grouped_functions('<mrow><mi>m</mi>' + self.NAME.format("sin") + self.bare() + '</mrow>')
+        self.assertEqual(got, '<mrow><mi>m</mi>'
+                         + self.grouped("sin", '<mrow>' + self.bare() + '</mrow>') + '</mrow>')
+
+    def test_the_entity_form_is_grouped_too(self):
+        name = self.NAME.format("sin").replace("\u2061", "&#8289;")
+        got = downloads.grouped_functions('<mrow>' + name + self.bare() + '</mrow>')
+        self.assertEqual(got, '<mrow>' + self.grouped("sin", '<mrow>' + self.bare() + '</mrow>',
+                                                       "&#8289;") + '</mrow>')
+
+    def test_a_function_inside_an_argument_is_grouped_too(self):
+        outer = self.bare(self.NAME.format("cos") + self.bare())
+        got = downloads.grouped_functions('<mrow>' + self.NAME.format("sin") + outer + '</mrow>')
+        want_inner = self.grouped("cos", '<mrow>' + self.bare() + '</mrow>')
+        want = self.grouped("sin", '<mrow>' + self.bare(want_inner) + '</mrow>')
+        self.assertEqual(got, '<mrow>' + want + '</mrow>')
+
+    def test_what_is_not_a_round_bracket_after_a_function_is_left_alone(self):
+        for after in ('<msub><mi>θ</mi><mi>i</mi></msub>',          # a letter or script
+                      '<mo stretchy="false" form="prefix">[</mo><mi>x</mi>'
+                      '<mo stretchy="false" form="postfix">]</mo>',  # square brackets
+                      '<mo stretchy="false" form="prefix">|</mo><mi>x</mi>'
+                      '<mo stretchy="false" form="prefix">|</mo>'):  # bars
+            text = '<mrow>' + self.NAME.format("sin") + after + '</mrow>'
+            with self.subTest(after=after):
+                self.assertEqual(downloads.grouped_functions(text), text)
+        other = '<mrow><mrow><mi>a</mi><mo>+</mo></mrow>' + self.bare() + '</mrow>'
+        self.assertEqual(downloads.grouped_functions(other), other)
+
+    def test_a_bracket_group_holding_more_stops_the_build(self):
+        arg = ('<mrow>' + self.OPEN.format("true") + '<mi>x</mi>' + self.CLOSE.format("true")
+               + '<mo>+</mo><mi>E</mi></mrow>')
+        with self.assertRaises(SystemExit):
+            downloads.grouped_functions('<mrow>' + self.NAME.format("cos") + arg + '</mrow>')
+
+    def test_an_unmatched_bracket_stops_the_build(self):
+        # The row ends first; a ")" after it does not pair with the "(".
+        with self.assertRaises(SystemExit):
+            downloads.grouped_functions(
+                '<mrow><mrow>' + self.NAME.format("sin") + self.OPEN.format("false")
+                + '<mi>x</mi></mrow>' + self.CLOSE.format("false") + '</mrow>')
+
+    def test_a_bracket_closing_in_a_later_cell_stops_the_build(self):
+        # Aligned rows, \sin( x \\ y ): the ")" is in the next cell.
+        text = ('<mtable><mtr><mtd>' + self.NAME.format("sin") + self.OPEN.format("false")
+                + '<mi>x</mi></mtd></mtr><mtr><mtd><mi>y</mi>' + self.CLOSE.format("false")
+                + '</mtd></mtr></mtable>')
+        with self.assertRaises(SystemExit):
+            downloads.grouped_functions(text)
+
+    def test_a_bracket_closing_inside_a_script_stops_the_build(self):
+        # \sin(x)^{2}: Pandoc puts the ")" inside the msup.
+        with self.assertRaises(SystemExit):
+            downloads.grouped_functions(
+                '<mrow>' + self.NAME.format("sin") + self.OPEN.format("false") + '<mi>x</mi>'
+                '<msup>' + self.CLOSE.format("false") + '<mn>2</mn></msup></mrow>')
 
 
 class PrintKeeps(unittest.TestCase):
@@ -789,7 +987,6 @@ class PrintKeeps(unittest.TestCase):
         # The "What is Uncertainty?" box sits inside it, between stem and parts (S14).
         ("ph212-data-analysis-handout", "4"),
     }
-    HEADER = words("DRAFT: license pending")
     RULES_OFF = ("<style>@media print { .question, .box { break-inside: auto !important; }"
                  " h1, h2, h3, h4 { break-after: auto !important; } }</style>")
 
@@ -798,8 +995,8 @@ class PrintKeeps(unittest.TestCase):
         text = (folder / "index.html").read_text(encoding="utf-8")
         text = text.replace("<head>", '<head><base href="{}">'.format(folder.as_uri() + "/"), 1)
         extra = (self.RULES_OFF if rules_off else "") + '<div style="height:{}px"></div>'.format(spacer)
-        self.assertEqual(text.count("<main>"), 1)
-        text = text.replace("<main>", "<main>" + extra, 1)
+        self.assertEqual(text.count("<main id=\"content\">"), 1)
+        text = text.replace("<main id=\"content\">", "<main id=\"content\">" + extra, 1)
         with tempfile.TemporaryDirectory() as tmp:
             src = Path(tmp) / "page.html"
             src.write_text(text, encoding="utf-8")
@@ -811,7 +1008,7 @@ class PrintKeeps(unittest.TestCase):
     def splits(self, doc_id, raw):
         """Headings that end a page and question blocks broken over two."""
         built = page(doc_id, "modern")
-        main = re.search(r"<main>(.*?)</main>", built, re.S).group(1)
+        main = re.search(r"<main id=\"content\">(.*?)</main>", built, re.S).group(1)
         headings = [flat(html.unescape(re.sub(r"<[^>]+>", "", h))) for h in re.findall(r"<h[1-4]\b[^>]*>(.*?)</h[1-4]>", main, re.S)]
         pages = raw.split("\f")[:-1]
         found = self.page_endings(pages, headings, main)
@@ -840,7 +1037,7 @@ class PrintKeeps(unittest.TestCase):
         found, seen = [], {}
         for i, pg in enumerate(pages, 1):
             lines = [flat(l) for l in pg.split("\n") if l.strip()]
-            body = [l for l in lines if not l.startswith(PHYSICS) and l != "DRAFT: license pending"]
+            body = [l for l in lines if not l.startswith(PHYSICS)]
             for l in body:
                 seen[l] = seen.get(l, 0) + 1
             ending = cls.ends_with_heading("\n".join(body), headings)
@@ -854,14 +1051,14 @@ class PrintKeeps(unittest.TestCase):
         return found
 
     def starts_a_page_and_breaks(self, raw, n):
-        """Question n prints first on its page, under the running header,
-        and still crosses a page break: it is taller than a page."""
+        """Question n prints first on its page (no running header since
+        D-0156) and still crosses a page break: it is taller than a page."""
         pages = raw.split("\f")[:-1]
         for i, pg in enumerate(pages):
             got = words(pg)
-            if got[:len(self.HEADER) + 2] == self.HEADER + ["QUESTION", n]:
+            if got[:2] == ["QUESTION", n]:
                 rest = " ".join(words(" ".join(pages[i + 1:i + 2])))
-                return bool(rest) and not rest.startswith(" ".join(self.HEADER) + " QUESTION")
+                return bool(rest) and not rest.startswith("QUESTION")
         return False
 
     @staticmethod
@@ -903,8 +1100,8 @@ class PrintKeeps(unittest.TestCase):
     def test_a_paragraph_with_a_headings_words_is_not_a_heading(self):
         main = ("<p>The project:</p><p>Week 1</p><ol><li>Choose</li></ol>"
                 "<h2>Week 1</h2><p>Text.</p>")
-        label_ends = ["DRAFT: license pending\nThe project:\nWeek 1\n", "1. Choose\nWeek 1\nText.\n"]
-        heading_ends = ["DRAFT: license pending\nThe project:\nWeek 1\n1. Choose\nWeek 1\n", "Text.\n"]
+        label_ends = ["The project:\nWeek 1\n", "1. Choose\nWeek 1\nText.\n"]
+        heading_ends = ["The project:\nWeek 1\n1. Choose\nWeek 1\n", "Text.\n"]
         self.assertEqual(self.page_endings(label_ends, ["Week 1"], main), [])
         self.assertEqual(self.page_endings(heading_ends, ["Week 1"], main),
                          ["page 1 ends with a heading: Week 1"])
@@ -915,17 +1112,17 @@ class PrintKeeps(unittest.TestCase):
         main = ('<ul><li><a href="#w">Week 1</a><ul><li><a href="#b">Before Lab</a></li></ul></li></ul>'
                 '<h2 id="w">Week 1</h2><h3 id="b">Before Lab</h3><p>Text.</p>')
         heads = ["Week 1", "Before Lab"]
-        item_ends = ["DRAFT: license pending\nWeek 1\nBefore Lab\n", "Week 1\nBefore Lab\nText.\n"]
+        item_ends = ["Week 1\nBefore Lab\n", "Week 1\nBefore Lab\nText.\n"]
         heading_ends = ["Week 1\nBefore Lab\nWeek 1\nBefore Lab\n", "Text.\n"]
         self.assertEqual(self.page_endings(item_ends, heads, main), [])
         self.assertEqual(self.page_endings(heading_ends, heads, main),
                          ["page 1 ends with a heading: Before Lab"])
 
     def test_a_question_starting_a_page_and_breaking_is_taller(self):
-        top = "DRAFT: license pending\nQUESTION 4\nRead the box.\n\f"
-        mid = "DRAFT: license pending\nSome words.\nQUESTION 4\nRead the box.\n\f"
-        rest = "DRAFT: license pending\na. List the sources.\n\f"
-        after = "DRAFT: license pending\nQUESTION 5\nNext.\n\f"
+        top = "QUESTION 4\nRead the box.\n\f"
+        mid = "Some words.\nQUESTION 4\nRead the box.\n\f"
+        rest = "a. List the sources.\n\f"
+        after = "QUESTION 5\nNext.\n\f"
         self.assertTrue(self.starts_a_page_and_breaks(top + rest, "4"))
         self.assertFalse(self.starts_a_page_and_breaks(mid + rest, "4"))
         self.assertFalse(self.starts_a_page_and_breaks(top + after, "4"))
@@ -948,6 +1145,8 @@ class PrintKeeps(unittest.TestCase):
 
     def test_offsets_still_cross_a_break(self):
         for doc_id, _ in converted():
+            if doc_id in COURSE_WIDE:
+                continue      # no question box for an offset to split
             with self.subTest(doc=doc_id):
                 found = [s for px in self.OFFSETS for s in self.splits(doc_id, self.printed(doc_id, px, True))]
                 self.assertTrue(found, "no offset splits anything with the rules off: "

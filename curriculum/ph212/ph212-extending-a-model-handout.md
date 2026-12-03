@@ -14,6 +14,11 @@ ruled_omissions:
     ledger: "D-0133"
   - text: "[removed under D-0104]."
     ledger: "D-0133"
+ruled_additions:
+  - text: "<https://graphicalanalysis.app>."
+    ledger: "D-0161"
+  - text: "posted on the wall of the classroom."
+    ledger: "D-0161"
 images:
   - file: "ph212-extending-a-model-handout-media/graphical-analysis-graph-tools-icon.png"
     source_part: "word/media/image1.png"
@@ -57,10 +62,10 @@ Graphical Analysis Pro is the software we will use to collect data. It has the a
 
 **The software is already downloaded on lab computers.**
 
-If you want to use Graphical Analysis Pro on your own computer, go to
+If you want to use Graphical Analysis Pro on your own computer, go to <https://graphicalanalysis.app>.
 
 ::: hint
-- The activation code for Pro is
+- The activation code for Pro is posted on the wall of the classroom.
 - You can run Graphical Analysis Pro in a Chrome browser (only Chrome), or you can run it as downloaded software.
 :::
 :::
@@ -194,9 +199,9 @@ Perform your experiment and record your data. This should include the value and 
 ::: {.question #ph212-extending-a-model:report-data}
 **Report your data:**
 
-a.  **Calculate the total uncertainty at each angle $\mathbf{\mathrm{\Delta}}\mathbf{T}_{\mathbf{total}}$ by adding the measurement and statistical uncertainties in quadrature.**
+a.  **Calculate the total uncertainty at each angle $\Delta T_{\text{total}}$ by adding the measurement and statistical uncertainties in quadrature.**
 
-    $$\mathbf{\mathrm{\Delta}}\mathbf{T}_{\mathbf{total}}\mathbf{=}\sqrt{\left( \mathbf{\Delta}\mathbf{T}_{\mathbf{m}} \right)^{\mathbf{2}}\mathbf{+}\left( \mathbf{\Delta}\mathbf{T}_{\mathbf{s}} \right)^{\mathbf{2}}}$$
+    $$\Delta T_{\text{total}} = \sqrt{\left( \Delta T_{m} \right)^{2} + \left( \Delta T_{s} \right)^{2}}$$
 
 b.  **Include a data table representing your entire experiment, with column labels and units, and the total uncertainty values for each angle.**
 :::

@@ -193,6 +193,14 @@
    ["question", "ph213-capstone:best-practices"],
    ["checkpoint", "ph213-capstone:submit-your-presentation"]
   ],
+  "ph213-data-analysis-handout": [
+   ["question", "ph213-data-analysis:group-member-qualities"],
+   ["question", "ph213-data-analysis:experiments-to-run"],
+   ["question", "ph213-data-analysis:data-tables"],
+   ["question", "ph213-data-analysis:analysis-plots"],
+   ["question", "ph213-data-analysis:force-conclusions"],
+   ["question", "ph213-data-analysis:individual-reflection"]
+  ],
   "ph213-data-taking-handout": [
    ["question", "ph213-data-taking:probe-sweep"],
    ["question", "ph213-data-taking:compare-prediction"],
@@ -218,6 +226,23 @@
    ["question", "ph213-hypothesis-testing:y-intercepts"],
    ["question", "ph213-hypothesis-testing:model-verdict"],
    ["question", "ph213-hypothesis-testing:difficulties"]
-  ]
+  ],
+  "ph213-model-building-handout": [
+   ["question", "ph213-model-building:predict-dimension-dependence"],
+   ["question", "ph213-model-building:design-experiments"],
+   ["question", "ph213-model-building:record-data"],
+   ["question", "ph213-model-building:describe-observations"],
+   ["question", "ph213-model-building:graph-each-variable"],
+   ["question", "ph213-model-building:relationship-from-graphs"],
+   ["question", "ph213-model-building:resistivity-from-graphs"],
+   ["question", "ph213-model-building:resistivity-uncertainty"],
+   ["question", "ph213-model-building:compare-conclusions-predictions"],
+   ["question", "ph213-model-building:experimental-shortcomings"],
+   ["question", "ph213-model-building:predict-combinations"],
+   ["question", "ph213-model-building:check-predictions"],
+   ["question", "ph213-model-building:compare-results-predictions"]
+  ],
+  "ph21x-lab-handbook": [],
+  "ph21x-problem-solving-strategy": []
  }
 }

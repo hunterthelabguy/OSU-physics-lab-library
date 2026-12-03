@@ -1,12 +1,50 @@
 # State
 
-Volatile handoff, capped at one screen. Updated 2026-10-17.
+Volatile handoff, capped at one screen. Updated 2026-11-07.
 
-**Pass 5 (2026-10-17): the rest of PH 213; in progress (D-0149).**
-- Five lab PRs, Lab 6 first, held for the owner's Word check; no tool PR
-  up front (a probe of the originals found every hazard covered).
-- Sonnet subagents in `.superpowers/sdd/pass5-lab{1,3,4,5,6}`; the main
-  session keeps the shared files and the ledger.
+**Changes phase (2026-11-07): conversion is no longer the only work (D-0168).**
+- #74 merged: the first ruled change, PH 211 Lab 6 (D-0169): whiteboard
+  for carpet, the Go Direct cart in the browser version of Graphical
+  Analysis, and the equipment lines. Every changed passage declared in
+  front matter; the word check unchanged. Both entries proposed.
+- Branch `site-student-facing` (D-0170): the landing page is its banner
+  and three cards; meta lines leave the footer, course pages, sims, "How
+  this site works" and lab pages; one name, "Physics Lab Library".
+- Open for the owner: where the web app zeros the cart (a zero step goes
+  back in then).
+
+**Merged 2026-11-07, one at a time, main's run green after each:** #69
+problem-solving strategy (D-0158 to D-0160), #70 PH 212 GA sentences
+(D-0161 to D-0164), #71 a lab's own file (D-0165), #72 PH 212 Lab 6's
+data file, #73 screen-reader fixes (D-0166, plus a test fix for #71's
+`library-url`). Entries still proposed. #61 waits on the owner's Word
+check and conflicts with main.
+
+**PH 212 equations for screen readers (2026-11-13): D-0167 and D-0178,
+both ruled.** Tool #80 (`ruled_equations` in the word check); Labs 1, 2,
+5 and 3 are #78, #79, #81 and #82, and Lab 6 follows them; Lab 4 needed
+none. Each lab's built MathML was read for bold, spelled words and broken
+groupings. NVDA again only on the owner's word. PH 211 and PH 213 next,
+each under its own entry.
+- Open from #69: the truncated example, "breaks", the license ask
+  (`docs/owner-tasks.md`).
+
+**Sharing (2026-10-23): the draft banner is off (D-0156).**
+- #68 merged (`67e42bc`) after the owner's review of the deleted lines:
+  no page, download or PDF carries it (production read 2026-10-23). The
+  license text is still open (D-0007, D-0023 wait); `noindex` and
+  `robots.txt` stay.
+
+**Pass 5 (2026-10-17): the rest of PH 213; Lab 6 awaits the owner (D-0149).**
+- Merged: Lab 5 #62, Lab 3 #63, test fix #66 (D-0155), Lab 4 #65 (its
+  figure's script "l" a serif fallback in Word, D-0150), Lab 1 #64. Hash
+  records D-0151 to D-0154, proposed. 18 labs on the site.
+- #61, Lab 6, green; merges only after the owner's Word and Google Docs
+  check (preview `pass5-ph213-lab6.osu-physics-labs.pages.dev`). After
+  his word: rebase it, re-insert its shared entries, merge, its hash entry.
+- Found in review: Lab 4's figure drew black on the dark page (about
+  1.2:1); fixed by #67, figures on white paper (D-0157). Both capstone rubrics print their landscape heading page near empty
+  (`table { break-inside: avoid }`), seen, not changed.
 
 **Stretch sandbox (2026-10-15): designed, not built.**
 - Spec: `docs/superpowers/specs/2026-10-15-stretch-sandbox-design.md`, with

@@ -10,9 +10,8 @@ title: "Course index"
 # documents have not been converted. Nothing here is written by Claude.
 # See ledger 45. Nothing is added for a lab its summary does not list.
 # Each course gets its own page, /courses/<code lowercased, no spaces>/
-# (D-0069); the text after this front matter opens every course page that
-# lists labs (D-0070), and source_note names where a course's list is quoted
-# from, in that page's footnote.
+# (D-0069). source_note records where a course's list is quoted from; since
+# D-0170 no page shows it, nor the labs not yet on the site.
 courses:
   - code: "PH 211"
     name: "General Physics with Calculus"
@@ -90,6 +89,7 @@ courses:
       - number: "1"
         title: "Data Analysis"
         description: "Use “Force calculator” to explore new form of Coulomb’s law"
+        document: "ph213-data-analysis-handout"
       - number: "2"
         title: "Hypothesis Testing"
         description: "Determine relationship between electric force and applied potential in a CRT"
@@ -101,6 +101,7 @@ courses:
       - number: "4"
         title: "Model building"
         description: "Measure resistivity of pieces of conductive paper to determine the geometric dependence of resistance; discover models for series and parallel"
+        document: "ph213-model-building-handout"
       - number: "5"
         title: "Analysis and Testing"
         description: "Compare resistors and bulbs, determine R as a function of V from V vs. I curves."
@@ -113,6 +114,3 @@ courses:
         title: "Lab Skills practical (to be done)"
         description: "Written assessment of major skills students should have mastered throughout the curriculum"
 ---
-
-Every lab below is listed under the number and title its own course summary
-gives it.

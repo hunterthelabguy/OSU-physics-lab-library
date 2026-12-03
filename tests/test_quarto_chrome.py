@@ -94,7 +94,7 @@ def course_page(course):
 
 
 def main_of(text):
-    return re.search(r"<main>(.*?)</main>", text, re.S).group(1)
+    return re.search(r"<main id=\"content\">(.*?)</main>", text, re.S).group(1)
 
 
 def text_of(fragment):
@@ -134,12 +134,14 @@ class ChromePieces(unittest.TestCase):
 
     def test_document_nav(self):
         home = from_template("template.html", r'<a href="\$homehref\$">([^<$]+)</a>')
+        docs = render.converted_documents()
         for rel, text in self.pages():
             theme = lab_theme(rel)
             if not theme:
                 continue
-            m = meta(render.document_extras(theme))
-            nav = re.findall(r'<nav class="site-nav">.*?</nav>', text, re.S)
+            doc_id = rel.split("/")[1]
+            m = meta(render.document_extras(theme, 3, docs[doc_id]["meta"].get("course")))
+            nav = re.findall(r'<nav class="site-nav" aria-label="This page">.*?</nav>', text, re.S)
             with self.subTest(page=rel):
                 self.assertEqual(len(nav), 1)
                 links = [(html.unescape(a), one_line(html.unescape(t)))
@@ -153,36 +155,23 @@ class ChromePieces(unittest.TestCase):
         for rel, text in self.pages():
             if not lab_theme(rel):
                 with self.subTest(page=rel):
-                    self.assertNotIn('<nav class="site-nav">', text)
+                    self.assertNotIn('<nav class="site-nav" aria-label="This page">', text)
 
-    def test_presentation_note_and_both_presentations(self):
-        both = from_template(
-            "template.html",
-            r'<footer class="doc-footer">\n<p>\$presentationnote\$</p>\n'
-            r'\$if\(homehref\)\$\n<p>([^<$]+)</p>\n\$endif\$\n</footer>')
+    def test_no_meta_notes_for_students(self):
+        # D-0170: no page carries the lab page's presentation note, the
+        # method page's source footnote, or the footer's license line.
         for rel, text in self.pages():
-            theme = lab_theme(rel)
-            footer = re.findall(r'<footer class="doc-footer">\n(.*?)</footer>', text, re.S)
             with self.subTest(page=rel):
-                if not theme:
-                    self.assertEqual(footer, [])
-                    continue
-                self.assertEqual(len(footer), 1)
-                paras = [one_line(html.unescape(p)) for p in re.findall(r"<p>(.*?)</p>", footer[0], re.S)]
-                self.assertEqual(paras, [one_line(render.THEME_NOTE[theme]), one_line(both)])
+                self.assertNotIn('class="doc-footer"', text)
+                self.assertNotIn('class="site-foot"', text)
+                self.assertNotIn("License and credits", text)
 
-    def test_method_footnote_only_on_its_page(self):
-        shape = from_template(
-            "template-site.html",
-            r'(<div class="site-foot">\n<p class="print-hide">)\$footnote\$(</p>\n</div>)')
-        for rel, text in self.pages():
-            found = re.findall(re.escape(shape[0]) + "(.*?)" + re.escape(shape[1]), text, re.S)
-            with self.subTest(page=rel):
-                if rel == "how-this-site-works/index.html":
-                    self.assertEqual([one_line(html.unescape(f)) for f in found],
-                                     [one_line(render.METHOD_FOOTNOTE)])
-                else:
-                    self.assertNotIn('<div class="site-foot">', text)
+    def test_lab_nav_goes_to_its_course(self):
+        # D-0170: a PH 211 lab's nav links its course page, one tap from the lab.
+        text = (QSITE / "labs" / "ph211-describing-an-experiment-handout" / "modern"
+                / "index.html").read_text(encoding="utf-8")
+        nav = re.search(r'<nav class="site-nav" aria-label="This page">.*?</nav>', text, re.S).group(0)
+        self.assertIn('<a href="../../../courses/ph211/">PH 211 labs</a>', nav)
 
 
     def test_landing_footnote_not_carried(self):
@@ -208,7 +197,6 @@ def media_css(query):
 
 
 TABLE = re.compile(r'<table class="lab-table">.*?</table>', re.S)
-PENDING = re.compile(r'<details class="lab-pending">\s*<summary>([^<]*)</summary>(.*?)</details>', re.S)
 
 
 def cells(table):
@@ -266,8 +254,7 @@ class LabRows(unittest.TestCase):
         for course in listed:
             done = render.converted_labs(course, docs)
             with self.subTest(course=course["code"]):
-                outside = PENDING.sub("", main_of(course_page(course)))
-                tables = TABLE.findall(outside)
+                tables = TABLE.findall(main_of(course_page(course)))
                 self.assertEqual(len(tables), 1 if done else 0)
                 if not done:
                     continue
@@ -291,20 +278,17 @@ class LabRows(unittest.TestCase):
                 self.assertNotIn("Also available as it was written", main)
                 self.assertNotRegex(main, r"<h[2-6][^>]*>\s*Converted")
 
-    def test_unconverted_labs_collapsed_before_launch(self):
+    def test_labs_not_on_the_site_not_shown(self):
+        # D-0170: a student sees only the labs on the site.
         listed, docs = courses()
         for course in listed:
-            pending = [lab for lab in course.get("labs") or [] if lab.get("document") not in docs]
-            found = PENDING.findall(main_of(course_page(course)))
+            main = main_of(course_page(course))
             with self.subTest(course=course["code"]):
-                self.assertEqual(len(found), 1 if pending else 0)
-                if not pending:
-                    continue
-                summary, inside = found[0]
-                self.assertEqual(summary, "Not yet converted ({})".format(len(pending)))
-                self.assertNotIn("<a ", inside)
-                self.assertEqual([html.unescape(d) for _, _, d in cells(TABLE.search(inside).group(0))],
-                                 [lab["description"] for lab in pending])
+                self.assertNotIn("lab-pending", main)
+                self.assertNotIn("Not yet converted", main)
+                for lab in course.get("labs") or []:
+                    if lab.get("document") not in docs:
+                        self.assertNotIn(html.escape(lab["description"]), main)
 
 
 class CoursePages(unittest.TestCase):
@@ -327,10 +311,9 @@ class CoursePages(unittest.TestCase):
         for (orange, _, inner), course in zip(tiles, listed):
             labs, done = course.get("labs") or [], render.converted_labs(course, docs)
             # The count, computed here from the data: none, all, or some.
-            n = len(labs)
-            count = ("No labs converted yet" if not done else
-                     "{} lab{}".format(n, "" if n == 1 else "s") if len(done) == n else
-                     "{} lab{} listed, {} converted".format(n, "" if n == 1 else "s", len(done)))
+            # D-0170: the labs on the site, nothing about the rest.
+            n = len(done)
+            count = "No labs yet" if not done else "{} lab{}".format(n, "" if n == 1 else "s")
             spans = re.findall(r'<span class="course-tile-([a-z]+)">([^<]*)</span>', inner)
             with self.subTest(course=course["code"]):
                 want = [("code", course["code"])]
@@ -370,7 +353,7 @@ class CoursePages(unittest.TestCase):
                 self.assertEqual(len(navs), 1)
                 # Under the site nav, before <main>.
                 self.assertLess(text.index('<nav class="osu-nav"'), text.index('<nav class="course-tabs"'))
-                self.assertLess(text.index('<nav class="course-tabs"'), text.index("<main>"))
+                self.assertLess(text.index('<nav class="course-tabs"'), text.index("<main id=\"content\">"))
                 tabs = re.findall(r'<a href="([^"]*)"( aria-current="page")?>([^<]*)</a>', navs[0])
                 self.assertEqual([(href, html.unescape(code)) for href, _, code in tabs],
                                  [("../{}/".format(render.course_slug(c)), c["code"]) for c in listed])
@@ -398,35 +381,57 @@ class CoursePages(unittest.TestCase):
                 raw = main_of(course_page(course))
                 main = text_of(raw)
                 self.assertNotIn("none is in hand", main)
-                for lab in course["labs"]:
+                for lab in render.converted_labs(course, courses()[1]):
                     self.assertIn(one_line(lab["title"]), main)
                     self.assertIn(one_line(lab["description"]), main)
                     # Escaped once: "Sharing & Comparing" once read "&amp;".
                     self.assertIn(html.escape(lab["title"]), raw)
                 self.assertNotIn("&amp;amp;", raw)
 
-    def test_footnote_names_the_source_where_labs_are_listed(self):
+    def test_no_source_note_for_students(self):
+        # D-0170: where the list is quoted from stays in site/courses.md.
         for course in courses()[0]:
-            notes = re.findall(r'<p class="course-note">(.*?)</p>', main_of(course_page(course)), re.S)
-            quoted = [n for n in notes if "are quoted from" in n]
+            main = main_of(course_page(course))
             with self.subTest(course=course["code"]):
-                if course.get("labs") and course.get("source_note"):
-                    self.assertEqual(len(quoted), 1)
-                    self.assertIn(course["source_note"], text_of(quoted[0]))
-                    self.assertIn("for {} are".format(course["code"]), text_of(quoted[0]))
-                else:
-                    self.assertEqual(quoted, [])
+                self.assertNotIn("are quoted from", main)
+                self.assertNotIn("listed under the number and title", main)
 
 
 class MainBare(unittest.TestCase):
-    """D-0036: one bare <main>, no empty title block."""
+    """D-0036: one <main>, bare but for the skip link's target (D-0166), no
+    empty title block."""
 
     def test_main_is_bare(self):
         for rel, text in chrome_pages():
             with self.subTest(page=rel):
-                self.assertEqual(text.count("<main>"), 1)
-                self.assertNotIn("<main ", text)
+                self.assertEqual(text.count("<main id=\"content\">"), 1)
+                self.assertEqual(text.count("<main"), 1)
                 self.assertNotIn("title-block-header", text)
+
+
+class Landmarks(unittest.TestCase):
+    """D-0166, from the NVDA test of 2026-11-05: a skip link first, every
+    navigation named, one footer landmark."""
+
+    def test_skip_link_is_the_first_link_and_reaches_main(self):
+        for rel, text in chrome_pages():
+            body = text.split("<body", 1)[1]
+            first = re.search(r"<a\b[^>]*>", body).group(0)
+            with self.subTest(page=rel):
+                self.assertEqual(first, '<a class="skip-link" href="#content">')
+                self.assertIn('<main id="content">', text)
+
+    def test_every_nav_is_named(self):
+        for rel, text in chrome_pages():
+            with self.subTest(page=rel):
+                for nav in re.findall(r"<nav\b[^>]*>", text):
+                    self.assertIn("aria-label=", nav)
+
+    def test_one_footer(self):
+        # Only the brand footer is a <footer>; the presentation note is a div.
+        for rel, text in chrome_pages():
+            with self.subTest(page=rel):
+                self.assertEqual(len(re.findall(r"<footer\b", text)), 1)
 
 
 class Published(unittest.TestCase):
@@ -455,7 +460,7 @@ class PageShell(unittest.TestCase):
             with self.subTest(page=rel):
                 self.assertEqual(text.count('<div id="quarto-content"'), 1)
                 opener = text.index('<div id="quarto-content"')
-                self.assertLess(opener, text.index("<main>"))
+                self.assertLess(opener, text.index("<main id=\"content\">"))
                 self.assertLess(text.index("</main>"), text.index("</div> <!-- /content -->"))
 
     def test_load_order_bootstrap_site_theme(self):

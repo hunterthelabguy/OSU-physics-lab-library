@@ -18,7 +18,7 @@ visibility: public                # public | private
 layer: curriculum                 # curriculum | osu-local
 source_file: "originals/PH211/Lab 1 - Team Building - Handout.docx"
 source_sha256: "<hash of the original file>"
-status: converted                 # converted | checked | ruled-change
+status: converted                 # converted | checked | ruled-change (the Word checks skip ruled-change, D-0195)
 ruled_omissions: []               # see Content-unchanged check
 ruled_additions: []
 ```
@@ -119,7 +119,7 @@ table.
 - **Landscape pages.** A table Word prints in a landscape section (the two
   capstone rubrics, PH 212 Lab 6 and PH 213 Lab 6) is wrapped in
   `::: landscape`. Word's download puts it in a landscape section of its
-  own with the draft header and footer (`tools/filters/landscape.lua`,
+  own with the footer (`tools/filters/landscape.lua`,
   `downloads.landscape_sections`); the PDF prints it on a landscape page
   (`@page landscape`); the web page is unchanged, the table scrolling in
   its own box. The word check fails a landscape table outside the block
@@ -209,6 +209,14 @@ The comparison, four-items call 4.2 as amended here:
 - **Bold:** none. `\mathbf` is styling inside math; equations are exempt
   from the bold compare, as headings are.
 
+2026-11-06, D-0167: an equation may change under a ruling, for a screen
+reader (PH 212's: Word's bold off, words as `\text`, groupings fixed, `*`
+as `\times`, hidden-limit sums as `\sum`). A change the comparison above
+would flag is declared in front matter as `ruled_equations`, by Word's text
+and the converted text as the check prints them, with a ledger reference;
+the check excuses that one position's text and structure, never its kind
+or the count.
+
 ## Rubrics (instructor repo)
 
 One file per lab, one `::: {.rubric-item question="<question id>"}` per
@@ -250,9 +258,15 @@ reads the Markdown's words from Pandoc's parse tree, and compares the two
 word sequences and the bold state of every word outside headings (ledger
 24). Bold in the original is resolved through run, character style, and
 paragraph style. It fails on any difference that is not declared in front
-matter as `ruled_omissions` or `ruled_additions`, each with a ledger
-reference; a declared passage that does not occur also fails. CI runs it on
+matter as `ruled_omissions` or `ruled_additions` (an equation as
+`ruled_equations`, D-0167), each with a ledger reference; a declared
+passage that does not occur also fails. CI runs it on
 every file with a `source_file` (ledger 20).
+
+A file whose `status` is `ruled-change` is skipped, with a printed reason:
+from a handout's first ruled change its own Markdown is the baseline
+(D-0195). Its changes are reviewed in the PR diff and cite their ruling in
+the instructor repo; the declarations above are for conversions only.
 
 What it does not check: structure (headings, list nesting, which block a
 line sits in), italics and underline. Since pass 4 it does check each

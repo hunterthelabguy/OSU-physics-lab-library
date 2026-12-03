@@ -1,4 +1,4 @@
-"""Content-unchanged check: original Word or Excel file vs converted Markdown.
+"""Content-unchanged check: original Word, Excel or PDF file vs converted Markdown.
 
 Usage: python tools/check_unchanged.py FILE.md [FILE.md ...]
 
@@ -53,6 +53,19 @@ Markdown is read as the build reads it, with implicit figures off, so a
 lone image is not given its alt text as a visible caption (D-0118).
 List markers, block structure, italics, and underline are not compared.
 
+A PDF original (D-0160) is read from its text layer by poppler's pdftotext
+(PDFTOTEXT, or pdftotext on PATH), so only the word sequence and the
+equations' text are compared: a text layer keeps no bold, no equation
+structure and no pictures. Its list markers are text there, so they are
+dropped, as Word's numbering never reaches the word sequence. Word's math
+survives as Mathematical Alphanumeric Symbols; each run of them is one
+inline equation. A display equation, picture or table in a PDF is not
+handled: the one PDF original has none.
+
+A file whose `status` is `ruled-change` is skipped with a printed reason:
+from a handout's first ruled change its own Markdown is the baseline
+(D-0195). The declarations below are for conversions only.
+
 Differences are allowed only when declared in front matter and ruled in a
 ledger:
 
@@ -62,6 +75,13 @@ ledger:
     ruled_additions:     # passages in the Markdown, absent from the original
       - text: "..."
         ledger: "library 20"
+    ruled_equations:     # an equation changed under a ruling (D-0167)
+      - original: "x2=x*x"      # Word's text, as the check prints it
+        converted: "x2=x×x"     # the converted text, as it prints it
+        ledger: "D-0167"
+
+A declared equation is excused its text and structure at one position; its
+kind and the equation count are still compared, and a needless one fails.
 
 Each declared passage must actually occur, so a stale declaration fails too.
 Requires Python 3.9+ and Pandoc on PATH (or in the PANDOC environment
@@ -94,6 +114,25 @@ PANDOC = os.environ.get("PANDOC", "pandoc")
 # How every step reads a converted source (render.FROM, _quarto.yml's from):
 # no smart quotes, and no implicit figures (D-0118).
 FROM = "markdown-smart-implicit_figures"
+SKIP = "skip {} (ruled-change: its own Markdown is the baseline, D-0195)"
+
+
+def rebaselined(path):
+    """True when a file's front matter sets `status: ruled-change`. From a
+    handout's first ruled change its own Markdown is the baseline, and the
+    Word checks skip it (D-0195)."""
+    with open(path, encoding="utf-8", errors="replace") as fh:
+        lines = fh.read().split("\n")
+    if lines[0].rstrip("\r") != "---":
+        return False
+    for line in lines[1:]:
+        line = line.rstrip("\r")
+        if line == "---":
+            return False
+        if line.startswith("status:"):
+            value = line.split(":", 1)[1].split("#", 1)[0].strip().strip("\"'")
+            return value == "ruled-change"
+    return False
 # Word's size in inches to four places is within this many EMU of its extent.
 SIZE_TOLERANCE = 46
 INLINE_CONTAINERS = {
@@ -474,6 +513,49 @@ def xlsx_chars(path, sheet_name):
     return out
 
 
+PDFTOTEXT = os.environ.get("PDFTOTEXT", "pdftotext")
+# A line's list marker in a PDF's text layer: "1. " at a line's start, or a
+# bullet anywhere (pdftotext joins a list's bullets onto one line).
+PDF_NUMBER = re.compile(r"^\d+\.\s", re.M)
+PDF_BULLET = "•"
+
+
+def is_math_alnum(ch):
+    return 0x1D400 <= ord(ch) <= 0x1D7FF
+
+
+def pdf_text_content(text):
+    """(chars, equations) from a PDF's text layer (D-0160).
+
+    chars carry bold None: the text layer has no weight to compare.
+    """
+    text = PDF_NUMBER.sub("", text).replace(PDF_BULLET, " ")
+    chars, eqs, run = [], [], []
+
+    def flush():
+        if run:
+            math = "".join(run)
+            eqs.append({"kind": "inline", "text": math, "norm": math_norm(math),
+                        "shape": None})
+            placeholder(chars, EQUATION)
+            run.clear()
+
+    for ch in text:
+        if is_math_alnum(ch):
+            run.append(ch)
+            continue
+        flush()
+        chars.append((ch, None))
+    flush()
+    return chars, eqs
+
+
+def pdf_content(path):
+    text = subprocess.run([PDFTOTEXT, "-enc", "UTF-8", path, "-"],
+                          capture_output=True, check=True).stdout.decode("utf-8")
+    return pdf_text_content(text)
+
+
 def ast_chars(node, out, bold=False, found=None):
     """Collect (char, bold) from a Pandoc JSON node; attributes are skipped.
 
@@ -650,10 +732,40 @@ def compare_equations(original, converted):
         if o["norm"] != c["norm"]:
             problems.append(f"equation {i}: original text {o['text']!r},"
                             f" converted {c['tex']!r} reads {c['text']!r}")
-        elif o["shape"] != c["shape"]:
+        elif o["shape"] is not None and o["shape"] != c["shape"]:
             diff = ", ".join(f"{k} {a}->{b}" for k, a, b in
                              zip(OMML_KINDS, o["shape"], c["shape"]) if a != b)
-            problems.append(f"equation {i}: structure differs ({diff}) in {c['tex']!r}")
+            problems.append(f"equation {i}: structure differs ({diff}) in {c['tex']!r}"
+                            f" reads {c['text']!r}")
+    return problems
+
+
+def apply_ruled_equations(o_eqs, c_eqs, ruled):
+    """Excuse each declared equation's text and structure (D-0167).
+
+    A declaration names an equation by Word's text and the converted text,
+    as compare_equations prints them; it excuses the first position not yet
+    excused where both match, by giving the converted record the original's
+    text and structure. Its kind and the count are still compared.
+    """
+    problems, excused = [], set()
+    for item in ruled or []:
+        if not item.get("ledger"):
+            problems.append(f"ruled_equations entry lacks a ledger reference:"
+                            f" {item.get('original')!r}")
+        want = (math_norm(item.get("original") or ""), math_norm(item.get("converted") or ""))
+        at = next((i for i, (o, c) in enumerate(zip(o_eqs, c_eqs))
+                   if i not in excused and (o["norm"], c["norm"]) == want), None)
+        if at is None:
+            problems.append(f"ruled_equations entry matches no equation:"
+                            f" {item.get('original')!r} -> {item.get('converted')!r}")
+            continue
+        excused.add(at)
+        o, c = o_eqs[at], c_eqs[at]
+        if o["norm"] == c["norm"] and o["shape"] in (None, c["shape"]):
+            problems.append(f"ruled_equations entry for equation {at + 1} is needless:"
+                            f" it passes undeclared ({c['tex']!r})")
+        c_eqs[at] = {**c, "text": o["text"], "norm": o["norm"], "shape": o["shape"]}
     return problems
 
 
@@ -845,6 +957,9 @@ def check(md_path, repo_root):
         original = tokens(chars)
     elif src.lower().endswith(".xlsx"):
         original = tokens(xlsx_chars(src, meta["source_sheet"]))
+    elif src.lower().endswith(".pdf"):
+        chars, o_eqs = pdf_content(src)
+        original = tokens(chars)
     else:
         raise SystemExit(f"unsupported original type: {src}")
     descrs = {}
@@ -907,6 +1022,7 @@ def check(md_path, repo_root):
 
     back = iter(tex_equations([m for m in found["math"] if m[0] != "figure"], doc["pandoc-api-version"]))
     c_eqs = [m[1] if m[0] == "figure" else next(back) for m in found["math"]]
+    problems += apply_ruled_equations(o_eqs, c_eqs, meta.get("ruled_equations"))
     problems += compare_equations(o_eqs, c_eqs)
     if src.lower().endswith(".docx"):
         with zipfile.ZipFile(src) as package:
@@ -919,19 +1035,27 @@ def check(md_path, repo_root):
         problems += compare_table_pages([w for _, w in o_tables], [w for _, w in c_tables])
     words = sum(1 for w in a if w not in SHOWN)
     return {"words": words, "bold": compared, "equations": len(o_eqs),
-            "pictures": len(o_pics), "figures": len(found["figures"])}, problems
+            "pictures": len(o_pics), "figures": len(found["figures"]),
+            "pdf": src.lower().endswith(".pdf")}, problems
 
 
 def main(paths):
     repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     failed = 0
     for p in paths:
+        if rebaselined(p):
+            print(SKIP.format(p))
+            continue
         n, problems = check(p, repo_root)
         if problems:
             failed += 1
             print(f"FAIL {p}")
             for line in problems:
                 print("  " + line)
+        elif n["pdf"]:
+            print(f"ok   {p} ({n['words']} words identical; {n['equations']} equations'"
+                  f" text identical; a PDF's text layer has no bold, equation"
+                  f" structure or pictures to compare)")
         else:
             print(f"ok   {p} ({n['words']} words identical; bold identical on"
                   f" {n['bold']} words outside headings; {n['equations']} equations,"

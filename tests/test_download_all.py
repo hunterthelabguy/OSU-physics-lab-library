@@ -215,7 +215,7 @@ class Control(unittest.TestCase):
                          ["Download selected", "Close"])
         text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", control)).strip()
         self.assertEqual(text, " ".join(["Download PH 211 files",
-                                         "One zip, a folder per lab. Only converted labs are included.",
+                                         "One zip, a folder per lab.",  # D-0170
                                          "Handouts"] + row + ["Download selected", "Close"]))
 
     def test_no_lab_files_group_without_lab_files(self):
@@ -344,7 +344,7 @@ class BuiltPages(unittest.TestCase):
     def test_heading_row_holds_the_h1(self):
         # Quarto writes the fenced div as a <section> that takes the h1's id.
         for course, _ in courses():
-            main = re.search(r"<main>(.*?)</main>", page(course["code"]).read_text(encoding="utf-8"), re.S).group(1)
+            main = re.search(r"<main id=\"content\">(.*?)</main>", page(course["code"]).read_text(encoding="utf-8"), re.S).group(1)
             with self.subTest(course=course["code"]):
                 self.assertRegex(main.lstrip(), r'^<section id="[^"]+" class="course-head">\s*<h1>')
 
