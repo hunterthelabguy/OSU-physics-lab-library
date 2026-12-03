@@ -1,7 +1,8 @@
-# Action blocks by meaning, not by bullet (proposed, 2026-12-03)
+# Action blocks by meaning, not by bullet (ruled, 2026-12-03)
 
-Status: proposed, for the owner's ruling. Ledger entry: D-0211 in
-`DECISIONS.md` (proposed). Nothing here changes a handout until it is ruled.
+Status: ruled. Ledger entry: D-0211 in `DECISIONS.md`, promoted with this
+table as drafted ("Promote as proposed", the owner, 2026-12-03). Not yet
+built; item 1 under "Open, before building" is still the owner's call.
 
 ## What went wrong
 
