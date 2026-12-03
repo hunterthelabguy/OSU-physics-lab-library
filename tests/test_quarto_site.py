@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import test_site_chrome as chrome         # noqa: E402  (for SimBar.BAR only)
 import render                             # noqa: E402
 import test_lab_handbook                  # noqa: E402  (ADDRESSES)
+from test_page_contents import without_contents  # noqa: E402
 
 
 def setUpModule():
@@ -252,7 +253,10 @@ class Documents(unittest.TestCase):
             for theme in ("modern",):
                 with self.subTest(doc=doc_id, theme=theme):
                     page = (QSITE / "labs" / doc_id / theme / "index.html").read_text(encoding="utf-8")
-                    main, _ = split_figures(re.search(r"<main\b.*?</main>", page, re.S).group(0))
+                    # The contents list repeats headings; it is chrome
+                    # (D-0210), taken out exactly.
+                    main, _ = split_figures(without_contents(
+                        re.search(r"<main\b[^>]*>(.*?)</main>", page, re.S).group(1)))
                     want = "\x00".join(self.reference_words(source, theme))
                     self.assertIn(want, "\x00".join(words(main)))
 

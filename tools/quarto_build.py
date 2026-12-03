@@ -31,6 +31,15 @@ GENERATED = ["index.qmd", "404.qmd", "courses", "how-this-site-works", "labs",
              os.path.join("sims", "index.qmd")]
 WARNING = re.compile(r"^\s*\[?(WARN|WARNING)\b", re.I | re.M)
 QUARTO_VERSION = "1.10.18"
+# The sticky contents column (D-0210): every handout and the lab handbook,
+# no other page. tools/filters/contents.lua writes it, site/contents.js
+# marks the section in view. The handout's own Markdown is not touched.
+HANDBOOK = "ph21x-lab-handbook"
+
+
+def carries_contents(doc_id):
+    """True for the pages D-0210 gives the contents column."""
+    return doc_id.endswith("-handout") or doc_id == HANDBOOK
 
 
 def check_version(reported):
@@ -130,6 +139,10 @@ def generate():
                 "css": [up + "/themes/" + theme + ".css"],
                 "library-url": render.LIBRARY_URL,
             }
+            if carries_contents(doc_id):
+                front["filters"].append(up + "/tools/filters/contents.lua")
+                front["include-after-body"] = {
+                    "text": '<script src="{}/site/contents.js" defer></script>'.format(up)}
             if published:
                 # The page sits one folder below the media; Quarto copies
                 # what `resources` lists, and nothing it is not told of.
