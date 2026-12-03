@@ -1077,23 +1077,23 @@ margin: 0 0 .35rem;
 .opt-b .hint::before { color: #0d5257; }
 .opt-b .box { background: #fff; border: 2px solid #003b5c; }
 
-:is(.opt-c, .opt-c2) .question, :is(.opt-c, .opt-c2) .checkpoint, .opt-c .hint, .opt-c .action, :is(.opt-c, .opt-c2) .box {
+:is(.opt-c, .opt-c2, .opt-d) .question, :is(.opt-c, .opt-c2, .opt-d) .checkpoint, .opt-c .hint, .opt-c .action, :is(.opt-c, .opt-c2, .opt-d) .box {
 background: #fff; border: 2px solid; border-radius: 6px;
 padding: 0 1.1rem .9rem; margin: 1.5rem 0; overflow: hidden;
 }
-:is(.opt-c, .opt-c2) .question { border-color: #d73f09; }
-:is(.opt-c, .opt-c2) .checkpoint { border-color: #ffb500; }
+:is(.opt-c, .opt-c2, .opt-d) .question { border-color: #d73f09; }
+:is(.opt-c, .opt-c2, .opt-d) .checkpoint { border-color: #ffb500; }
 .opt-c .hint { border-color: #006a8e; }
 .opt-c .action { border-color: #4a773c; }
-:is(.opt-c, .opt-c2) .box { border-color: #003b5c; }
-:is(.opt-c, .opt-c2) .question-label, :is(.opt-c, .opt-c2) .checkpoint-label, .opt-c .hint::before,
-.opt-c .action::before, :is(.opt-c, .opt-c2) .box > :is(h3, h4):first-child {
+:is(.opt-c, .opt-c2, .opt-d) .box { border-color: #003b5c; }
+:is(.opt-c, .opt-c2, .opt-d) .question-label, :is(.opt-c, .opt-c2, .opt-d) .checkpoint-label, .opt-c .hint::before,
+.opt-c .action::before, :is(.opt-c, .opt-c2, .opt-d) .box > :is(h3, h4):first-child {
 display: block; margin: 0 -1.1rem .75rem; padding: .4rem 1.1rem;
 }
-:is(.opt-c, .opt-c2) .question-label { background: #d73f09; }
-:is(.opt-c, .opt-c2) .checkpoint-label { background: #ffb500; }
-:is(.opt-c, .opt-c2) .question-label p { color: #fff; font-weight: 700; margin: 0; }
-:is(.opt-c, .opt-c2) .checkpoint-label p { color: #000; font-weight: 700; margin: 0; }
+:is(.opt-c, .opt-c2, .opt-d) .question-label { background: #d73f09; }
+:is(.opt-c, .opt-c2, .opt-d) .checkpoint-label { background: #ffb500; }
+:is(.opt-c, .opt-c2, .opt-d) .question-label p { color: #fff; font-weight: 700; margin: 0; }
+:is(.opt-c, .opt-c2, .opt-d) .checkpoint-label p { color: #000; font-weight: 700; margin: 0; }
 .opt-c .hint::before { background: #006a8e; color: #fff; }
 .opt-c .action::before {
 content: "Things to do"; background: #4a773c; color: #fff;
@@ -1101,11 +1101,37 @@ font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: upper
 }
 .opt-c .action ul { margin: 0; }
 .opt-c .action li:last-child { margin-bottom: 0; }
-:is(.opt-c, .opt-c2) .box > :is(h3, h4):first-child { background: #003b5c; color: #fff; font-size: 1rem; }
-:is(.opt-c, .opt-c2) .question > :last-child, :is(.opt-c, .opt-c2) .checkpoint > :last-child { margin-bottom: 0; }
+:is(.opt-c, .opt-c2, .opt-d) .box > :is(h3, h4):first-child { background: #003b5c; color: #fff; font-size: 1rem; }
+:is(.opt-c, .opt-c2, .opt-d) .question > :last-child, :is(.opt-c, .opt-c2, .opt-d) .checkpoint > :last-child { margin-bottom: 0; }
 
 .opt-c2 .hint { border-left: 4px solid #006a8e; background: #fff; }
 .opt-c2 .hint::before { color: #006a8e; }
+
+.opt-d .hint, .opt-d .action {
+background: transparent; border: 0; border-left: 4px solid; border-radius: 0;
+padding: .1rem 0 .1rem 1rem; margin: 1.25rem 0;
+}
+.opt-d .hint { border-left-color: #006a8e; }
+.opt-d .action { border-left-color: #4a773c; }
+.opt-d .hint::before, .opt-d .action::before {
+display: inline-block; margin: 0 0 .45rem; padding: .1rem .5rem; border-radius: 3px;
+color: #fff; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+}
+.opt-d .hint::before { background: #006a8e; }
+.opt-d .action::before { content: "Things to do"; background: #4a773c; }
+.opt-d .action ul { margin: 0; }
+.opt-d .action li:last-child, .opt-d .hint li:last-child { margin-bottom: 0; }
+
+.opt-d :is(.question, .checkpoint, .box) .box {
+border: 0; border-left: 4px solid #003b5c; border-radius: 0; background: transparent;
+padding: .1rem 0 .1rem 1rem;
+}
+.opt-d :is(.question, .checkpoint, .box) .box > :is(h3, h4):first-child {
+background: none; color: var(--heading); margin: 0 0 .4rem; padding: 0;
+}
+
+:is(.opt-c, .opt-d) .contents-body > :is(ol, ul),
+:is(.opt-c, .opt-d) :is(.question, .checkpoint, .box) > :is(ol, ul) { padding-left: 2.6rem; }
 
 @media (min-width: 64rem) {
 main:has(> [class^="opt-"] > .contents-layout) { max-width: calc(68ch + 17rem); }
@@ -1123,11 +1149,11 @@ main:has(> [class^="opt-"] > .contents-layout) { max-width: calc(68ch + 17rem); 
 :root:not([data-theme="light"]) .opt-b .hint { background: #0d5257; color: #fff; border-left-color: #b8dde1; }
 :root:not([data-theme="light"]) .opt-b .hint::before { color: #b8dde1; }
 :root:not([data-theme="light"]) .opt-b .box { background: transparent; border-color: #c6dae7; }
-:root:not([data-theme="light"]) :is(.opt-c, .opt-c2) .question,
-:root:not([data-theme="light"]) :is(.opt-c, .opt-c2) .checkpoint,
+:root:not([data-theme="light"]) :is(.opt-c, .opt-c2, .opt-d) .question,
+:root:not([data-theme="light"]) :is(.opt-c, .opt-c2, .opt-d) .checkpoint,
 :root:not([data-theme="light"]) .opt-c .hint,
 :root:not([data-theme="light"]) .opt-c .action,
-:root:not([data-theme="light"]) :is(.opt-c, .opt-c2) .box { background: transparent; }
+:root:not([data-theme="light"]) :is(.opt-c, .opt-c2, .opt-d) .box { background: transparent; }
 :root:not([data-theme="light"]) .opt-c2 .question,
 :root:not([data-theme="light"]) .opt-c2 .checkpoint,
 :root:not([data-theme="light"]) .opt-c2 .hint,
@@ -1135,12 +1161,17 @@ main:has(> [class^="opt-"] > .contents-layout) { max-width: calc(68ch + 17rem); 
 :root:not([data-theme="light"]) .opt-c2 .hint { border-left-color: #b8dde1; }
 :root:not([data-theme="light"]) .opt-c2 .hint::before { color: #b8dde1; }
 :root:not([data-theme="light"]) .opt-c2 .box { border-color: #b8dde1; }
+:root:not([data-theme="light"]) .opt-d .question,
+:root:not([data-theme="light"]) .opt-d .checkpoint,
+:root:not([data-theme="light"]) .opt-d .box { background: transparent; }
+:root:not([data-theme="light"]) .opt-d .box { border-color: #b8dde1; }
+:root:not([data-theme="light"]) .opt-d :is(.question, .checkpoint, .box) .box { border-left-color: #b8dde1; }
 
-:root:not([data-theme="light"]) :is(.opt-c, .opt-c2) .box { border-color: #b8dde1; }
+:root:not([data-theme="light"]) :is(.opt-c, .opt-c2, .opt-d) .box { border-color: #b8dde1; }
 }
 </style>
 <script>
-// The page contents list (tools/filters/contents.lua; showcase 2026-11-30).
+// The page contents list (tools/filters/contents.lua; D-0210).
 // The list is plain links and works without this file. This adds two
 // things: the entry for the section in view is marked aria-current, and
 // kept in sight when the list is taller than the window; and below 64rem,
@@ -1163,9 +1194,23 @@ main:has(> [class^="opt-"] > .contents-layout) { max-width: calc(68ch + 17rem); 
   var targets = links.map(function (a) {
     return document.getElementById(decodeURIComponent(a.hash.slice(1)));
   });
+  // The entry a reader jumps by, from the list or an address with its
+  // #id, stays marked while its heading sits in the window's top half: a
+  // short section near the end can never reach the line below, and the
+  // bottom-of-page rule would mark the last entry instead (PH 211 Lab 3's
+  // "Appendix – Error Bars", found by the owner 2026-12-03).
+  var pinned = null;
+  function pinHash() {
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].hash === window.location.hash) pinned = links[i];
+    }
+  }
   links.forEach(function (a) {
     a.addEventListener("click", function () {
+      pinned = a;
       if (!wide.matches && details) details.open = false;
+      // A jump that scrolls nothing fires no scroll event.
+      window.setTimeout(update, 0);
     });
   });
 
@@ -1182,6 +1227,12 @@ main:has(> [class^="opt-"] > .contents-layout) { max-width: calc(68ch + 17rem); 
     // At the very bottom the last sections may never reach the line.
     if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 2) {
       found = links[links.length - 1];
+    }
+    if (pinned) {
+      var target = targets[links.indexOf(pinned)];
+      var top = target ? target.getBoundingClientRect().top : -1;
+      if (top >= -2 && top <= Math.max(LINE, window.innerHeight / 2)) found = pinned;
+      else pinned = null;
     }
     if (found === current) return;
     if (current) current.removeAttribute("aria-current");
@@ -1206,6 +1257,8 @@ main:has(> [class^="opt-"] > .contents-layout) { max-width: calc(68ch + 17rem); 
     if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
   }, { passive: true });
   window.addEventListener("resize", update);
+  window.addEventListener("hashchange", function () { pinHash(); update(); });
+  pinHash();
   update();
 })();
 </script>

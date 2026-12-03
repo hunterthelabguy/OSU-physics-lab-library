@@ -37,23 +37,23 @@
 /* Option C: a colored label band over a white body in a matching border.
    White on Beaver Orange 4.56:1 (bold labels), on Stratosphere 6.08:1, on
    Star Canvas 11.8:1, on Pine Stand 5.26:1; black on Luminance. */
-:is(.opt-c, .opt-c2) .question, :is(.opt-c, .opt-c2) .checkpoint, .opt-c .hint, .opt-c .action, :is(.opt-c, .opt-c2) .box {
+:is(.opt-c, .opt-c2, .opt-d) .question, :is(.opt-c, .opt-c2, .opt-d) .checkpoint, .opt-c .hint, .opt-c .action, :is(.opt-c, .opt-c2, .opt-d) .box {
   background: #fff; border: 2px solid; border-radius: 6px;
   padding: 0 1.1rem .9rem; margin: 1.5rem 0; overflow: hidden;
 }
-:is(.opt-c, .opt-c2) .question { border-color: #d73f09; }
-:is(.opt-c, .opt-c2) .checkpoint { border-color: #ffb500; }
+:is(.opt-c, .opt-c2, .opt-d) .question { border-color: #d73f09; }
+:is(.opt-c, .opt-c2, .opt-d) .checkpoint { border-color: #ffb500; }
 .opt-c .hint { border-color: #006a8e; }
 .opt-c .action { border-color: #4a773c; }
-:is(.opt-c, .opt-c2) .box { border-color: #003b5c; }
-:is(.opt-c, .opt-c2) .question-label, :is(.opt-c, .opt-c2) .checkpoint-label, .opt-c .hint::before,
-.opt-c .action::before, :is(.opt-c, .opt-c2) .box > :is(h3, h4):first-child {
+:is(.opt-c, .opt-c2, .opt-d) .box { border-color: #003b5c; }
+:is(.opt-c, .opt-c2, .opt-d) .question-label, :is(.opt-c, .opt-c2, .opt-d) .checkpoint-label, .opt-c .hint::before,
+.opt-c .action::before, :is(.opt-c, .opt-c2, .opt-d) .box > :is(h3, h4):first-child {
   display: block; margin: 0 -1.1rem .75rem; padding: .4rem 1.1rem;
 }
-:is(.opt-c, .opt-c2) .question-label { background: #d73f09; }
-:is(.opt-c, .opt-c2) .checkpoint-label { background: #ffb500; }
-:is(.opt-c, .opt-c2) .question-label p { color: #fff; font-weight: 700; margin: 0; }
-:is(.opt-c, .opt-c2) .checkpoint-label p { color: #000; font-weight: 700; margin: 0; }
+:is(.opt-c, .opt-c2, .opt-d) .question-label { background: #d73f09; }
+:is(.opt-c, .opt-c2, .opt-d) .checkpoint-label { background: #ffb500; }
+:is(.opt-c, .opt-c2, .opt-d) .question-label p { color: #fff; font-weight: 700; margin: 0; }
+:is(.opt-c, .opt-c2, .opt-d) .checkpoint-label p { color: #000; font-weight: 700; margin: 0; }
 .opt-c .hint::before { background: #006a8e; color: #fff; }
 .opt-c .action::before {
   content: "Things to do"; background: #4a773c; color: #fff;
@@ -61,14 +61,51 @@
 }
 .opt-c .action ul { margin: 0; }
 .opt-c .action li:last-child { margin-bottom: 0; }
-:is(.opt-c, .opt-c2) .box > :is(h3, h4):first-child { background: #003b5c; color: #fff; font-size: 1rem; }
-:is(.opt-c, .opt-c2) .question > :last-child, :is(.opt-c, .opt-c2) .checkpoint > :last-child { margin-bottom: 0; }
+:is(.opt-c, .opt-c2, .opt-d) .box > :is(h3, h4):first-child { background: #003b5c; color: #fff; font-size: 1rem; }
+:is(.opt-c, .opt-c2, .opt-d) .question > :last-child, :is(.opt-c, .opt-c2, .opt-d) .checkpoint > :last-child { margin-bottom: 0; }
 
 /* Two-level C (2026-12-03): bands only where a student must answer, stop
    or come back (question, checkpoint, box; above). A tip keeps option A's
    edge and label; things to do stay plain round bullets. */
 .opt-c2 .hint { border-left: 4px solid #006a8e; background: #fff; }
 .opt-c2 .hint::before { color: #006a8e; }
+
+/* Option D, colored tabs (2026-12-03): every type keeps its own color,
+   but weight follows role. Questions, checkpoints and boxes are banded
+   cards (above, shared with C). A tip and a things-to-do list are not
+   cards: a 4px edge and a small label tab in the type's color, so they
+   stay distinct without adding boxes. A block inside another block never
+   becomes a card of its own (53 nested blocks across the handouts: 28 in
+   questions, 23 in boxes, counted 2026-12-03): it takes the light form.
+   Things to do keep their round bullets (one cue, one meaning). */
+.opt-d .hint, .opt-d .action {
+  background: transparent; border: 0; border-left: 4px solid; border-radius: 0;
+  padding: .1rem 0 .1rem 1rem; margin: 1.25rem 0;
+}
+.opt-d .hint { border-left-color: #006a8e; }
+.opt-d .action { border-left-color: #4a773c; }
+.opt-d .hint::before, .opt-d .action::before {
+  display: inline-block; margin: 0 0 .45rem; padding: .1rem .5rem; border-radius: 3px;
+  color: #fff; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+}
+.opt-d .hint::before { background: #006a8e; }
+.opt-d .action::before { content: "Things to do"; background: #4a773c; }
+.opt-d .action ul { margin: 0; }
+.opt-d .action li:last-child, .opt-d .hint li:last-child { margin-bottom: 0; }
+/* A box inside a card: its edge and its title, no band. */
+.opt-d :is(.question, .checkpoint, .box) .box {
+  border: 0; border-left: 4px solid #003b5c; border-radius: 0; background: transparent;
+  padding: .1rem 0 .1rem 1rem;
+}
+.opt-d :is(.question, .checkpoint, .box) .box > :is(h3, h4):first-child {
+  background: none; color: var(--heading); margin: 0 0 .4rem; padding: 0;
+}
+
+/* Lists indented from the text edge (owner, 2026-12-03, on Lab 3's a)
+   to f) list), options C and D: the marker sits inside the column, not on
+   its edge. */
+:is(.opt-c, .opt-d) .contents-body > :is(ol, ul),
+:is(.opt-c, .opt-d) :is(.question, .checkpoint, .box) > :is(ol, ul) { padding-left: 2.6rem; }
 
 /* A lab page drawn in one option sits in a wrapper div, so site.css's
    `main:has(> .contents-layout)` misses it: the same widening here. */
@@ -93,11 +130,11 @@
   :root:not([data-theme="light"]) .opt-b .hint::before { color: #b8dde1; }
   :root:not([data-theme="light"]) .opt-b .box { background: transparent; border-color: #c6dae7; }
 
-  :root:not([data-theme="light"]) :is(.opt-c, .opt-c2) .question,
-  :root:not([data-theme="light"]) :is(.opt-c, .opt-c2) .checkpoint,
+  :root:not([data-theme="light"]) :is(.opt-c, .opt-c2, .opt-d) .question,
+  :root:not([data-theme="light"]) :is(.opt-c, .opt-c2, .opt-d) .checkpoint,
   :root:not([data-theme="light"]) .opt-c .hint,
   :root:not([data-theme="light"]) .opt-c .action,
-  :root:not([data-theme="light"]) :is(.opt-c, .opt-c2) .box { background: transparent; }
+  :root:not([data-theme="light"]) :is(.opt-c, .opt-c2, .opt-d) .box { background: transparent; }
   :root:not([data-theme="light"]) .opt-c2 .question,
   :root:not([data-theme="light"]) .opt-c2 .checkpoint,
   :root:not([data-theme="light"]) .opt-c2 .hint,
@@ -105,6 +142,11 @@
   :root:not([data-theme="light"]) .opt-c2 .hint { border-left-color: #b8dde1; }
   :root:not([data-theme="light"]) .opt-c2 .hint::before { color: #b8dde1; }
   :root:not([data-theme="light"]) .opt-c2 .box { border-color: #b8dde1; }
+  :root:not([data-theme="light"]) .opt-d .question,
+  :root:not([data-theme="light"]) .opt-d .checkpoint,
+  :root:not([data-theme="light"]) .opt-d .box { background: transparent; }
+  :root:not([data-theme="light"]) .opt-d .box { border-color: #b8dde1; }
+  :root:not([data-theme="light"]) .opt-d :is(.question, .checkpoint, .box) .box { border-left-color: #b8dde1; }
   /* Star Canvas edges vanish on the dark page (about 1.6:1): Seafoam. */
-  :root:not([data-theme="light"]) :is(.opt-c, .opt-c2) .box { border-color: #b8dde1; }
+  :root:not([data-theme="light"]) :is(.opt-c, .opt-c2, .opt-d) .box { border-color: #b8dde1; }
 }

@@ -11,8 +11,10 @@ Writes, beside this file:
                             OSU header, and the sticky contents column
   box-options.html          the color coding and box options (2026-12-03),
                             built the same way with options.css on top
-  lab3-option-c.html,       PH 211 Lab 3's page drawn in option C and in the
-  lab3-option-c2.html       two-level C (2026-12-03), from its own source and
+  lab3-option-c.html,       PH 211 Lab 3's page drawn in option C, the
+  lab3-option-c2.html,      two-level C and option D, and PH 211 Lab 2's in
+  lab3-option-d.html,       C and D (2026-12-03), from its own source and
+  lab2-option-c.html, lab2-option-d.html
                             media, as its HTML download is; needs the lab's
                             media built first (tools/quarto_build.py)
 
@@ -105,5 +107,8 @@ if __name__ == "__main__":
          ["-M", "options-css=" + p(HERE, "options.css")])
     lab_option("opt-c", "lab3-option-c.html")
     lab_option("opt-c2", "lab3-option-c2.html")
-    print("wrote the guide's .docx and .html, box-options.html, "
-          "lab3-option-c.html and lab3-option-c2.html")
+    lab_option("opt-d", "lab3-option-d.html")
+    lab_option("opt-c", "lab2-option-c.html", "ph211-data-analysis-handout")
+    lab_option("opt-d", "lab2-option-d.html", "ph211-data-analysis-handout")
+    print("wrote the guide's .docx and .html, box-options.html and the "
+          "lab option pages")
