@@ -2122,6 +2122,28 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - binds: D-0203; D-0205; docs/superpowers/specs/2026-11-23-student-resources-and-skills-matrix.md
 - test: none
 
+### D-0211  A list is an action block only when it is steps; every other round-bullet list is a plain list
+- status: ruled
+- proposed-by: claude
+- ruled-by: owner
+- date: 2026-12-03
+- decision: Amends ledger 19 for `::: action` only; hints, questions and boxes are unchanged. (1) A list is `::: action` only when it is steps the student carries out in the lab; every other round-bullet list becomes a plain Markdown list. (2) By rule, [35] blocks become plain lists: those under an Equipment heading [21] and those directly inside a question [14]. (3) The other [94] are classified one by one in `docs/superpowers/specs/2026-12-03-action-blocks-by-meaning.md`, for the owner to rule as a table: [31] steps stay `::: action`, [60] become plain lists, and [3] legend example items stay `::: action`. (4) Markup only: no word, bold or number changes, and no check or tool reads block classes; each handout's change lands in one PR citing this entry. (5) Open before building: the legend sentence in PH 211 Lab 1, PH 212 Lab 1 and PH 213 Lab 2 says round bullets mean actions, and a plain list still draws a round bullet. Either the theme draws plain lists with another marker, or the legend's words change by a ruled passage (D-0168).
+- rationale: The owner, 2026-12-03, on the showcase's "Things to do" label: "The equipment list is not a "THING TO DO" and yet again, I say Question 14 does not need its bulleted items to be listed as a THING TO DO either. Those are questions to answer, not things to do. Rather than hot fixing just that and moving on, tell me what gave you the impression that section needed a nested THING TO DO block so we can fix that at the source." Then: "Yes, draft both". Promoted with the table as drafted: "Promote as proposed". Ledger 19 classified blocks by the glyph, per the originals' legend; the originals use the round bullet as Word's default bullet for equipment, prompts, reference lists and steps alike, so 129 blocks are `action` and the class means "Word drew a round bullet". Counted through Pandoc's parse of `curriculum/` at f5971ad.
+- alternatives: keep ledger 19 and never put a label on `action` (option D's "Things to do" tab dropped); classify by Word style name (ledger 19 rejected it: three styles draw the same bullet); reclassify only the 22 equipment lists and Question 14's list (the owner asked for the source fix, not a hot fix).
+- binds: LEDGER 19; docs/conversion-spec.md ("Handout conventions"); themes/modern.css (`.action`); the showcase's option D and draft style guide
+- test: none until built; the first build PR adds a test pinning each handout's count of `action` blocks, [35], [94], [31], [60] and [3], to the ruled table (as D-0141: none until specced)
+
+### D-0212  Plain lists take an en dash; steps take the browser's disc; equipment lists are one wrapped run
+- status: ruled
+- proposed-by: claude
+- ruled-by: owner
+- date: 2026-12-03
+- decision: Settles D-0211's open item (5) and amends its item (2). (1) A plain list (D-0211) draws an en dash (U+2013, in Open Sans) as its marker, so it never reads as the round bullet the originals' legend gives to actions; the legend's words stay as written. (2) A step list (`::: action`) draws the browser's own disc, not the character U+25CF that `themes/modern.css` writes today, which Open Sans lacks, so each device drew it from a fallback font, as with the hint arrow U+27A2. (3) A list under an Equipment heading becomes `::: equipment`, not a plain list: [21] blocks. On the web page its items run as one wrapped line separated by middle dots (U+00B7, in Open Sans), still a list in the source and in the page, with `role="list"` so VoiceOver keeps announcing it as one; the Word download keeps a bulleted list. Markup and theme only: no word changes.
+- rationale: The owner, 2026-12-03, asked whether plain lists take a different bullet or the legend's words change: "Different bullet and I wonder: does the equipment list need to be a bulleted list? Students don't check it, so it's just more vertical space to scroll past." Offered an en dash for plain lists, the browser's disc for steps, and equipment as one wrapped run (lean) or as columns: "No need to mock, consider it ruled." Measured over the 21 equipment lists: 119 items, median 14 characters, 17 over 40, longest 94, so columns would wrap the long ones and a run saves the most space (PH 211 Lab 3's 7 items: about 2 lines instead of 7). Glyphs checked against `site/fonts/OpenSans-Regular.woff2`: U+2013 and U+00B7 present, U+25CF absent.
+- alternatives: change the legend's words by a ruled passage (D-0168; not taken); equipment in 2 or 3 columns (long items wrap badly); a hollow circle for plain lists (still round, and U+25E6 is not in Open Sans).
+- binds: D-0211 (items 2 and 5); themes/modern.css (`.action`, plain lists, `.equipment`); tools/filters (the `role="list"` on equipment lists); docs/conversion-spec.md ("Handout conventions")
+- test: none until built; the first build PR adds tests for the [21] equipment blocks, the markers and `role="list"` (as D-0211)
+
 ### D-0210  Every handout and the lab handbook carry the sticky contents column; no other page does
 - status: ruled
 - proposed-by: owner
