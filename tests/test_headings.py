@@ -15,7 +15,6 @@ ROOT = Path(__file__).resolve().parent.parent
 KNOWN_SKIPS = {
     "ph211-capstone-handout",
     "ph211-uncertainty-handout",
-    "ph213-capstone-handout",
     "ph213-data-analysis-handout",
 }
 

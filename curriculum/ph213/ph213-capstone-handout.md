@@ -26,7 +26,7 @@ images:
 
 # PH 213 Capstone Project
 
-### PH213 – General Physics with Calculus
+## PH213 – General Physics with Calculus
 
 **Experimental goal: Choose a physical phenomenon to investigate and develop a model to describe it. Then design, execute, and analyze an experiment to test the model.**
 
@@ -38,7 +38,7 @@ Overview of this multi-week lab
 - In the final class each group will share a brief presentation on what they did.
 :::
 
-### Learning Objectives
+## Learning Objectives
 
 **Learning goal: Put all the skills you learned this term into practice and experience one full cycle of the scientific process. Communicate your findings with your peers.**
 
@@ -48,7 +48,7 @@ This activity is designed to help you practice the following skills:
 2.  Run and analyze an experiment to reach a conclusion on a proposed question.
 3.  Explain the experiment, broader context, and uniqueness of the investigation in an oral presentation.
 
-### Table of Contents (Ctrl-click on the title to jump to that section)
+## Table of Contents (Ctrl-click on the title to jump to that section)
 
 - **[Rubric](#rubric)**
 - **[Week 1 – Design Your Experiment](#week-1-design-your-experiment)**
@@ -63,7 +63,7 @@ This activity is designed to help you practice the following skills:
 - **[APPENDIX C: List of Available Equipment](#appendix-c-list-of-available-equipment)**
 
 ::: landscape
-### Rubric
+## Rubric
 
 Responses are assessed using the following guidelines, with no response to a question earning no points.
 
@@ -183,7 +183,7 @@ You are now ready to do your experiment! Remember, science rarely goes the way y
 **Restate your hypothesis, prediction(s), and procedure (this can all be copied from last week). Are there any immediate changes you will need to make to the procedure you planned last week?**
 :::
 
-#### Collect data
+### Collect data
 
 As you do so, you may decide on changes and improvements to your design. Make note of these.
 
@@ -197,7 +197,7 @@ As you do so, you may decide on changes and improvements to your design. Make no
 :::
 :::
 
-#### Analyze the data and draw conclusions
+### Analyze the data and draw conclusions
 
 ::: {.question #ph213-capstone:add-analysis-results}
 **Add the results of your analysis. Describe calculations, but you don’t need show each calculation you did. Include all graphs you make, including any fits and extracted values.**
@@ -282,11 +282,11 @@ When you’re not presenting, be attentive and polite to your classmates – as 
 
 ## APPENDIX A: Choosing an Experiment
 
-#### Why do we do experiments
+### Why do we do experiments
 
 The purpose of most scientific experiments is to check our understanding. Experiments help us do this by testing a prediction that we make using a model, or hypothesis, of the situation. The experiment should be designed such that the data and results can either agree or disagree with a prediction. Agreement would lend support to the hypothesis, while disagreement would suggest it is either wrong or needs to be modified.
 
-#### Coming up with an experiment
+### Coming up with an experiment
 
 It helps when generating ideas for experiments to have a question in mind. Then it becomes a matter of reasoning out what to measure and how to measure it in order to answer your question.
 
@@ -302,7 +302,7 @@ The examples cited are already part of the curriculum for this lab or outside ou
 
 As you design your experiment, keep in mind what makes an experiment *scientific*.
 
-#### Structure of a scientific experiment
+### Structure of a scientific experiment
 
 All scientific experiments are based on the **scientific method**. This method defines science as a discipline that creates models of our universe based on observations of its behavior.
 
