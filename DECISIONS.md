@@ -2143,3 +2143,14 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - alternatives: change the legend's words by a ruled passage (D-0168; not taken); equipment in 2 or 3 columns (long items wrap badly); a hollow circle for plain lists (still round, and U+25E6 is not in Open Sans).
 - binds: D-0211 (items 2 and 5); themes/modern.css (`.action`, plain lists, `.equipment`); tools/filters (the `role="list"` on equipment lists); docs/conversion-spec.md ("Handout conventions")
 - test: none until built; the first build PR adds tests for the [21] equipment blocks, the markers and `role="list"` (as D-0211)
+
+### D-0214  PH 213 Lab 6 merges without the owner's Word check: D-0149 call 3 is waived for it
+- status: ruled
+- proposed-by: owner
+- ruled-by: owner
+- date: 2026-12-03
+- decision: Amends D-0149 (3) for this lab only. PR 61 (PH 213 Lab 6: Capstone) merges on green `verify` and a clean clearing review, without the owner's check of its Word download in Word and Google Docs. D-0090's standing practice of one owner Word check per pass is not changed for later passes. The lab joins `tests/test_headings.py`'s `KNOWN_SKIPS`: its headings skip levels as Word's do (H1 to H3 at line 29, H2 to H4 at lines 186 and 285), which a format-only conversion keeps; D-0166's ratchet holds it until a ruled change fixes them.
+- rationale: The owner, 2026-12-03: "Merge PR 61 when it makes sense to do so." Asked "PR 61 (PH 213 Lab 6) was held under D-0149 call 3: it merges only after you check its Word download in Word and Google Docs. Have you done that check, or does 'merge when it makes sense' waive it?", the owner picked "Waive the check", whose text Claude drafted: "Merge on green CI and a clean clearing review; the waiver is quoted in the PR and recorded in the ledger as amending D-0149 call 3 for this lab." Context (Claude): the PR had waited since 2026-10-17. Merged with main on 2026-12-03 (e607040), its word check reads 4787 words identical, bold on 4678, 15 equations and 4 pictures; its number check, Word's labels on 7 questions, 2 checkpoints and 3 parts. The heading test, added to main after the PR (D-0166), failed on it until the ratchet entry.
+- alternatives: the owner's Word check first (D-0149 (3) as written; the PR had waited seven weeks for it); fixing the heading levels in this PR (a change folded into a conversion, which D-0168 forbids).
+- binds: D-0090; D-0149; D-0166; tests/test_headings.py
+- test: CI's `verify` on PR 61; tests/test_headings.py
