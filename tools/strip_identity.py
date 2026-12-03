@@ -20,10 +20,11 @@ D-0185: the custom property `ContentTypeId` passes too. SharePoint writes it
 into a file kept in a document library; its value names the library's
 content type, not a person. Such a file also carries `customXml` parts: a
 form template, the content type's schema, and a properties record.
-D-0213 (`custom_xml_refusal`): both SharePoint parts are known by their
-parsed root element and stop on markup the parser drops unread; the
-schema passes only while it declares, and a properties record only while
-every field in it is empty or nil.
+D-0213: all of it is removed, never read. The property goes from
+custom.xml; each customXml item whose parsed root element is SharePoint's
+goes with its itemProps part, its .rels, its relationship from the
+document and its [Content_Types].xml override. Any other customXml item
+stops the strip if it cannot be parsed or holds a person element.
 
 D-0133: `--redact LIST` names a UTF-8 file, kept outside the repo, of
 passages that must never be committed (one per line). In every XML part
@@ -57,17 +58,20 @@ STOP_PART = (
 CUSTOM = "docProps/custom.xml"
 APP_FIELDS = {"AppVersion", "DocSecurity", "HyperlinksChanged", "LinksUpToDate",
               "ScaleCrop", "ShareDoc"}
-# What SharePoint adds that names no one (D-0185).
+# D-0213 (amends D-0185): what SharePoint adds to a file kept in a document
+# library is removed, never read: the custom property `ContentTypeId`, and
+# each customXml item whose root is one of SharePoint's (the form template,
+# the content type's schema, the properties record), with its itemProps
+# part, its .rels and every reference to them.
 SHAREPOINT_FIELDS = {"ContentTypeId"}
-CUSTOM_XML = re.compile(r"^customXml/item\d+\.xml$")
-# D-0213 (amends D-0185): parts are known by their parsed root element, and
-# a properties record passes only when every field in it is empty or nil.
-SCHEMA_ROOT = "{http://schemas.microsoft.com/office/2006/metadata/contentType}contentTypeSchema"
-RECORD_ROOT = "{http://schemas.microsoft.com/office/2006/metadata/properties}properties"
-XSI_NIL = "{http://www.w3.org/2001/XMLSchema-instance}nil"
-XSD_DOC = "{http://www.w3.org/2001/XMLSchema}documentation"
-# Comments, processing instructions other than the XML declaration, DOCTYPE.
-UNREAD = re.compile(r"<!--|<!DOCTYPE|<\?(?!xml[\s?])", re.I)
+CONTENT_TYPE_ID = re.compile(r'<property\b[^>]*\bname="ContentTypeId"[^>]*?(/>|>.*?</property>)',
+                             re.S)
+CUSTOM_XML = re.compile(r"^customXml/item(\d+)\.xml$")
+SHAREPOINT_ROOTS = {
+    "{http://schemas.microsoft.com/sharepoint/v3/contenttype/forms}FormTemplates",
+    "{http://schemas.microsoft.com/office/2006/metadata/contentType}contentTypeSchema",
+    "{http://schemas.microsoft.com/office/2006/metadata/properties}properties",
+}
 PERSON_VALUE = re.compile(r"<([\w.-]+:)?(DisplayName|AccountId|UserInfo)\b")
 PROPERTY_NAME = re.compile(rb'<property\b[^>]*\bname="([^"]*)"')
 AUTHOR = re.compile(rb'\sw:author="')
@@ -92,65 +96,62 @@ def as_text(data):
     return data.decode("utf-8-sig", "replace")
 
 
-def local(tag):
-    return tag.rsplit("}", 1)[-1]
+def sharepoint_items(z):
+    """The numbers of the customXml items SharePoint wrote (D-0213), known by
+    their parsed root element. An item that does not parse is left for
+    `refusals` to stop on."""
+    found = set()
+    for name in z.namelist():
+        m = CUSTOM_XML.match(name)
+        if m:
+            try:
+                root = ET.fromstring(z.read(name))
+            except ET.ParseError:
+                continue
+            if root.tag in SHAREPOINT_ROOTS:
+                found.add(m.group(1))
+    return found
+
+
+def sharepoint_parts(items):
+    """Every part that goes with the SharePoint items: each item, its
+    itemProps part and its .rels."""
+    return {p for n in items for p in (f"customXml/item{n}.xml", f"customXml/itemProps{n}.xml",
+                                       f"customXml/_rels/item{n}.xml.rels")}
+
+
+def drop_references(name, text, items):
+    """Remove the references to the dropped items from a .rels part and from
+    [Content_Types].xml. Returns the new text and the count removed."""
+    count = 0
+    for n in items:
+        if name == "[Content_Types].xml":
+            pattern = rf'<Override\b[^>]*PartName="/customXml/itemProps{n}\.xml"[^>]*/>'
+        else:
+            pattern = rf'<Relationship\b[^>]*Target="(\.\./)?customXml/item{n}\.xml"[^>]*/>'
+        text, k = re.subn(pattern, "", text)
+        count += k
+    return text, count
 
 
 def custom_xml_refusal(data):
-    """Why a customXml item stops the strip, or None (D-0185, D-0213).
-
-    Both SharePoint parts are known by their parsed root element and stop
-    on anything the parser would drop unread (a comment, an instruction, a
-    DOCTYPE). The content type's schema passes when it only declares:
-    text only inside xsd:documentation, and no default value on any field.
-    A properties record passes only when every element in it, its root
-    included, is empty and carries no attribute but xsi:nil="true": an
-    allowlist, since SharePoint can fill fields of any name. Any other
-    item stops if it holds a person element, as before."""
+    """Why a customXml item that is not SharePoint's stops the strip, or None:
+    one this tool cannot parse, or one holding a person element."""
     try:
-        root = ET.fromstring(data)
+        ET.fromstring(data)
     except ET.ParseError:
         return "a customXml item this tool cannot read"
-    text = as_text(data)
-    if root.tag in (SCHEMA_ROOT, RECORD_ROOT) and UNREAD.search(text):
-        # The parser drops comments, processing instructions and a DOCTYPE,
-        # so the tool cannot see what they hold.
-        return "a SharePoint part holding a comment, instruction or DOCTYPE"
-    if root.tag == SCHEMA_ROOT:
-        # Declarations only: text inside xsd:documentation (Word's field
-        # descriptions) and no default value set on any field.
-        parent = {c: p for p in root.iter() for c in p}
-
-        def in_doc(e):
-            while e is not None:
-                if e.tag == XSD_DOC:
-                    return True
-                e = parent.get(e)
-            return False
-        texts = {local(e.tag) for e in root.iter()
-                 if (e.text or "").strip() and not in_doc(e)
-                 or (e.tail or "").strip() and not in_doc(parent.get(e))}
-        defaults = {local(e.tag) for e in root.iter()
-                    if any(local(a) == "default" and v for a, v in e.attrib.items())}
-        if texts or defaults:
-            return ("a SharePoint schema holding values: "
-                    + ", ".join(sorted(texts | defaults)))
-        return None
-    if root.tag == RECORD_ROOT:
-        filled = sorted({local(e.tag) for e in root.iter()
-                         if (e.text or "").strip() or (e.tail or "").strip()
-                         or any(a != XSI_NIL or v != "true" for a, v in e.attrib.items())})
-        if filled:
-            return "a SharePoint properties record with filled fields: " + ", ".join(filled)
-        return None
-    if PERSON_VALUE.search(text):
+    if PERSON_VALUE.search(as_text(data)):
         return "a customXml item that names a person"
     return None
 
 
 def refusals(z):
     found = []
+    dropped = sharepoint_parts(sharepoint_items(z))
     for name in z.namelist():
+        if name in dropped:
+            continue
         if any(part.search(name) and body.search(z.read(name)) for part, body in STOP_PART):
             found.append(f"{name}: a part D-0086 lists, which this tool does not strip")
         elif name == CUSTOM:
@@ -196,9 +197,25 @@ def strip(src, dst, passages=()):
         if stop:
             raise SystemExit(f"{src}: not stripped:\n  " + "\n  ".join(stop))
         removed = []
+        items = sharepoint_items(z)
+        dropped = sharepoint_parts(items)
         with zipfile.ZipFile(dst, "w") as out:
             for info in z.infolist():
+                if info.filename in dropped:
+                    removed.append(f"{info.filename} (SharePoint, D-0213)")
+                    continue
                 data = z.read(info)
+                if items and (info.filename == "[Content_Types].xml"
+                              or info.filename.endswith(".rels")):
+                    text, n = drop_references(info.filename, data.decode("utf-8"), items)
+                    if n:
+                        removed.append(f"{info.filename} {n} SharePoint reference(s)")
+                        data = text.encode("utf-8")
+                if info.filename == CUSTOM:
+                    text, n = CONTENT_TYPE_ID.subn("", data.decode("utf-8"))
+                    if n:
+                        removed.append(f"{info.filename} ContentTypeId")
+                        data = text.encode("utf-8")
                 for tag in REMOVE.get(info.filename, ()):
                     text, n = element(tag).subn("", data.decode("utf-8"))
                     if n:

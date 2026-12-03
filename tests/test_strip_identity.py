@@ -89,26 +89,47 @@ class Strip(unittest.TestCase):
         with zipfile.ZipFile(self.dir / "out.docx") as z:
             self.assertEqual(z.read("docProps/custom.xml"), custom)
 
-    # D-0185 as amended by D-0213: SharePoint's parts in the namespaces it
-    # writes, as in the instructor notes' originals.
-    CT = b'xmlns:ct="http://schemas.microsoft.com/office/2006/metadata/contentType"'
-    P = (b'xmlns:p="http://schemas.microsoft.com/office/2006/metadata/properties" '
-         b'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"')
-    CONTENT_TYPE = b'<Properties><property name="ContentTypeId"/></Properties>'
+    # D-0185 as amended by D-0213: what SharePoint adds is removed, never
+    # read. The parts as SharePoint writes them (the instructor notes'
+    # originals, read 2026-12-03); the record here names someone, which must
+    # leave no trace.
+    FORMS = (b'<?mso-contentType?><FormTemplates '
+             b'xmlns="http://schemas.microsoft.com/sharepoint/v3/contenttype/forms">'
+             b'<Display>DocumentLibraryForm</Display></FormTemplates>')
+    SCHEMA = (b'<?xml version="1.0" encoding="utf-8"?><ct:contentTypeSchema '
+              b'xmlns:ct="http://schemas.microsoft.com/office/2006/metadata/contentType">'
+              b'<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">'
+              b'<xsd:element name="UserInfo"/></xsd:schema></ct:contentTypeSchema>')
+    RECORD = (b'<?xml version="1.0" encoding="utf-8"?><p:properties '
+              b'xmlns:p="http://schemas.microsoft.com/office/2006/metadata/properties">'
+              b'<documentManagement><SharedWithUsers><UserInfo><DisplayName>Pat Example'
+              b'</DisplayName></UserInfo></SharedWithUsers></documentManagement></p:properties>')
+    OTHER = (b'<?xml version="1.0" encoding="UTF-8"?><go:gDocsCustomXmlDataStorage '
+             b'xmlns:go="http://customooxmlschemas.google.com/">x</go:gDocsCustomXmlDataStorage>')
+    CUSTOM_PROPS = (b'<?xml version="1.0"?><Properties xmlns="http://schemas.openxmlformats.org/'
+                    b'officeDocument/2006/custom-properties" xmlns:vt="http://schemas.openxmlformats'
+                    b'.org/officeDocument/2006/docPropsVTypes"><property fmtid="{D5CDD505}" pid="2" '
+                    b'name="ContentTypeId"><vt:lpwstr>0x0101</vt:lpwstr></property></Properties>')
 
-    def record(self, fields):
-        return (b'<?xml version="1.0"?><p:properties ' + self.P
-                + b'><documentManagement>' + fields + b'</documentManagement></p:properties>')
-
-    def sharepoint(self, record, custom=None):
-        return self.write("sharepoint.docx", {
-            **self.parts,
-            "docProps/custom.xml": custom or self.CONTENT_TYPE,
-            "customXml/item1.xml":
-                b'<ct:contentTypeSchema ' + self.CT + b'><xsd:schema '
-                b'xmlns:xsd="http://www.w3.org/2001/XMLSchema"><xsd:element name="UserInfo"/>'
-                b'<xsd:element name="DisplayName"/></xsd:schema></ct:contentTypeSchema>',
-            "customXml/item2.xml": record})
+    def sharepoint(self, record=RECORD, custom=CUSTOM_PROPS):
+        parts = dict(self.parts)
+        items = {"1": self.FORMS, "2": self.SCHEMA, "3": self.OTHER, "4": record}
+        rels = parts["word/_rels/document.xml.rels"].decode("utf-8")
+        types = parts["[Content_Types].xml"].decode("utf-8")
+        for n, body in items.items():
+            parts[f"customXml/item{n}.xml"] = body
+            parts[f"customXml/itemProps{n}.xml"] = b'<ds:datastoreItem ds:itemID="{X}"/>'
+            parts[f"customXml/_rels/item{n}.xml.rels"] = (
+                f'<Relationships><Relationship Id="rId1" Type="customXmlProps" '
+                f'Target="itemProps{n}.xml"/></Relationships>').encode("utf-8")
+            rels = rels.replace("</Relationships>", f'<Relationship Id="rIdC{n}" Type="customXml" '
+                                f'Target="../customXml/item{n}.xml"/></Relationships>')
+            types = types.replace("</Types>", f'<Override PartName="/customXml/itemProps{n}.xml" '
+                                  f'ContentType="customXmlProperties"/></Types>')
+        parts["word/_rels/document.xml.rels"] = rels.encode("utf-8")
+        parts["[Content_Types].xml"] = types.encode("utf-8")
+        parts["docProps/custom.xml"] = custom
+        return self.write("sharepoint.docx", parts)
 
     def assertStops(self, path, *words):
         with self.assertRaises(SystemExit) as stop:
@@ -116,126 +137,55 @@ class Strip(unittest.TestCase):
         for w in words:
             self.assertIn(w, str(stop.exception))
 
-    def test_sharepoint_content_type_passes_when_it_names_no_one(self):
-        # The schema declares person fields; the record's fields are empty
-        # or nil, as SharePoint writes them for a file shared with no one.
-        record = self.record(
-            b'<_activity xmlns="urn:x" xsi:nil="true"/><SharedWithUsers xmlns="urn:x">'
-            b'<UserInfo><DisplayName/><AccountId xsi:nil="true"/></UserInfo></SharedWithUsers>')
-        path = self.sharepoint(record)
+    def test_sharepoint_parts_are_removed_and_nothing_of_them_is_left(self):
+        path = self.sharepoint()
         strip_identity.strip(path, self.dir / "out.docx")
         with zipfile.ZipFile(path) as src, zipfile.ZipFile(self.dir / "out.docx") as z:
-            for name in ("docProps/custom.xml", "customXml/item1.xml", "customXml/item2.xml"):
-                self.assertEqual(z.read(name), src.read(name))
+            names = set(z.namelist())
+            for n in ("1", "2", "4"):
+                for part in (f"customXml/item{n}.xml", f"customXml/itemProps{n}.xml",
+                             f"customXml/_rels/item{n}.xml.rels"):
+                    self.assertNotIn(part, names)
+            # Google Docs' item is not SharePoint's: kept, with its parts.
+            for part in ("customXml/item3.xml", "customXml/itemProps3.xml",
+                         "customXml/_rels/item3.xml.rels"):
+                self.assertEqual(z.read(part), src.read(part))
+            rels = z.read("word/_rels/document.xml.rels")
+            types = z.read("[Content_Types].xml")
+            for n in ("1", "2", "4"):
+                self.assertNotIn(f"customXml/item{n}.xml".encode(), rels)
+                self.assertNotIn(f"customXml/itemProps{n}.xml".encode(), types)
+            self.assertIn(b"customXml/item3.xml", rels)
+            self.assertIn(b"customXml/itemProps3.xml", types)
+            self.assertNotIn(b"ContentTypeId", z.read("docProps/custom.xml"))
+            self.assertFalse([p for p in names if b"Pat Example" in z.read(p)])
+            for part in names - {"docProps/core.xml", "docProps/app.xml", "docProps/custom.xml",
+                                 "word/_rels/document.xml.rels", "[Content_Types].xml"}:
+                self.assertEqual(z.read(part), src.read(part), part)
 
-    def test_sharepoint_properties_naming_a_person_stop_it(self):
-        self.assertStops(self.sharepoint(self.record(
-            b'<SharedWithUsers><UserInfo><DisplayName>A</DisplayName></UserInfo>'
-            b'</SharedWithUsers>')), "customXml/item2.xml", "DisplayName")
-
-    def test_any_filled_field_stops_it_whatever_its_name(self):
-        # An allowlist (D-0213): the reviewer's bypasses of D-0185's denylist.
-        for fields, word in (
-                (b'<SharedWithDetails>a login</SharedWithDetails>', "SharedWithDetails"),
-                (b'<Owner_x0020_Name xmlns="urn:x">A</Owner_x0020_Name>', "Owner_x0020_Name"),
-                (b'<n-1:UserInfo xmlns:n-1="urn:x"><n-1:AccountId>7</n-1:AccountId>'
-                 b'</n-1:UserInfo>', "AccountId"),
-                (b'<Note>contentTypeSchema</Note>', "Note"),
-                (b'<AccountId xsi:nil="false">7</AccountId>', "AccountId"),
-                (b'<Owner who="A"/>', "Owner")):
-            with self.subTest(field=word):
-                self.assertStops(self.sharepoint(self.record(fields)), "customXml/item2.xml", word)
-
-    def test_what_the_parser_drops_or_the_root_holds_stops_it(self):
-        # PR 87's second review: the root itself, a nil that is not "true",
-        # and what ElementTree drops unread (comments, instructions, DOCTYPE).
-        head = b'<?xml version="1.0"?>'
-        doc = b'<p:properties ' + self.P + b'>'
-        for record, word in (
-                (doc + b'A<documentManagement/></p:properties>', "properties"),
-                (b'<p:properties who="A" ' + self.P + b'><documentManagement/></p:properties>',
-                 "properties"),
-                (self.record(b'<Owner xsi:nil="A"/>'), "Owner"),
-                (self.record(b'<!-- A -->'), "comment"),
-                (head + b'<!-- A -->' + self.record(b'')[len(head):], "comment"),
-                (self.record(b'<?note A?>'), "instruction"),
-                (head + b'<!DOCTYPE p [<!ENTITY n "A">]>' + self.record(b'')[len(head):],
-                 "DOCTYPE")):
-            with self.subTest(word=word, record=record[-60:]):
-                self.assertStops(self.sharepoint(record), "customXml/item2.xml", word)
-
-    def test_tail_text_in_a_record_stops_it(self):
-        self.assertStops(self.sharepoint(self.record(b'<Owner/>A')),
-                         "customXml/item2.xml", "Owner")
-
-    def test_a_schema_holding_values_stops_it(self):
-        xsd = b'xmlns:xsd="http://www.w3.org/2001/XMLSchema"'
-        ma = b'xmlns:ma="urn:ma"'
-        for body, word in (
-                (b'<xsd:element name="UserInfo">A</xsd:element>', "element"),
-                (b'<xsd:element name="Owner" ma:default="A"/>', "element")):
-            schema = (b'<ct:contentTypeSchema ' + self.CT + b' ' + ma + b'><xsd:schema ' + xsd
-                      + b'>' + body + b'</xsd:schema></ct:contentTypeSchema>')
-            path = self.write("schema.docx", {**self.parts,
-                                              "docProps/custom.xml": self.CONTENT_TYPE,
-                                              "customXml/item1.xml": schema})
-            with self.subTest(body=body):
-                self.assertStops(path, "customXml/item1.xml", word)
-
-    def test_a_schema_documents_its_fields_and_passes(self):
-        xsd = b'xmlns:xsd="http://www.w3.org/2001/XMLSchema"'
-        schema = (b'<ct:contentTypeSchema ' + self.CT + b'><xsd:schema ' + xsd
-                  + b'><xsd:element name="_activity"><xsd:annotation><xsd:documentation>'
-                  b'Describes the field</xsd:documentation></xsd:annotation></xsd:element>'
-                  b'</xsd:schema></ct:contentTypeSchema>')
-        path = self.write("schema.docx", {**self.parts, "docProps/custom.xml": self.CONTENT_TYPE,
-                                          "customXml/item1.xml": schema})
-        strip_identity.strip(path, self.dir / "out.docx")
-
-    def test_a_schema_with_unread_markup_or_text_after_documentation_stops_it(self):
-        # PR 87's third review: test gaps in the schema branch.
-        xsd = b'xmlns:xsd="http://www.w3.org/2001/XMLSchema"'
-        for inner, word in (
-                (b'<!-- A -->', "comment"),
-                (b'<xsd:annotation><xsd:documentation>ok</xsd:documentation>A'
-                 b'</xsd:annotation>', "documentation")):
-            schema = (b'<ct:contentTypeSchema ' + self.CT + b'><xsd:schema ' + xsd + b'>'
-                      + inner + b'</xsd:schema></ct:contentTypeSchema>')
-            path = self.write("schema.docx", {**self.parts, "docProps/custom.xml": self.CONTENT_TYPE,
-                                              "customXml/item1.xml": schema})
-            with self.subTest(word=word):
-                self.assertStops(path, "customXml/item1.xml", word)
-
-    def test_a_schema_with_an_empty_default_passes(self):
-        schema = (b'<ct:contentTypeSchema ' + self.CT + b' xmlns:ma="urn:ma"><xsd:schema '
-                  b'xmlns:xsd="http://www.w3.org/2001/XMLSchema"><xsd:element name="Owner" '
-                  b'ma:default=""/></xsd:schema></ct:contentTypeSchema>')
-        path = self.write("schema.docx", {**self.parts, "docProps/custom.xml": self.CONTENT_TYPE,
-                                          "customXml/item1.xml": schema})
-        strip_identity.strip(path, self.dir / "out.docx")
-
-    def test_a_utf16_part_is_read_as_text(self):
-        record = self.record(b'<!-- A -->').replace(b'<?xml version="1.0"?>',
-                                                    b'<?xml version="1.0" encoding="UTF-16"?>')
-        self.assertStops(self.sharepoint(record.decode("utf-8").encode("utf-16")),
-                         "customXml/item2.xml", "comment")
-        other = '<?xml version="1.0" encoding="UTF-16"?><r><UserInfo/></r>'.encode("utf-16")
-        self.assertStops(self.write("other.docx", {**self.parts, "customXml/item3.xml": other}),
-                         "customXml/item3.xml", "names a person")
+    def test_a_record_is_removed_whatever_it_holds(self):
+        # Nothing in a SharePoint part is read, so nothing in one can stop it.
+        for record in (self.RECORD.replace(b"<documentManagement>", b"<documentManagement><!-- x -->"),
+                       self.RECORD.decode("utf-8").replace("utf-8", "UTF-16").encode("utf-16")):
+            with self.subTest(record=record[:40]):
+                strip_identity.strip(self.sharepoint(record), self.dir / "out.docx")
+                with zipfile.ZipFile(self.dir / "out.docx") as z:
+                    self.assertNotIn("customXml/item4.xml", z.namelist())
 
     def test_another_custom_xml_item_naming_a_person_stops_it(self):
-        path = self.write("other.docx", {**self.parts, "customXml/item3.xml":
-                                         b'<r xmlns:n-1="urn:x"><n-1:UserInfo/></r>'})
-        self.assertStops(path, "customXml/item3.xml", "names a person")
+        for body in (b'<r xmlns:n-1="urn:x"><n-1:UserInfo/></r>',
+                     '<?xml version="1.0" encoding="UTF-16"?><r><UserInfo/></r>'.encode("utf-16")):
+            with self.subTest(body=body[:30]):
+                path = self.write("other.docx", {**self.parts, "customXml/item7.xml": body})
+                self.assertStops(path, "customXml/item7.xml", "names a person")
 
     def test_an_unreadable_custom_xml_item_stops_it(self):
         self.assertStops(self.sharepoint(b'<p:properties><documentManagement>'),
-                         "customXml/item2.xml", "cannot read")
+                         "customXml/item4.xml", "cannot read")
 
     def test_content_type_with_another_property_stops_it(self):
-        self.assertStops(self.sharepoint(
-            self.record(b''), b'<Properties><property name="ContentTypeId"/>'
-            b'<property name="Author"/></Properties>'), "Author")
+        self.assertStops(self.sharepoint(custom=self.CUSTOM_PROPS.replace(
+            b"</Properties>", b'<property name="Author"/></Properties>')), "Author")
 
     def test_revision_author_stops_it(self):
         doc = self.parts["word/document.xml"].replace(
