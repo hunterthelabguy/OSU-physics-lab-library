@@ -146,6 +146,57 @@ class Strip(unittest.TestCase):
             with self.subTest(field=word):
                 self.assertStops(self.sharepoint(self.record(fields)), "customXml/item2.xml", word)
 
+    def test_what_the_parser_drops_or_the_root_holds_stops_it(self):
+        # PR 87's second review: the root itself, a nil that is not "true",
+        # and what ElementTree drops unread (comments, instructions, DOCTYPE).
+        head = b'<?xml version="1.0"?>'
+        doc = b'<p:properties ' + self.P + b'>'
+        for record, word in (
+                (doc + b'A<documentManagement/></p:properties>', "properties"),
+                (b'<p:properties who="A" ' + self.P + b'><documentManagement/></p:properties>',
+                 "properties"),
+                (self.record(b'<Owner xsi:nil="A"/>'), "Owner"),
+                (self.record(b'<!-- A -->'), "comment"),
+                (head + b'<!-- A -->' + self.record(b'')[len(head):], "comment"),
+                (self.record(b'<?note A?>'), "instruction"),
+                (head + b'<!DOCTYPE p [<!ENTITY n "A">]>' + self.record(b'')[len(head):],
+                 "DOCTYPE")):
+            with self.subTest(word=word, record=record[-60:]):
+                self.assertStops(self.sharepoint(record), "customXml/item2.xml", word)
+
+    def test_tail_text_in_a_record_stops_it(self):
+        self.assertStops(self.sharepoint(self.record(b'<Owner/>A')),
+                         "customXml/item2.xml", "Owner")
+
+    def test_a_schema_holding_values_stops_it(self):
+        xsd = b'xmlns:xsd="http://www.w3.org/2001/XMLSchema"'
+        ma = b'xmlns:ma="urn:ma"'
+        for body, word in (
+                (b'<xsd:element name="UserInfo">A</xsd:element>', "element"),
+                (b'<xsd:element name="Owner" ma:default="A"/>', "element")):
+            schema = (b'<ct:contentTypeSchema ' + self.CT + b' ' + ma + b'><xsd:schema ' + xsd
+                      + b'>' + body + b'</xsd:schema></ct:contentTypeSchema>')
+            path = self.write("schema.docx", {**self.parts,
+                                              "docProps/custom.xml": self.CONTENT_TYPE,
+                                              "customXml/item1.xml": schema})
+            with self.subTest(body=body):
+                self.assertStops(path, "customXml/item1.xml", word)
+
+    def test_a_schema_documents_its_fields_and_passes(self):
+        xsd = b'xmlns:xsd="http://www.w3.org/2001/XMLSchema"'
+        schema = (b'<ct:contentTypeSchema ' + self.CT + b'><xsd:schema ' + xsd
+                  + b'><xsd:element name="_activity"><xsd:annotation><xsd:documentation>'
+                  b'Describes the field</xsd:documentation></xsd:annotation></xsd:element>'
+                  b'</xsd:schema></ct:contentTypeSchema>')
+        path = self.write("schema.docx", {**self.parts, "docProps/custom.xml": self.CONTENT_TYPE,
+                                          "customXml/item1.xml": schema})
+        strip_identity.strip(path, self.dir / "out.docx")
+
+    def test_another_custom_xml_item_naming_a_person_stops_it(self):
+        path = self.write("other.docx", {**self.parts, "customXml/item3.xml":
+                                         b'<r xmlns:n-1="urn:x"><n-1:UserInfo/></r>'})
+        self.assertStops(path, "customXml/item3.xml", "names a person")
+
     def test_an_unreadable_custom_xml_item_stops_it(self):
         self.assertStops(self.sharepoint(b'<p:properties><documentManagement>'),
                          "customXml/item2.xml", "cannot read")

@@ -65,6 +65,9 @@ CUSTOM_XML = re.compile(r"^customXml/item\d+\.xml$")
 SCHEMA_ROOT = "{http://schemas.microsoft.com/office/2006/metadata/contentType}contentTypeSchema"
 RECORD_ROOT = "{http://schemas.microsoft.com/office/2006/metadata/properties}properties"
 XSI_NIL = "{http://www.w3.org/2001/XMLSchema-instance}nil"
+XSD_DOC = "{http://www.w3.org/2001/XMLSchema}documentation"
+# Comments, processing instructions other than the XML declaration, DOCTYPE.
+UNREAD = re.compile(rb"<!--|<!DOCTYPE|<\?(?!xml[\s?])", re.I)
 PERSON_VALUE = re.compile(rb"<([\w.-]+:)?(DisplayName|AccountId|UserInfo)\b")
 PROPERTY_NAME = re.compile(rb'<property\b[^>]*\bname="([^"]*)"')
 AUTHOR = re.compile(rb'\sw:author="')
@@ -81,23 +84,53 @@ def element(tag):
     return re.compile(r"<{0}(\s[^>]*)?/>|<{0}(\s[^>]*)?>.*?</{0}>".format(t), re.S)
 
 
+def local(tag):
+    return tag.rsplit("}", 1)[-1]
+
+
 def custom_xml_refusal(data):
     """Why a customXml item stops the strip, or None (D-0185, D-0213).
 
-    The content type's schema declares fields and holds no one, so it
-    passes. A properties record passes only when every field is empty or
-    nil: an allowlist, since SharePoint can fill fields of any name. Any
-    other item stops if it holds a person element, as before."""
+    Both SharePoint parts are known by their parsed root element and stop
+    on anything the parser would drop unread (a comment, an instruction, a
+    DOCTYPE). The content type's schema passes when it only declares:
+    text only inside xsd:documentation, and no default value on any field.
+    A properties record passes only when every element in it, its root
+    included, is empty and carries no attribute but xsi:nil="true": an
+    allowlist, since SharePoint can fill fields of any name. Any other
+    item stops if it holds a person element, as before."""
     try:
         root = ET.fromstring(data)
     except ET.ParseError:
         return "a customXml item this tool cannot read"
+    if root.tag in (SCHEMA_ROOT, RECORD_ROOT) and UNREAD.search(data):
+        # The parser drops comments, processing instructions and a DOCTYPE,
+        # so the tool cannot see what they hold.
+        return "a SharePoint part holding a comment, instruction or DOCTYPE"
     if root.tag == SCHEMA_ROOT:
+        # Declarations only: text inside xsd:documentation (Word's field
+        # descriptions) and no default value set on any field.
+        parent = {c: p for p in root.iter() for c in p}
+
+        def in_doc(e):
+            while e is not None:
+                if e.tag == XSD_DOC:
+                    return True
+                e = parent.get(e)
+            return False
+        texts = {local(e.tag) for e in root.iter()
+                 if (e.text or "").strip() and not in_doc(e)
+                 or (e.tail or "").strip() and not in_doc(parent.get(e))}
+        defaults = {local(e.tag) for e in root.iter()
+                    if any(local(a) == "default" and v for a, v in e.attrib.items())}
+        if texts or defaults:
+            return ("a SharePoint schema holding values: "
+                    + ", ".join(sorted(texts | defaults)))
         return None
     if root.tag == RECORD_ROOT:
-        filled = sorted({e.tag.rsplit("}", 1)[-1] for e in root.iter() if e is not root
-                         and ((e.text or "").strip() or (e.tail or "").strip()
-                              or set(e.attrib) - {XSI_NIL})})
+        filled = sorted({local(e.tag) for e in root.iter()
+                         if (e.text or "").strip() or (e.tail or "").strip()
+                         or any(a != XSI_NIL or v != "true" for a, v in e.attrib.items())})
         if filled:
             return "a SharePoint properties record with filled fields: " + ", ".join(filled)
         return None
