@@ -192,6 +192,37 @@ class Strip(unittest.TestCase):
                                           "customXml/item1.xml": schema})
         strip_identity.strip(path, self.dir / "out.docx")
 
+    def test_a_schema_with_unread_markup_or_text_after_documentation_stops_it(self):
+        # PR 87's third review: test gaps in the schema branch.
+        xsd = b'xmlns:xsd="http://www.w3.org/2001/XMLSchema"'
+        for inner, word in (
+                (b'<!-- A -->', "comment"),
+                (b'<xsd:annotation><xsd:documentation>ok</xsd:documentation>A'
+                 b'</xsd:annotation>', "documentation")):
+            schema = (b'<ct:contentTypeSchema ' + self.CT + b'><xsd:schema ' + xsd + b'>'
+                      + inner + b'</xsd:schema></ct:contentTypeSchema>')
+            path = self.write("schema.docx", {**self.parts, "docProps/custom.xml": self.CONTENT_TYPE,
+                                              "customXml/item1.xml": schema})
+            with self.subTest(word=word):
+                self.assertStops(path, "customXml/item1.xml", word)
+
+    def test_a_schema_with_an_empty_default_passes(self):
+        schema = (b'<ct:contentTypeSchema ' + self.CT + b' xmlns:ma="urn:ma"><xsd:schema '
+                  b'xmlns:xsd="http://www.w3.org/2001/XMLSchema"><xsd:element name="Owner" '
+                  b'ma:default=""/></xsd:schema></ct:contentTypeSchema>')
+        path = self.write("schema.docx", {**self.parts, "docProps/custom.xml": self.CONTENT_TYPE,
+                                          "customXml/item1.xml": schema})
+        strip_identity.strip(path, self.dir / "out.docx")
+
+    def test_a_utf16_part_is_read_as_text(self):
+        record = self.record(b'<!-- A -->').replace(b'<?xml version="1.0"?>',
+                                                    b'<?xml version="1.0" encoding="UTF-16"?>')
+        self.assertStops(self.sharepoint(record.decode("utf-8").encode("utf-16")),
+                         "customXml/item2.xml", "comment")
+        other = '<?xml version="1.0" encoding="UTF-16"?><r><UserInfo/></r>'.encode("utf-16")
+        self.assertStops(self.write("other.docx", {**self.parts, "customXml/item3.xml": other}),
+                         "customXml/item3.xml", "names a person")
+
     def test_another_custom_xml_item_naming_a_person_stops_it(self):
         path = self.write("other.docx", {**self.parts, "customXml/item3.xml":
                                          b'<r xmlns:n-1="urn:x"><n-1:UserInfo/></r>'})

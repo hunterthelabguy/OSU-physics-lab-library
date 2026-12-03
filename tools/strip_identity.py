@@ -19,11 +19,11 @@ that only repeat app.xml's fields pass (`APP_FIELDS`). Prints both hashes.
 D-0185: the custom property `ContentTypeId` passes too. SharePoint writes it
 into a file kept in a document library; its value names the library's
 content type, not a person. Such a file also carries `customXml` parts: a
-form template, the content type's schema, and a properties record. The
-schema declares fields without holding anyone, and passes. D-0213: a
-properties record passes only when every field in it is empty or nil
-(`custom_xml_refusal`); any filled field stops the strip, whatever its
-name. Both are known by their parsed root element.
+form template, the content type's schema, and a properties record.
+D-0213 (`custom_xml_refusal`): both SharePoint parts are known by their
+parsed root element and stop on markup the parser drops unread; the
+schema passes only while it declares, and a properties record only while
+every field in it is empty or nil.
 
 D-0133: `--redact LIST` names a UTF-8 file, kept outside the repo, of
 passages that must never be committed (one per line). In every XML part
@@ -67,8 +67,8 @@ RECORD_ROOT = "{http://schemas.microsoft.com/office/2006/metadata/properties}pro
 XSI_NIL = "{http://www.w3.org/2001/XMLSchema-instance}nil"
 XSD_DOC = "{http://www.w3.org/2001/XMLSchema}documentation"
 # Comments, processing instructions other than the XML declaration, DOCTYPE.
-UNREAD = re.compile(rb"<!--|<!DOCTYPE|<\?(?!xml[\s?])", re.I)
-PERSON_VALUE = re.compile(rb"<([\w.-]+:)?(DisplayName|AccountId|UserInfo)\b")
+UNREAD = re.compile(r"<!--|<!DOCTYPE|<\?(?!xml[\s?])", re.I)
+PERSON_VALUE = re.compile(r"<([\w.-]+:)?(DisplayName|AccountId|UserInfo)\b")
 PROPERTY_NAME = re.compile(rb'<property\b[^>]*\bname="([^"]*)"')
 AUTHOR = re.compile(rb'\sw:author="')
 EXIF = b"Exif\x00\x00"
@@ -82,6 +82,14 @@ TARGET = re.compile(r'Target="([^"]*)"')
 def element(tag):
     t = re.escape(tag)
     return re.compile(r"<{0}(\s[^>]*)?/>|<{0}(\s[^>]*)?>.*?</{0}>".format(t), re.S)
+
+
+def as_text(data):
+    """A part's bytes as text in the encoding its first bytes show, so a
+    UTF-16 part is searched as UTF-16, not as raw bytes."""
+    if data.startswith((b"\xff\xfe", b"\xfe\xff")) or data[:2] in (b"<\x00", b"\x00<"):
+        return data.decode("utf-16", "replace")
+    return data.decode("utf-8-sig", "replace")
 
 
 def local(tag):
@@ -103,7 +111,8 @@ def custom_xml_refusal(data):
         root = ET.fromstring(data)
     except ET.ParseError:
         return "a customXml item this tool cannot read"
-    if root.tag in (SCHEMA_ROOT, RECORD_ROOT) and UNREAD.search(data):
+    text = as_text(data)
+    if root.tag in (SCHEMA_ROOT, RECORD_ROOT) and UNREAD.search(text):
         # The parser drops comments, processing instructions and a DOCTYPE,
         # so the tool cannot see what they hold.
         return "a SharePoint part holding a comment, instruction or DOCTYPE"
@@ -134,7 +143,7 @@ def custom_xml_refusal(data):
         if filled:
             return "a SharePoint properties record with filled fields: " + ", ".join(filled)
         return None
-    if PERSON_VALUE.search(data):
+    if PERSON_VALUE.search(text):
         return "a customXml item that names a person"
     return None
 
