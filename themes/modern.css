@@ -151,9 +151,15 @@ blockquote > :last-child { margin-bottom: 0; }   /* the quote's own margin ends 
   border: 1px solid var(--rule);
   background: var(--tint);
   border-radius: 8px;
-  padding: 1.1rem 1.25rem .35rem;
+  padding: 1.1rem 1.25rem;
   margin: 1.75rem 0;
 }
+
+/* Equal space inside the box's top and bottom edges: the padding alone.
+   Its title heading's own top margin (24 to 28 px) stacked on the padding
+   and left the top about twice the bottom (showcase, 2026-12-03). */
+.box > :first-child { margin-top: 0; }
+.box > :last-child { margin-bottom: 0; }
 
 .box .action, .box .hint, .box .legend-question { margin: .5rem 0; }
 

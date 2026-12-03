@@ -51,10 +51,13 @@ function Pandoc(doc)
     return doc
   end
   if not FORMAT:match("html") then return doc end
-  local css = pandoc.utils.stringify(doc.meta["guide-css"] or "")
   local js = pandoc.utils.stringify(doc.meta["contents-js"] or "")
-  if css ~= "" then
-    table.insert(doc.blocks, pandoc.RawBlock("html", "<style>\n" .. read(css) .. "</style>"))
+  -- guide-css, then options-css (box-options.md's mockup) when given.
+  for _, key in ipairs({ "guide-css", "options-css" }) do
+    local css = pandoc.utils.stringify(doc.meta[key] or "")
+    if css ~= "" then
+      table.insert(doc.blocks, pandoc.RawBlock("html", "<style>\n" .. read(css) .. "</style>"))
+    end
   end
   if js ~= "" then
     table.insert(doc.blocks, pandoc.RawBlock("html", "<script>\n" .. read(js) .. "</script>"))

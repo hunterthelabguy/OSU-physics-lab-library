@@ -13,7 +13,8 @@ a ruling. Nothing here is published, since neither `_quarto.yml` nor
 | `handout-style-guide.md` | The source, in the handouts' own markup, so its examples are real question, checkpoint, action, hint and box blocks |
 | `handout-style-guide.docx` | The review copy. Built with the handouts' `tools/reference.docx` and question boxes. Word asks to update the contents list on opening (say yes); its Navigation Pane (View, Navigation Pane) shows the same headings as a left sidebar. Google Docs shows no contents list until one is inserted there |
 | `handout-style-guide.html` | One self-contained page: the OSU header, the handout theme, and the sticky contents column on the left (`tools/filters/contents.lua`, `site/contents.js`). Its header links point at the production library |
-| `build.py` | Rebuilds both: `python docs/design/2026-11-30-handout-style-guide/build.py`, with `PANDOC` set as for the build |
+| `box-options.md`, `box-options.html`, `options.css` | Three color-coding and box options for the owner's ruling (2026-12-03): edge-only, pale fill per type, and a colored label band, each with the Tip box (ruled "Yes, (c)") and the box spacing fix. Palette values at full strength only |
+| `build.py` | Rebuilds all three: `python docs/design/2026-11-30-handout-style-guide/build.py`, with `PANDOC` set as for the build |
 | `guide.lua`, `guide.css` | The guide's own marks: the "Proposed" label, code, Word's title and contents list |
 
 Rules marked **Proposed** are new and bind nothing until ruled. Every other

@@ -1,0 +1,91 @@
+/* Color coding and boxes, three options (showcase mockup, 2026-12-03). On
+   top of themes/modern.css, scoped to each option's wrapper. Every color is
+   an OSU palette value at full strength (OSU-branding/OSU-style-guide.md):
+   Beaver Orange #d73f09, Luminance #ffb500, Candela #fdd26e, Moondust
+   #c6dae7, Seafoam #b8dde1, Rogue Wave #0d5257, Stratosphere #006a8e, Star
+   Canvas #003b5c, Pine Stand #4a773c. Contrast ratios in the comments are
+   WCAG relative luminance, computed 2026-12-03. */
+
+/* The Tip box, all options (owner, 2026-12-03, "Yes, (c)"): no arrow
+   glyph; the label word marks it. Built for real, the filter writes the
+   word, so screen readers and Word get it; here it is drawn. */
+[class^="opt-"] .hint ul { list-style: none; padding-left: 0; margin: 0; }
+[class^="opt-"] .hint li { padding-left: 0; }
+[class^="opt-"] .hint li::before { content: none; }
+[class^="opt-"] .hint li:last-child { margin-bottom: 0; }
+[class^="opt-"] .hint::before {
+  content: "Tip"; display: block;
+  font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  margin: 0 0 .35rem;
+}
+[class^="opt-"] .hint { padding: .9rem 1.1rem; margin: 1.5rem 0; border-radius: 0 6px 6px 0; }
+
+/* Option A: color on the edge only. White inside; a rule and a label in
+   the type's color. Stratosphere on white 6.08:1. */
+.opt-a .question, .opt-a .checkpoint { background: #fff; }
+.opt-a .hint { border-left: 4px solid #006a8e; background: #fff; }
+.opt-a .hint::before { color: #006a8e; }
+.opt-a .box { background: #fff; border: 2px solid #003b5c; }
+
+/* Option B: a pale fill per type. Black text on Moondust 14.58:1, on
+   Seafoam 14.47:1; Rogue Wave labels on either at least 6.13:1. */
+.opt-b .question { background: #c6dae7; }
+.opt-b .hint { border-left: 4px solid #0d5257; background: #b8dde1; }
+.opt-b .hint::before { color: #0d5257; }
+.opt-b .box { background: #fff; border: 2px solid #003b5c; }
+
+/* Option C: a colored label band over a white body in a matching border.
+   White on Beaver Orange 4.56:1 (bold labels), on Stratosphere 6.08:1, on
+   Star Canvas 11.8:1, on Pine Stand 5.26:1; black on Luminance. */
+.opt-c .question, .opt-c .checkpoint, .opt-c .hint, .opt-c .action, .opt-c .box {
+  background: #fff; border: 2px solid; border-radius: 6px;
+  padding: 0 1.1rem .9rem; margin: 1.5rem 0; overflow: hidden;
+}
+.opt-c .question { border-color: #d73f09; }
+.opt-c .checkpoint { border-color: #ffb500; }
+.opt-c .hint { border-color: #006a8e; }
+.opt-c .action { border-color: #4a773c; }
+.opt-c .box { border-color: #003b5c; }
+.opt-c .question-label, .opt-c .checkpoint-label, .opt-c .hint::before,
+.opt-c .action::before, .opt-c .box > h4:first-child {
+  display: block; margin: 0 -1.1rem .75rem; padding: .4rem 1.1rem;
+}
+.opt-c .question-label { background: #d73f09; }
+.opt-c .checkpoint-label { background: #ffb500; }
+.opt-c .question-label p { color: #fff; font-weight: 700; margin: 0; }
+.opt-c .checkpoint-label p { color: #000; font-weight: 700; margin: 0; }
+.opt-c .hint::before { background: #006a8e; color: #fff; }
+.opt-c .action::before {
+  content: "Things to do"; background: #4a773c; color: #fff;
+  font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+}
+.opt-c .action ul { margin: 0; }
+.opt-c .action li:last-child { margin-bottom: 0; }
+.opt-c .box > h4:first-child { background: #003b5c; color: #fff; font-size: 1rem; }
+.opt-c .question > :last-child, .opt-c .checkpoint > :last-child { margin-bottom: 0; }
+
+/* Dark mode. A: the rules lighten (Seafoam, Moondust). B: the fills become
+   Star Canvas and Rogue Wave, white text 11.8:1 and 8.89:1. C: the body
+   goes to the page; the bands keep their colors. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .opt-a .question,
+  :root:not([data-theme="light"]) .opt-a .checkpoint,
+  :root:not([data-theme="light"]) .opt-a .hint,
+  :root:not([data-theme="light"]) .opt-a .box { background: transparent; }
+  :root:not([data-theme="light"]) .opt-a .hint { border-left-color: #b8dde1; }
+  :root:not([data-theme="light"]) .opt-a .hint::before { color: #b8dde1; }
+  :root:not([data-theme="light"]) .opt-a .box { border-color: #c6dae7; }
+
+  :root:not([data-theme="light"]) .opt-b .question { background: #003b5c; color: #fff; }
+  :root:not([data-theme="light"]) .opt-b .hint { background: #0d5257; color: #fff; border-left-color: #b8dde1; }
+  :root:not([data-theme="light"]) .opt-b .hint::before { color: #b8dde1; }
+  :root:not([data-theme="light"]) .opt-b .box { background: transparent; border-color: #c6dae7; }
+
+  :root:not([data-theme="light"]) .opt-c .question,
+  :root:not([data-theme="light"]) .opt-c .checkpoint,
+  :root:not([data-theme="light"]) .opt-c .hint,
+  :root:not([data-theme="light"]) .opt-c .action,
+  :root:not([data-theme="light"]) .opt-c .box { background: transparent; }
+  /* Star Canvas edges vanish on the dark page (about 1.6:1): Seafoam. */
+  :root:not([data-theme="light"]) .opt-c .box { border-color: #b8dde1; }
+}

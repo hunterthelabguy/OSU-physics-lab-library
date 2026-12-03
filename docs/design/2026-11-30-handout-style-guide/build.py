@@ -9,6 +9,8 @@ Writes, beside this file:
                             Navigation Pane shows the same headings)
   handout-style-guide.html  one self-contained page: the handout theme, the
                             OSU header, and the sticky contents column
+  box-options.html          the color coding and box options (2026-12-03),
+                            built the same way with options.css on top
 
 Neither is published: nothing in _quarto.yml or tools/quarto_build.py names
 this folder. Needs PANDOC (Quarto's bundled Pandoc), as the build does.
@@ -32,8 +34,8 @@ def p(*parts):
     return os.path.join(*parts).replace(os.sep, "/")
 
 
-def pandoc(args):
-    render.run([render.PANDOC, "-f", render.FROM, SOURCE,
+def pandoc(args, source=SOURCE):
+    render.run([render.PANDOC, "-f", render.FROM, source,
                 "-M", "theme=" + downloads.THEME] + args,
                capture_output=True, text=True, encoding="utf-8")
 
@@ -46,7 +48,7 @@ def docx():
               "-o", p(HERE, "handout-style-guide.docx")])
 
 
-def html():
+def html(source=SOURCE, out="handout-style-guide.html", extra=()):
     url = render.LIBRARY_URL
     site = ["-M", "homehref=" + url, "-M", "indexhref=" + url + "courses/",
             "-M", "methodhref=" + url + render.METHOD_PATH,
@@ -55,17 +57,19 @@ def html():
     pandoc(["--lua-filter", p(FILTERS, "questions.lua"),
             "--lua-filter", p(FILTERS, "contents.lua"),
             "--lua-filter", p(HERE, "guide.lua"),
-            "-M", "guide-css=" + p(HERE, "guide.css"),
+            "-M", "guide-css=" + p(HERE, "guide.css")] + list(extra) + [
             "-M", "contents-js=" + p(ROOT, "site", "contents.js"),
             "-t", "html5", "--standalone", "--embed-resources", "--mathml",
             "--template", p(ROOT, "tools", "template.html"),
             "-M", "css=" + p(ROOT, "themes", downloads.THEME + ".css"),
             "-M", "chromecss=" + p(ROOT, "site", "site.css")]
            + site
-           + ["-o", p(HERE, "handout-style-guide.html")])
+           + ["-o", p(HERE, out)], source)
 
 
 if __name__ == "__main__":
     docx()
     html()
-    print("wrote handout-style-guide.docx and handout-style-guide.html")
+    html(p(HERE, "box-options.md"), "box-options.html",
+         ["-M", "options-css=" + p(HERE, "options.css")])
+    print("wrote handout-style-guide.docx, handout-style-guide.html and box-options.html")
