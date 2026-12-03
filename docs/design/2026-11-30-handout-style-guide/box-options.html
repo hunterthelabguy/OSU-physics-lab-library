@@ -983,15 +983,23 @@ main:has(> [class^="opt-"] > .contents-layout) { max-width: calc(68ch + 17rem); 
   // short section near the end can never reach the line below, and the
   // bottom-of-page rule would mark the last entry instead (PH 211 Lab 3's
   // "Appendix – Error Bars", found by the owner 2026-12-03).
-  var pinned = null;
+  // The pin holds while a smooth jump is still travelling (the heading is
+  // not there yet) and is released once the heading has arrived and then
+  // leaves the top half, or when the reader scrolls during the jump.
+  var pinned = null, arrived = false;
+  function pin(a) { pinned = a; arrived = false; }
   function pinHash() {
     for (var i = 0; i < links.length; i++) {
-      if (links[i].hash === window.location.hash) pinned = links[i];
+      if (links[i].hash === window.location.hash) pin(links[i]);
     }
   }
+  function unpinUnlessArrived() { if (pinned && !arrived) pinned = null; }
+  ["wheel", "touchstart", "keydown"].forEach(function (type) {
+    window.addEventListener(type, unpinUnlessArrived, { passive: true });
+  });
   links.forEach(function (a) {
     a.addEventListener("click", function () {
-      pinned = a;
+      pin(a);
       if (!wide.matches && details) details.open = false;
       // A jump that scrolls nothing fires no scroll event.
       window.setTimeout(update, 0);
@@ -1015,8 +1023,13 @@ main:has(> [class^="opt-"] > .contents-layout) { max-width: calc(68ch + 17rem); 
     if (pinned) {
       var target = targets[links.indexOf(pinned)];
       var top = target ? target.getBoundingClientRect().top : -1;
-      if (top >= -2 && top <= Math.max(LINE, window.innerHeight / 2)) found = pinned;
-      else pinned = null;
+      if (top >= -2 && top <= Math.max(LINE, window.innerHeight / 2)) {
+        found = pinned; arrived = true;
+      } else if (arrived) {
+        pinned = null;
+      } else {
+        found = pinned;     // still on its way
+      }
     }
     if (found === current) return;
     if (current) current.removeAttribute("aria-current");
