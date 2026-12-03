@@ -2,7 +2,11 @@
 
 Status: ruled. Ledger entry: D-0211 in `DECISIONS.md`, promoted with this
 table as drafted ("Promote as proposed", the owner, 2026-12-03). Not yet
-built; item 1 under "Open, before building" is still the owner's call.
+built. D-0212 (ruled the same day) settles item 1 under "Open, before
+building" and amends the rule for equipment lists: plain lists draw an en
+dash, steps the browser's disc, and the 21 equipment lists become
+`::: equipment`, shown as one wrapped run. Where this spec and D-0212
+differ, D-0212 wins.
 
 ## What went wrong
 
