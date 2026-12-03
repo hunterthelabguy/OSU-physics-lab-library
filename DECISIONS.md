@@ -2144,6 +2144,17 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - binds: D-0211 (items 2 and 5); themes/modern.css (`.action`, plain lists, `.equipment`); tools/filters (the `role="list"` on equipment lists); docs/conversion-spec.md ("Handout conventions")
 - test: none until built; the first build PR adds tests for the [21] equipment blocks, the markers and `role="list"` (as D-0211)
 
+### D-0214  PH 213 Lab 6 merges without the owner's Word check: D-0149 call 3 is waived for it
+- status: ruled
+- proposed-by: owner
+- ruled-by: owner
+- date: 2026-12-03
+- decision: Amends D-0149 (3) for this lab only. PR 61 (PH 213 Lab 6: Capstone) merges on green `verify` and a clean clearing review, without the owner's check of its Word download in Word and Google Docs. D-0090's standing practice of one owner Word check per pass is not changed for later passes.
+- rationale: The owner, 2026-12-03: "Merge PR 61 when it makes sense to do so." Asked "PR 61 (PH 213 Lab 6) was held under D-0149 call 3: it merges only after you check its Word download in Word and Google Docs. Have you done that check, or does 'merge when it makes sense' waive it?", the owner picked "Waive the check", whose text Claude drafted: "Merge on green CI and a clean clearing review; the waiver is quoted in the PR and recorded in the ledger as amending D-0149 call 3 for this lab." Context (Claude): the PR had waited 47 days, since 2026-10-17. Merged with main on 2026-12-03 (e607040). `tests/test_headings.py`, added to main after the PR opened (D-0166), failed on the lab: its Word headings skip from h1 to h3 before the first week and from h2 to h4 under Week 2 and Appendix A. The fix follows D-0166 (4)'s, format only, as PH 212 Labs 3 and 6 were fixed: the four headings before Week 1 move from level 3 to 2, Week 2's two and Appendix A's three from level 4 to 3, so nothing skips and `KNOWN_SKIPS` is unchanged. The word check still reads 4787 words identical, bold on 4678, 15 equations and 4 pictures; the number check, Word's labels on 7 questions, 2 checkpoints and 3 parts. D-0211's build will need to classify this lab's 23 `action` blocks, counted after its table was taken (f5971ad): 3 inside questions become plain lists by rule, Appendix C's 5 lists sit under paragraph labels rather than an Equipment heading, and 15 need a call each.
+- alternatives: the owner's Word check first (D-0149 (3) as written); adding the lab to `KNOWN_SKIPS` (grows a list D-0166 says only shrinks).
+- binds: D-0090; D-0149; D-0166; D-0211
+- test: CI's `verify` on PR 61; tests/test_headings.py
+
 ### D-0185  The strip tool passes SharePoint's `ContentTypeId`; a properties record that names a person still stops it
 - status: ruled
 - proposed-by: claude
