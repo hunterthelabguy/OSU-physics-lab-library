@@ -6,7 +6,11 @@ built. D-0212 (ruled the same day) settles item 1 under "Open, before
 building" and amends the rule for equipment lists: plain lists draw an en
 dash, steps the browser's disc, and the 21 equipment lists become
 `::: equipment`, shown as one wrapped run. Where this spec and D-0212
-differ, D-0212 wins.
+differ, D-0212 wins. D-0215 adds PH 213 Lab 6 (merged after the count,
+#61): its 23 rows are the last table below, and its 5 Appendix C lists
+are equipment, so D-0212's 21 becomes 26. It also corrects item 5 under
+"Open, before building": the PH 213 legend is in Lab 1
+(`ph213-data-analysis-handout`, `sequence: 1`), not Lab 2.
 
 ## What went wrong
 
@@ -228,3 +232,31 @@ count, first item (cut at 80 characters), proposed class, and why.
 | 33 | `ph213-hypothesis-testing-handout:22` | under Equipment | 5 | CRT | plain | equipment list |
 | 34 | `ph213-model-building-handout:47` | under Equipment | 4 | Pieces of conductive paper of different dimensions with painted traces | plain | equipment list |
 | 35 | `ph213-model-building-handout:119` | in a question | 2 | Depending on how you plotted the data, you can use Excel or Graphical Analysis t… | plain | instructions inside the question |
+
+### PH 213 Lab 6 (23 blocks, D-0215)
+
+| # | Source line | Where | Items | First item | Proposed | Why |
+|---|---|---|---|---|---|---|
+| 1 | `ph213-capstone-handout:36` | PH213 – General Physics with Calculus (top level) | 3 | In the first class you will compare your idea with those of your classmates to f… | plain | what the three weeks hold |
+| 2 | `ph213-capstone-handout:94` | Before Lab (top level) | 4 | The question you want to answer, and the prediction you will test. | plain | what the plan contains |
+| 3 | `ph213-capstone-handout:103` | Before Lab (top level) | 2 | It needs to be something you can do with the equipment we have available for lab… | plain | criteria for the experiment |
+| 4 | `ph213-capstone-handout:110` | Before Lab (top level) | 3 | Appendix A has suggestions for coming up with ideas for an experiment. It review… | plain | pointers to the appendices |
+| 5 | `ph213-capstone-handout:120` | Before Lab (top level) | 2 | The room will be neither dark nor quiet during your experiment. | plain | constraints of the room |
+| 6 | `ph213-capstone-handout:145` | In Lab (top level) | 1 | Draw upon each person’s ideas for improving measurements and analyzing data to s… | action | a step in lab |
+| 7 | `ph213-capstone-handout:154` | In Lab (in a box) | 3 | To verify or test a relationship between quantities, we usually fit a particular… | plain | background facts inside a box |
+| 8 | `ph213-capstone-handout:194` | in a question | 3 | the uncertainty (both measurement and statistical) in your data | plain | prompts the question asks |
+| 9 | `ph213-capstone-handout:206` | in a question | 1 | Remember to discuss uncertainty (both measurement and statistical) where appropr… | plain | a reminder inside the question |
+| 10 | `ph213-capstone-handout:214` | in a question | 2 | If so, what conclusion did you reach? | plain | prompts the question asks |
+| 11 | `ph213-capstone-handout:244` | Presentation Guidelines (top level) | 8 | List the members of the lab group. | plain | what the presentation contains |
+| 12 | `ph213-capstone-handout:271` | Presentation Guidelines (top level) | 4 | Go to the google drive for presentations. You will need to be logged into google… | action | steps to upload the presentation |
+| 13 | `ph213-capstone-handout:298` | Coming up with an experiment (top level) | 3 | Consider an experiment you already did. Did it leave you with any questions? Cou… | plain | advice for finding an idea |
+| 14 | `ph213-capstone-handout:321` | Structure of a scientific experiment (top level) | 3 | Independent variable: In an experiment you will usually vary one quantity at a t… | plain | definitions |
+| 15 | `ph213-capstone-handout:331` | Structure of a scientific experiment (top level) | 4 | Electromagnets | plain | a list of topics |
+| 16 | `ph213-capstone-handout:398` | under APPENDIX C: List of Available Equipment | 42 | Meter stick, Ruler, Calipers, Measuring tape, Micrometer | equipment | equipment list (D-0212) |
+| 17 | `ph213-capstone-handout:445` | under APPENDIX C: List of Available Equipment | 29 | Balloons | equipment | equipment list (D-0212) |
+| 18 | `ph213-capstone-handout:479` | under APPENDIX C: List of Available Equipment | 6 | Motion detector | equipment | equipment list (D-0212) |
+| 19 | `ph213-capstone-handout:490` | under APPENDIX C: List of Available Equipment | 6 | Accelerometer | equipment | equipment list (D-0212) |
+| 20 | `ph213-capstone-handout:501` | under APPENDIX C: List of Available Equipment | 2 | Oscilloscopes | equipment | equipment list (D-0212) |
+| 21 | `ph213-capstone-handout:518` | APPENDIX D: Reference Information (top level) | 6 | Do not connect the data points with lines. | plain | plot requirements, a reference checklist |
+| 22 | `ph213-capstone-handout:531` | APPENDIX D: Reference Information (top level) | 3 | Mathematically, if two variables x and y have a linear relationship, we can expr… | plain | linearization background |
+| 23 | `ph213-capstone-handout:545` | APPENDIX D: Reference Information (top level) | 3 | Linear data is typically easier to understand and analyze. | plain | why linearize |

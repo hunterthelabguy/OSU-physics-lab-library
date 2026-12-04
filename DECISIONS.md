@@ -2187,3 +2187,14 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - alternatives: read SharePoint's parts and pass them when they name no one (D-0185 as first ruled, and two revisions on PR 87; each review found another way past); stop on every SharePoint file (holds the six instructor notes back again).
 - binds: D-0086; D-0185; tools/strip_identity.py; tests/test_strip_identity.py
 - test: tests/test_strip_identity.py, class `Strip`: `test_sharepoint_parts_are_removed_and_nothing_of_them_is_left`, `test_a_record_is_removed_whatever_it_holds`, `test_another_custom_xml_item_naming_a_person_stops_it`, `test_an_unreadable_custom_xml_item_stops_it`, `test_content_type_with_another_property_stops_it`
+
+### D-0215  PH 213 Lab 6's 23 action blocks join D-0211's table; its Appendix C lists are equipment
+- status: ruled
+- proposed-by: claude
+- ruled-by: owner
+- date: 2026-12-03
+- decision: Amends D-0211 and D-0212 for PH 213 Lab 6, merged after D-0211's count (#61, D-0214). (1) Its [23] `::: action` blocks are classified as the last table in `docs/superpowers/specs/2026-12-03-action-blocks-by-meaning.md`: [3] directly inside a question become plain lists by D-0211's rule; of the other 15, [2] are steps and stay `::: action` and [13] become plain lists. (2) Its [5] lists under "APPENDIX C: List of Available Equipment" become `::: equipment` (D-0212), as PH 211 Lab 7's "Appendix A: Equipment list" lists do, so D-0212's equipment count is [26]. (3) The totals become [152] `action` blocks: [38] by rule, [33] steps, [73] plain lists, [3] legend items, [5] more equipment. (4) Corrects D-0211 item (5): the PH 213 legend is in Lab 1 (`ph213-data-analysis-handout`, front matter `sequence: 1`), not "PH 213 Lab 2".
+- rationale: Raised by the "Lab handout content evaluation" session at the owner's request, 2026-12-03, and checked against origin/main at 344e89e: Lab 6 adds 23 blocks (152 in all, through Pandoc's parse of `curriculum/`). The owner chose "Accept as read (Recommended)" on: 3 in questions plain by rule, 2 steps and 13 plain of the other 15, Appendix C's 5 lists as `::: equipment` (D-0212's 21 becoming 26), and the Lab 1 correction. The ledger is append-only, so the correction is this entry, not an edit of D-0211.
+- alternatives: Appendix C's lists as plain lists, D-0212 staying at 21 (offered, not taken); review the rows before ruling (offered, not taken)
+- binds: D-0211; D-0212; D-0214; docs/superpowers/specs/2026-12-03-action-blocks-by-meaning.md
+- test: none until built; the build PRs' tests pin these counts with D-0211's and D-0212's
