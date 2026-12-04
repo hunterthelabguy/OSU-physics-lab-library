@@ -3,7 +3,7 @@ site/contents.js; D-0141 item 3).
 
 Made-up Markdown first (the filter alone, as D-0119 call 4 asks of a tool),
 then the built site: every handout and the lab handbook carry the list,
-[19] pages, and no other page does; the script is published.
+[20] pages, and no other page does; the script is published.
 """
 
 import os
@@ -107,7 +107,7 @@ class Built(unittest.TestCase):
             self.fail("build/quarto-site is missing; run tools/quarto_build.py first")
 
     def test_handouts_and_handbook_only(self):
-        """D-0210: exactly the [19] handout and handbook pages, and no other
+        """D-0210: exactly the [20] handout and handbook pages, and no other
         built page, carry the list and the script."""
         carrying = []
         for page in sorted(QSITE.rglob("*.html")):
@@ -121,8 +121,19 @@ class Built(unittest.TestCase):
         want = sorted("labs/{}/modern/index.html".format(d)
                       for d in render.converted_documents() if quarto_build.carries_contents(d))
         self.assertEqual(carrying, want)
-        self.assertEqual(len(want), 19)
+        self.assertEqual(len(want), 20)
         self.assertIn("labs/ph21x-lab-handbook/modern/index.html", want)
+
+    def test_lab6_own_list_is_kept_for_downloads_only(self):
+        """D-0210: PH 213 Lab 6's in-body contents list is wrapped, hidden on
+        the site page on screen, and not an entry of the column."""
+        text = (QSITE / "labs" / "ph213-capstone-handout" / "modern" / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(text.count('class="downloads-only"'), 1)
+        nav = re.search(r'<nav class="page-contents".*?</nav>', text, re.S).group(0)
+        self.assertNotIn("Ctrl-click", nav)
+        self.assertIn("#rubric", nav)
+        css = (ROOT / "site" / "site.css").read_text(encoding="utf-8")
+        self.assertIn("@media screen { #quarto-content .downloads-only { display: none; } }", css)
 
     def test_script_is_published(self):
         self.assertTrue((QSITE / "site" / "contents.js").is_file())

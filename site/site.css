@@ -593,6 +593,11 @@ body:where(.quarto-light) {
 :where(.quarto-light) blockquote { margin: revert; padding: revert; border-left: revert; }
 :where(.quarto-light) .blockquote { margin-bottom: revert; font-size: revert; padding-left: revert; padding-right: revert; color: revert; }
 .quarto-light .table > :not(caption) > * > * { padding: var(--cell-pad); border-bottom-width: 1px; }
+/* A handout's own contents list, kept for its downloads (owner,
+   2026-12-03, PH 213 Lab 6; D-0210): hidden on the site page on screen,
+   where the contents column does its job and "Ctrl-click" is wrong advice.
+   Print (the PDF download) and the Word and HTML downloads keep it. */
+@media screen { #quarto-content .downloads-only { display: none; } }
 /* quarto-only: end */
 
 /* Print: TAs and students print handouts. Paper gets the words, the department

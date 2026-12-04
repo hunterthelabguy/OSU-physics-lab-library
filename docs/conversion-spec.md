@@ -35,6 +35,9 @@ several styles for the same glyph (ledger 19).
 - `::: action` wraps a list of round-bullet items.
 - `::: hint` wraps a list of arrow items.
 - `::: box` wraps boxed content (the legend is a one-cell table in Word).
+- `::: downloads-only` wraps a handout's own contents list, kept for the
+  downloads and print and hidden on the site page on screen, where the
+  contents column does its job (D-0210; PH 213 Lab 6).
 - `::: {.question #<id>}` holds one report question. The id is a descriptor
   scoped to the document, for example `ph211-team-building:build-process`.
   The question text is stored bold, exactly as in the original; the number
