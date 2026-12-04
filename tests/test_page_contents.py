@@ -87,6 +87,12 @@ class Filter(unittest.TestCase):
         self.assertEqual(out.count('class="contents-body"'), 1)
         self.assertLess(out.index('class="contents-body"'), out.index("Opening paragraph"))
 
+    def test_landscape_headings_are_listed_box_headings_are_not(self):
+        out = run("# T\n\n### PH299 – A course line\n\n## One {#one}\n\n::: landscape\n## Rubric {#rubric}\n\n"
+                  "::: box\n### Inside a box {#boxed}\n:::\n:::\n\n## Two {#two}\n")
+        nav = re.search(r'<nav class="page-contents".*?</nav>', out, re.S).group(0)
+        self.assertEqual(re.findall(r'href="#([^"]+)"', nav), ["one", "rubric", "two"])
+
     def test_no_headings_no_list(self):
         self.assertNotIn("page-contents", run("# Title\n\nJust a paragraph.\n"))
 

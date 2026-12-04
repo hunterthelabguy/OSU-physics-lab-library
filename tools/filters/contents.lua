@@ -45,9 +45,24 @@ function Pandoc(doc)
   end
   for j = i, #doc.blocks do table.insert(rest, doc.blocks[j]) end
 
-  local out, open_sub, any = {}, false, false
+  -- The headings to list: the page's own, plus those placed directly in a
+  -- `landscape` block (D-0140), which is a page layout, not a box: PH 212
+  -- Lab 6's "Evaluation" and PH 213 Lab 6's "Rubric" sit in one. A box's
+  -- own heading, or one deeper inside, is not listed.
+  local heads = {}
   for _, b in ipairs(rest) do
-    if b.t == "Header" and listed(b) then
+    if b.t == "Header" then
+      table.insert(heads, b)
+    elseif b.t == "Div" and b.classes:includes("landscape") then
+      for _, c in ipairs(b.content) do
+        if c.t == "Header" then table.insert(heads, c) end
+      end
+    end
+  end
+
+  local out, open_sub, any = {}, false, false
+  for _, b in ipairs(heads) do
+    if listed(b) then
       local link = '<a href="#' .. escape(b.identifier) .. '">'
         .. escape(pandoc.utils.stringify(b.content)) .. "</a>"
       if b.level == 2 then
