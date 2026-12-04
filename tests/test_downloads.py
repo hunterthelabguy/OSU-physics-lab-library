@@ -30,6 +30,7 @@ import figure_fixture as fx               # noqa: E402
 import media                              # noqa: E402
 import render                             # noqa: E402
 from test_quarto_site import converted, question_numbers, split_figures  # noqa: E402
+from test_page_contents import without_contents  # noqa: E402
 import test_quarto_site                   # noqa: E402
 
 LABELS = {"docx": "Word", "html": "HTML", "pdf": "PDF", "md": "Markdown"}
@@ -570,8 +571,10 @@ class Html(unittest.TestCase):
             text = re.sub(r"\s*/>", ">", text)
             return re.sub(r'\bsrc="[^"]*"', 'src=""', text)
         for doc_id, _ in converted():
-            want, want_figures = split_figures(
-                re.search(r"<main id=\"content\">\n(.*?)</main>", page(doc_id, "modern"), re.S).group(1))
+            # The page's contents list is chrome the download never has
+            # (D-0210); taken out exactly, nothing else.
+            want, want_figures = split_figures(without_contents(
+                re.search(r"<main id=\"content\">\n(.*?)</main>", page(doc_id, "modern"), re.S).group(1)))
             got, got_figures = split_figures(
                 re.search(r"<main id=\"content\">\n(.*?)</main>", self.download(doc_id), re.S).group(1))
             with self.subTest(doc=doc_id):

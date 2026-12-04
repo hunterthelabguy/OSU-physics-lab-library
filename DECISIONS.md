@@ -2198,3 +2198,14 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - alternatives: Appendix C's lists as plain lists, D-0212 staying at 21 (offered, not taken); review the rows before ruling (offered, not taken)
 - binds: D-0211; D-0212; D-0214; docs/superpowers/specs/2026-12-03-action-blocks-by-meaning.md
 - test: none until built; the build PRs' tests pin these counts with D-0211's and D-0212's
+
+### D-0210  Every handout and the lab handbook carry the sticky contents column; no other page does
+- status: ruled
+- proposed-by: owner
+- ruled-by: owner
+- date: 2026-12-03
+- decision: The sticky contents column first built on PH 211 Lab 3's page (showcase branch `showcase/2026-11-30-style-guide`, `tools/filters/contents.lua` and `site/contents.js`) goes on every handout page (doc id ending `-handout`) and on the lab handbook (`ph21x-lab-handbook`), [20] lab pages in all (modern is the only theme, D-0108). No other page carries it: the course pages, the course index, the home page, Sims, How this site works, 404 and `ph21x-problem-solving-strategy`. It changes no handout's words (D-0168): the filter reads the page's headings and writes nothing into the Markdown. This builds D-0141 item 3 now, separately from the capstone restructure and the web-only rubric (items 1 and 2), which stay earmarked as D-0141 leaves them; D-0141's "stable deep links a handout can point at" are not promised here. It lands from main as its own PR; the showcase branch is never merged.
+- rationale: The owner, 2026-12-03, after the showcase: "TOC on the left sidebar looks great, I want that to be the standard for all content in the library." Asked which pages: "Handouts and the handbook; nowhere else." Promoted: "Yes, promote D-0210." Counted 19 at f5971ad; PH 213 Lab 6 (#61) merged before this entry landed, making 20 under the same rule, and the owner chose "Edit to 20 in the PR (Recommended)". That lab's own in-body contents list (D-0149 call 7) is wrapped in `::: downloads-only`, hidden on the site page on screen and kept in print and the Word and HTML downloads; the owner chose "Web-hidden only (Recommended)".
+- alternatives: every page (excluded by the owner); handouts and pages with many headings, the catalog excepted (Claude's lean, not taken); keep it bundled in D-0141's single pass.
+- binds: D-0141; D-0168; HTML_CAPS
+- test: `tests/test_page_contents.py` (`Built.test_handouts_and_handbook_only`) asserts the column on exactly the [20] handout and handbook pages and on no other built page.

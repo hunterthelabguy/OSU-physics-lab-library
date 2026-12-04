@@ -48,6 +48,7 @@ This activity is designed to help you practice the following skills:
 2.  Run and analyze an experiment to reach a conclusion on a proposed question.
 3.  Explain the experiment, broader context, and uniqueness of the investigation in an oral presentation.
 
+::: downloads-only
 ## Table of Contents (Ctrl-click on the title to jump to that section)
 
 - **[Rubric](#rubric)**
@@ -61,6 +62,7 @@ This activity is designed to help you practice the following skills:
 - **[APPENDIX A: Choosing an Experiment](#appendix-a-choosing-an-experiment)**
 - **[APPENDIX B: List of Previous Labs in the PH 21X Curriculum](#appendix-b-list-of-previous-labs-in-the-ph-21x-curriculum)**
 - **[APPENDIX C: List of Available Equipment](#appendix-c-list-of-available-equipment)**
+:::
 
 ::: landscape
 ## Rubric
