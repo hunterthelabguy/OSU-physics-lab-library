@@ -46,6 +46,16 @@ several styles for the same glyph (ledger 19).
 - `::: legend-question` is the legend's sample of question styling; it is
   not a question.
 
+Amended 2026-12-03 (D-0211, D-0212, D-0215): a list is `::: action` only
+when it is steps the student carries out; any other round-bullet list is a
+plain Markdown list, and a list under an Equipment heading (or PH 213 Lab
+6's Appendix C) is `::: equipment`. On the page a plain list draws an en
+dash, steps the browser's disc, and an equipment list runs as one wrapped
+line between middle dots, written by `tools/filters/equipment.lua` with
+`role="list"`; Word draws all three as its bulleted list. The handouts are
+reclassified by their own PRs, one per handout, following the table in
+`docs/superpowers/specs/2026-12-03-action-blocks-by-meaning.md`.
+
 ## Markup rules per structure (D-0101)
 
 Ruled 2026-10-07 from pass 1's survey (`docs/handout-survey.md`, which
