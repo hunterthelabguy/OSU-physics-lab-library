@@ -125,6 +125,7 @@ RECLASSIFIED = {
     "ph211-uncertainty-handout": (1, 1),
     "ph212-capstone-handout": (0, 0),
     "ph212-data-analysis-handout": (4, 1),
+    "ph212-designing-experiments-handout": (2, 1),
 }
 
 
