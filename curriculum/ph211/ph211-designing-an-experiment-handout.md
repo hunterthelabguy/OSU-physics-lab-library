@@ -61,7 +61,7 @@ This lab activity is designed to help you practice the following skills:
 
 ## Equipment
 
-::: action
+::: equipment
 - A Go Direct cart and track
 - Meter stick
 - Cushion
@@ -72,10 +72,8 @@ This lab activity is designed to help you practice the following skills:
 
 For the first time in this course, we will use data collection equipment connected to the computer. The software interface for controlling the equipment is called *Graphical Analysis.* This software can also be used for data analysis.
 
-::: action
 - You can run *Graphical Analysis* in a Chrome browser (only Chrome) or use the app.
 - The app is on the lab computers, or you can download it onto your own computer for free.
-:::
 
 In this lab we will use Vernier motion carts to explore the motion of objects going down ramps. Our carts directly measure their own position over time. Graphical Analysis can calculate the acceleration vs time by numerically differentiating.
 
@@ -206,11 +204,9 @@ Take a look at the trial-run data you collected and estimate a value for the unc
 ::: {.question #ph211-designing-an-experiment:plan-your-analysis}
 **Plan your analysis. Don’t actually do the analysis now, but your plan should allow you to answer the following:**
 
-::: action
 - Does the data follow $\mathbf{a\  = \ \beta\ sin(ϴ)}$? Is that the best relationship to explain your data?
 - What value do you get for *β*? Considering your uncertainty, is this value consistent with our statement that *β* represents the acceleration of gravity?
 - Is there a non-zero x-intercept in your plot(s)? If so, what does it represent physically?
-:::
 
 a.  **Describe a graph or graphs you can use to answer the above questions – state what quantity will go on each axis. [You are testing a nonlinear hypothesis, so at least one graph you make should be]{.underline} [linearized](#_Linearization).**
 b.  **How will you use your data to find the effect of angle on acceleration, and how will you compare this to the prediction given above? What outcome would support the hypothesis? Your comparison should be quantitative.**
@@ -288,24 +284,20 @@ This section contains key information from previous labs:
 
 ### Required Plot Elements
 
-::: action
 - Do not connect the data points with lines.
 - Make sure you create *Scatter Plots* and not *Line Plots*.
 - Evaluate if the plot makes sense. Are the axes correct? Do you have the right number of data points?
 - Include a descriptive title and labels on each axis, always including physical units.
 - Add a legend, unless you only have one set of data and the title describes it.
 - Display the equation and R^2^ value for any trendline you include.
-:::
 
 ### Linearization {id="_Linearization"}
 
 In the context of data analysis, “linear” refers to a directly proportional relationship between the dependent and independent variables in an equation.
 
-::: action
 - Mathematically, if two variables $x$ and $y$ have a linear relationship, we can express this as $y = mx + b$ where m and b are constants.
 - More simply, we can write this as $y \propto x$ where $\propto$ means “is proportional to”.
 - When graphed, data with a linear relationship falls on a straight line.
-:::
 
 **Linearization comes in handy when your data or hypothesis is *not* linear.**
 
@@ -315,11 +307,9 @@ In practice, **linearization is done by calculating a new column of data** that 
 
 **Why Linearize?**
 
-::: action
 - Linear data is typically easier to understand and analyze.
 - There are analysis methods we can apply to linear data that don’t work as well (or at all) with nonlinear data.
 - It is relatively easy to fit a line to data - there are just two important values to determine: the slope and intercept of the data.
-:::
 
 ### What is Uncertainty? {id="_What_is_Uncertainty?"}
 
