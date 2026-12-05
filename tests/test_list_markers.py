@@ -1,10 +1,10 @@
 """Lists by meaning (D-0211, D-0212, D-0215): a plain list's en dash, the
 steps' disc, and the equipment list as one wrapped run with role="list".
 
-No `::: equipment` block is on main yet, so everything here is made-up
-Markdown (D-0119 call 4). The counts D-0212 and D-0215 bracket (26
-equipment lists, and D-0211's per-handout `action` counts) are pinned by the
-reclassification PRs, one per handout, not here.
+The filter, the wiring and the markers are tested on made-up Markdown
+(D-0119 call 4). `HandoutCounts` pins each reclassified handout's `action`
+and `equipment` blocks to the ruled table (D-0217 (2)); each handout's PR
+adds its line, and the last one pins the totals (D-0217 (3)).
 """
 
 import html
@@ -108,6 +108,41 @@ class Wiring(unittest.TestCase):
             # The download wraps long lines between words; never between items.
             self.assertIn(RUN, re.sub(r"\s+", " ", page.read_text(encoding="utf-8")))
             self.assertEqual(word_bullets(docx), ["bullet"] * 3)
+
+
+# Each reclassified handout's (`action`, `equipment`) block counts, from the
+# rows of docs/superpowers/specs/2026-12-03-action-blocks-by-meaning.md as
+# D-0212 (3) and D-0215 amend them: a row the table gives as "action" or
+# "action (legend)" stays `::: action`, and a list under an Equipment
+# heading is `::: equipment`. One line per handout's PR (D-0217 (2)).
+RECLASSIFIED = {
+    "ph211-team-building-handout": (5, 1),
+    "ph213-capstone-handout": (2, 5),
+}
+
+
+def divs(node, name):
+    """How many Divs of class `name` Pandoc's parse holds, at any depth."""
+    if isinstance(node, list):
+        return sum(divs(n, name) for n in node)
+    if not isinstance(node, dict):
+        return 0
+    here = node.get("t") == "Div" and name in node["c"][0][1]
+    return int(here) + divs(node.get("c"), name)
+
+
+class HandoutCounts(unittest.TestCase):
+    """A reclassified handout holds the blocks its table rows say (D-0211,
+    D-0212, D-0215), counted through Pandoc's parse of its source."""
+
+    def test_reclassified_handouts_match_the_table(self):
+        sources = {p.stem: p for p in (ROOT / "curriculum").rglob("*.md")}
+        for doc_id, expected in RECLASSIFIED.items():
+            with self.subTest(handout=doc_id):
+                out = subprocess.run([PANDOC, "-f", render.FROM, "-t", "json", str(sources[doc_id])],
+                                     check=True, capture_output=True, encoding="utf-8")
+                blocks = json.loads(out.stdout)["blocks"]
+                self.assertEqual((divs(blocks, "action"), divs(blocks, "equipment")), expected)
 
 
 # A page as the lab page and the HTML download build it: the chrome's
