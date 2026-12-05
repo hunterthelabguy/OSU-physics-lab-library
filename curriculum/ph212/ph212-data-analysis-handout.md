@@ -25,7 +25,7 @@ Items in a labelled Question box are what your lab report must include: question
 :::
 
 ::: action
-- Bulleted items are activities or tasks you’ll need to do to answer questions.
+- Items with a round bullet are activities or tasks you’ll need to do to answer questions.
 :::
 
 ::: hint
