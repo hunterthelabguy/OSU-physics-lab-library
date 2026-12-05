@@ -178,7 +178,10 @@ main ul > li::marker { color: var(--quiet); }
 .box > :first-child { margin-top: 0; }
 .box > :last-child { margin-bottom: 0; }
 
-.legend-question p { font-weight: 700; }
+/* The legend's sample of a question takes the question block's left rule,
+   not bold: questions have not been bold since the modern format (D-0108).
+   No tint, since the legend's box is already tinted. */
+.legend-question { border-left: 4px solid var(--accent); padding-left: 1.1rem; }
 
 /* Pictures and drawn figures at Word's size (four-items call 4.3; D-0117,
    D-0118), never wider than the column; the attributes keep the shape. A
@@ -205,6 +208,7 @@ main svg.drawn-figure { background: var(--figure-paper); }
   body { font-size: 11pt; }
   main { max-width: none; padding: 0; }
   .question, .checkpoint { background: none; border-left: 3px solid #000; }
+  .legend-question { border-left: 3px solid #000; }
   .question, .checkpoint, .box, svg.drawn-figure, .picture-crop { break-inside: avoid; }
   h1, h2, h3, h4 { break-after: avoid; }
   th, td { border-color: #000; }

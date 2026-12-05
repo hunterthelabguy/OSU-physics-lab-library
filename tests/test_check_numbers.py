@@ -21,7 +21,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 import check_numbers  # noqa: E402
 
 PANDOC = os.environ.get("PANDOC", "pandoc")
-PH211 = ROOT / "curriculum" / "ph211" / "ph211-team-building-handout.md"
+# PH 211 Lab 1 was the converted example until its first ruled change
+# (instructor ledger 57) re-baselined it; Lab 2 is still converted.
+PH211 = ROOT / "curriculum" / "ph211" / "ph211-data-analysis-handout.md"
 FILTER = ROOT / "tools" / "filters" / "questions.lua"
 RECORDS = json.loads((ROOT / "docs" / "word-labels.json").read_text(encoding="utf-8"))
 

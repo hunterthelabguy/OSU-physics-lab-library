@@ -27,7 +27,9 @@ import check_unchanged  # noqa: E402
 import figure_fixture as fx  # noqa: E402
 
 PANDOC = os.environ.get("PANDOC", "pandoc")
-PH211 = ROOT / "curriculum" / "ph211" / "ph211-team-building-handout.md"
+# PH 211 Lab 1 was the converted example until its first ruled change
+# (instructor ledger 57) re-baselined it; Lab 2 is still converted.
+PH211 = ROOT / "curriculum" / "ph211" / "ph211-data-analysis-handout.md"
 
 MATH = (r"Inline $v_{0} = \frac{d}{t}$ and $\vec{F}$, then"
         "\n\n$$x(t) = x_{0} + v_{0}t + \\frac{1}{2}at^{2}$$\n\n"
@@ -120,11 +122,11 @@ class WordCheck(unittest.TestCase):
         self.assertTrue(any(w in p for p in problems for w in [words]), problems)
 
     def test_ph211_unchanged(self):
-        # D-0082's test: 989 words identical, bold on 943, and no equations.
+        # D-0082's test, moved from Lab 1 (989 words, bold on 943) to Lab 2.
         n, problems = check_unchanged.check(str(PH211), str(ROOT))
         self.assertEqual(problems, [])
         self.assertEqual((n["words"], n["bold"], n["equations"], n["pictures"]),
-                         (989, 943, 0, 0))
+                         (2698, 2622, 29, 0))
 
     def test_equations_identical_pass(self):
         n, problems = self.check(MATH, MATH)
@@ -489,8 +491,10 @@ class Rebaselined(unittest.TestCase):
     # it edits this list in the same diff.
     REBASELINED = {
         "curriculum/ph211/ph211-describing-an-experiment-handout.md": "D-0169",
+        "curriculum/ph211/ph211-team-building-handout.md": "instructor 57",
         "curriculum/ph211/ph211-uncertainty-handout.md": "D-0192",
         "curriculum/ph212/ph212-data-analysis-handout.md": "D-0184",
+        "curriculum/ph213/ph213-data-analysis-handout.md": "instructor 57",
         "curriculum/ph21x/ph21x-lab-handbook.md": "D-0197",
     }
 

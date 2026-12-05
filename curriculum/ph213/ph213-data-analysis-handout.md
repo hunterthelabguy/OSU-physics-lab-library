@@ -8,7 +8,7 @@ visibility: public
 layer: curriculum
 source_file: "originals/PH213/Lab 1 - Data Analysis- Handout.docx"
 source_sha256: "d634444391c35b3afc8bfe7808e19a5b73f69261c1d139779a240dd6c4ec3356"
-status: converted
+status: ruled-change
 ---
 
 # Lab 1 – Data Analysis
@@ -44,18 +44,18 @@ This lab activity is designed to help you practice the following skills:
 #### As you work through the lab:
 
 ::: legend-question
-1)  Numbered items reference things that need to be included in your lab report.
+Items in a labelled Question box are what your lab report must include: questions to answer, data, plots, or drawings.
 :::
 
 ::: action
-- Bulleted items are activities or tasks you’ll need to do to answer questions.
+- Items with a round bullet are activities or tasks you’ll need to do to answer questions.
 :::
 
 ::: hint
 - Items with an arrow are hints or suggestions.
 :::
 
-Boxed information is about either the expectations for your lab reports or key concepts for the course.
+Other boxed information is about either the expectations for your lab reports or key concepts for the course.
 ::::
 
 ## Installing Excel Software
