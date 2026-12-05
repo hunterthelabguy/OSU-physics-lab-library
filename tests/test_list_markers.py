@@ -127,6 +127,7 @@ RECLASSIFIED = {
     "ph212-data-analysis-handout": (4, 1),
     "ph212-designing-experiments-handout": (2, 1),
     "ph212-extending-a-model-handout": (3, 1),
+    "ph212-hypothesis-testing-handout": (0, 1),
 }
 
 
