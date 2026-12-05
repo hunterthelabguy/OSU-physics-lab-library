@@ -36,7 +36,7 @@ This lab activity is designed to help you practice the following skills:
 
 ## Equipment
 
-::: action
+::: equipment
 - Conductive paper with electrodes painted in highly conductive ink – 3 patterns on cork backing
 - Power supply
 - Multimeter with probes
@@ -199,10 +199,9 @@ When you’re done you should have a two-dimensional map of the electric potenti
 ::: {.question #ph213-data-taking:individual-responses}
 **Each group member should write an individual, concise response to the following questions.**
 
-::: action
 - **One new thing you’ve learned about collecting data to learn about relationships between variables.**
 - **Any unanswered questions you still have about the relationship between electric field and electric potential.**
-:::
+
 :::
 
 ## Part 5: Submit your group’s lab report
@@ -219,24 +218,20 @@ This section contains key information from previous labs:
 
 **[Required Elements in a Plot]{.underline}**
 
-::: action
 - Do not connect the data points with lines.
 - Make sure you create *Scatter Plots* and not *Line Plots*.
 - Evaluate if the plot makes sense. Are the axes correct? Do you have the right number of data points?
 - Include a descriptive title and labels on each axis, always including physical units.
 - Add a legend, unless you only have one set of data and the title describes it.
 - Display the equation and R^2^ value for any trendline you include.
-:::
 
 **[Linearization]{.underline}**
 
 In the context of data analysis, “linear” refers to a directly proportional relationship between the dependent and independent variables in an equation.
 
-::: action
 - Mathematically, if two variables $x$ and $y$ have a linear relationship, we can express this as $y = mx + b$ where m and b are constants.
 - More simply, we can write this as $y \propto x$ where $\propto$ means “is proportional to”.
 - When graphed, data with a linear relationship falls on a straight line.
-:::
 
 **Linearization comes in handy when your data or hypothesis is *not* linear.**
 
@@ -246,11 +241,9 @@ In practice, **linearization is done by calculating a new column of data** that 
 
 **[Why Linearize?]{.underline}**
 
-::: action
 - Linear data is typically easier to understand and analyze.
 - There are analysis methods we can apply to linear data that don’t work as well (or at all) with nonlinear data.
 - It is relatively easy to fit a line to data - there are just two important values to determine: the slope and intercept of the data.
-:::
 
 **[Sources of Uncertainty:]{.underline}**
 
