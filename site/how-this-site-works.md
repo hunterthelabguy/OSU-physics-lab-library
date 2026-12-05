@@ -32,7 +32,9 @@ read it.
 
 ## Who did the work
 
-Pandoc and Quarto do most of the work. Hunter Reaves built the rest of
-the site with Claude, an AI model from Anthropic, including the conversion
-of the original Word documents. Every decision is his, and he answers for
-the work.
+Most of this site's code comes from two free, open-source tools: Quarto
+supplies about 94% of the code your browser downloads, and Pandoc turns
+each handout's text file into every page and download. Hunter Reaves
+stitched those tools together and built the rest of the site using
+Claude, an AI model from Anthropic. Every decision is his, and he answers
+for the work.
