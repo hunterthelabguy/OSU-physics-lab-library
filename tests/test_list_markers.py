@@ -116,6 +116,7 @@ class Wiring(unittest.TestCase):
 # "action (legend)" stays `::: action`, and a list under an Equipment
 # heading is `::: equipment`. One line per handout's PR (D-0217 (2)).
 RECLASSIFIED = {
+    "ph211-data-analysis-handout": (3, 1),
     "ph211-team-building-handout": (5, 1),
 }
 
