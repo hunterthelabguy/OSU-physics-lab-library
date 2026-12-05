@@ -117,6 +117,7 @@ class Wiring(unittest.TestCase):
 # heading is `::: equipment`. One line per handout's PR (D-0217 (2)).
 RECLASSIFIED = {
     "ph211-team-building-handout": (5, 1),
+    "ph212-extending-a-model-handout": (3, 1),
 }
 
 
