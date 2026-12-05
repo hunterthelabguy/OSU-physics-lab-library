@@ -167,11 +167,9 @@ $$v\left( t \right) = \frac{mg\sin\theta}{b_{1}} \times \left( 1 - e^{- \frac{b_
 
 [A few important notes about these equations:]{.underline}
 
-::: action
 - *m* is the mass of the object and *θ* is the angle of the ramp from horizontal. As is often the case, *g* is the acceleration of gravity.
 - *b* is a constant in the drag equations that depends on the physical configuration of the cart, especially its cross-sectional area and shape. *It is not the same for the two situations*, so we have added a subscript in each equation.
 - Treat the starting time *t~0~* as a parameter. As long as you fit data starting at the moment you released the cart, Graphical Analysis should fit to the value of *t~0~.*
-:::
 
 *If you choose to investigate this model:*
 
@@ -267,12 +265,10 @@ c.  **Briefly list the quantities you can measure directly and the equipment you
 
 **Be ready to show and discuss:**
 
-::: action
 - **The model / equation you were given.**
 - **A procedure for collecting data to compare to your model. This will include fitting the equation and getting values of fit parameters from Graphical Analysis.**
 - **A plan for analyzing your results so they can be compared to the model.**
 - **A plan for determining how well (if at all) your data supports the model. This includes an uncertainty analysis.**
-:::
 
 ::: {.question #ph212-capstone:write-up-experiments}
 **Once you have approval for your plan, write up a full description of your experiments. This will be the basis for the first part of your final report (see Week 2).**
@@ -293,13 +289,12 @@ e.  **Identify the significant sources of uncertainty. Describe how you will qua
 ::: {.question #ph212-capstone:analysis-plan}
 **How will you analyze your results to reach a conclusion (answer your research questions)? Answer the following questions as relevant:**
 
-::: action
 - **What quantities will you calculate?**
 - **What graphs will you make?**
 - **What tests will you do on the results?**
 - **What will you look for in the data/graphs to tell you if your prediction is correct or not?**
 - **How will you take uncertainty into account when making conclusions?**
-:::
+
 :::
 
 **STOP HERE: This concludes the lab activities for Week 1.**
@@ -384,14 +379,12 @@ This section contains key information from previous labs.
 
 ### Required Plot Elements
 
-::: action
 - Do not connect the data points with lines.
 - Make sure you create *Scatter Plots* and not *Line Plots*.
 - Evaluate if the plot makes sense. Are the axes correct? Do you have the right number of data points?
 - Include a descriptive title and labels on each axis, always including physical units.
 - Add a legend, unless you only have one set of data and the title describes it.
 - Display the equation and R^2^ value for any trendline you include.
-:::
 
 ### What is Uncertainty?
 
@@ -432,11 +425,9 @@ In practice, **linearization is done by calculating a new column of data** that 
 
 **Why Linearize?**
 
-::: action
 - Linear data is typically easier to understand and analyze.
 - There are analysis methods we can apply to linear data that don’t work as well (or at all) with nonlinear data.
 - It is relatively easy to fit a line to data - there are just two important values to determine: the slope and intercept of the data.
-:::
 
 ### Assumptions
 
@@ -444,29 +435,23 @@ A hypothesis typically includes assumptions about the situation being modeled. T
 
 For example:
 
-::: action
 - In free fall, we assume air resistance is negligible (so small that its effects can be ignored).
 - Hooke’s law assumes the elasticity of a spring is constant – the spring constant.
 - Calculations of Earth’s gravity may assume a perfectly spherical planet.
-:::
 
 These assumptions may or may not be justified. For example:
 
-::: action
 - A billiard ball on Earth falls for at least short distances with an acceleration of g, the same as in a vacuum, that is, as if there were no air. Assuming air resistance is negligible is valid when considering its motion.
 - A sheet of paper falls much more slowly. The assumption that air resistance is negligible is not valid. Predictions made from a model that ignores air resistance will not match what is observed.
-:::
 
 Identifying, justifying, and checking assumptions is an important part of an experiment.
 
 **[In a reliable scientific experiment, you should:]{.underline}**
 
-::: action
 - Perform multiple trials, in which you repeat the same experiment, taking data each time.
 - Identify the quantity or quantities to measure – the dependent variables.
 - Identify the quantity to control and change – the independent variable. A good experiment changes only one quantity at a time, so that it’s clear what causes any changes to the de-pendent variables.
 - Identify the quantities to be held constant. These are the things that shouldn’t be changed from trial to trial so that you can expect the same outcome each time. While your outcome will in fact vary, if you’ve done a good job here the variations should be small. (Large variations are often a sign of something unexpected.)
-:::
 
 Describe your experimental set-up, explaining what is held constant, how you’ll vary the dependent variable(s), and what independent variable you’ll measure. Often, this will include a well-labeled diagram.
 
