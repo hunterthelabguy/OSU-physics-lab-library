@@ -134,6 +134,7 @@ RECLASSIFIED = {
     "ph213-data-taking-handout": (5, 1),
     "ph213-hypothesis-testing-handout": (0, 1),
     "ph213-model-building-handout": (0, 1),
+    "ph21x-lab-handbook": (0, 0),
 }
 
 
