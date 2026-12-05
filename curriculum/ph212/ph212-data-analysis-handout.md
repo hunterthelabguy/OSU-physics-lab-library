@@ -49,7 +49,7 @@ This lab activity is designed to help you practice the following skills:
 
 ## Equipment
 
-::: action
+::: equipment
 - Computer with data analysis software (Excel and Graphical Analysis)
 - *Excell Skills* document
 - Simple pendulum consisting of a mass on a light string
@@ -302,11 +302,10 @@ b.  **What are the y-intercepts from the fits to your two plots of 5˚ data (gen
 ::: {.question #ph212-data-analysis:individual-reflection}
 **Each lab member should write an individual concise paragraph reflecting on the lab. Identify each contribution by name. Each should specifically address the following:**
 
-::: action
 - **One new thing you've learned about analyzing data.**
 - **Any unanswered questions you still have.**
 - **Your comfort working with Excel as we continue in the course.**
-:::
+
 :::
 
 ## Part 6: Submit Your Group’s Lab Report
