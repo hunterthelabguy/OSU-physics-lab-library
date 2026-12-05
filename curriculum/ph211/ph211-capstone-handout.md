@@ -156,12 +156,11 @@ b.  **Using the decisions you made in the previous question, describe your data 
 
 Here is a reminder of techniques we have used to analyze our data throughout the term.
 
-::: action
 - To verify or test a relationship between quantities, we usually fit a particular trendline to our data and see how well it fits
 - To know whether different values are truly distinct from each other, we put error bars on our data points and see whether they overlap. If our error bars overlap, we cannot conclude that the measurements are distinct.
 - To find the value of a constant from our model equation, we can often relate the slope of a plot to that constant. (Sometimes we have to linearize the plot in order to do this!), then use the slope from the equation of our trendline to calculate it.
 - It can be tempting to solve the model equation for the constant and then calculate it for each data point separately, but using the fit equation is an easy way to find a single value without doing many separate calculations. It also provides better guidance to the stability and uncertainty of your result.
-:::
+
 :::
 
 ::: {.question #ph211-capstone:plan-analysis}
@@ -227,7 +226,7 @@ Below is a list of materials used in the physics labs this term, as well as othe
 
 [Manual equipment used in previous labs]{.underline}
 
-::: action
+::: equipment
 - Meter stick, Ruler, Calipers, Measuring tape
 - Metal ramp with ball
 - Stopwatch
@@ -247,7 +246,7 @@ Below is a list of materials used in the physics labs this term, as well as othe
 
 [Other manual equipment]{.underline}
 
-::: action
+::: equipment
 - Pulleys, both free and table-clamp
 - Ring stand
 - Clamps and rods (various)
@@ -257,7 +256,7 @@ Below is a list of materials used in the physics labs this term, as well as othe
 [\
 Other items:]{.underline}
 
-::: action
+::: equipment
 - Clips
 - Tongue depressors
 - Pipettes
@@ -272,7 +271,7 @@ Other items:]{.underline}
 
 [Electronic data taking (Vernier)]{.underline}
 
-::: action
+::: equipment
 - Wireless data cart
 - Motion detector
 - Force sensor
@@ -295,24 +294,20 @@ This section contains key information from previous labs:
 
 #### Required Plot Elements
 
-::: action
 - Do not connect the data points with lines.
 - Make sure you create *Scatter Plots* and not *Line Plots*.
 - Evaluate if the plot makes sense. Are the axes correct? Do you have the right number of data points?
 - Include a descriptive title and labels on each axis, always including physical units.
 - Add a legend, unless you only have one set of data and the title describes it.
 - Display the equation and R^2^ value for any trendline you include.
-:::
 
 #### Linearization
 
 In the context of data analysis, “linear” refers to a directly proportional relationship between the dependent and independent variables in an equation.
 
-::: action
 - Mathematically, if two variables $x$ and $y$ have a linear relationship, we can express this as $y = mx + b$ where m and b are constants.
 - More simply, we can write this as $y \propto x$ where $\propto$ means “is proportional to”.
 - When graphed, data with a linear relationship falls on a straight line.
-:::
 
 **Linearization comes in handy when your data or hypothesis is *not* linear.**
 
@@ -322,11 +317,9 @@ In practice, **linearization is done by calculating a new column of data** that 
 
 **Why Linearize?**
 
-::: action
 - Linear data is typically easier to understand and analyze.
 - There are analysis methods we can apply to linear data that don’t work as well (or at all) with nonlinear data.
 - It is relatively easy to fit a line to data - there are just two important values to determine: the slope and intercept of the data.
-:::
 
 #### What is Uncertainty?
 
