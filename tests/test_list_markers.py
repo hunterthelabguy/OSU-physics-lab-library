@@ -123,6 +123,7 @@ RECLASSIFIED = {
     "ph211-hypothesis-testing-handout": (0, 1),
     "ph211-team-building-handout": (5, 1),
     "ph211-uncertainty-handout": (1, 1),
+    "ph212-capstone-handout": (0, 0),
 }
 
 
