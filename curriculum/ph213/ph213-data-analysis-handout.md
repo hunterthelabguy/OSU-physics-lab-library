@@ -35,7 +35,7 @@ This lab activity is designed to help you practice the following skills:
 
 ### Equipment
 
-::: action
+::: equipment
 - A computer with data analysis software (Excel & Graphical Analysis)
 - *Excel Skills* document
 :::
@@ -94,17 +94,13 @@ where *k, α, β,* and *γ* are constants. **You decide to test this model by me
 
 Fortunately, your computer has access to a “[Force Calculator](http://osu-physics-lab.github.io/)” that will tell you the vector force between charges for any combination of charges and distance *(not* displacement)*.* The calculator uses the same sign convention as in our universe; positive is repulsive, and negative is attractive.
 
-::: action
 - Note: The Force Calculator includes random uncertainty, just as if you had to physically measure the force.
-:::
 
 **Your objective is to collect data using the Force Calculator to determine an equation you can use to predict the force for any combination of**
 
-::: action
 - **Charge 1 (*Q~1~*)**
 - **Charge 2 (*Q~2~*)**
 - **Distance (*d*)**
-:::
 
 **as well as the force constant (*k*).** Note that *k* in this universe is *not* the Coulomb constant!
 
@@ -145,11 +141,9 @@ When recording data, we also want to keep track of the uncertainty in our measur
 
 Whenever you create a plot, you should
 
-::: action
 - Evaluate if the plot makes sense. Are the axes correct? Do you have the right number of data points?
 - Include a descriptive title and labels on each axis, always including physical units.
 - Add a legend, unless you only have one set of data and the title describes it.
-:::
 
 You will want to fit a trendline to test your data. You can try a trendline based on expectations from a hypothesis. Or you can try functions that seem like they should fit the data.
 
@@ -162,9 +156,8 @@ If you need help working with Excel refer to the section on Plotting and Fitting
 ::: {.question #ph213-data-analysis:analysis-plots}
 **Create plots to analyze your data. For each plot, be clear what is plotted, which fits you tried, which fit you ultimately chose, and why.**
 
-::: action
 - **When possible, add error bars to your plots to represent the uncertainty. Error bars are not required for linearized plots.**
-:::
+
 :::
 
 [To add error bars to a plot in Excel:]{.underline}
@@ -192,12 +185,11 @@ If you need help working with Excel refer to the section on Plotting and Fitting
 ::: {.question #ph213-data-analysis:individual-reflection}
 **Each lab member should write an individual concise paragraph reflecting on the lab. Identify each contribution by name. Each should specifically address the following:**
 
-::: action
 - **One new thing you've learned about analyzing data.**
 - **Any unanswered questions you still have.**
 - **Your comfort working with Excel as we continue in the course.**
 - **What things your group did well today to ensure inclusion of everyone in the group.**
-:::
+
 :::
 
 ### Part 4: Submit Your Group’s Lab Report
