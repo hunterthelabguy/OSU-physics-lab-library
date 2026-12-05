@@ -32,11 +32,9 @@ images:
 
 Overview of this multi-week lab
 
-::: action
 - In the first class you will compare your idea with those of your classmates to form a lab group and explore ways of taking data.
 - In the second class you will complete your chosen experiment.
 - In the final class each group will share a brief presentation on what they did.
-:::
 
 ## Learning Objectives
 
@@ -92,36 +90,28 @@ Come up with a potential experiment to run. Refer to the guideline documents. Yo
 
 [By the end of the first class]{.underline}, you should have a fully defined experiment for which you can describe
 
-::: action
 - The question you want to answer, and the prediction you will test.
 - The model or previous work that your question addresses.
 - A rough outline of how you might do your experiment, what you will measure, and the equipment you will need (but you can modify this as you develop your idea).
 - How your analysis will allow you to test your prediction.
-:::
 
 Your experiment should qualify as a scientific exploration of a hypothesis, meaning a definitive test of a falsifiable prediction leading to a clear conclusion.
 
-::: action
 - It needs to be something you can do with the equipment we have available for lab in the time available (2 hours to perform).
 - It should explore a concept from physics not previously covered in the lab curriculum anywhere in the PH211-212-213 sequence.
-:::
 
 The appendices contain guidelines to help you come up with ideas.
 
-::: action
 - Appendix A has suggestions for coming up with ideas for an experiment. It reviews the basic components of a science experiment. Your experiment should revolve around a topic related to physics.
 - Appendix B contains a list of the labs done in the PH211-212-213 curriculum to help remind you what’s been done.
     - You can’t repeat these, but you can expand on them.
     - You can instead run an experiment on a new topic.
 - Appendix C contains a list of equipment that has been used throughout the curriculum, along with other items and detectors that are available to you.
-:::
 
 A few other considerations:
 
-::: action
 - The room will be neither dark nor quiet during your experiment.
 - Your instructor will help you as best they can. They may not be familiar with experimental methods chosen from outside the curriculum. Similarly, they may not be familiar with equipment that hasn’t been used in the curriculum.
-:::
 
 ### In Lab
 
@@ -152,11 +142,9 @@ Within your group, narrow your research question to settle on a single idea.
 
 Here is a reminder of techniques we have used to analyze our data throughout the term.
 
-::: action
 - To verify or test a relationship between quantities, we usually fit a particular trendline to our data and see how well it fits
 - To know whether different values are truly distinct from each other, we put error bars on our data points and see whether they overlap. If our error bars overlap, we cannot conclude that the measurements are distinct.
 - To find the value of a constant from our model equation, we can often relate the slope of a plot to that constant. (Sometimes we have to linearize the plot in order to do this!), then use the slope from the equation of our trendline to calculate it.
-:::
 
 It can be tempting to solve the model equation for the constant and then calculate it for each data point separately, but using the fit equation is an easy way to find a single value without doing many separate calculations. It also provides better guidance to the stability and uncertainty of your result.
 :::
@@ -192,11 +180,10 @@ As you do so, you may decide on changes and improvements to your design. Make no
 ::: {.question #ph213-capstone:record-your-data}
 **Record your data, including:**
 
-::: action
 - **the uncertainty (both measurement and statistical) in your data**
 - **improvements to your measurements,**
 - **reasons for any other changes to your experimental design.**
-:::
+
 :::
 
 ### Analyze the data and draw conclusions
@@ -204,18 +191,16 @@ As you do so, you may decide on changes and improvements to your design. Make no
 ::: {.question #ph213-capstone:add-analysis-results}
 **Add the results of your analysis. Describe calculations, but you don’t need show each calculation you did. Include all graphs you make, including any fits and extracted values.**
 
-::: action
 - **Remember to discuss uncertainty (both measurement and statistical) where appropriate.**
-:::
+
 :::
 
 ::: {.question #ph213-capstone:make-your-conclusions}
 **Make your conclusions. Were you able to successfully test your prediction?**
 
-::: action
 - **If so, what conclusion did you reach?**
 - **If not, what follow up would be necessary to reach a conclusion?**
-:::
+
 :::
 
 Make sure you consider uncertainty and describe the role uncertainty played in reaching your conclusion(s).
@@ -242,7 +227,6 @@ There will be a laptop and projector you can use to display slides, etc. Instruc
 
 Your presentation should last about five minutes and *include all of the following*:
 
-::: action
 - List the members of the lab group.
 - Provide a context for your experiment. What is the experiment you extended or model you explored?
 - Clearly state the question you wanted to answer and prediction you tested.
@@ -251,7 +235,6 @@ Your presentation should last about five minutes and *include all of the followi
 - If your experiment did not go the way you hoped, or you were not able to collect data, discuss what happened. What went wrong and/or how did the real experiment deviate from your plan?
 - Give your conclusions, referencing back to your prediction. Was it supported or not? How did you take uncertainty into account when drawing your conclusions? What does that imply for your question and the model you were exploring?
 - Share your thoughts for improving or extending your experiment and best practices that you used.
-:::
 
 Your presentation slides should *not* be a copy of your lab report.
 
@@ -296,11 +279,9 @@ In all cases, you should build on existing knowledge. Maybe an experiment that w
 
 The examples cited are already part of the curriculum for this lab or outside our ability to investigate. They aren’t valid for this lab but are presented to help clarify the prompts.
 
-::: action
 - **Consider an experiment you already did**. Did it leave you with any questions? Could you extend the range of the experiment? Is there another aspect of the system you could you explore? (Example: What happens to the period of a pendulum if I increase the amplitude?)
 - **Is there a scientific model that left you wondering about something?** Maybe a situation that is difficult to model but could be measured. (Example: How does drag force depend on speed?)
 - **Is there a situation you’ve observed that you would like to know more about?** Try a web search to learn more and spur ideas. (Example: How does sunspot activity affect the aurora borealis?)
-:::
 
 As you design your experiment, keep in mind what makes an experiment *scientific*.
 
@@ -319,22 +300,18 @@ All scientific experiments are based on the **scientific method**. This method d
 
 It will help when designing your experiment to think about the different types of numerical quantities that are involved. It will make your explanation clearer if you label the different quantities appropriately.
 
-::: action
 - **Independent variable**: In an experiment you will usually vary one quantity at a time in a controlled manner. This is the independent variable. Typically, you’re trying to discover how the independent variable affects the system.
 - **Dependent variables**: Your hypothesis should predict the behavior of other quantities in your system as the independent variable is changed. These other quantities are referred to as the dependent variables because their values depend on the value of the independent variable.
 - **Parameters**: There are other quantities you should specify because they may influence your results, but that will remain fixed throughout the experiment. These are referred to as parameters. Examples could be the length of a track or the mass of an object. The key is that a parameter doesn’t change at any time in the experiment.
-:::
 
 In short, parameters are fixed, and variables change. The change is either under your control (independent) or a response to the experiment (dependent).
 
 If you are still stuck and want more specific ideas, here are some topics that might be of interest:
 
-::: action
 - Electromagnets
 - Earth’s magnetic field
 - Buoyancy
 - Advanced circuit concepts (e.g., RC circuits)
-:::
 
 ## APPENDIX B: List of Previous Labs in the PH 21X Curriculum
 
@@ -396,7 +373,7 @@ Below is a list of materials used in the introductory physics labs, as well as o
 
 Manual equipment
 
-::: action
+::: equipment
 - Meter stick, Ruler, Calipers, Measuring tape, Micrometer
 - Tape, String, Rope
 - Graph and Carbon paper
@@ -443,7 +420,7 @@ Manual equipment
 
 Other items:
 
-::: action
+::: equipment
 - Balloons
 - Clips
 - Tongue depressors
@@ -477,7 +454,7 @@ Other items:
 
 Electronic data taking (Vernier)
 
-::: action
+::: equipment
 - Motion detector
 - Force sensor
 - Photogate
@@ -488,7 +465,7 @@ Electronic data taking (Vernier)
 
 Other available Vernier probes:
 
-::: action
+::: equipment
 - Accelerometer
 - Microphone
 - Temperature probe
@@ -499,7 +476,7 @@ Other available Vernier probes:
 
 Available if you know how to use it:
 
-::: action
+::: equipment
 - Oscilloscopes
 - Function generators
 :::
@@ -516,24 +493,20 @@ This section contains key information from previous labs:
 
 **[Required Plot Elements]{.underline}**
 
-::: action
 - Do not connect the data points with lines.
 - Make sure you create *Scatter Plots* and not *Line Plots*.
 - Evaluate if the plot makes sense. Are the axes correct? Do you have the right number of data points?
 - Include a descriptive title and labels on each axis, always including physical units.
 - Add a legend, unless you only have one set of data and the title describes it.
 - Display the equation and R^2^ value for any trendline you include.
-:::
 
 **[Linearization]{.underline}**
 
 In the context of data analysis, “linear” refers to a directly proportional relationship between the dependent and independent variables in an equation.
 
-::: action
 - Mathematically, if two variables $x$ and $y$ have a linear relationship, we can express this as $y = mx + b$ where m and b are constants.
 - More simply, we can write this as $y \propto x$ where $\propto$ means “is proportional to”.
 - When graphed, data with a linear relationship falls on a straight line.
-:::
 
 **Linearization comes in handy when your data or hypothesis is *not* linear.**
 
@@ -543,11 +516,9 @@ In practice, **linearization is done by calculating a new column of data** that 
 
 **[Why Linearize?]{.underline}**
 
-::: action
 - Linear data is typically easier to understand and analyze.
 - There are analysis methods we can apply to linear data that don’t work as well (or at all) with nonlinear data.
 - It is relatively easy to fit a line to data - there are just two important values to determine: the slope and intercept of the data.
-:::
 
 **[Sources of Uncertainty:]{.underline}**
 
