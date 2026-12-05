@@ -182,6 +182,10 @@ Quarto internals.
   in the instructor repo's ledger, records who drafted the words and who
   approved them. A ruled change keeps no front-matter list of changed
   passages. Never loosen a check for a change to a `converted` file.
+  The tests' converted example is PH 211 Lab 2 (word and number checks);
+  PH 211 Lab 1 is the pin test's ruled-change example. A first ruled change
+  to a fixture's handout moves its tests and `tests/fixtures/main-bodies.json`
+  in the same PR.
 - Roles, not names. No invented record data.
 - Original source files are in `../Old Reference Material/` and are
   unvetted: read one in full for student data before planning around it.

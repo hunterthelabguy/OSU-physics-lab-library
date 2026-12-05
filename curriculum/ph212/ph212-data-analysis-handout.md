@@ -20,17 +20,19 @@ status: ruled-change
 :::: box
 ### As you work through the lab:
 
-1.  Numbered items reference things that need to be included in your lab report.
+::: legend-question
+Items in a labelled Question box are what your lab report must include: questions to answer, data, plots, or drawings.
+:::
 
 ::: action
-- Bulleted items are activities or tasks you’ll need to do to answer questions.
+- Items with a round bullet are activities or tasks you’ll need to do to answer questions.
 :::
 
 ::: hint
 - Items with an arrow are hints or suggestions.
 :::
 
-Boxed information is about either the expectations for your lab reports or key concepts for the course.
+Other boxed information is about either the expectations for your lab reports or key concepts for the course.
 ::::
 
 In this lab activity, you will create a simple experiment to investigate periodic motion and practice data analysis techniques to compare your data to a given hypothesis.
@@ -49,7 +51,7 @@ This lab activity is designed to help you practice the following skills:
 
 ## Equipment
 
-::: action
+::: equipment
 - Computer with data analysis software (Excel and Graphical Analysis)
 - *Excell Skills* document
 - Simple pendulum consisting of a mass on a light string
@@ -302,11 +304,10 @@ b.  **What are the y-intercepts from the fits to your two plots of 5˚ data (gen
 ::: {.question #ph212-data-analysis:individual-reflection}
 **Each lab member should write an individual concise paragraph reflecting on the lab. Identify each contribution by name. Each should specifically address the following:**
 
-::: action
 - **One new thing you've learned about analyzing data.**
 - **Any unanswered questions you still have.**
 - **Your comfort working with Excel as we continue in the course.**
-:::
+
 :::
 
 ## Part 6: Submit Your Group’s Lab Report

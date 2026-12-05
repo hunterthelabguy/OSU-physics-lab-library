@@ -45,7 +45,7 @@ This lab activity is designed to help you practice the following skills:
 
 ## Equipment
 
-::: action
+::: equipment
 - Computer with data analysis software (Excel, Graphical Analysis, etc.)
 - Simple pendulum consisting of a mass on a light string
 - Table stand, post, pendulum clamp
@@ -132,10 +132,9 @@ In this lab for example, stating that you assume we are on Earth so g = 9.8 m/s^
 
 You should **justify** any assumption you make **using physical reasoning**:
 
-::: action
 - Justification using physical reasonin: We assume air resistance is negligible for a falling billiard ball because it has a small surface area and is relatively heavy. (Note that this assumption would not be valid for, say, a falling piece of paper)
 - Weak justification that requires verification: We assume air resistance is negligible because it makes our experiment less complicated.
-:::
+
 :::
 
 b.  **What are the (physics-based) justifications for making these assumptions?**
@@ -254,14 +253,12 @@ This section contains key information from previous labs.
 
 ### Required Plot Elements
 
-::: action
 - Do not connect the data points with lines.
 - Make sure you create *Scatter Plots* and not *Line Plots*.
 - Evaluate if the plot makes sense. Are the axes correct? Do you have the right number of data points?
 - Include a descriptive title and labels on each axis, always including physical units.
 - Add a legend, unless you only have one set of data and the title describes it.
 - Display the equation and R^2^ value for any trendline you include.
-:::
 
 ### What is Uncertainty?
 
@@ -302,8 +299,6 @@ In practice, **linearization is done by calculating a new column of data,** that
 
 **Why Linearize?**
 
-::: action
 - Linear data is typically easier to understand and analyze.
 - There are analysis methods we can apply to linear data that don’t work as well (or at all) with nonlinear data.
 - It is relatively easy to fit a line to data - there are just two important values to determine: the slope and intercept of the data.
-:::
