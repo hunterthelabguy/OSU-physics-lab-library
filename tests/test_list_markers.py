@@ -128,6 +128,7 @@ RECLASSIFIED = {
     "ph212-designing-experiments-handout": (2, 1),
     "ph212-extending-a-model-handout": (3, 1),
     "ph212-hypothesis-testing-handout": (0, 1),
+    "ph212-sharing-and-comparing-handout": (1, 1),
 }
 
 
