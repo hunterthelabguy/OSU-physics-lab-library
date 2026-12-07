@@ -40,6 +40,11 @@ Quarto internals.
   the PR's branch, never by switching that worktree. Merging main into a PR
   branch that appended to `DECISIONS.md`: keep main's entries as they are and
   put the branch's after them, so its ledger diff stays one append.
+- **Worktrees (owner, 2026-12-07):** a new worktree goes under
+  `~/src/.worktrees/<repo>/<branch>`, never as a sibling folder of the
+  repos in `~/src` (35 `lib-*` folders had piled up there). Removing it
+  (`git worktree remove`; the branch stays) is part of landing its PR, done
+  by the session that lands it. Strays are pruned when the owner asks.
 - **Living plan:** `DECISIONS.md` from 2026-09-21, under the decision
   ledger spec (`../OSU-lab-ops/docs/decision-ledger-spec.md`); this repo is
   its pilot. Agents append `proposed` entries only; the owner promotes in
