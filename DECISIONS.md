@@ -2233,11 +2233,12 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: tests/test_list_markers.py (#96) for the mechanism; the counts in (2) and (3), none until the reclassification PRs
 
 ### D-0218  The "As you work through the lab" legend is deleted in the Option D PR
-- status: proposed
+- status: ruled
+- ruled-by: owner
 - proposed-by: owner
 - date: 2026-12-04
 - decision: Amends D-0212 (1), "the legend's words stay as written". The legend box ("As you work through the lab") in PH 211 Lab 1, PH 212 Lab 1 and PH 213 Lab 1 is deleted, box and all, by a declared passage in each handout (D-0168), in the Option D PR (D-0216), when the question band, the "Tip" tab and the "Things to do" tab label every block the legend explains. Until then the legend stays; the corrections on the preview branch `reclassify-all` (the held `legend-question-box` draft and `legend-bullets`) do not land, and both branches are deleted when this lands.
-- rationale: The owner, 2026-12-04, on the combined preview: "Tbh idk if the legend is even necessary anymore. It's not cryptic now -- it's fairly straightforward." Asked whether to delete it when Option D's labels arrive: "good add that to the working plan". Context (Claude): the legend explains three marks (question boxes, round bullets for steps, arrows for hints); after D-0216 each block carries its own label word, so the legend restates the page. Earlier that day the owner had called the PH 212 and PH 213 legends stale ("still have stale "As you work through the lab" information about bold and bullets").
+- rationale: The owner, 2026-12-04, on the combined preview: "Tbh idk if the legend is even necessary anymore. It's not cryptic now -- it's fairly straightforward." Asked whether to delete it when Option D's labels arrive: "good add that to the working plan". Ruled by the owner, 2026-12-08, asked "How do you rule D-0218?" with the entry pasted in chat: "Rule as written". Context (Claude): the legend explains three marks (question boxes, round bullets for steps, arrows for hints); after D-0216 each block carries its own label word, so the legend restates the page. Earlier that day the owner had called the PH 212 and PH 213 legends stale ("still have stale "As you work through the lab" information about bold and bullets").
 - alternatives: correct the legend's words in all three handouts (the `legend-question-box` and `legend-bullets` drafts) and keep it; delete it now, before Option D, while the arrow and disc are still unlabelled.
 - binds: D-0168; D-0212; D-0216; curriculum/ph211/ph211-team-building-handout.md; curriculum/ph212/ph212-data-analysis-handout.md; curriculum/ph213/ph213-data-analysis-handout.md
 - test: in the Option D PR, no handout holds a `legend-question` block or the heading "As you work through the lab"
