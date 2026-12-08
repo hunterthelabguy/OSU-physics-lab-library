@@ -414,7 +414,7 @@ class MarkdownAndWord(unittest.TestCase):
     def test_word_box_after_a_table_keeps_its_own_table(self):
         # D-0179: Word joins two tables that touch, so a box right after a
         # table gets before it the same gap paragraph that follows it.
-        body = "| a | b |\n|---|---|\n| 1 | 2 |\n\n::: {.question #a}\n**Why?**\n:::\n"
+        body = "## Part\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\n::: {.question #a}\n**Why?**\n:::\n"
         with tempfile.TemporaryDirectory() as d:
             out = Path(d) / "probe.docx"
             subprocess.run([PANDOC, "-f", "markdown-smart", "-t", "docx", "--lua-filter", str(FILTER),
