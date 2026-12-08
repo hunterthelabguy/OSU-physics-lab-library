@@ -8,7 +8,7 @@ visibility: public
 layer: curriculum
 source_file: "originals/PH212/Lab 1 - Data Analysis - Handout.docx"
 source_sha256: "2d28c22db05827a39bcf703ac8643750423a800ec99d8af7bc59f93f14b5f032"
-status: converted
+status: ruled-change
 ---
 
 # Lab 1 – Data Analysis
@@ -148,9 +148,9 @@ a.  **Find the statistical uncertainty (the uncertainty associated with the spre
 
 b.  **Find the total uncertainty by combining the uncertainties from all sources (those you estimated in question 4 as well as the statistical uncertainty) using the following equation:**
 
-    $$\mathbf{\mathrm{\Delta}}\mathbf{T}_{\mathbf{total}}\mathbf{= \ }\sqrt{\left( \mathbf{\mathrm{\Delta}}\mathbf{T}_{\mathbf{1}} \right)^{\mathbf{2}}\mathbf{+}\left( \mathbf{\mathrm{\Delta}}\mathbf{T}_{\mathbf{2}} \right)^{\mathbf{2}}\mathbf{+}\left( \mathbf{\mathrm{\Delta}}\mathbf{T}_{\mathbf{3}} \right)^{\mathbf{2}}}$$
+    $$\Delta T_{\text{total}} = \ \sqrt{\left( \Delta T_{1} \right)^{2} + \left( \Delta T_{2} \right)^{2} + \left( \Delta T_{3} \right)^{2}}$$
 
-    **Where** $\mathbf{\mathrm{\Delta}}\mathbf{T}_{\mathbf{1}}$**,** $\mathbf{\mathrm{\Delta}}\mathbf{T}_{\mathbf{2}}$**, and** $\mathbf{\mathrm{\Delta}}\mathbf{T}_{\mathbf{3}}$ **are the uncertainty values you estimated for each source.**
+    **Where** $\Delta T_{1}$**,** $\Delta T_{2}$**, and** $\Delta T_{3}$ **are the uncertainty values you estimated for each source.**
 
     ::: hint
     - This is called *adding in quadrature* and it’s the method you’ll use to combine sources of uncertainty throughout the course.
@@ -205,7 +205,7 @@ Error bars are a way to visually represent the range of values that the measuran
 5.  Repeat for each dataset that needs error bars
 
 ::: {.question #ph212-data-analysis:plot-with-error-bars}
-**Attach the plot of the** $\mathbf{5°}$ **and the** $\mathbf{10°}$ **data with the error bars to your report.**
+**Attach the plot of the** $5°$ **and the** $10°$ **data with the error bars to your report.**
 :::
 
 ::: {.question #ph212-data-analysis:two-data-sets}
@@ -242,7 +242,7 @@ In many experiments, the goal is to check a hypothesis, or model, that describes
 
 $$T = 2\pi\sqrt{\frac{L}{g}}$$
 
-where $g$ is the acceleration due to gravity. In other words, we are predicting that $T\  \propto$ (is proportional to) $\sqrt{L}$. If we plotted *T* vs. *L*, we would expect a nonlinear curve.
+where $g$ is the acceleration due to gravity. In other words, we are predicting that $T$ is proportional to $\sqrt{L}$. If we plotted *T* vs. *L*, we would expect a nonlinear curve.
 
 It is typically easier to tell if something is or is not a line (that is, see if two quantities are proportional to each other) than to evaluate if they have some other, more complicated relationship. If we have a prediction about the relationship between two quantities that is nonlinear, we can “force” a proportional relationship using a process called *linearization*.
 
@@ -273,7 +273,7 @@ In practice, **linearization is done by calculating a new column of data,** that
 :::
 
 ::: {.question #ph212-data-analysis:linearized-plot}
-**The given model predicts that T is proportional to** $\sqrt{\mathbf{L}}$ **. Create a linearized plot to test this relationship using the 5˚ data and an appropriate fit. Insert the plot into your report, with all the required elements.**
+**The given model predicts that T is proportional to** $\sqrt{L}$ **. Create a linearized plot to test this relationship using the 5˚ data and an appropriate fit. Insert the plot into your report, with all the required elements.**
 :::
 
 ::: hint
@@ -287,7 +287,7 @@ We can now compare the linearized fit to the best fit line that you first determ
 ::: {.question #ph212-data-analysis:y-intercepts}
 **Analyze the y-intercepts.**
 
-a.  **Based on your understanding of pendulums (not an equation), what should the period be when** $\mathbf{L}\mathbf{= 0}$**? In other words, what should the y-intercept be? Explain your physical reasoning.**
+a.  **Based on your understanding of pendulums (not an equation), what should the period be when** $L = 0$**? In other words, what should the y-intercept be? Explain your physical reasoning.**
 b.  **What are the y-intercepts from the fits to your two plots of 5˚ data (general best fit and linearized)? Which more closely matches your physical expectations? Is the difference between the two significant?**
 :::
 

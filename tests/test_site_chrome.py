@@ -16,6 +16,7 @@ SITE = ROOT / "build" / "quarto-site"
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "tests"))
 from test_assets import LOGOS, sha256     # noqa: E402
+from test_page_contents import without_contents  # noqa: E402
 
 POLICY_LINKS = [
     "https://oregonstate.edu/accessibility-statement",
@@ -110,10 +111,12 @@ class DocumentBodies(unittest.TestCase):
         for rel, digest in want.items():
             with self.subTest(page=rel):
                 text = (SITE / rel).read_text(encoding="utf-8")
-                main = re.search(r"<main id=\"content\">.*?</main>", text, re.S).group(0)
-                # The digests predate the skip link's id (D-0166); the body
-                # they pin is unchanged, so the tag is hashed as it was.
-                main = main.replace('<main id="content">', "<main>", 1)
+                inner = re.search(r"<main id=\"content\">(.*?)</main>", text, re.S).group(1)
+                # The digests predate the skip link's id (D-0166) and the
+                # contents column (D-0210); the body they pin is unchanged,
+                # so it is hashed as it was: the plain tag, and the column
+                # taken out by the strict helper (exactly one, or it fails).
+                main = "<main>" + without_contents(inner) + "</main>"
                 self.assertEqual(hashlib.sha256(main.encode()).hexdigest(), digest)
 
 

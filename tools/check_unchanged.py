@@ -62,6 +62,10 @@ survives as Mathematical Alphanumeric Symbols; each run of them is one
 inline equation. A display equation, picture or table in a PDF is not
 handled: the one PDF original has none.
 
+A file whose `status` is `ruled-change` is skipped with a printed reason:
+from a handout's first ruled change its own Markdown is the baseline
+(D-0195). The declarations below are for conversions only.
+
 Differences are allowed only when declared in front matter and ruled in a
 ledger:
 
@@ -71,6 +75,13 @@ ledger:
     ruled_additions:     # passages in the Markdown, absent from the original
       - text: "..."
         ledger: "library 20"
+    ruled_equations:     # an equation changed under a ruling (D-0167)
+      - original: "x2=x*x"      # Word's text, as the check prints it
+        converted: "x2=x×x"     # the converted text, as it prints it
+        ledger: "D-0167"
+
+A declared equation is excused its text and structure at one position; its
+kind and the equation count are still compared, and a needless one fails.
 
 Each declared passage must actually occur, so a stale declaration fails too.
 Requires Python 3.9+ and Pandoc on PATH (or in the PANDOC environment
@@ -103,6 +114,25 @@ PANDOC = os.environ.get("PANDOC", "pandoc")
 # How every step reads a converted source (render.FROM, _quarto.yml's from):
 # no smart quotes, and no implicit figures (D-0118).
 FROM = "markdown-smart-implicit_figures"
+SKIP = "skip {} (ruled-change: its own Markdown is the baseline, D-0195)"
+
+
+def rebaselined(path):
+    """True when a file's front matter sets `status: ruled-change`. From a
+    handout's first ruled change its own Markdown is the baseline, and the
+    Word checks skip it (D-0195)."""
+    with open(path, encoding="utf-8", errors="replace") as fh:
+        lines = fh.read().split("\n")
+    if lines[0].rstrip("\r") != "---":
+        return False
+    for line in lines[1:]:
+        line = line.rstrip("\r")
+        if line == "---":
+            return False
+        if line.startswith("status:"):
+            value = line.split(":", 1)[1].split("#", 1)[0].strip().strip("\"'")
+            return value == "ruled-change"
+    return False
 # Word's size in inches to four places is within this many EMU of its extent.
 SIZE_TOLERANCE = 46
 INLINE_CONTAINERS = {
@@ -705,7 +735,37 @@ def compare_equations(original, converted):
         elif o["shape"] is not None and o["shape"] != c["shape"]:
             diff = ", ".join(f"{k} {a}->{b}" for k, a, b in
                              zip(OMML_KINDS, o["shape"], c["shape"]) if a != b)
-            problems.append(f"equation {i}: structure differs ({diff}) in {c['tex']!r}")
+            problems.append(f"equation {i}: structure differs ({diff}) in {c['tex']!r}"
+                            f" reads {c['text']!r}")
+    return problems
+
+
+def apply_ruled_equations(o_eqs, c_eqs, ruled):
+    """Excuse each declared equation's text and structure (D-0167).
+
+    A declaration names an equation by Word's text and the converted text,
+    as compare_equations prints them; it excuses the first position not yet
+    excused where both match, by giving the converted record the original's
+    text and structure. Its kind and the count are still compared.
+    """
+    problems, excused = [], set()
+    for item in ruled or []:
+        if not item.get("ledger"):
+            problems.append(f"ruled_equations entry lacks a ledger reference:"
+                            f" {item.get('original')!r}")
+        want = (math_norm(item.get("original") or ""), math_norm(item.get("converted") or ""))
+        at = next((i for i, (o, c) in enumerate(zip(o_eqs, c_eqs))
+                   if i not in excused and (o["norm"], c["norm"]) == want), None)
+        if at is None:
+            problems.append(f"ruled_equations entry matches no equation:"
+                            f" {item.get('original')!r} -> {item.get('converted')!r}")
+            continue
+        excused.add(at)
+        o, c = o_eqs[at], c_eqs[at]
+        if o["norm"] == c["norm"] and o["shape"] in (None, c["shape"]):
+            problems.append(f"ruled_equations entry for equation {at + 1} is needless:"
+                            f" it passes undeclared ({c['tex']!r})")
+        c_eqs[at] = {**c, "text": o["text"], "norm": o["norm"], "shape": o["shape"]}
     return problems
 
 
@@ -962,6 +1022,7 @@ def check(md_path, repo_root):
 
     back = iter(tex_equations([m for m in found["math"] if m[0] != "figure"], doc["pandoc-api-version"]))
     c_eqs = [m[1] if m[0] == "figure" else next(back) for m in found["math"]]
+    problems += apply_ruled_equations(o_eqs, c_eqs, meta.get("ruled_equations"))
     problems += compare_equations(o_eqs, c_eqs)
     if src.lower().endswith(".docx"):
         with zipfile.ZipFile(src) as package:
@@ -982,6 +1043,9 @@ def main(paths):
     repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     failed = 0
     for p in paths:
+        if rebaselined(p):
+            print(SKIP.format(p))
+            continue
         n, problems = check(p, repo_root)
         if problems:
             failed += 1
