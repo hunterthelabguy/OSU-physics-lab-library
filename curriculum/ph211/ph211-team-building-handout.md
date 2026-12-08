@@ -8,7 +8,7 @@ visibility: public
 layer: curriculum
 source_file: "originals/PH211/Lab 1 - Team Building - Handout.docx"
 source_sha256: "aed082da8a25ecd8b5adc75dae1aa696c9d7d1503df4bb196cc8996c9e01fd00"
-status: converted
+status: ruled-change
 ---
 
 # Lab 1 – Team Building
@@ -25,7 +25,7 @@ The learning objectives below give a summary of the key skills for teamwork. If 
 **[As you work through the lab:]{.underline}**
 
 ::: legend-question
-Bold, numbered items reference things that need to be included in your lab report – questions to answer, data, plots, or drawings.
+Items in a labelled Question box are what your lab report must include: questions to answer, data, plots, or drawings.
 :::
 
 ::: action
@@ -36,7 +36,7 @@ Bold, numbered items reference things that need to be included in your lab repor
 - Items with an arrow are hints, tips, or things to keep in mind when completing tasks.
 :::
 
-Boxed information is about either the expectations for your lab reports or key concepts for the course.
+Other boxed information is about either the expectations for your lab reports or key concepts for the course.
 ::::
 
 ## Learning Objectives
@@ -55,7 +55,7 @@ This lab activity is designed to help you practice the following skills:
 
 ## Equipment
 
-::: action
+::: equipment
 - *Mystery equipment* provided by your instructor.
 :::
 
@@ -120,11 +120,9 @@ When you’re done with your responses, discuss how you will present your struct
 
 Your group will briefly present your structure to the class, focusing on aspects of your structure you felt made it successful. Possible discussion points include:
 
-::: action
 - What design choices did you make, and why?
 - How did your design choices turn out? What worked? What didn’t?
 - What unanticipated challenges did you run into, and how did you adapt to them?
-:::
 
 ## Part 4: Reflection
 

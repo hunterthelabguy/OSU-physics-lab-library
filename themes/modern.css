@@ -141,9 +141,11 @@ main ul > li::marker { color: var(--quiet); }
   color: var(--quiet);
 }
 
-.hint ul { list-style: none; padding-left: 0; }
+.hint > ul { list-style: none; padding-left: 0; }
 
-.hint li {
+/* Only a hint's own items take the arrow; a list nested in one keeps the
+   page's en dash, so the arrow is not repeated on its sub-items. */
+.hint > ul > li {
   position: relative;
   padding-left: 1.75rem;
 }
@@ -154,7 +156,7 @@ main ul > li::marker { color: var(--quiet); }
   margin: 1.25rem 0;
 }
 
-.hint li::before {
+.hint > ul > li::before {
   content: "\27A2";
   position: absolute;
   left: .25rem;
@@ -165,13 +167,21 @@ main ul > li::marker { color: var(--quiet); }
   border: 1px solid var(--rule);
   background: var(--tint);
   border-radius: 8px;
-  padding: 1.1rem 1.25rem .35rem;
+  padding: 1.1rem 1.25rem;
   margin: 1.75rem 0;
 }
 
 .box .action, .box .hint, .box .legend-question { margin: .5rem 0; }
 
-.legend-question p { font-weight: 700; }
+/* D-0216 (3): equal space top and bottom, so a box's title heading no
+   longer stacks its own top margin on the padding. */
+.box > :first-child { margin-top: 0; }
+.box > :last-child { margin-bottom: 0; }
+
+/* The legend's sample of a question takes the question block's left rule,
+   not bold: questions have not been bold since the modern format (D-0108).
+   No tint, since the legend's box is already tinted. */
+.legend-question { border-left: 4px solid var(--accent); padding-left: 1.1rem; }
 
 /* Pictures and drawn figures at Word's size (four-items call 4.3; D-0117,
    D-0118), never wider than the column; the attributes keep the shape. A
@@ -198,6 +208,7 @@ main svg.drawn-figure { background: var(--figure-paper); }
   body { font-size: 11pt; }
   main { max-width: none; padding: 0; }
   .question, .checkpoint { background: none; border-left: 3px solid #000; }
+  .legend-question { border-left: 3px solid #000; }
   .question, .checkpoint, .box, svg.drawn-figure, .picture-crop { break-inside: avoid; }
   h1, h2, h3, h4 { break-after: avoid; }
   th, td { border-color: #000; }
