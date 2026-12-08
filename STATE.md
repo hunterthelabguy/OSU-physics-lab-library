@@ -2,8 +2,10 @@
 
 Volatile handoff, capped at one screen. Updated 2026-12-08.
 
-**Main (2026-12-08).** Latest merges: #118 "Who did the work" credits the
-open-source tools first (2026-12-08); #95 sticky contents column
+**Main (2026-12-08).** Latest merges, 2026-12-08: #76 question labels as
+headings (D-0176; the owner's Word, screen reader and Docs check green),
+#77 Word downloads drop the build machine's path (D-0177), #118 "Who did
+the work". Earlier: #95 sticky contents column
 (D-0210) and #96 list markers (D-0212), 2026-12-04; #61 PH 213 Lab 6 (Word
 check waived, D-0214) and #87 strip tool (D-0213), 2026-12-03.
 
@@ -11,6 +13,8 @@ check waived, D-0214) and #87 strip tool (D-0213), 2026-12-03.
 - Draft PRs #97 to #116, one per handout (19) plus the Lab Handbook; all
   green, none merged. Landing them as one PR would amend D-0211 (4): the
   owner's call. The last to land also pins the [152] totals (D-0217 (3)).
+  Each now recomputes PH 211 Lab 1's pinned `<main>` digest
+  (`tests/fixtures/main-bodies.json`), which #76 changed.
 - #117 `reclassify-all`: PREVIEW ONLY, never to merge. The 20 branches plus
   the box-spacing and hint-nesting fix, draft `legend-bullets` and #118
   (merged since; main goes into this branch without conflict expected).
@@ -18,19 +22,16 @@ check waived, D-0214) and #87 strip tool (D-0213), 2026-12-03.
 
 **Option D (D-0216, ruled): the theme PR is not built.** Banded cards, Tip
 box, box spacing fix, 2.6rem list indent. Mockups only, on branch
-`showcase/2026-11-30-style-guide`, never merged. D-0218 (proposed, the
-owner's): delete the "As you work through the lab" legend (PH 211, 212, 213
-Lab 1) in that PR; the legend drafts on `reclassify-all` then do not land.
+`showcase/2026-11-30-style-guide`, never merged. D-0218 (ruled 2026-12-08):
+delete the "As you work through the lab" legend (PH 211, 212, 213
+Lab 1) in that PR; the legend drafts on `reclassify-all` never land. The
+PR's labels sit on #76's label headings.
 Open for the build: "Tip" and "Things to do" written by the filter or drawn
 by the theme; the off-palette `--rule` and `--tint`.
 
-**Held drafts since 2026-11-13, green:** #76 question labels as headings
-(D-0176) and #77 Word downloads drop the build machine's path (D-0177).
-Both entries ride on the PRs, not in main's ledger.
-
-**Ledger: 37 entries still `proposed`** (of 196 with a status line): D-0013,
+**Ledger: 36 entries still `proposed`:** D-0013,
 0016, 0018, 0019, 0062 to 0068, 0073, 0151 to 0155, 0158 to 0166, 0168 to
-0170, 0179, 0193, 0194, 0206 to 0209, 0218. D-0193 is withdrawn (D-0197).
+0170, 0179, 0193, 0194, 0206 to 0209. D-0193 is withdrawn (D-0197).
 
 **Awaiting the owner**
 - `docs/owner-tasks.md`, three open: the problem-solving strategy has no
