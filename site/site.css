@@ -384,6 +384,68 @@ body.site-page .lab-table .lab-prefix {
   .osu-sitename { font-size: 1.5rem; }
 }
 
+/* Page contents (D-0210, building D-0141 item 3): tools/filters/contents.lua writes the list and its wrapper,
+   site/contents.js marks the section in view. Below 64rem the list is a
+   folded "On this page" panel above the page; from 64rem it is a column
+   left of the reading column that stays in view, scrolling on its own when
+   it is taller than the window. The reading column keeps its 68ch: `main`
+   grows by the list's column and the gap. Every target is at least 44 px
+   tall on a phone (WCAG 2.5.8 asks 24). */
+.page-contents {
+  font-family: "Open Sans", ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: .9375rem; line-height: 1.35; margin: 0 0 1.5rem;
+}
+.page-contents details { border: 1px solid var(--chrome-rule); border-radius: 8px; padding: 0 .75rem; }
+.page-contents summary {
+  display: flex; align-items: center; min-height: 44px; cursor: pointer;
+  font-size: .8125rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--chrome-quiet); list-style: none;
+}
+.page-contents summary::-webkit-details-marker { display: none; }
+/* The fold's mark, since a flex summary draws none: down when folded. */
+.page-contents summary::after {
+  content: "\25BE"; margin-left: auto; font-size: 1.1rem; letter-spacing: 0;
+}
+.page-contents details[open] > summary::after { content: "\25B4"; }
+.page-contents ol { list-style: none; margin: 0; padding: 0; }
+.page-contents details > ol { padding-bottom: .5rem; }
+.page-contents ol ol { padding-left: .75rem; }
+.page-contents li { margin: 0; }
+.page-contents a {
+  display: flex; align-items: center; min-height: 44px; box-sizing: border-box;
+  padding: .25rem .75rem; border-left: 3px solid transparent;
+  color: var(--chrome-heading); text-decoration: none;
+}
+.page-contents ol ol a { font-size: .875rem; }
+.page-contents a:hover { text-decoration: underline; text-underline-offset: .15em; }
+.page-contents a:focus-visible { outline: 3px solid var(--chrome-heading); outline-offset: -3px; }
+.page-contents a[aria-current="location"] { border-left-color: var(--chrome-accent); font-weight: 700; }
+.contents-body h2, .contents-body h3, .contents-body h4 { scroll-margin-top: 1rem; }
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.page-contents) { scroll-behavior: smooth; }
+}
+@media (min-width: 64rem) {
+  main:has(> .contents-layout) { max-width: calc(68ch + 17rem); }
+  .contents-layout {
+    display: grid; grid-template-columns: 14rem minmax(0, 1fr);
+    column-gap: 3rem; align-items: start;
+  }
+  .contents-body { min-width: 0; }
+  .page-contents {
+    position: sticky; top: 1rem; margin: 0;
+    max-height: calc(100vh - 2rem); overflow-y: auto; overscroll-behavior: contain;
+  }
+  .page-contents details { border: 0; border-right: 1px solid var(--chrome-rule); border-radius: 0; padding: 0 .5rem 0 0; }
+  /* Open at this width: the summary is a label, not a control. */
+  .page-contents summary { pointer-events: none; min-height: 0; padding: .35rem .75rem .5rem; }
+  .page-contents details[open] > summary::after, .page-contents summary::after { content: none; }
+  .page-contents a { min-height: 0; padding: .4rem .75rem; }
+  /* With the script, only the current section's subsections show; without
+     it, all of them do. */
+  .page-contents.scripted details > ol > li > ol { display: none; }
+  .page-contents.scripted details > ol > li.open > ol { display: block; }
+}
+
 /* quarto-only: start (D-0036) */
 /* Quarto pages put the templates' chrome and a bare <main> inside Quarto's
    page grid, which the old build's layout never had. Selectors here name
@@ -531,6 +593,11 @@ body:where(.quarto-light) {
 :where(.quarto-light) blockquote { margin: revert; padding: revert; border-left: revert; }
 :where(.quarto-light) .blockquote { margin-bottom: revert; font-size: revert; padding-left: revert; padding-right: revert; color: revert; }
 .quarto-light .table > :not(caption) > * > * { padding: var(--cell-pad); border-bottom-width: 1px; }
+/* A handout's own contents list, kept for its downloads (owner,
+   2026-12-03, PH 213 Lab 6; D-0210): hidden on the site page on screen,
+   where the contents column does its job and "Ctrl-click" is wrong advice.
+   Print (the PDF download) and the Word and HTML downloads keep it. */
+@media screen { #quarto-content .downloads-only { display: none; } }
 /* quarto-only: end */
 
 /* Print: TAs and students print handouts. Paper gets the words, the department
@@ -551,6 +618,8 @@ body:where(.quarto-light) {
 @media print {
   .site-nav { display: none; }
   .osu-header, .osu-foot { display: none; }
+  .page-contents { display: none; }
+  .contents-layout { display: block; }
   body.site-page main > .hero { background: none; box-shadow: none; clip-path: none; color: #000; margin: 0 0 12pt; padding: 0; display: block; }
   body.site-page .hero h1, body.site-page .hero .lead { color: #000; }
   body.site-page .hero > p { display: none; }

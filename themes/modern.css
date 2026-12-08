@@ -118,20 +118,34 @@ blockquote > :last-child { margin-bottom: 0; }   /* the quote's own margin ends 
 
 .question > p, .checkpoint > p { margin-bottom: .9rem; }
 
-/* Actions and hints keep their meanings, marked by a label rather than a
-   bullet glyph the reader has to decode. */
-.action ul, .hint ul { list-style: none; padding-left: 0; }
+/* Lists by meaning (D-0211, D-0212). A plain list draws an en dash, so it
+   never reads as the round bullet the originals' legend gives to actions;
+   steps (`.action`) draw the browser's own disc; a hint keeps its arrow;
+   numbered lists keep their numbers. The dash and the equipment dot are in
+   the Open Sans subset; U+25CF, the steps' old mark, was not, so each
+   device drew it from another font. */
+main ul { list-style-type: "\2013\00A0\00A0"; }
+.action ul { list-style-type: disc; }
+main ul > li::marker { color: var(--quiet); }
 
-.action li, .hint li {
-  position: relative;
-  padding-left: 1.75rem;
+/* An equipment list is one wrapped run, its items between middle dots
+   (D-0212 (3)); tools/filters/equipment.lua writes it on one line with
+   role="list", so it is still announced as a list. The no-break space
+   keeps each dot on the line of the item before it; the empty alternative
+   text keeps a screen reader from reading the dot out. */
+.equipment ul { list-style: none; padding-left: 0; }
+.equipment ul > li { display: inline; }
+.equipment ul > li + li::before {
+  content: "\00A0\00B7\0020";
+  content: "\00A0\00B7\0020" / "";
+  color: var(--quiet);
 }
 
-.action li::before {
-  content: "\25CF";
-  position: absolute;
-  left: .35rem;
-  color: var(--quiet);
+.hint ul { list-style: none; padding-left: 0; }
+
+.hint li {
+  position: relative;
+  padding-left: 1.75rem;
 }
 
 .hint {

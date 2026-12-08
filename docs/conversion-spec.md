@@ -18,7 +18,7 @@ visibility: public                # public | private
 layer: curriculum                 # curriculum | osu-local
 source_file: "originals/PH211/Lab 1 - Team Building - Handout.docx"
 source_sha256: "<hash of the original file>"
-status: converted                 # converted | checked | ruled-change
+status: converted                 # converted | checked | ruled-change (the Word checks skip ruled-change, D-0195)
 ruled_omissions: []               # see Content-unchanged check
 ruled_additions: []
 ```
@@ -35,6 +35,9 @@ several styles for the same glyph (ledger 19).
 - `::: action` wraps a list of round-bullet items.
 - `::: hint` wraps a list of arrow items.
 - `::: box` wraps boxed content (the legend is a one-cell table in Word).
+- `::: downloads-only` wraps a handout's own contents list, kept for the
+  downloads and print and hidden on the site page on screen, where the
+  contents column does its job (D-0210; PH 213 Lab 6).
 - `::: {.question #<id>}` holds one report question. The id is a descriptor
   scoped to the document, for example `ph211-team-building:build-process`.
   The question text is stored bold, exactly as in the original; the number
@@ -42,6 +45,16 @@ several styles for the same glyph (ledger 19).
   order. Display never adds or removes bold (ledger 23).
 - `::: legend-question` is the legend's sample of question styling; it is
   not a question.
+
+Amended 2026-12-03 (D-0211, D-0212, D-0215): a list is `::: action` only
+when it is steps the student carries out; any other round-bullet list is a
+plain Markdown list, and a list under an Equipment heading (or PH 213 Lab
+6's Appendix C) is `::: equipment`. On the page a plain list draws an en
+dash, steps the browser's disc, and an equipment list runs as one wrapped
+line between middle dots, written by `tools/filters/equipment.lua` with
+`role="list"`; Word draws all three as its bulleted list. The handouts are
+reclassified by their own PRs, one per handout, following the table in
+`docs/superpowers/specs/2026-12-03-action-blocks-by-meaning.md`.
 
 ## Markup rules per structure (D-0101)
 
@@ -209,6 +222,14 @@ The comparison, four-items call 4.2 as amended here:
 - **Bold:** none. `\mathbf` is styling inside math; equations are exempt
   from the bold compare, as headings are.
 
+2026-11-06, D-0167: an equation may change under a ruling, for a screen
+reader (PH 212's: Word's bold off, words as `\text`, groupings fixed, `*`
+as `\times`, hidden-limit sums as `\sum`). A change the comparison above
+would flag is declared in front matter as `ruled_equations`, by Word's text
+and the converted text as the check prints them, with a ledger reference;
+the check excuses that one position's text and structure, never its kind
+or the count.
+
 ## Rubrics (instructor repo)
 
 One file per lab, one `::: {.rubric-item question="<question id>"}` per
@@ -250,9 +271,15 @@ reads the Markdown's words from Pandoc's parse tree, and compares the two
 word sequences and the bold state of every word outside headings (ledger
 24). Bold in the original is resolved through run, character style, and
 paragraph style. It fails on any difference that is not declared in front
-matter as `ruled_omissions` or `ruled_additions`, each with a ledger
-reference; a declared passage that does not occur also fails. CI runs it on
+matter as `ruled_omissions` or `ruled_additions` (an equation as
+`ruled_equations`, D-0167), each with a ledger reference; a declared
+passage that does not occur also fails. CI runs it on
 every file with a `source_file` (ledger 20).
+
+A file whose `status` is `ruled-change` is skipped, with a printed reason:
+from a handout's first ruled change its own Markdown is the baseline
+(D-0195). Its changes are reviewed in the PR diff and cite their ruling in
+the instructor repo; the declarations above are for conversions only.
 
 What it does not check: structure (headings, list nesting, which block a
 line sits in), italics and underline. Since pass 4 it does check each

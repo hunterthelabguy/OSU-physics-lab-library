@@ -25,6 +25,8 @@ RESOURCES = [
     "site/brand/OSU_horizontal_2C_W_over_B.png",
     # The course index's Download all script (D-0067).
     "site/download-all.js",
+    # The page contents script (D-0210).
+    "site/contents.js",
 ]
 
 

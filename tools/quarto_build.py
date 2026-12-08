@@ -31,6 +31,15 @@ GENERATED = ["index.qmd", "404.qmd", "courses", "how-this-site-works", "labs",
              os.path.join("sims", "index.qmd")]
 WARNING = re.compile(r"^\s*\[?(WARN|WARNING)\b", re.I | re.M)
 QUARTO_VERSION = "1.10.18"
+# The sticky contents column (D-0210): every handout and the lab handbook,
+# no other page. tools/filters/contents.lua writes it, site/contents.js
+# marks the section in view. The handout's own Markdown is not touched.
+HANDBOOK = "ph21x-lab-handbook"
+
+
+def carries_contents(doc_id):
+    """True for the pages D-0210 gives the contents column."""
+    return doc_id.endswith("-handout") or doc_id == HANDBOOK
 
 
 def check_version(reported):
@@ -126,10 +135,15 @@ def generate():
                 # media.lua runs before Quarto's own figures (pre-ast), so
                 # a lone picture never gets its alt text as a caption.
                 "filters": [{"path": up + "/tools/filters/media.lua", "at": "pre-ast"},
-                            up + "/tools/filters/questions.lua"],
+                            up + "/tools/filters/questions.lua",
+                            up + "/tools/filters/equipment.lua"],
                 "css": [up + "/themes/" + theme + ".css"],
                 "library-url": render.LIBRARY_URL,
             }
+            if carries_contents(doc_id):
+                front["filters"].append(up + "/tools/filters/contents.lua")
+                front["include-after-body"] = {
+                    "text": '<script src="{}/site/contents.js" defer></script>'.format(up)}
             if published:
                 # The page sits one folder below the media; Quarto copies
                 # what `resources` lists, and nothing it is not told of.
@@ -215,7 +229,7 @@ def dress_pages(pages):
             text = fh.read()
         body_class, top, bottom = quarto_chrome.old_chrome(page)
         with open(path, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(quarto_chrome.dress(text, body_class, top, bottom))
+            fh.write(quarto_chrome.dress(downloads.grouped_functions(text), body_class, top, bottom))
 
 
 def base_404(path):
