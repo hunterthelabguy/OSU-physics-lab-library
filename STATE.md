@@ -29,9 +29,10 @@ PR's labels sit on #76's label headings.
 Open for the build: "Tip" and "Things to do" written by the filter or drawn
 by the theme; the off-palette `--rule` and `--tint`.
 
-**Ledger: 36 entries still `proposed`:** D-0013,
-0016, 0018, 0019, 0062 to 0068, 0073, 0151 to 0155, 0158 to 0166, 0168 to
-0170, 0179, 0193, 0194, 0206 to 0209. D-0193 is withdrawn (D-0197).
+**Ledger: 10 entries still `proposed`, each a live call (2026-12-08
+triage):** D-0016, 0018, 0019, 0062 to 0066, 0206, 0207. The other 26 were
+ruled in bins that day: 21 ruled, 5 superseded (D-0013, 0067, 0068, 0193,
+0194).
 
 **Awaiting the owner**
 - `docs/owner-tasks.md`, three open: the problem-solving strategy has no
