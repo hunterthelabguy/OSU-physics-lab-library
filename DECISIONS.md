@@ -34,6 +34,7 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - D-0147 PH211H, 212H and 213H as the sandbox course codes (declined: PH 211H is an OSU course number; Sandbox names, D-0144) -> DECLINED.md
 - D-0148 Sandbox courses unlisted, reached by address only (declined: owner, listed within the site, D-0144) -> DECLINED.md
 - D-0063 Ask OSU Digital Experience about the domain and the logo in one conversation (declined: owner, 2026-12-08, may re-raise "if it ever matters") -> DECLINED.md
+- D-0207 The originals' hard page breaks carried as a `::: page-break` div (declined: owner, originals go stale as handouts change; D-0219) -> DECLINED.md
 
 ## Entries
 
@@ -2134,16 +2135,6 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - binds: D-0057; D-0079; D-0130; D-0179; tools/make_reference_docx.py; tools/reference.docx; tests/test_downloads.py
 - test: the style test; the built-download test; the Word render survey; the owner's check
 
-### D-0207  The originals' hard page breaks are carried as an empty `::: page-break` div, into the Word download and the PDF only
-- status: proposed
-- proposed-by: claude
-- date: 2026-11-23
-- decision: Part B of `docs/superpowers/specs/2026-11-23-word-pagination-design.md`. (1) A hard page break in an original becomes an empty fenced div, `::: page-break` then `:::`, immediately before the block that follows it; nothing else makes one. (2) Word: `tools/filters/landscape.lua` writes a paragraph holding only `<w:br w:type="page"/>`, the form the originals use. PDF: `themes/modern.css` prints `.page-break { break-before: page; }`. The web page and the HTML download show nothing; the Markdown download is the source. (3) All 33 breaks in the 15 originals are carried as the originals have them (30 before a heading, 1 before a table, 2 before a paragraph), inserted once by a script kept outside the repo that asserts each target is found exactly once. In the 3 re-baselined handouts (7 breaks) this is a ruled format change citing this entry (D-0195); the other 12 handouts stay `converted`. (4) `docs/conversion-spec.md` gains the rule. (5) Checks: `tests/test_page_breaks.py` holds each `converted` source's markers equal to its original's breaks by following text; each Word download holds one page break per marker; Lab 3's PDF starts a page with "Part 1: Uncertainty in a Single Measurement"; the owner's check of PH 211 Lab 3 and PH 212 Lab 3 in Word and Google Docs. No WCAG effect. (6) Its own PR, after D-0206's.
-- rationale: The owner's Word check of PH 211 Lab 3, 2026-11-23: "page should break before 'Part 1: Uncertainty in a Single Measurement' but it does not", then "Part 1 header shows up on page 1". Claude, from the originals: the conversion drops every hard page break (33 in 15 handouts), and no ruling covers it. Probed 2026-11-23: Pandoc reads the empty div as an empty block, and with three in PH 211 Lab 4 both Word checks pass unchanged. `::: landscape` (pass 4) is the precedent: a print-layout fact from the original, carried as a div and ignored on screen. Cost, named in the spec: D-0192 keeps the PH 211 appendix headings and their link lists, so the breaks before Labs 4 to 6's reference appendices will start pages holding only that short list. The owner, 2026-11-23, to four leans including this form and scope: "Take all four".
-- alternatives: a class on the heading with a div for the three other cases (two forms); choosing breaks one by one (no record to check a judgement against); breaks on screen; leaving them out
-- binds: D-0168; D-0192; D-0195; D-0198; D-0203; D-0206; docs/conversion-spec.md; tools/filters/landscape.lua; themes/modern.css
-- test: tests/test_page_breaks.py; the Word download count; Lab 3's PDF; the owner's check
-
 ### D-0179  A table just before a question box no longer joins it in Word: the box's gap goes before it too
 - status: ruled
 - ruled-by: owner
@@ -2325,7 +2316,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: tests/test_headings.py on the rendered headings of every converted source: test_no_lab_skips_a_level (its `KNOWN_SKIPS` ratchet unchanged), test_label_is_one_below_its_section, test_box_heading_is_below_its_label; tests/test_check_numbers.py class Filter: test_label_is_a_heading_one_below_its_section, test_heading_in_a_box_is_not_a_section (the box stays a div, no `<section`), test_label_past_h6_fails, test_word_label_outside_h3_to_h5_fails; tests/test_downloads.py: PrintKeeps reading the heading label, test_no_duplicate_ids (a guard), test_word_questions_are_one_cell_tables, test_word_label_styles_add_only_an_outline_level, test_word_label_levels_match_the_page; tests/fixtures/main-bodies.json pins PH 211 Lab 1's `<main>`; CI's word and number checks on all 19 converted files. Measured, not asserted: screen equality and print (the PR's measurements)
 
 ### D-0219  Page breaks are never forced: headings stay with their text, short parts stay whole
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-08, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Yes, rule both", asked "Rule D-0219 as drafted and decline D-0207?")
 - proposed-by: owner
 - date: 2026-12-08
 - decision: Replaces D-0207's copied breaks. No page break is forced in the PDF or the Word download. (1) A heading always shares its page with at least the start of what follows it. (2) A part [one half] of a page long or less is never split across pages; if it does not fit in what is left of the page, it moves whole to the next. (3) A longer part flows across pages, breaking only between blocks, never inside a box, table or figure (D-0206 for Word's tables), and never stranding fewer than 3 lines of a paragraph. (4) A part that rules (2) or (3) can only meet badly (a long part with an awkward break, or a gap near half a page) is flagged for the owner; any rewrite to make it fit is a ruled change under D-0168 and D-0195, never made by the layout work. Half a page is measured on the PDF's text block; how Word approximates it is the build's call, stated in its spec.
