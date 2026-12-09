@@ -48,7 +48,10 @@ Quarto internals.
 - **Living plan:** `DECISIONS.md` from 2026-09-21, under the decision
   ledger spec (`../OSU-lab-ops/docs/decision-ledger-spec.md`); this repo is
   its pilot. Agents append `proposed` entries only; the owner promotes in
-  chat. `DECLINED.md` holds full declines and is not loaded by default.
+  chat. A promotion changes `status`, adds `ruled-by` and one `corrected:`
+  line quoting him (b6adcea), never the entry's other text; a decline moves
+  the entry, his words in its rationale, to `DECLINED.md` with an index line
+  (D-0146, D-0207). `DECLINED.md` holds full declines and is not loaded by default.
   `STATE.md` is the one-screen handoff. `LEDGER.md` is frozen history:
   never appended to, still binding where not amended. The spec's validator
   does not exist; `tests/test_brand.py` asserts the ruled quantities.
