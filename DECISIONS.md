@@ -154,7 +154,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - binds: process; no files
 
 ### D-0013  Get reversed logo variants for the orange and black bars
-- status: proposed
+- status: superseded
+- ruled-by: owner
+- corrected: 2026-12-08, status changed from proposed to superseded and ruled-by added on the owner's explicit statement in chat ("Rule bins A, B, and W as proposed.", after the triage was pasted in chat); replaced by D-0020, ruled
 - proposed-by: claude
 - date: 2026-09-21
 - decision: Obtain the official logo variants for dark and orange backgrounds before building D-0004 and D-0005. The supplied file, `OSU_horizontal_2C_O_over_B.png`, is the two-color version for light backgrounds.
@@ -741,7 +743,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: none.
 
 ### D-0067  Each course on the course index gets a quiet Download all button: a dialog of four opt-in format checkboxes, one zip built in the page
-- status: proposed
+- status: superseded
+- ruled-by: owner
+- corrected: 2026-12-08, status changed from proposed to superseded and ruled-by added on the owner's explicit statement in chat ("Rule bins A, B, and W as proposed.", after the triage was pasted in chat); replaced by D-0071, ruled
 - proposed-by: owner
 - date: 2026-10-02
 - decision: After the lab list of each course on the course index that has at least one converted lab, one quiet "Download all" button: outlined in `--chrome-quiet` with no fill, 44 px tall, never the download buttons' orange. It opens a modal `<dialog>` (named "Download all" for assistive technology) holding four checkboxes, "Word", "HTML", "PDF" and "Markdown" (D-0053's names, in the lab page's row order), none ticked each time it opens, and a "Download selected" button in D-0059's button look, disabled while no box is ticked. Escape or a tap outside the dialog closes it; it also closes once a zip is saved. The button runs a script of the page's own, `site/download-all.js`, that fetches the selected formats' published files of that course's converted labs (`labs/<id>/<id>.<ext>`, same origin) and writes one zip, `<code>.zip`, where `<code>` is the course code lowercased with its spaces removed (`ph211`): one folder per lab named by its document id, each file under its published name, byte for byte, stored without compression (the Word and PDF files are already compressed). The zip writer is the page's own code, no library and no request outside the site, tested by node beside it as the sims are. No zip is built or published, so the deploy check and the alias wait (D-0060) are unchanged. The list of files is written into the page at build time from the converted documents, never typed. The button is hidden as built and shown by the script, so a browser without the script or without `<dialog>` shows no control that does nothing; from a copy of the site opened from disk the browser refuses the fetches, so the control works on the served site only, while each lab's four buttons (D-0059) still work from disk (LEDGER 39). Zip entry dates are the time of download; no byte-identical zip is promised. Words: "Download all" is the owner's phrase, the four names are D-0053's, and "Download selected" was proposed by Claude; all are approved pending the owner's look at the PR preview. No close word is shown. Built after phase 4 (D-0061) and on D-0068's rows.
@@ -753,7 +757,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - corrected: 2026-10-03, decision, rationale, alternatives, binds and test rewritten while proposed, on the owner's review of the first preview in chat ("I'm also now thinking that we should intentionally make the download all button less prominent"; "I think it's better to have each format be opt-in rather than opt-out") and his ruling ("Rule your way on all of them and build it"): a quiet button after the lab list opening a dialog with no box ticked replaces the orange summary under the heading with every box ticked
 
 ### D-0068  The course index lists one lab per row on the reading column
-- status: proposed
+- status: superseded
+- ruled-by: owner
+- corrected: 2026-12-08, status changed from proposed to superseded and ruled-by added on the owner's explicit statement in chat ("Rule bins A, B, and W as proposed.", after the triage was pasted in chat); replaced by D-0070, ruled
 - proposed-by: owner
 - date: 2026-10-03
 - decision: Amends D-0029's "`.lab-list` spans all three tracks". On the course index and the sims page, `.lab-list` sits on the reading column like the prose and is one column at every width: one row per lab, all rows one width. Each row keeps its title, description and state line; a converted lab keeps its Beaver Orange left rule; a lab not yet converted gets a dashed border and its title in `--chrome-quiet`. Descriptions are never clipped, so row heights follow their line count. The rule is `body.site-page .lab-list`, because `body.site-page ul` (0,1,2) outranked `.lab-list` (0,1,0) and had kept a 1.4rem indent and its own margin on the list since the tiles. No new words.
@@ -818,7 +824,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - corrected: 2026-10-06, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Merge it and promote D-0072", ruled as built in PR #29, squashed as `c3c8620`)
 
 ### D-0073  The opening ask for the course materials is CC BY-NC-SA 4.0, the authors' names kept
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-08, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Rule bins A, B, and W as proposed.", after the triage was pasted in chat)
 - proposed-by: owner
 - date: 2026-10-06
 - decision: Narrows LEDGER 8 without settling it. When the license is raised with the copyright holders of the course materials (the original authors, the previous coordinator, other faculty: LEDGER 8's list), the site's first ask is Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0) for the handouts in every presentation and every download, with every prior author credited by name (VISION principle 4). The ask is put as a concrete license with a yes or no, not an open question. What the site does if a holder declines is not decided; nothing is invented ahead of the answer. Outside this entry, unchanged: the code license stays LEDGER 8's lean, MIT, not ruled (Creative Commons advises against its licenses for software); the OSU logo stays excluded (D-0007); Open Sans stays under the SIL Open Font License (D-0039); the footer's copyright line stays held (D-0023); nothing publishes until LEDGER 8 settles.
@@ -1615,7 +1623,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: none; an observation
 
 ### D-0151  PH 213 Lab 5's original is committed stripped; both hashes recorded
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-08, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Rule bins A, B, and W as proposed.", after the triage was pasted in chat)
 - proposed-by: claude
 - date: 2026-10-17
 - decision: Under D-0086 and D-0149, #62 (squashed as `86b2444`) commits `originals/PH213/Lab 5 - Analysis and Testing - Handout.docx` stripped. Original SHA-256 `bdffcaa9b7b5716ae8fd87621465952ba9bf976ee80d126418b78ea8cc778138` (the survey's), stripped `bfb7ea415becb8a754a6d714a78b93c5ff1f63e52976a6c746dc519d043a511f`, the `source_sha256` of `curriculum/ph213/ph213-analysis-and-testing-handout.md`.
@@ -1625,7 +1635,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: CI's content check and number check on the lab
 
 ### D-0152  PH 213 Lab 3's original is committed stripped; both hashes recorded
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-08, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Rule bins A, B, and W as proposed.", after the triage was pasted in chat)
 - proposed-by: claude
 - date: 2026-10-17
 - decision: Under D-0086 and D-0149, #63 (squashed as `6c5ab5c`) commits `originals/PH213/Lab 3 - Data Taking - Handout.docx` stripped. Original SHA-256 `124a763be1fb64991954c769f6c99eba1c8b67d43fe63aa1e810799855934bf2` (the survey's), stripped `d1b09d299bcc9fc9fdbc48c06cb7949eb5b82dc9f230fd382adfd4f5588ac6d2`, the `source_sha256` of `curriculum/ph213/ph213-data-taking-handout.md`.
@@ -1635,7 +1647,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: CI's content check and number check on the lab
 
 ### D-0153  PH 213 Lab 4's original is committed stripped; both hashes recorded
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-08, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Rule bins A, B, and W as proposed.", after the triage was pasted in chat)
 - proposed-by: claude
 - date: 2026-10-17
 - decision: Under D-0086 and D-0149, #65 (squashed as `3b961b8`) commits `originals/PH213/Lab 4 - Model Building - Handout.docx` stripped. Original SHA-256 `09259a1b6297816d388b4743f64ac69b80e440afd83eaee9a2c726fb40d67f74` (the survey's), stripped `41751d161c90744186adef447ccf198b58cf2d4d5dfe52763126907ebc60a078`, the `source_sha256` of `curriculum/ph213/ph213-model-building-handout.md`.
@@ -1645,7 +1659,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: CI's content check and number check on the lab
 
 ### D-0154  PH 213 Lab 1's original is committed stripped; both hashes recorded
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-08, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Rule bins A, B, and W as proposed.", after the triage was pasted in chat)
 - proposed-by: claude
 - date: 2026-10-17
 - decision: Under D-0086 and D-0149, #64 (squashed as `294195f`) commits `originals/PH213/Lab 1 - Data Analysis- Handout.docx` stripped. Original SHA-256 `0ef396eb1ed513d3d60c0725b0df5e6044febd6097c5fc5fd9039293a4c8a3f5` (the survey's), stripped `d634444391c35b3afc8bfe7808e19a5b73f69261c1d139779a240dd6c4ec3356`, the `source_sha256` of `curriculum/ph213/ph213-data-analysis-handout.md`.
@@ -1655,7 +1671,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: CI's content check and number check on the lab
 
 ### D-0155  Pass 5's test fix: a checkpoint box is told apart from a question box, and a nested list item keeps its own words
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-08, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Rule bins A, B, and W as proposed.", after the triage was pasted in chat)
 - proposed-by: claude
 - date: 2026-10-17
 - decision: PH 213 Lab 6 (#61), the first converted lab with a top-level checkpoint and a nested contents list, failed three tests in CI while its Word download and PDF were right. #66 (squashed as `c67c0ad`), a tests-only tool PR under D-0149 call 1: the two Word-box tests tell a checkpoint box from a question box by its label, count checkpoints against the source's `.checkpoint` blocks, and check a checkpoint's own palette (D-0115); `PrintKeeps.page_endings` reads each heading, paragraph and list item's own words (`OwnText`), so the contents item "Before Lab" ending page 1 is not taken for that heading. A made-up fixture fails on the old reader with CI's message and passes on the new.
@@ -1687,7 +1705,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: tests/test_brand.py::DrawnFigurePaper
 
 ### D-0158  Scope: the PH 21X problem-solving strategy PDF joins the in-scope originals
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-08, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Rule bins A, B, and W as proposed.", after the triage was pasted in chat)
 - proposed-by: owner
 - date: 2026-10-26
 - decision: Amends D-0084's in-scope list (spec section 2) by one file: `A general phyiscs problem-solving strategy.pdf` at the root of the owner's `21X Lab Curriculum/` folder (the file name's spelling is the original's). It was not in the 2026-10-06 inventory. Claude read it in full on 2026-10-26: one page, the strategy and one example problem, no student data. Committed byte for byte as `originals/PH21X/A general phyiscs problem-solving strategy.pdf`, SHA-256 `ebb9842b2e0fa13b5af11b2b9f63781a7989eb0ad31e964eaebf63e8e90c59b5`. `pdfinfo` reads no metadata stream and no author field (Creator and Producer "PDFium"), so there is nothing for D-0086's strip, which reads Word files only. The page's own byline names its author (D-0159).
@@ -1697,7 +1717,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: none; the hash is checked by `tools/check_unchanged.py` on every run
 
 ### D-0159  The problem-solving strategy keeps its author's byline and names her in its front matter, ahead of D-0073's license conversation
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-08, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Rule bins A, B, and W as proposed.", after the triage was pasted in chat)
 - proposed-by: owner
 - date: 2026-10-26
 - decision: `curriculum/ph21x/ph21x-problem-solving-strategy.md` keeps the original's byline under its title, "Dr. Rebecka Tumblin – General Physics with Calculus", and names her in its front matter as `credit: "Dr. Rebecka Tumblin"`. The key is `credit`, not `author`: Quarto reserves `author`, and an included file's front matter reaches the page's metadata (CLAUDE.md, Quarto traps). This narrows D-0076's hold on authors' names for one kind of document: an original that prints its author on its face, where the name is the original's own words and the conversion rule keeps it. Every other course material still waits for D-0073's conversation. The license for this document is not settled. LEDGER 8 and D-0073 still apply, and the author's own grant is the one that counts (D-0073's reading of OSU Policy 06-200).
@@ -1707,7 +1729,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: none; the byline is in the word check's sequence, so `tools/check_unchanged.py` fails if it is dropped
 
 ### D-0160  A PDF original is checked from its text layer; course-wide documents get their own heading on the course index
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-08, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Rule bins A, B, and W as proposed.", after the triage was pasted in chat)
 - proposed-by: claude
 - date: 2026-10-26
 - decision: (1) Source and page. A converted document for all three PH 21X courses lives in `curriculum/ph21x/` with `course: PH21X`. It goes through the lab pipeline unchanged: page at `/labs/<id>/modern/`, the four downloads, an HTML cap (190,000 bytes; 164,146 measured) and an empty question-id pin in `tests/question-ids.json` (no questions, so no numbers moved). (2) Link. The course index lists each such document under "For every course", after the course tiles (`render.course_wide`, `render.COURSE_WIDE_HEADING`). No course page lists it: it is no course's lab and is not in `site/courses.md`. (3) The word check reads a PDF original with poppler's `pdftotext -enc UTF-8`. Only the word sequence and each equation's text are compared. A text layer keeps no bold, no equation structure and no pictures, and the check's ok line says so. A list's "1." markers and bullets are text in a PDF, so they are dropped; Word's numbering never reaches the sequence either. Word's math survives as Mathematical Alphanumeric Symbols, and each run of them is one inline equation (U+1D400 to U+1D7FF). The page number "1" at the page's top is a ruled omission under this entry. (4) The number check passes a PDF original only when its Markdown holds no question, checkpoint or numbered block, since there are no Word labels to compare. The 1 to 3 list is typed from the page. (5) CI installs poppler before the word check, not after it. (6) Three download tests assume a lab's question box: the Word body holds "Question", at least one box, and a print offset that splits a box. They skip course-wide documents (`COURSE_WIDE` in `tests/test_downloads.py`); every other download test runs on them. (7) The download tests read PDFs with `-enc UTF-8`, as the word check does. Without it, poppler's Windows build writes Latin-1, and 93 download tests errored on a local run, 2026-10-26.
@@ -1717,7 +1741,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: tests/test_check_unchanged.py::PdfText; tests/test_quarto_site.py::Pages::test_course_index_links_course_wide_documents
 
 ### D-0161  PH 212 Lab 2's two short sentences are finished: the web app's address, and the code on the classroom wall
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-08, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Rule bins A, B, and W as proposed.", after the triage was pasted in chat)
 - proposed-by: claude
 - date: 2026-11-05
 - decision: A content change. In PH 212 Lab 2, "If you want to use Graphical Analysis Pro on your own computer, go to" ends "<https://graphicalanalysis.app>.", and "The activation code for Pro is" ends "posted on the wall of the classroom." Both are declared in `ruled_additions`. The address is the host of the original's own activation link, without the path and query that carried the code (D-0133); the code itself stays out of the repo (D-0104). The wording of the second follows Lab 6's own "It may also be posted on the wall of the classroom." Closes the owner task for Lab 2's box.
@@ -1727,7 +1753,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: CI's content check on the lab (each declared passage must occur)
 
 ### D-0162  PH 212 Lab 6's "Open the Pro version of GA in a browser" links to the web app's address
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-08, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Rule bins A, B, and W as proposed.", after the triage was pasted in chat)
 - proposed-by: claude
 - date: 2026-11-05
 - decision: A link change, no word changes. The four words lost their code-bearing target under D-0133; they now link to `https://graphicalanalysis.app`, the same address as D-0161. It opens the free version, which step 2 below it upgrades with the key from the instructor or the classroom wall. Closes that owner task.
@@ -1737,7 +1765,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: CI's content check on the lab (words unchanged)
 
 ### D-0163  The two Graphical Analysis button icons in PH 212 Labs 2 and 4 are decorative; their empty alt text stays
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-08, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Rule bins A, B, and W as proposed.", after the triage was pasted in chat)
 - proposed-by: claude
 - date: 2026-11-05
 - decision: PH 212 Lab 2's Graph Tools icon (a small line graph) and Lab 4's Connection icon (a slanted probe in a rounded square) keep Word's empty alt text, now ruled decorative rather than missing. In each, the sentence around the icon already names the button ("the *Graph Tools* ... button", "the Connection icon"), so the picture adds only its look. WCAG 1.1.1 allows empty alt text on an image whose meaning the adjacent text carries. No tool change: the picture check keeps comparing alt text with Word's. Closes both owner tasks.
@@ -1747,7 +1777,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: none; a ruling on existing markup
 
 ### D-0164  PH 212 Lab 6's OneDrive link stays out; its Google Drive data file becomes a download from the library
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-08, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Rule bins A, B, and W as proposed.", after the triage was pasted in chat); amended since: the tool change it calls not yet ruled was made under D-0165 (#71)
 - proposed-by: claude
 - date: 2026-11-05
 - decision: Two parts. (1) The OneDrive target D-0104 removed from "your" (Model 1, task 3) is not lab material: read by host and path only on 2026-11-05, it is a document in a personal OneDrive under a hiring committee's folder. It stays out, and "your" stays plain text. The owner task, which assumed a lab document, closes. (2) "Download the GA data file from this google drive link" (an ONID login is required) gives way to the Graphical Analysis file itself, published with the lab: `GA Custom Fit Practice Data.gambl`, supplied by the owner in `New Reference Material/` on 2026-11-05. Read in full that day: a tar holding one `vstudm/data.udm`, Vernier's XML, the application header and two columns, X from 0 to 30.5 by 0.5 and Y a synthetic curve; no name, no student data. How a lab publishes a file that is not a picture, and how the Word, HTML and PDF downloads link to it, is a tool change with its own calls, not yet ruled.
@@ -1757,7 +1789,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: none yet; the tool change brings its own
 
 ### D-0165  A lab can publish its own file, named in `files:`; every output links it at the library's address
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-08, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Rule bins A, B, and W as proposed.", after the triage was pasted in chat)
 - proposed-by: claude
 - date: 2026-11-05
 - decision: Three calls, for D-0164's Graphical Analysis file. (1) A lab names a file that is not a picture in front matter `files:` (`file` under `<id>-media/`, `sha256`), beside the source as its pictures are. `tools/media.py` copies it into the published media folder, `published()` lists it after the pictures and figures, so the page's `resources` and the course download carry it, and a file whose bytes differ from the recorded hash stops the build: the bytes are the ones read and ruled. (2) A link whose target is `<id>-media/<file>` points, in every output (the page, and the Word, HTML and PDF downloads), at `render.LIBRARY_URL` + `labs/<id>/<id>-media/<file>`, written by `tools/filters/media.lua`; the filter stops if the address is missing. The address lives in one constant, `https://osu-physics-labs.pages.dev/` today, so a move to another host changes one line; `_quarto.yml` was the lean's place, but nothing in Python reads that file, and Quarto's own `site-url` would also make a sitemap the noindex policy does not want. The Markdown download keeps the relative link, which works inside the course zip. (3) The wording change in PH 212 Lab 6 rides in its own content PR.
@@ -1767,7 +1801,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: tests/test_downloads.py::MediaDownloads (published, changed file stops the build, Word, HTML and page links)
 
 ### D-0166  Screen-reader fixes from the NVDA test: skip link, named landmarks, PH 212 Labs 3 and 6 headings, a figure's name
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-08, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Rule bins A, B, and W as proposed.", after the triage was pasted in chat)
 - proposed-by: claude
 - date: 2026-11-05
 - decision: From the NVDA 2026.3 test of the six PH 212 pages (`docs/accessibility/2026-11-05-nvda-ph212.md`, landed here). (1) Every site page opens with a "Skip to main content" link, shown only on keyboard focus, to `<main id="content">`; this amends D-0036's bare `<main>` by that one id (WCAG 2.4.1, 2.4.7). (2) The lab page's own navigation is named "This page", so no navigation landmark is unnamed. (3) The presentation note under a lab is a `div`, not a second `<footer>`, so a page has one footer landmark. (4) PH 212 Labs 3 and 6, whose Word files use Heading 1 for weeks (D-0120 call 1), skipped from h1 to h3: the headings before the first week and the appendix sections move up one level, so the appendices are siblings of the weeks and nothing skips (WCAG 1.3.1). Format only; the word and number checks pass. `tests/test_headings.py` holds every lab to no skips, with PH 211 Capstone, PH 211 Uncertainty and PH 213 Data Analysis listed as known, a list that only shrinks. (5) A drawn figure may carry a `label` attribute naming the whole; `tools/filters/media.lua` makes the inline SVG `role="group"` with that name, and in Word it leads the PNG's alt text. PH 212 Lab 3's figure gets one, drafted by Claude from the figure for the owner to edit: the two arrows point to the fit box's gear button and to the "Show Uncertainty of Fit Parameters" checkbox. The word check does not read the attribute. Not done here: the equations (bold read aloud, words spelled out, three malformed groupings) and the question labels as headings, each its own spec.
@@ -1788,7 +1824,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: tests/test_check_unchanged.py (a declared equation change passes; undeclared, stale and needless declarations fail); CI's content and number checks on each lab; each lab's built MathML read as in (5)
 
 ### D-0168  The library moves from conversion to ruled changes: a changed passage is declared in its handout and ruled here; the word check keeps running
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-08, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Rule bins A, B, and W as proposed.", after the triage was pasted in chat); amended since: its (2) to (4) by D-0195
 - proposed-by: owner
 - date: 2026-11-06
 - decision: Amends LEDGER 10 and settles LEDGER 11. Handout wording may now change. (1) A change is made only in the Markdown source, never in the original, and only after that handout's format-only conversion has landed: a change never folds into a conversion. (2) Each changed passage is declared in the source's front matter, the original's words under `ruled_omissions` and the words that replace them under `ruled_additions`, each citing the entry that rules it, and the file's `status` becomes `ruled-change`. This is the spec's existing mechanism ("Content-unchanged check"), used so far for D-0133's redaction markers; D-0167's `ruled_equations` is its counterpart for equations. (3) `tools/check_unchanged.py` and `tools/check_numbers.py` keep running on every converted file, unchanged; no comparison is loosened. An undeclared difference fails, and so does a declared passage that no longer occurs. (4) LEDGER 11's standard: each change's entry records who drafted the new wording (the owner or Claude) and who approved it. Drafted wording is not marked on the student's page. (5) Public wording. "How this site works": "How we know nothing changed" becomes "How we know what changed", with a paragraph on declared changes; "Who did the work" opens with the two open-source tools, Pandoc and Quarto, and names Claude in the middle of the paragraph as what the site's own software and the conversions were built with, and says nothing about drafting wording; the concerns table's Accuracy row names the listed changes; "Not settled yet" goes, since LEDGER 11 was its only item. The landing page's "What has not changed" becomes "What has changed", since its first sentence is false once a change lands. CLAUDE.md's "Conversion phase" line is amended to match.
@@ -1798,7 +1836,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: `tools/check_unchanged.py` on every converted file in CI's `verify`; tried 2026-11-06 on PH 211 Lab 6: an undeclared word change in a declared passage ("Position" to "Velocity") fails
 
 ### D-0169  PH 211 Lab 6: the whiteboard replaces the carpet; the Go Direct cart replaces the wired force sensor, connected in the browser
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-08, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Rule bins A, B, and W as proposed.", after the triage was pasted in chat); amended since: its declared omissions and additions left the file under D-0195 (4) and D-0198
 - proposed-by: owner
 - date: 2026-11-06
 - decision: The first ruled change under D-0168, in `curriculum/ph211/ph211-describing-an-experiment-handout.md`: six declared omissions and seven additions. (1) "Carpet square" and "piece of carpet" become "whiteboard" in the goal, the introduction and its list, the equipment list and Part 2; "a" replaces "piece of" where the article is needed. (2) The introduction adds "Your instructor will tell your group which face of the block to put down." (3) Equipment. The block becomes "Wooden block (two wood faces, two felt faces)". Masses leave the all-stations list: ramp stations get none, since added mass slides off before the block slips. "Ramp" becomes "Adjustable ramp with the whiteboard clamped to it, and a protractor": the ramp has no angle scale. "Force sensor" becomes "Cart with a built-in force sensor, and masses". (4) Part 3's setup is seven steps. Step 1: open Graphical Analysis at graphicalanalysis.app in Chrome or Edge, choose Sensor Data Collection, click Wireless and select the cart, never through the computer's Bluetooth settings. Steps 2 to 6 are the owner's: open Sensor Setup, open Sensor Channels, select Force, deselect Position, click Done. Step 7: click Mode at the bottom left to open Data Collection Settings, change End Collection from a set duration to Manually, and click Done. Steps 1 and 7 take their labels from the web app, read on 2026-11-07 with no cart connected: the start screen's "Sensor Data Collection" (its banner says the web app does not detect sensors automatically); the Sensors dialog's "Wireless", with its warning "For wireless devices, do not use the system settings to pair"; and Data Collection Settings' "End Collection", set to "After 10 s duration" or "Manually", under "Mode: Time Based". Steps 2 to 6 need a connected cart and stand on the owner's word; he approved all seven as printed. The wired sensor's range step (10 N or 50 N) and its 50 N limit go. The zero step goes until the owner confirms where the web app zeros the cart. (5) Every other "force sensor" stays: the cart's sensor is a force sensor, so Experiment 2's name and the lines about preparing it remain true. (6) The appendix's Graphical Analysis tips stay. On 2026-11-07 the web app showed View Options top right and the graph tools bottom left, matching the two pictured icons, and Mode at the bottom left opened Data Collection Settings. Drafted by: the owner (the substitutions, steps 2 to 6, the address, and what (2) and (3) add); Claude (the joining words, the wording of (2) and (3) from the instructor repository's redline, and the wording of steps 1 and 7). Approved by: the owner, 2026-11-07, for (1) to (3) and the address ("leans as written"), and for the seven steps as printed in chat ("Approved.").
@@ -1808,7 +1848,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: `tools/check_unchanged.py` and `tools/check_numbers.py` on the file (2680 words identical outside the declared passages; Word's labels on 7 questions and 7 parts)
 
 ### D-0170  The site speaks to students: the landing page is its banner and three cards, and meta lines leave every page
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-08, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Rule bins A, B, and W as proposed.", after the triage was pasted in chat)
 - proposed-by: owner
 - date: 2026-11-07
 - decision: The landing page still read as the first prototype. Since D-0168 its claims are also stale. Fifteen calls, each Claude's lean, ruled as written. (1) Landing: the banner keeps its title, lead and "Browse courses"; then one line, "Each handout downloads from its page as Word, PDF, HTML or Markdown."; then three cards, Course index ("Every lab for PH 211, 212 and 213."), Sims and How this site works, in one row from 48rem and stacked below it (the owner, 2026-11-07: "One row of three"; two across left the third alone). "Open Lab 1", the Lab 1 card, "One lab is converted so far", "How a lab page reads", "What has changed" and "What is deliberately missing" go. The layout sentence moves to "How this site works", reworded since a lab's words may now change. (2) The footer's "License and credits: see How this site works." goes: that page no longer speaks to the license, and the header links it. (3) "How this site works" loses its source footnote (`METHOD_FOOTNOTE`, a private repository's file name and ledger numbering), the "Common concerns" table and "If the people change". (4) Course pages: a tile counts the labs on the site ("7 labs"), not "8 labs listed, 7 converted". The intro line from `site/courses.md` and the closing note on where the list is quoted from go; `source_note` stays in the data as the record. The "Not yet converted" collapse goes, so PH 213 Lab 6 shows only once #61 lands. The download note is "One zip, a folder per lab." (5) Sims: "Which lab each sim belongs to is not recorded here yet." and the per-sim line that repeated the intro go. (6) A lab page's nav links its own course page, "PH 211 labs", not the chooser; a course-wide document still links the course index. (7) One name, "Physics Lab Library", on the landing page and lab pages, as the header already reads. (8) Found while building, not in the fifteen: the lab page's presentation note, "This page drops the Word page settings [...] The words are the original authors', unchanged [...]", sat on every lab page and in every HTML download. It became false for PH 211 Lab 6 under D-0169. It goes, with its template block and CSS, since the same sentence's substance is now on "How this site works". The `footnote` plumbing, the `.lab-pending` rules and `pending_labs` go with their last uses. No accessibility (WCAG) effect: text removed and one link's target changed.
@@ -1884,7 +1926,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: the word and number checks on Lab 3; the link test
 
 ### D-0193  Amends D-0189 (3): a span may excuse Word's whole label list only
-- status: proposed
+- status: superseded
+- ruled-by: owner
+- corrected: 2026-12-08, status changed from proposed to superseded and ruled-by added on the owner's explicit statement in chat ("Rule bins A, B, and W as proposed.", after the triage was pasted in chat); withdrawn by D-0197 (2), ruled
 - proposed-by: claude
 - date: 2026-11-17
 - decision: D-0189 (3) said the number check "excuses exactly the Word labels whose paragraphs lie inside a declared span". It cannot: `docs/word-labels.json` records labels with no position. Amended: a span's `labels: {first, last}` is accepted only when the two are the first and last of the original's whole label list, and then no label is placed. Any other run stops the check with a message naming D-0194. The handbook (D-0188) is the one case, and it excuses all 30 of Lab 7's labels.
@@ -1894,7 +1938,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: tests/test_check_numbers.py (the whole list excused; part of the list and labels outside it stop)
 
 ### D-0194  Numbers under ruled changes: a spec before the restructure or the capstone pass edits a question list
-- status: proposed
+- status: superseded
+- ruled-by: owner
+- corrected: 2026-12-08, status changed from proposed to superseded and ruled-by added on the owner's explicit statement in chat ("Rule bins A, B, and W as proposed.", after the triage was pasted in chat); replaced by D-0195, ruled
 - proposed-by: claude
 - date: 2026-11-17
 - decision: (1) `tools/check_numbers.py` pairs Word's labels with the converted items in order and compares each displayed number with Word's. A ruled change that removes, adds, splits or reorders a question or a part anywhere short of the list's end therefore cannot pass, and the check must never be loosened to let it (D-0168). (2) A spec, "numbers under ruled changes", decides what the number check compares once a ruled change edits a question list. It is approved before the first restructure PR (the handout-load review's restructure, which follows the appendix cuts) or capstone-pass PR (D-0141) that edits a question list opens. (3) Claude's lean for that spec's critique, untested: write each Word anchor onto its item while the file is a straight conversion, where the in-order check proves it, then compare by anchor (each kept anchor present at Word's level, removed and added items declared by anchor, displayed numbers left to `questions.lua`). Open questions: whether a declared removal whose words stay in the file as plain text is caught without Word's paragraph text, and Word's restarts and overrides (the survey's capstone rows). (4) The check: D-0193's stop fails any span run short of the whole list, so a PR cannot excuse its way past this spec.
@@ -2092,7 +2138,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: tests/test_page_breaks.py; the Word download count; Lab 3's PDF; the owner's check
 
 ### D-0179  A table just before a question box no longer joins it in Word: the box's gap goes before it too
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-08, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Rule bins A, B, and W as proposed.", after the triage was pasted in chat)
 - proposed-by: claude
 - date: 2026-11-13
 - decision: PH 211 Lab 3's Word download drew the stopwatch table one character wide over pages 5 to 8 (13 pages). Cause: `tools/filters/questions.lua` writes a question or checkpoint box as a raw one-cell table (D-0082) with its 1.5rem gap paragraph only after it, and the stopwatch table is followed directly by Question 7's box, so the two `w:tbl` touch and Word joins them into one table. Pandoc's Word writer already puts an empty paragraph between two of its own tables; the raw box bypasses that. Fix, Word only: a box right after a Pandoc table gets the same gap paragraph before it, one constant shared with the gap after. Lab 3 then renders in Word with 15 tables and 10 pages, the table whole and 1.5rem above the box. The other 18 Word downloads have no table touching a box and are unchanged. Format only: no source, original or wording changes, so no D-0168 passage. Spec: `docs/superpowers/specs/2026-11-13-docx-crushed-table-design.md`.
@@ -2102,7 +2150,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: tests/test_downloads.py::MarkdownAndWord::test_word_box_after_a_table_keeps_its_own_table and test_word_tables_never_touch
 
 ### D-0208  PH 211 Lab 3's trial cut passes; the Labs 4 to 7 cuts may be planned
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-08, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Rule bins A, B, and W as proposed.", after the triage was pasted in chat)
 - proposed-by: owner
 - date: 2026-11-24
 - decision: (1) The Lab 3 trial passes under D-0192 (3): verify is green on main, both handbook links open their sections on production, and the owner has checked Lab 3's Word download in Word and Google Docs. (2) The cuts of PH 211 Labs 4 to 6, with Lab 7's rows (D-0201 (2)), may now be planned, together. (3) Not settled here: whether each handbook link moves to its point of need (asked, never ruled), Lab 3's page-10 PDF page (D-0198 (6)), and the cuts' order against D-0206 and D-0207.
@@ -2113,7 +2163,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: none; the gate was the owner's check
 
 ### D-0209  Four converted handouts send students to Excel Skills, not three
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-08, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Rule bins A, B, and W as proposed.", after the triage was pasted in chat)
 - proposed-by: claude
 - date: 2026-11-24
 - decision: Corrects the rationales of D-0203 and D-0205, whose decisions stand. Four converted handouts name Excel Skills: PH 211 Labs 2 and 3, PH 212 Lab 1 and PH 213 Lab 1. D-0205's "Three converted handouts" and its correction of a first count of four were wrong; D-0203's "five documents" is six with PH 212 Lab 1.
