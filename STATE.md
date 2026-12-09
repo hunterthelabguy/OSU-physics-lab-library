@@ -29,12 +29,12 @@ PR's labels sit on #76's label headings.
 Open for the build: "Tip" and "Things to do" written by the filter or drawn
 by the theme; the off-palette `--rule` and `--tint`.
 
-**Ledger: one entry `proposed`, D-0207** (page breaks copied from the
-originals), held on the owner's question whether originals stay a valid
-reference once handouts change. The 2026-12-08 triage: 29 ruled, 5 superseded, D-0063
-declined. Ruled and unbuilt: D-0019 validator, D-0062 history scan before
-going public, D-0064 build without the logo, D-0065 README cold test,
-D-0066 account holders by role, D-0206 Word tables kept whole.
+**Ledger: no entry `proposed` (2026-12-08).** That day's triage: 29
+ruled, 5 superseded, D-0063 and D-0207 declined; D-0219 ruled (page breaks
+never forced, short parts under half a page kept whole; replaces D-0207).
+Ruled and unbuilt: D-0019 validator, D-0062 history scan before going
+public, D-0064 build without the logo, D-0065 README cold test, D-0066
+account holders by role, D-0206 Word tables kept whole with D-0219.
 
 **Awaiting the owner**
 - `docs/owner-tasks.md`, three open: the problem-solving strategy has no
