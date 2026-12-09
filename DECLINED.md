@@ -124,3 +124,14 @@ expire; re-proposing one requires stated new evidence.
 - rationale: Declined by the owner, 2026-10-15: "Listed within the site is fine, but to be clear I want it part of the existing osu-physics-labs.pages.dev site, not a separate site." As proposed, it kept students and colleagues from meeting edited copies of co-owned labs presented like courses.
 - alternatives: listed in their own group on the course index (D-0144, chosen).
 - binds: D-0144
+
+### D-0063  Ask OSU Digital Experience about the domain and the logo in one conversation
+- status: declined
+- proposed-by: owner
+- ruled-by: owner
+- date: 2026-12-08
+- decision: The owner asks OSU Digital Experience, in one request, (a) whether the site may live at a physics.oregonstate.edu address, and (b) whether the logo files may be redistributed in a public repo and shown on the deployed site. Until they answer, the site stays on its Cloudflare Pages address and the logo stays under D-0007's exclusion. The owner raised the domain request; the logo question was added to the same request on the lean of D-0064.
+- rationale: Declined by the owner, 2026-12-08: "D-0063 declined. I might re-raise it later if it ever matters." As proposed (2026-10-02): The owner said the domain is open and may be requested from OSU Digital Experience, and that the logo files were behind a login and may have to be dropped while the prose stays (chat, 2026-10-02). Both questions go to the same kind of office, and one answer may settle both. This is the follow-through of D-0001 and D-0012 (a compliant site, shown to University Marketing, eventually under physics.oregonstate.edu).
+- alternatives: ask about the domain alone and decide the logo privately (leaves a trademark question unanswered in a public repo); drop the logo now (loses the branding D-0002 ruled on before anyone has said it is not allowed).
+- binds: D-0001, D-0002, D-0007, D-0012
+- test: none; the answers are recorded as new entries when they arrive.

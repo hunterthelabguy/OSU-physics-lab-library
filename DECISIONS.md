@@ -33,6 +33,7 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - D-0146 A skim-only dry run by a TA before a stretch ships (declined: owner, "Skip the dry run gate.") -> DECLINED.md
 - D-0147 PH211H, 212H and 213H as the sandbox course codes (declined: PH 211H is an OSU course number; Sandbox names, D-0144) -> DECLINED.md
 - D-0148 Sandbox courses unlisted, reached by address only (declined: owner, listed within the site, D-0144) -> DECLINED.md
+- D-0063 Ask OSU Digital Experience about the domain and the logo in one conversation (declined: owner, 2026-12-08, may re-raise "if it ever matters") -> DECLINED.md
 
 ## Entries
 
@@ -185,7 +186,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - binds: site/site.css
 
 ### D-0016  Use OSU icons on sim and download cards, never beside a course name
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-08, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Everything else green as drafted.", after the ten live entries were pasted in chat in full)
 - proposed-by: claude
 - date: 2026-09-21
 - decision: Use official OSU icons, one color each, on sim and download cards. Never place one beside a course or unit name.
@@ -194,7 +197,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - binds: site/, sims page
 
 ### D-0018  Draw modern-presentation figures in the infographic style
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-08, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Everything else green as drafted.", after the ten live entries were pasted in chat in full)
 - proposed-by: claude
 - date: 2026-09-21
 - decision: When figures are redrawn for the modern presentation, follow the brand's infographic style (monoweight, rounded line work). This belongs to the content-change phase, not this refresh.
@@ -203,7 +208,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - binds: content-change phase
 
 ### D-0019  Build the decision ledger validator
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-08, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Everything else green as drafted.", after the ten live entries were pasted in chat in full)
 - proposed-by: claude
 - date: 2026-09-21
 - decision: Build the validator described in section 6 of the decision ledger spec as a CI test in this repo. It is not part of the branding refresh unless the owner rules it in.
@@ -693,7 +700,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 
 
 ### D-0062  Scan the full history before the repo goes public; start fresh only as the fallback
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-08, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Everything else green as drafted.", after the ten live entries were pasted in chat in full)
 - proposed-by: owner
 - date: 2026-10-02
 - decision: Before the repo is made public, scan every commit in its history, not only the current tree, for student-identifiable data, instructor-only material, credentials, and any file that was never meant to be public. If the scan is clean, the repo goes public with its history. If it finds something, remove it from history with `git filter-repo` and rescan. A fresh single-commit repo is the fallback only if filter-repo cannot remove it. Whichever route is taken, the private original is kept as the archive. The public flip also waits on the license (LEDGER 8).
@@ -702,18 +711,10 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - binds: LEDGER 8, the public flip, `OSU-physics-lab-library-instructor` (never copied into this repo)
 - test: none yet; the scan's date and result are recorded in `STATE.md` when it is run.
 
-### D-0063  Ask OSU Digital Experience about the domain and the logo in one conversation
-- status: proposed
-- proposed-by: owner
-- date: 2026-10-02
-- decision: The owner asks OSU Digital Experience, in one request, (a) whether the site may live at a physics.oregonstate.edu address, and (b) whether the logo files may be redistributed in a public repo and shown on the deployed site. Until they answer, the site stays on its Cloudflare Pages address and the logo stays under D-0007's exclusion. The owner raised the domain request; the logo question was added to the same request on the lean of D-0064.
-- rationale: The owner said the domain is open and may be requested from OSU Digital Experience, and that the logo files were behind a login and may have to be dropped while the prose stays (chat, 2026-10-02). Both questions go to the same kind of office, and one answer may settle both. This is the follow-through of D-0001 and D-0012 (a compliant site, shown to University Marketing, eventually under physics.oregonstate.edu).
-- alternatives: ask about the domain alone and decide the logo privately (leaves a trademark question unanswered in a public repo); drop the logo now (loses the branding D-0002 ruled on before anyone has said it is not allowed).
-- binds: D-0001, D-0002, D-0007, D-0012
-- test: none; the answers are recorded as new entries when they arrive.
-
 ### D-0064  The build works without the logo; the README says to supply your own
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-08, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Everything else green as drafted.", after the ten live entries were pasted in chat in full)
 - proposed-by: claude
 - date: 2026-10-02
 - decision: The logo is a replaceable asset. The build and the tests pass when the official logo files are absent, the site then shows its name as live text, and the README tells anyone redeploying to supply their own logo or none. This does not remove the logo from the deployed site; it removes the dependency, so that a ruling to drop the logo from the public repo costs a deletion and not a rebuild. Disclosed edit: `tests/test_assets.py` pins each logo file's SHA-256 and would need to treat a missing logo as allowed.
@@ -723,7 +724,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: to be written with the change (a build with the logo files removed passes).
 
 ### D-0065  The README is tested cold before any claim that it enables a redeploy
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-08, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Everything else green as drafted.", after the ten live entries were pasted in chat in full)
 - proposed-by: claude
 - date: 2026-10-02
 - decision: No document, slide, or README sentence says that someone else, or another tool, can deploy this site until a fresh agent that has only the README and a throwaway host account has done it. The run is recorded (date, host, what the README lacked) and each gap becomes a README fix. Until then the wording is that the README is written so the site can be rebuilt and moved, and no more. A cold test is rerun when the build or hosting changes.
@@ -733,7 +736,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: none; the dated run record is the evidence.
 
 ### D-0066  The README names who holds the registrar, DNS, and host accounts, by role
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-08, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Everything else green as drafted.", after the ten live entries were pasted in chat in full)
 - proposed-by: claude
 - date: 2026-10-02
 - decision: The README lists, by role and not by name, who holds the domain registrar account, the DNS records, and the Cloudflare account, and the handover step for each (how a successor takes the role). A line that says "unknown" or "undecided" is acceptable and is marked as such, never guessed. Who holds each is open as of this entry.
@@ -2118,7 +2123,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: per document, the word and number checks at conversion; the spec names the rest
 
 ### D-0206  Word keeps every Pandoc table on one page where it fits, from the reference document's Table style
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-08, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Everything else green as drafted.", after the ten live entries were pasted in chat in full)
 - proposed-by: claude
 - date: 2026-11-23
 - decision: Part A of `docs/superpowers/specs/2026-11-23-word-pagination-design.md`. (1) `tools/make_reference_docx.py` adds `keepNext` (paragraph) and `cantSplit` (row) to Pandoc's `Table` style beside D-0130's grid, and `tools/reference.docx` is regenerated, so Word moves a table that does not fit the rest of a page to the next page whole, as the PDF already does (`site/site.css`, `table { break-inside: avoid }`). (2) First, a Word probe on PH 211 Lab 3 shows Word applies the two properties from the style; if it does not, the same properties are written into each Pandoc table after Pandoc in `tools/downloads.py`. (3) Its own PR, before D-0207's, after PR #84 (D-0179) merges. (4) Checks: the style read from `tools/reference.docx`; every built Word download's Pandoc tables inheriting it; all 19 downloads rendered through Word before and after; the owner's check of PH 211 Lab 3 and PH 212 Lab 3 in Word and Google Docs. No WCAG effect.
