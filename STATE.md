@@ -1,6 +1,6 @@
 # State
 
-Volatile handoff, capped at one screen. Updated 2026-12-08.
+Volatile handoff, capped at one screen. Updated 2026-12-09.
 
 **Main (2026-12-08).** Latest merges, 2026-12-08: #76 question labels as
 headings (D-0176; the owner's Word, screen reader and Docs check green),
@@ -36,7 +36,16 @@ Ruled and unbuilt: D-0019 validator, D-0062 history scan before going
 public, D-0064 build without the logo, D-0065 README cold test, D-0066
 account holders by role, D-0206 Word tables kept whole with D-0219.
 
+**Handout evaluation (2026-12-09, instructor repo `handout-evaluation-spec`).**
+Q1 to Q7 ruled (`reviews/2026-12-03-handout-evaluation/rulings.md`); each
+library change lands later as a declared, ruled passage (D-0168, D-0195).
+Intent sheets wait on its notes-upgrade spec (DRAFT 1). CI speedup declined:
+"Nevermind, then. Leave it alone."
+
 **Awaiting the owner**
+- PH 212 handouts swap dependent and independent against their own lists
+  (`ph212-hypothesis-testing` line 31, `ph212-sharing-and-comparing` 300,
+  `ph212-capstone` 471, at ddacace): fix as a ruled passage?
 - `docs/owner-tasks.md`, three open: the problem-solving strategy has no
   worked solution (ask its author for the source); "slams on its breaks";
   its license ask (D-0073, D-0159).
@@ -47,7 +56,7 @@ account holders by role, D-0206 Word tables kept whole with D-0219.
 **Parked.** Stretch sandbox (D-0143 to D-0145): designed, not built (no
 sandbox content on main); its wait on pass 5 is over, current status
 unverified. Capstone restructure, web-only rubric (D-0141) after all other
-work. Labs 4 to 7 appendix cuts may be planned (D-0208, proposed).
+work. Labs 4 to 7 appendix cuts may be planned (D-0208, ruled 2026-12-08).
 
 **Cut for length 2026-12-08, not re-checked; read STATE.md at `3e415f5`:**
 D-0091 TA minutes per report; paper vs typed; D-0057 Word legend box (may
