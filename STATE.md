@@ -46,6 +46,15 @@ library change lands later as a declared, ruled passage (D-0168, D-0195).
 Intent sheets wait on its notes-upgrade spec (DRAFT 1). CI speedup declined:
 "Nevermind, then. Leave it alone."
 
+**Showcase `showcase/2026-11-24-a11y-gate`: kept (owner, 2026-12-11).** "I
+think it should be kept and we earmark an upgrade to a /jimify skill which
+was planned in another recent session (not built). Meets JSON Image
+Metadata specifications." Unmerged, no PR: the accessibility audit
+(`tools/a11y_audit.mjs`), its test, and `PERTURB-REPORT.md` with asks A1 to
+A4. The ground-truth script keeps flagging its age. The /jimify plan was
+not found in this repo, the config repo's skills or this account's session
+transcripts (searched 2026-12-11): locate it before building on it.
+
 **Awaiting the owner**
 - `docs/owner-tasks.md`, three open: the problem-solving strategy has no
   worked solution (ask its author for the source); "slams on its breaks";
