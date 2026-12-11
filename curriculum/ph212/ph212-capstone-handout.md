@@ -9,9 +9,6 @@ layer: curriculum
 source_file: "originals/PH212/Lab 6 - Capstone - Handout.docx"
 source_sha256: "4820b23be0a293afd06790af560260f0290beb5c90b9d2ff67ba319de35597fb"
 status: ruled-change
-ruled_additions:
-  - text: "). One"
-    ledger: "D-0167"
 files:
   - file: "ph212-capstone-handout-media/ga-custom-fit-practice-data.gambl"
     sha256: "c17cea4946bccfacb9baafa92da45e3fff2adcaec731d39a064d4567a942ff89"
