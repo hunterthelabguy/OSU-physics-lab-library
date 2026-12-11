@@ -8,14 +8,7 @@ visibility: public
 layer: curriculum
 source_file: "originals/PH212/Lab 5 - Sharing & Comparing - Handout.docx"
 source_sha256: "2d9802178887e6ea3f89062cf750e105e725872ab35dfd790f2b025951862cd7"
-status: converted
-ruled_equations:
-  - original: "Δw=w*α(Δxx)2+β(Δyy)2+γ(Δzz)2"
-    converted: "Δw=w×α(Δxx)2+β(Δyy)2+γ(Δzz)2"
-    ledger: "D-0167"
-  - original: "x2=x*x"
-    converted: "x2=x×x"
-    ledger: "D-0167"
+status: ruled-change
 images:
   - file: "ph212-sharing-and-comparing-handout-media/excel-linest-entry.png"
     source_part: "word/media/image1.png"
@@ -297,7 +290,7 @@ Identifying, justifying, and checking assumptions is an important part of an exp
 - Identify the quantity or quantities to measure – the dependent variables.
 - Identify the quantity to control and change – the independent variable. A good experiment changes only one quantity at a time, so that it’s clear what causes any changes to the de-pendent variables.
 - Identify the quantities to be held constant. These are the things that shouldn’t be changed from trial to trial so that you can expect the same outcome each time. While your outcome will in fact vary, if you’ve done a good job here the variations should be small. (Large variations are often a sign of something unexpected.)
-- Describe your experimental set-up, explaining what is held constant, how you’ll vary the dependent variable(s), and what independent variable you’ll measure. Often, this will include a well-labeled diagram.
+- Describe your experimental set-up, explaining what is held constant, how you’ll vary the independent variable, and what dependent variable(s) you’ll measure. Often, this will include a well-labeled diagram.
 :::
 
 ### Finding uncertainty in a slope:

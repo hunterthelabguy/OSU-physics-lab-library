@@ -8,7 +8,7 @@ visibility: public
 layer: curriculum
 source_file: "originals/PH212/Lab 4 - Hypothesis Testing - Handout.docx"
 source_sha256: "8bdb32d3f8eb751bdd6f8d795bcce11247addb395a283e0c34447c1d7f9fc42a"
-status: converted
+status: ruled-change
 images:
   - file: "ph212-hypothesis-testing-handout-media/connection-icon.png"
     source_part: "word/media/image1.png"
@@ -28,7 +28,7 @@ In a reliable **scientific experiment**, you should:
 - Identify the quantity or quantities to measure – the dependent variables.
 - Identify the quantity to control and change – the independent variable. A good experiment changes only one quantity at a time, so that it’s clear what causes any changes to the dependent variables.
 - Identify the quantities to be held constant. These are the things that shouldn’t be changed from trial to trial so that you can expect the same outcome each time. While your outcome will in fact vary, if you’ve done a good job here the variations should be small. (Large variations are often a sign of something unexpected.)
-- Describe your experimental set-up, explaining what is held constant, how you’ll vary the dependent variable(s) and over what range, and how you’ll measure the independent variable. Often, this will include a well-labeled diagram.
+- Describe your experimental set-up, explaining what is held constant, how you’ll vary the independent variable and over what range, and how you’ll measure the dependent variable(s). Often, this will include a well-labeled diagram.
 - Perform multiple trials, in which you repeat the same experiment, taking data each time.
 :::
 :::

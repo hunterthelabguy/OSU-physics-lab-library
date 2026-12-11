@@ -8,26 +8,9 @@ visibility: public
 layer: curriculum
 source_file: "originals/PH212/Lab 6 - Capstone - Handout.docx"
 source_sha256: "4820b23be0a293afd06790af560260f0290beb5c90b9d2ff67ba319de35597fb"
-status: converted
-ruled_omissions:
-  - text: "from this google drive link"
-    ledger: "D-0164"
-  - text: "(You must be logged into google drive with your ONID)."
-    ledger: "D-0164"
-  - text: ". One"
-    ledger: "D-0167"
+status: ruled-change
 ruled_additions:
   - text: "). One"
-    ledger: "D-0167"
-ruled_equations:
-  - original: "FD=b1v)"
-    converted: "FD=b1v"
-    ledger: "D-0167"
-  - original: "Δw=w*α(Δxx)2+β(Δyy)2+γ(Δzz)2"
-    converted: "Δw=w×α(Δxx)2+β(Δyy)2+γ(Δzz)2"
-    ledger: "D-0167"
-  - original: "x2=x*x"
-    converted: "x2=x×x"
     ledger: "D-0167"
 files:
   - file: "ph212-capstone-handout-media/ga-custom-fit-practice-data.gambl"
@@ -468,7 +451,7 @@ Identifying, justifying, and checking assumptions is an important part of an exp
 - Identify the quantities to be held constant. These are the things that shouldn’t be changed from trial to trial so that you can expect the same outcome each time. While your outcome will in fact vary, if you’ve done a good job here the variations should be small. (Large variations are often a sign of something unexpected.)
 :::
 
-Describe your experimental set-up, explaining what is held constant, how you’ll vary the dependent variable(s), and what independent variable you’ll measure. Often, this will include a well-labeled diagram.
+Describe your experimental set-up, explaining what is held constant, how you’ll vary the independent variable, and what dependent variable(s) you’ll measure. Often, this will include a well-labeled diagram.
 
 ### Finding uncertainty in a slope:
 
