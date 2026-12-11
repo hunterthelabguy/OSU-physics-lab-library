@@ -1,8 +1,12 @@
 # State
 
-Volatile handoff, capped at one screen. Updated 2026-12-09.
+Volatile handoff, capped at one screen. Updated 2026-12-11.
 
-**Main (2026-12-08).** Latest merges, 2026-12-08: #76 question labels as
+**Main (2026-12-11).** #119, 2026-12-11: PH 212 Labs 4 to 6 name the
+varied and measured variables the right way round (instructor ledger 59);
+all three are now `ruled-change`, so #101, #107 and #115 are reviewed on
+them by diff, without the Word check (the owner: "Approve, fix first").
+Merges of 2026-12-08: #76 question labels as
 headings (D-0176; the owner's Word, screen reader and Docs check green),
 #77 Word downloads drop the build machine's path (D-0177), #118 "Who did
 the work". Earlier: #95 sticky contents column
@@ -43,9 +47,6 @@ Intent sheets wait on its notes-upgrade spec (DRAFT 1). CI speedup declined:
 "Nevermind, then. Leave it alone."
 
 **Awaiting the owner**
-- PH 212 handouts swap dependent and independent against their own lists
-  (`ph212-hypothesis-testing` line 31, `ph212-sharing-and-comparing` 300,
-  `ph212-capstone` 471, at ddacace): fix as a ruled passage?
 - `docs/owner-tasks.md`, three open: the problem-solving strategy has no
   worked solution (ask its author for the source); "slams on its breaks";
   its license ask (D-0073, D-0159).
