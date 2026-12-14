@@ -8,7 +8,7 @@ visibility: public
 layer: curriculum
 source_file: "originals/PH211/Lab 4 - Hypothesis Testing - Handout.docx"
 source_sha256: "ced38c004f3745e17a4850ab223519960a67b79659e95783b44d0f14d5b61d18"
-status: converted
+status: ruled-change
 images:
   - file: "ph211-hypothesis-testing-handout-media/cliff-river-town-diagram.png"
     source_part: "word/media/image1.png"
@@ -128,7 +128,7 @@ In addition to planning how you will collect data, it’s useful to consider how
 
 ::: hint
 - In physics, graphs are most often scatter plots. Convention is to put the variable you control on the x-axis and the result that you measure on the y-axis.
-- **[Strong Recommendation for this experiment]{.underline}**: One of the hypotheses is *nonlinear*. You can check the validity of the hypothesis by *linearizing* the data. (You learned how to do this in the Data Analysis lab, refer to the appendix for a [reminder on how to linearize](#_Linearization).)
+- **[Strong Recommendation for this experiment]{.underline}**: One of the hypotheses is *nonlinear*. You can check the validity of the hypothesis by *linearizing* the data. (You learned how to do this in the Data Analysis lab, refer to the Lab Handbook for a [reminder on how to linearize](ph21x-lab-handbook#linearization).)
 :::
 
 ::: {.question #ph211-hypothesis-testing:analysis-plan}
@@ -218,57 +218,9 @@ Make sure everyone’s name is on your group’s lab report. If you submit throu
 
 ## Appendix – Reference Information
 
-This section contains key information from previous labs:
+Read the Lab Handbook. It holds the key information from previous labs:
 
-1.  Required Plot Elements
-2.  Linearization
-3.  What is Uncertainty?
-4.  Sources of Uncertainty
-
-### Required Plot Elements
-
-- Do not connect the data points with lines.
-- Make sure you create *Scatter Plots* and not *Line Plots*.
-- Evaluate if the plot makes sense. Are the axes correct? Do you have the right number of data points?
-- Include a descriptive title and labels on each axis, always including physical units.
-- Add a legend, unless you only have one set of data and the title describes it.
-- Display the equation and R^2^ value for any trendline you include.
-
-### Linearization {id="_Linearization"}
-
-In the context of data analysis, “linear” refers to a directly proportional relationship between the dependent and independent variables in an equation.
-
-- Mathematically, if two variables $x$ and $y$ have a linear relationship, we can express this as $y = mx + b$ where m and b are constants.
-- More simply, we can write this as $y \propto x$ where $\propto$ means “is proportional to”.
-- When graphed, data with a linear relationship falls on a straight line.
-
-**Linearization comes in handy when your data or hypothesis is *not* linear.**
-
-When you fit data with a linear trendline, you are essentially checking whether the two variables are proportional to each other. To check a nonlinear hypothesis, can we instead check if one variable is proportional to *a function of* the other variable.
-
-In practice, **linearization is done by calculating a new column of data** that gives the values of a function of the input variable. Typically, the input variable is the independent variable, and the function is chosen so that the resulting quantity is proportional to the dependent variable.
-
-**Why Linearize?**
-
-- Linear data is typically easier to understand and analyze.
-- There are analysis methods we can apply to linear data that don’t work as well (or at all) with nonlinear data.
-- It is relatively easy to fit a line to data - there are just two important values to determine: the slope and intercept of the data.
-
-### What is Uncertainty?
-
-*Uncertainty* is the acknowledgement that we cannot measure things exactly, and so any conclusion based on measurements will always include a range of possible answers. When making a measurement, there is no single “true value” of the measurand (measured quantity) that we can determine. Instead, we can define an interval that defines the range of values that we think are *probable* for the measurand. The narrower the interval, the more precisely we can approximate the measurand.
-
-When including uncertainty in a value, we report it as **A ± Δ~A~**. We believe the value is **A**, but we’re unable to rule out the possibility that it’s higher or lower by an amount **Δ~A~**. (Sometimes it’s written +Δ~1~ / -Δ~2~ if the higher and lower ranges are different.) For example, a time might be reported as 2.45 s ± 0.03 s.
-
-### Sources of Uncertainty:
-
-The uncertainty in a measurement can be due to a combination of several factors. A crucial aspect of experimentation is to identify all such sources of uncertainty and to numerically estimate their effect on your measurement result.
-
-Common sources of uncertainty include:
-
-a)  the effects of environmental conditions on the measurement
-b)  your judgement in reading analogue instruments
-c)  the sensitivity of your instruments (e.g. the digital scale)
-d)  the rating or stated calibration of the instrument
-e)  approximations and assumptions that you make while doing the experiment
-f)  variations in repeated readings made under apparently identical conditions
+1.  [Required Plot Elements](ph21x-lab-handbook#plot-elements)
+2.  [Linearization](ph21x-lab-handbook#linearization)
+3.  [What is Uncertainty?](ph21x-lab-handbook#what-is-uncertainty)
+4.  [Sources of Uncertainty](ph21x-lab-handbook#sources-of-uncertainty)

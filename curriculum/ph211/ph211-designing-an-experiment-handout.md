@@ -8,7 +8,7 @@ visibility: public
 layer: curriculum
 source_file: "originals/PH211/Lab 5 - Designing an Experiment - Handout.docx"
 source_sha256: "35a53b8948816cfc710ae22690f260b76228423bf5984792d2ccab4789a98e76"
-status: converted
+status: ruled-change
 images:
   - file: "ph211-designing-an-experiment-handout-media/ga-view-icon.png"
     source_part: "word/media/image1.png"
@@ -179,7 +179,7 @@ c.  **Finally, list those quantities that you expect to remain fixed throughout 
 :::
 
 ::: hint
-- Remember that **human error is not a valid source of uncertainty!** Use the uncertainty accounting ideas you learned in the Uncertainty lab earlier this term (you can refer to the [Appendix](#_What_is_Uncertainty?) of this lab for a reminder.)
+- Remember that **human error is not a valid source of uncertainty!** Use the uncertainty accounting ideas you learned in the Uncertainty lab earlier this term (you can refer to the [Lab Handbook](ph21x-lab-handbook#what-is-uncertainty) for a reminder.)
 :::
 
 ### Finding measurement uncertainty using Graphical Analysis
@@ -208,7 +208,7 @@ Take a look at the trial-run data you collected and estimate a value for the unc
 - What value do you get for *β*? Considering your uncertainty, is this value consistent with our statement that *β* represents the acceleration of gravity?
 - Is there a non-zero x-intercept in your plot(s)? If so, what does it represent physically?
 
-a.  **Describe a graph or graphs you can use to answer the above questions – state what quantity will go on each axis. [You are testing a nonlinear hypothesis, so at least one graph you make should be]{.underline} [linearized](#_Linearization).**
+a.  **Describe a graph or graphs you can use to answer the above questions – state what quantity will go on each axis. [You are testing a nonlinear hypothesis, so at least one graph you make should be]{.underline} [linearized](ph21x-lab-handbook#linearization).**
 b.  **How will you use your data to find the effect of angle on acceleration, and how will you compare this to the prediction given above? What outcome would support the hypothesis? Your comparison should be quantitative.**
 c.  **How will you determine the acceleration of gravity from your data?**
 :::
@@ -274,66 +274,10 @@ Make sure everyone’s name is on your group’s lab report. If you submit throu
 
 ## Appendix – Reference Information
 
-This section contains key information from previous labs:
+Read the Lab Handbook. It holds the key information from previous labs:
 
-1.  Required Plot Elements
-2.  Linearization
-3.  What is Uncertainty?
-4.  Sources of Uncertainty
-5.  Predictions, Hypotheses, and Models
-
-### Required Plot Elements
-
-- Do not connect the data points with lines.
-- Make sure you create *Scatter Plots* and not *Line Plots*.
-- Evaluate if the plot makes sense. Are the axes correct? Do you have the right number of data points?
-- Include a descriptive title and labels on each axis, always including physical units.
-- Add a legend, unless you only have one set of data and the title describes it.
-- Display the equation and R^2^ value for any trendline you include.
-
-### Linearization {id="_Linearization"}
-
-In the context of data analysis, “linear” refers to a directly proportional relationship between the dependent and independent variables in an equation.
-
-- Mathematically, if two variables $x$ and $y$ have a linear relationship, we can express this as $y = mx + b$ where m and b are constants.
-- More simply, we can write this as $y \propto x$ where $\propto$ means “is proportional to”.
-- When graphed, data with a linear relationship falls on a straight line.
-
-**Linearization comes in handy when your data or hypothesis is *not* linear.**
-
-When you fit data with a linear trendline, you are essentially checking whether the two variables are proportional to each other. To check a nonlinear hypothesis, can we instead check if one variable is proportional to *a function of* the other variable.
-
-In practice, **linearization is done by calculating a new column of data** that gives the values of a function of the input variable. Typically, the input variable is the independent variable, and the function is chosen so that the resulting quantity is proportional to the dependent variable.
-
-**Why Linearize?**
-
-- Linear data is typically easier to understand and analyze.
-- There are analysis methods we can apply to linear data that don’t work as well (or at all) with nonlinear data.
-- It is relatively easy to fit a line to data - there are just two important values to determine: the slope and intercept of the data.
-
-### What is Uncertainty? {id="_What_is_Uncertainty?"}
-
-*Uncertainty* is the acknowledgement that we cannot measure things exactly, and so any conclusion based on measurements will always include a range of possible answers. When making a measurement, there is no single “true value” of the measurand (measured quantity) that we can determine. Instead, we can define an interval that defines the range of values that we think are *probable* for the measurand. The narrower the interval, the more precisely we can approximate the measurand.
-
-When including uncertainty in a value, we report it as **A ± Δ~A~**. We believe the value is **A**, but we’re unable to rule out the possibility that it’s higher or lower by an amount **Δ~A~**. (Sometimes it’s written +Δ~1~ / -Δ~2~ if the higher and lower ranges are different.) For example, a time might be reported as 2.45 s ± 0.03 s.
-
-### Sources of Uncertainty:
-
-The uncertainty in a measurement can be due to a combination of several factors. A crucial aspect of experimentation is to identify all such sources of uncertainty and to numerically estimate their effect on your measurement result.
-
-Common sources of uncertainty include:
-
-a)  the effects of environmental conditions on the measurement
-b)  your judgement in reading analogue instruments
-c)  the sensitivity of your instruments (e.g. the digital scale)
-d)  the rating or stated calibration of the instrument
-e)  approximations and assumptions that you make while doing the experiment
-f)  variations in repeated readings made under apparently identical conditions
-
-**[Predictions, Hypotheses, and Models]{.underline}**
-
-Experiments are designed to check our understanding of the physical world. An idea about how the world works is a **hypothesis** and is often represented by a **model** that quantifies this idea. In physics, a model is usually an equation. Based on a hypothesis, scientists make specific **predictions** about what will happen in their experiment.
-
-For an experiment to be a valid test of a hypothesis, it must be designed so that the data (and subsequent analysis) can either agree or disagree with the prediction. If the data agree, then we say the hypothesis is **supported** by the data, if not, it is refuted.
-
-We do not refer to hypotheses as “correct” or “incorrect”, rather we discuss the degree to which data support our hypotheses. Models are always just that - a model to describe what we observe. Experiments help us determine to what degree our model works.
+1.  [Required Plot Elements](ph21x-lab-handbook#plot-elements)
+2.  [Linearization](ph21x-lab-handbook#linearization)
+3.  [What is Uncertainty?](ph21x-lab-handbook#what-is-uncertainty)
+4.  [Sources of Uncertainty](ph21x-lab-handbook#sources-of-uncertainty)
+5.  [Predictions, Hypotheses, and Models](ph21x-lab-handbook#predictions-hypotheses-models)
