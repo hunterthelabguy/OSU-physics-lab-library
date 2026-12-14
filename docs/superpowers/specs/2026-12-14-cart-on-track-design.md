@@ -123,7 +123,7 @@ Marks after the release:
 | 6 | 1.53 s | 30 | 15 | 7 | 3 |
 | 7 | 1.42 s | 28 | 14 | 7 | 2 |
 | 20 | 0.85 s | 16 | 8 | 4 | 1 |
-| 40 | 0.61 s | 12 | 6 | 3 | 1 |
+| 40 | 0.62 s | 12 | 6 | 3 | 1 |
 | 41 | 0.61 s | 11 | 5 | 2 | 1 |
 | 80 | 0.50 s | 9 | 4 | 2 | 0 |
 
@@ -131,7 +131,7 @@ Marks after the release:
   0.1 s, up to 40 degrees at 0.2 s, up to 6 degrees at 0.5 s.
 - The longest run is 2.65 s, at 2 degrees.
 - The three marks to read are at least 4.32 cm apart before jitter (2
-  degrees, 0.05 s) and at least 1.73 cm apart with the worst jitter, so
+  degrees, 0.05 s) and at least 1.72 cm apart with the worst jitter (the smallest gap is 1.729), so
   they never swap and a 1 cm tolerance cannot match the wrong mark.
 - The last mark is never past 119.9 cm.
 
@@ -181,11 +181,12 @@ Physics" and an About disclosure with the license placeholder (D-0073).
    does nothing; it is never removed from the tab order, so focus is not
    lost. A new angle or tick takes effect at the next Run; the table on
    screen keeps saying which run it came from.
-3. **Reading check.** The last three marks are drawn heavier and
-   numbered. Three boxes, one per mark, in centimetres; a decimal comma is
-   read as a point. "Check readings". All within 1 cm: "Your readings
-   were within 0.3 cm of the marks." (or "less than 0.1 cm"), and the
-   table opens. Otherwise each mark that is off is named, with a reminder
+3. **Reading check.** The last three marks are drawn taller and
+   numbered, at the same width as every other mark, so a wider line does
+   not blur where it crosses the ruler. Three boxes, one per mark, in centimetres; a decimal comma is
+   read as a point. "Check readings". All within 1 cm: "Largest miss:
+   0.3 cm. The table is open." (or "less than 0.1 cm"), and the table
+   opens. Check before any run says to press Run first. Otherwise each mark that is off is named, with a reminder
    that readings are in centimetres, and the table stays shut.
 4. **Table.** Angle (deg), Mark, Time (s), Position (cm); positions to
    0.1 cm, times k x tick to two decimals. "Copy table" puts it on the
@@ -196,9 +197,11 @@ Physics" and an About disclosure with the license placeholder (D-0073).
 The page draws from `Math.random`; nothing is seeded. The test passes its
 own source of draws to the same functions.
 
-Layout target: at 1280 x 720 with the site's 34 px bar, the controls, the
-track and the reading check show without scrolling; the table scrolls
-inside its own panel. Measured in the PR. At 1280 px a centimetre is about
+Layout: the controls and the tilt picture share the top row, the track
+is the second, and the reading check and the table sit side by side in
+the third. At 1280 x 720 with the site's 34 px bar (686 px for the page)
+the whole page shows without scrolling, with the table open (measured:
+page height 686); the table scrolls inside its own panel. At 1280 px a centimetre is about
 10 px. Below about 900 px the track keeps its width and scrolls sideways
 inside its panel.
 
@@ -209,9 +212,10 @@ D-0166 and its kin govern site pages). The Electric Force sim is the
 precedent. WCAG 2.2 effect of each call:
 
 - **Text for the picture (1.1.1).** The drawing is hidden from assistive
-  technology. After a run, text beside it states the run (angle, tick,
-  number of marks) and, for each of the three marks to read, where it
-  sits: "Mark 7: between the 43 and 44 cm ticks, 2 tenths of the way
+  technology. After a run, visible text under it states the run (angle, tick,
+  number of marks). A second line, for assistive technology only so that
+  a sighted student still reads the ruler, says for each of the three
+  marks to read where it sits: "Mark 7: between the 43 and 44 cm ticks, 2 tenths of the way
   along." The screen-reader user turns that into 43.2 and types it. This
   is an equivalent of reading the ruler, not the same task: the text is
   exact, so the check will report "less than 0.1 cm". Section 9, O5.
@@ -220,7 +224,7 @@ precedent. WCAG 2.2 effect of each call:
   `prefers-reduced-motion`. 2.2.2 covers motion that starts by itself.
 - **Colour and contrast (1.4.1, 1.4.3, 1.4.11).** Marks, ruler ticks and
   numbers are black on white (21:1). The three marks to read differ by
-  stroke weight and by their printed numbers, never by colour. The cart
+  height and by their printed numbers, never by colour. The cart
   has a black outline. Text uses the precedent's palette.
 - **Keyboard and names (2.1.1, 2.4.3, 2.4.7, 3.3.1, 3.3.2, 4.1.2,
   4.1.3).** Native inputs, buttons and a radio group in a fieldset;
@@ -306,3 +310,29 @@ findings; ten taken, one in part:
 - The angle's slider dropped.
 
 The executing critique of the plan is recorded in the plan file.
+
+### Executing critique of the plan (2026-12-14)
+
+A second reviewer built the plan as written in a scratch tree (109
+assertions passed there) and compared the result with this spec. Taken,
+all of them:
+
+- The page did not fit 1280 x 720: the layout of section 6 is the fix.
+- Check before any run threw an error: it now says to press Run first.
+- An empty message drew an orange bar; the cart sat half off the drawing
+  at the release; the resting cart covered the last mark; three close
+  marks' numbers overlapped (the middle number is now raised).
+- A literal SVG namespace address in the script would have failed the
+  test's own no-network check: the page reads it from the drawing.
+- "At least 1.73 cm" was false (the smallest gap is 1.729): 1.72 above.
+- The 40 degree run lasts 0.62 s, not 0.61.
+- The fit for a must have an intercept: through the origin the spread of
+  g is 0.086, not the 0.13 of section 5. The test fits with one.
+- The test gained the 4.32 cm gap, the run durations, the last-mark
+  spreads, the other two sets of angles and a check that the page names
+  no lab or course.
+
+Found in the browser afterwards: with the table open the page was 30 px
+too tall (the table panel is now 8 rem and its note one line), and the
+tick-position text was visible to sighted students, who could have typed
+it in place of reading the ruler (now for assistive technology only).

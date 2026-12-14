@@ -145,7 +145,7 @@ Sections and what each asserts:
    three or more marks after the release and empty otherwise (80 degrees
    at 0.5 s and at 0.2 s). Over every usable angle and tick, with the
    earlier mark drawn at 3 and the later at -3, the read marks are at
-   least 1.73 cm apart (the minimum, rounded to 0.01, is 1.73).
+   least 1.72 cm apart (the minimum is 1.729).
 7. **Spreads (seeded, 4000 runs each, within 15% of the spec):** spread
    of a 0.47%, 0.96%, 1.39%, 1.59% at (5, 0.2), (20, 0.1), (40, 0.1),
    (80, 0.05); the mean of a within 0.1% of g sin(angle) at each; g from
@@ -275,4 +275,10 @@ State: `run` (null or the current run), `running`, `unlocked`.
 
 ## Executing critique
 
-Filled in after the plan is executed in a scratch tree.
+Executed in a scratch tree on 2026-12-14 by a reviewer that wrote none
+of this plan: 109 assertions passed, 13 defects in the plan. The findings
+and what was done with each are in the spec's "Executing critique of the
+plan". The build that landed differs from the tasks above where that
+record says so (layout, Check before a run, the mark drawing, the 1.72 cm
+bound, the fit with an intercept, the added assertions); the spec, not
+this plan, describes the page as built.
