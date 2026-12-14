@@ -47,7 +47,7 @@ You will have access to different equipment depending on which experiment you’
 
 All stations:
 
-::: action
+::: equipment
 - Wooden block (two wood faces, two felt faces)
 - Whiteboard
 - Meter stick
@@ -56,7 +56,7 @@ All stations:
 
 Some stations:
 
-::: action
+::: equipment
 - Adjustable ramp with the whiteboard clamped to it, and a protractor, or
 - Cart with a built-in force sensor, and masses
 :::
@@ -230,24 +230,20 @@ This section contains key information from previous labs:
 
 ### Required Plot Elements
 
-::: action
 - Do not connect the data points with lines.
 - Make sure you create *Scatter Plots* and not *Line Plots*.
 - Evaluate if the plot makes sense. Are the axes correct? Do you have the right number of data points?
 - Include a descriptive title and labels on each axis, always including physical units.
 - Add a legend, unless you only have one set of data and the title describes it.
 - Display the equation and R^2^ value for any trendline you include.
-:::
 
 ### Linearization
 
 In the context of data analysis, “linear” refers to a directly proportional relationship between the dependent and independent variables in an equation.
 
-::: action
 - Mathematically, if two variables $x$ and $y$ have a linear relationship, we can express this as $y = mx + b$ where m and b are constants.
 - More simply, we can write this as $y \propto x$ where $\propto$ means “is proportional to”.
 - When graphed, data with a linear relationship falls on a straight line.
-:::
 
 **Linearization comes in handy when your data or hypothesis is *not* linear.**
 
@@ -257,11 +253,9 @@ In practice, **linearization is done by calculating a new column of data** that 
 
 **Why Linearize?**
 
-::: action
 - Linear data is typically easier to understand and analyze.
 - There are analysis methods we can apply to linear data that don’t work as well (or at all) with nonlinear data.
 - It is relatively easy to fit a line to data - there are just two important values to determine: the slope and intercept of the data.
-:::
 
 ### What is Uncertainty?
 

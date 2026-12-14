@@ -46,7 +46,7 @@ This lab activity is designed to help you practice the following objectives:
 
 ### Equipment
 
-::: action
+::: equipment
 - An inclined metal ramp
 - A metal ball
 - Landing pad
@@ -215,12 +215,11 @@ This lab activity was designed to show how limitations on how well we can measur
 :::: {.question #ph211-uncertainty:individual-reflection}
 **Each lab member should write an individual concise paragraph reflecting on the lab. Identify each contribution by name. Each should specifically address the following:**
 
-::: action
 - **Is the outcome of a successful measurement a single value or an interval?**
 - **Can the “true” value of a measurand ever be known?**
 - **Why is it important to report the uncertainty of a measurement?**
 - **Are there any remaining questions or confusions for you about today’s lab activity?**
-:::
+
 ::::
 
 ### Part 6: Submit Your Group’s Lab Report

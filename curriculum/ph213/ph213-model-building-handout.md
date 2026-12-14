@@ -43,7 +43,7 @@ This activity is designed to help you practice the following skills:
 
 ## Equipment
 
-::: action
+::: equipment
 - Pieces of conductive paper of different dimensions with painted traces
 - Two metal bars
 - Weight in a plastic cup
@@ -115,10 +115,9 @@ a.  **Estimate the measurement and statistical uncertainty in your resistance me
 ::: {.question #ph213-model-building:resistivity-uncertainty}
 **Determine the uncertainty in your calculation of the resistivity.**
 
-::: action
 - **Depending on how you plotted the data, you can use Excel or Graphical Analysis to determine the uncertainty in the slope of your data**
 - **The error propagation formula can then be used to find the uncertainty in the resistivity.**
-:::
+
 :::
 
 ### FINDING UNCERTAINTY IN A SLOPE:
@@ -197,24 +196,20 @@ This section contains key information from previous labs:
 
 **[Required Plot Elements]{.underline}**
 
-::: action
 - Do not connect the data points with lines.
 - Make sure you create *Scatter Plots* and not *Line Plots*.
 - Evaluate if the plot makes sense. Are the axes correct? Do you have the right number of data points?
 - Include a descriptive title and labels on each axis, always including physical units.
 - Add a legend, unless you only have one set of data and the title describes it.
 - Display the equation and R^2^ value for any trendline you include.
-:::
 
 **[Linearization]{.underline}**
 
 In the context of data analysis, “linear” refers to a directly proportional relationship between the dependent and independent variables in an equation.
 
-::: action
 - Mathematically, if two variables $x$ and $y$ have a linear relationship, we can express this as $y = mx + b$ where m and b are constants.
 - More simply, we can write this as $y \propto x$ where $\propto$ means “is proportional to”.
 - When graphed, data with a linear relationship falls on a straight line.
-:::
 
 **Linearization comes in handy when your data or hypothesis is *not* linear.**
 
@@ -224,11 +219,9 @@ In practice, **linearization is done by calculating a new column of data** that 
 
 **[Why Linearize?]{.underline}**
 
-::: action
 - Linear data is typically easier to understand and analyze.
 - There are analysis methods we can apply to linear data that don’t work as well (or at all) with nonlinear data.
 - It is relatively easy to fit a line to data - there are just two important values to determine: the slope and intercept of the data.
-:::
 
 **[Sources of Uncertainty:]{.underline}**
 

@@ -55,7 +55,7 @@ This lab activity is designed to help you practice the following skills:
 
 ## Equipment
 
-::: action
+::: equipment
 - *Mystery equipment* provided by your instructor.
 :::
 
@@ -120,11 +120,9 @@ When you’re done with your responses, discuss how you will present your struct
 
 Your group will briefly present your structure to the class, focusing on aspects of your structure you felt made it successful. Possible discussion points include:
 
-::: action
 - What design choices did you make, and why?
 - How did your design choices turn out? What worked? What didn’t?
 - What unanticipated challenges did you run into, and how did you adapt to them?
-:::
 
 ## Part 4: Reflection
 
