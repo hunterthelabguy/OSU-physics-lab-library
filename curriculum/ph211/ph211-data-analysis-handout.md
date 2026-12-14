@@ -33,7 +33,7 @@ This lab activity is designed to help you practice the following skills:
 
 ## Equipment
 
-::: action
+::: equipment
 - A computer with Excel installed.
 - The *Excel Skills* document which has tutorials for all of the activities in this lab
 :::
@@ -120,11 +120,9 @@ In Part 2, you tried a few different trendlines to see which matched your data b
 
 In the context of data analysis, “linear” refers to a directly proportional relationship between the dependent and independent variables in an equation.
 
-::: action
 - Mathematically, if two variables $x$ and $y$ have a linear relationship, we can express this as $y = mx + b$ where m and b are constants.
 - More simply, we can write this as $y \propto x$ where $\propto$ means “is proportional to”.
 - When graphed, data with a linear relationship falls on a straight line.
-:::
 
 Linearization comes in handy when your data or hypothesis is *not* linear.
 
@@ -161,11 +159,10 @@ e.  **Which relationship describes the data better,** $\mathbf{r\  \propto \ t}$
 :::: box
 ### Why Linearize?
 
-::: action
 - Linear data is typically easier to understand and analyze.
 - There are analysis methods we can apply to linear data that don’t work as well (or at all) with nonlinear data.
 - It is relatively easy to fit a line to data - there are just two important values to determine: the slope and intercept of the data.
-:::
+
 ::::
 
 Another benefit of linearizing data is that we can easily use the equations of our trendlines to find out what the constants (or *parameters*) are in our model. In the model above, there is some constant *a* that relates *t* to *x*. (This turns out to be acceleration, as you may have learned in lecture).
@@ -202,9 +199,7 @@ We will test this model by seeing if our data follows the expected behavior. Thi
 
 a.  **What fit (relationship between the variables) could you use to support or refute the model expressed by the above equation?**
 
-::: action
 - **Create a scatter plot of acceleration vs. angle. Fit the plot with a linear trendline. Display the equation and** $\mathbf{R}^{\mathbf{2}}$ **value.**
-:::
 
 b.  **Include the plot in your report.**
 c.  **Now compare the equation for a line and the model you are testing (**$\mathbf{a = g\ sin\theta}$**). In the model, which term corresponds to each piece of the linear equation (y, m, x, and b)?**
@@ -214,9 +209,7 @@ d.  **Linearize the data by creating a new, calculated column in your data table
 - You will need to convert the angles to radians using a conversion factor in your Excel formula. Note that in Excel π is written as “PI()” with nothing inside the parentheses. This is [not]{.underline} linearizing, this is just changing units.
 :::
 
-::: action
 - **Create a new scatter plot of the linearized data and add a linear trendline. Display the equation and** $\mathbf{R}^{\mathbf{2}}$ **value**
-:::
 
 e.  **Include the plot in your report. Based on the quality of the fit, does the data support the model** $\mathbf{a = g\ sin\theta}$**?**
 :::
@@ -245,22 +238,20 @@ Now add a *legend* to your plot. (Look in the “Add Chart Element” dropdown i
 ::: {.question #ph211-data-analysis:summarize-results}
 **Briefly summarize your results and analysis by describing your procedure and the strategies you used. What did your group learn about the behavior of the system? Specifically touch on the following points:**
 
-::: action
 - **What does linearization allow you to do?**
 - **How can you tell when linearization is a useful tool for analyzing your data?**
 - **List how each of your group members contributed to the work you did in the lab.**
-:::
+
 :::
 
 ::: {.question #ph211-data-analysis:individual-reflection}
 **Each lab member should write an [individual]{.underline} concise paragraph reflecting on the lab. Identify each contribution by name. Each should specifically address the following:**
 
-::: action
 - **One new thing you've learned about analyzing data.**
 - **Any unanswered questions you still have.**
 - **Your comfort working with Excel as we continue in the course.**
 - **What things did your group do well today to ensure inclusion of everyone in the group?**
-:::
+
 :::
 
 ## Part 7: Submit Your Group’s Lab Report

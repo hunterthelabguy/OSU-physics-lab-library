@@ -57,7 +57,7 @@ This lab activity is designed to help you practice the following skills:
 
 ## Equipment
 
-::: action
+::: equipment
 - Flywheel
 - String
 - Mass hanger (50 g) and masses
@@ -233,11 +233,10 @@ Describing your experiment well is part of all the labs in this course, not to m
 ::: {.question #ph212-designing-experiments:procedure}
 **Read the box above on how to describe an experiment. Then, write a procedure for your experiment. Be sure to include:**
 
-::: action
 - **What will you hold constant and their values, if you determine them.**
 - **The independent variable you will change in a controlled manner, and what range of values you will test.**
 - **Which dependent variable will you measure and what you will calculate.**
-:::
+
 :::
 
 ::: hint
@@ -427,14 +426,12 @@ This section contains key information from previous labs.
 
 ### Required Plot Elements
 
-::: action
 - Do not connect the data points with lines.
 - Make sure you create *Scatter Plots* and not *Line Plots*.
 - Evaluate if the plot makes sense. Are the axes correct? Do you have the right number of data points?
 - Include a descriptive title and labels on each axis, always including physical units.
 - Add a legend, unless you only have one set of data and the title describes it.
 - Display the equation and R^2^ value for any trendline you include.
-:::
 
 ### What is Uncertainty?
 
@@ -475,11 +472,9 @@ In practice, **linearization is done by calculating a new column of data** that 
 
 **Why Linearize?**
 
-::: action
 - Linear data is typically easier to understand and analyze.
 - There are analysis methods we can apply to linear data that don’t work as well (or at all) with nonlinear data.
 - It is relatively easy to fit a line to data - there are just two important values to determine: the slope and intercept of the data.
-:::
 
 ### Assumptions
 
@@ -487,17 +482,13 @@ A hypothesis typically includes assumptions about the situation being modeled. T
 
 For example:
 
-::: action
 - In free fall, we assume air resistance is negligible (so small that its effects can be ignored).
 - Hooke’s law assumes the elasticity of a spring is constant – the spring constant.
 - Calculations of Earth’s gravity may assume a perfectly spherical planet.
-:::
 
 These assumptions may or may not be justified. For example:
 
-::: action
 - A billiard ball on Earth falls for at least short distances with an acceleration of g, the same as in a vacuum, as if there were no air. Assuming air resistance is negligible is valid when considering its motion.
 - A sheet of paper falls much more slowly. The assumption that air resistance is negligible is not valid – predictions made from a model that ignores air resistance will not match what is observed.
-:::
 
 Identifying, justifying, and checking assumptions is an important part of an experiment.
