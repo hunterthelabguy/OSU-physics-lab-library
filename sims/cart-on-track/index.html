@@ -19,7 +19,6 @@
     --muted: #4d4d4d;   /* PLACEHOLDER neutral: 8.4:1 on white */
     --line: #767676;    /* PLACEHOLDER neutral: 4.5:1 on white, used for borders and guides */
     --tint: #fff3ee;    /* PLACEHOLDER neutral tint behind messages; black text on it is above 19:1 */
-    --panel: #f6f6f6;   /* PLACEHOLDER neutral panel tint; black text on it is above 19:1 */
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { color-scheme: light; -webkit-text-size-adjust: 100%; }
@@ -51,7 +50,6 @@
   button.primary:hover { background: var(--black); border-color: var(--black); }
   :focus-visible { outline: 3px solid var(--black); outline-offset: 2px; }
   .msg { padding: 4px 10px; border-left: 4px solid var(--orange); background: var(--tint); font-weight: 700; }
-  .msg[hidden], .note[hidden] { display: none; }
   .note { font-size: 0.875rem; color: var(--muted); }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
@@ -129,7 +127,6 @@
   .marks-head h2 { margin-right: auto; }
   #copy-status { min-height: 1.4em; font-size: 0.9375rem; font-weight: 700; }
   .table-scroll { max-height: 8rem; overflow: auto; border: 1px solid var(--line); border-radius: 6px; }
-  .table-scroll[hidden] { display: none; }
   table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 0.9375rem; }
   caption { text-align: left; font-weight: 700; padding: 4px 6px; }
   th, td { padding: 4px 6px; text-align: right; white-space: nowrap; border-bottom: 1px solid #d0d0d0; } /* PLACEHOLDER neutral rule */
@@ -463,15 +460,14 @@
     const made = run.marks.length - 1;
     const head = "Run at " + run.angle + " degrees, one mark every " + run.tick + " s: " + plural(made, "mark", "marks") + " after the release.";
     const ks = marksToRead(run);
+    trackText.textContent = head;
     if (ks.length === 0) {
-      trackText.textContent = head;
       runStatus.textContent = (made === 0 ? "No mark fits" : made === 1 ? "Only 1 mark fits" : "Only " + made + " marks fit")
         + " on the track after the release at this angle. Choose a shorter time between marks.";
       readIntro.textContent = "The reading check needs three marks after the release.";
       return;
     }
     runStatus.textContent = "Run finished: " + made + " marks after the release. Read marks " + listMarks(ks) + ".";
-    trackText.textContent = head;
     // For a reader who cannot see the ruler: where each mark to read sits between its ticks.
     trackMarks.textContent = ks.map((k) => "Mark " + k + ": " + tickText(run.marks[k].cm) + ".").join(" ");
     readIntro.textContent = "Read the three numbered marks off the ruler, in centimetres. The table opens when all three are within " + READ_TOLERANCE_CM + " cm.";
@@ -484,8 +480,8 @@
   }
   function doCheck() {
     if (running) return;
-    if (!run || marksToRead(run).length === 0) { readMsg.textContent = "Press Run first. The check needs three marks after the release."; return; }
-    const ks = marksToRead(run);
+    const ks = run ? marksToRead(run) : [];
+    if (ks.length === 0) { readMsg.textContent = "Press Run first. The check needs three marks after the release."; return; }
     const values = [];
     for (const input of readInputs) input.removeAttribute("aria-invalid");
     for (let i = 0; i < readInputs.length; i++) {
