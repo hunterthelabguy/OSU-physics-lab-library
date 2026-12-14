@@ -318,9 +318,10 @@
   // readings: numbers in cm, in the order of marksToRead(run).
   function checkReadings(run, readings) {
     const ks = marksToRead(run);
-    const misses = ks.map((k, i) => roundTenth(Math.abs(readings[i] - run.marks[k].cm)));
-    const off = ks.filter((k, i) => misses[i] > READ_TOLERANCE_CM);
-    return { ok: off.length === 0, off, largest: Math.max(...misses) };
+    const misses = ks.map((k, i) => Math.abs(readings[i] - run.marks[k].cm));
+    // The tolerance is tested on the miss itself (1.04 cm is off); only the report is rounded.
+    const off = ks.filter((k, i) => misses[i] > READ_TOLERANCE_CM + 1e-9);
+    return { ok: off.length === 0, off, largest: roundTenth(Math.max(...misses)) };
   }
   function missText(largest) { return largest < 0.1 ? "less than 0.1 cm" : largest.toFixed(1) + " cm"; }
 
@@ -481,7 +482,11 @@
   function doCheck() {
     if (running) return;
     const ks = run ? marksToRead(run) : [];
-    if (ks.length === 0) { readMsg.textContent = "Press Run first. The check needs three marks after the release."; return; }
+    if (ks.length === 0) {
+      readMsg.textContent = run ? "This run has fewer than three marks after the release. Choose a shorter time between marks and press Run."
+        : "Press Run first. The check needs three marks after the release.";
+      return;
+    }
     const values = [];
     for (const input of readInputs) input.removeAttribute("aria-invalid");
     for (let i = 0; i < readInputs.length; i++) {
@@ -499,6 +504,7 @@
       readMsg.textContent = "Largest miss: " + missText(result.largest) + ". The table is open.";
       openTable();
     } else {
+      ks.forEach((k, i) => { if (result.off.includes(k)) readInputs[i].setAttribute("aria-invalid", "true"); });
       readMsg.textContent = "Read " + (result.off.length === 1 ? "mark " : "marks ") + listMarks(result.off) + " again. Readings are in centimetres.";
     }
   }
@@ -553,6 +559,11 @@
     for (const d of document.querySelectorAll("details.pop[open]")) {
       d.open = false;
       d.querySelector("summary").focus();
+    }
+  });
+  document.addEventListener("click", (e) => {
+    for (const d of document.querySelectorAll("details.pop[open]")) {
+      if (!d.contains(e.target)) d.open = false;
     }
   });
 

@@ -195,6 +195,8 @@ section("8. reading check");
   check("one reading 0.3 off passes with 0.3 cm", c.ok && core.missText(c.largest) === "0.3 cm", JSON.stringify(c));
   c = core.checkReadings(r, [exact[0], exact[1] - 1.0, exact[2]]);
   check("exactly 1.0 off passes", c.ok, JSON.stringify(c));
+  c = core.checkReadings(r, [exact[0], exact[1] + 1.04, exact[2]]);
+  check("1.04 off fails, though it reports as 1.0 cm", !c.ok && core.missText(c.largest) === "1.0 cm", JSON.stringify(c));
   c = core.checkReadings(r, [exact[0], exact[1], exact[2] + 1.1]);
   check("1.1 off fails and names that mark only", !c.ok && JSON.stringify(c.off) === JSON.stringify([ks[2]]), JSON.stringify(c));
   c = core.checkReadings(r, [exact[0] - 2, exact[1] + 5, exact[2]]);
@@ -259,6 +261,8 @@ const shown = html.replace(/data:[^"')\s]+/g, "data:").replace(block[0], "").toL
 for (const word of ["9.8", "m/s", "velocity", "speed", "acceleration", "uncertainty"]) {
   check(`the page never shows ${JSON.stringify(word)}`, !shown.includes(word));
 }
+// Nothing outside the CORE block reads g or a run's acceleration, so no message can carry them.
+check("the page script never reads g or a run's acceleration", !/\brun\.a\b|\bG\b|\bacceleration\s*\(/.test(html.replace(block[0], "")));
 // LEDGER 52: the page does not say which lab it serves.
 check("the page names no course or lab", !/\bph ?21\d|\blab \d/i.test(shown));
 
