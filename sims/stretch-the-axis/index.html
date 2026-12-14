@@ -19,7 +19,6 @@
     --muted: #4d4d4d;   /* PLACEHOLDER neutral: 8.4:1 on white */
     --line: #767676;    /* PLACEHOLDER neutral: 4.5:1 on white, used for borders and guides */
     --tint: #fff3ee;    /* PLACEHOLDER neutral tint behind messages; black text on it is above 19:1 */
-    --panel: #f6f6f6;   /* PLACEHOLDER neutral panel tint; black text on it is above 19:1 */
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { color-scheme: light; -webkit-text-size-adjust: 100%; }
@@ -34,7 +33,7 @@
   h1 { font-size: 1.5rem; line-height: 1.2; margin: 0; }
   h2 { font-size: 1.125rem; margin: 0; }
   label { font-weight: 700; }
-  input[type="text"], textarea, select {
+  textarea, select {
     font: inherit; min-height: 44px; padding: 6px 10px; width: 100%; min-width: 0;
     border: 2px solid var(--line); border-radius: 6px; background: var(--white); color: var(--black);
   }
@@ -69,7 +68,6 @@
   }
   .pop-body p, .pop-body ul { margin: 0 0 8px; }
   .pop-body ul { padding-left: 1.25rem; }
-  .pop-body h3 { font-size: 1rem; margin: 8px 0 4px; }
   .topbar .pop-body { top: 100%; right: 16px; }
 
   .layout { flex: 1 0 auto; display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); padding-bottom: 12px; }
@@ -372,7 +370,7 @@
   const GREY = "#767676"; // the page's --line: 4.5:1 on white
 
   // State
-  let table = null, points = [], skipped = 0, p = POWER_DEFAULT;
+  let table = null, points = [], p = POWER_DEFAULT;
   let statusTimer = null;
   let ready = false;   // true when the current selection may be drawn
 
@@ -401,16 +399,6 @@
   function sig4(v) { return Number(v.toPrecision(4)).toString(); }
   // Whole percents, with one decimal below 10% so that crowded ticks keep different numbers.
   function placePercent(f) { return (100 * f).toFixed(f > 0 && f < 0.1 ? 1 : 0) + "%"; }
-
-  function clearPicture() {
-    ready = false;
-    $("graph").innerHTML = "";
-    $("numbers").textContent = "";
-    $("ticks").textContent = "";
-    $("rows").innerHTML = "";
-    if (statusTimer) { clearTimeout(statusTimer); statusTimer = null; }
-    $("status").textContent = "";
-  }
 
   function writeStatus() {
     statusTimer = null;
@@ -492,30 +480,25 @@
       $("ticks").textContent = "";
       $("rows").innerHTML = "";
     }
-    if (fromPower) {
-      if (statusTimer) clearTimeout(statusTimer);
-      statusTimer = setTimeout(writeStatus, 500);
-    } else {
-      if (statusTimer) clearTimeout(statusTimer);
-      writeStatus();
-    }
+    if (statusTimer) clearTimeout(statusTimer);
+    if (fromPower) statusTimer = setTimeout(writeStatus, 500); else writeStatus();
   }
 
   function select() {
     const xCol = Number($("xcol").value), yCol = Number($("ycol").value);
     if (xCol === yCol) {
       $("data-status").textContent = "Choose two different columns.";
-      clearPicture(); render(false); return;
+      ready = false; render(false); return;
     }
     const runs = mixedRuns(table, xCol, yCol);
     if (runs !== null) {
       $("data-status").textContent = "This paste holds more than one run (the " + runs + " column changes). Paste one run at a time.";
-      clearPicture(); render(false); return;
+      ready = false; render(false); return;
     }
     const picked = pickPoints(table, xCol, yCol);
-    points = picked.points; skipped = picked.skipped;
+    points = picked.points;
     let msg = points.length + " rows used";
-    if (skipped) msg += ", " + skipped + " skipped (not a number, or x below zero)";
+    if (picked.skipped) msg += ", " + picked.skipped + " skipped (not a number, or x below zero)";
     if (table.cut) msg += ", " + table.cut + " past row 500 not read";
     $("data-status").textContent = msg + ".";
     ready = true;
@@ -532,9 +515,8 @@
     const cols = defaultColumns(table);
     if (!cols) {
       $("xcol").innerHTML = ""; $("ycol").innerHTML = "";
-      points = []; skipped = 0;
       $("data-status").textContent = "Paste at least two columns.";
-      clearPicture(); render(false); return;
+      ready = false; render(false); return;
     }
     fillMenu($("xcol"), table.headers, cols.x);
     fillMenu($("ycol"), table.headers, cols.y);
@@ -549,8 +531,7 @@
 
   $("use").addEventListener("click", useData);
   $("example").addEventListener("click", () => { $("paste").value = EXAMPLE; useData(); });
-  $("xcol").addEventListener("change", () => { if (table) select(); });
-  $("ycol").addEventListener("change", () => { if (table) select(); });
+  for (const id of ["xcol", "ycol"]) $(id).addEventListener("change", () => { if (table) select(); });
   $("power").addEventListener("input", () => setPower($("power").value));
   $("compress").addEventListener("click", () => setPower(p - 0.1));
   $("stretch").addEventListener("click", () => setPower(p + 0.1));
