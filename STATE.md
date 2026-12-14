@@ -1,11 +1,11 @@
 # State
 
-Volatile handoff, capped at one screen. Updated 2026-12-11.
+Volatile handoff, capped at one screen. Updated 2026-12-14.
 
-**Main (2026-12-11).** #119, 2026-12-11: PH 212 Labs 4 to 6 name the
+**Main (2026-12-14).** #122, 2026-12-14: lists by meaning, all 19 handouts
+and the Lab Handbook (D-0222). #119, 2026-12-11: PH 212 Labs 4 to 6 name the
 varied and measured variables the right way round (instructor ledger 59);
-all three are now `ruled-change`, so #101, #107 and #115 are reviewed on
-them by diff, without the Word check (the owner: "Approve, fix first").
+all three are now `ruled-change`.
 Merges of 2026-12-08: #76 question labels as
 headings (D-0176; the owner's Word, screen reader and Docs check green),
 #77 Word downloads drop the build machine's path (D-0177), #118 "Who did
@@ -13,15 +13,10 @@ the work". Earlier: #95 sticky contents column
 (D-0210) and #96 list markers (D-0212), 2026-12-04; #61 PH 213 Lab 6 (Word
 check waived, D-0214) and #87 strip tool (D-0213), 2026-12-03.
 
-**Reclassification (D-0211, D-0212, D-0215, D-0217): built, unmerged.**
-- Draft PRs #97 to #116, one per handout (19) plus the Lab Handbook; all
-  green, none merged. Landing them as one PR would amend D-0211 (4): the
-  owner's call. The last to land also pins the [152] totals (D-0217 (3)).
-  Each now recomputes PH 211 Lab 1's pinned `<main>` digest
-  (`tests/fixtures/main-bodies.json`), which #76 changed.
-- #117 `reclassify-all`: PREVIEW ONLY, never to merge. The 20 branches plus
-  the box-spacing and hint-nesting fix, draft `legend-bullets` and #118
-  (merged since; main goes into this branch without conflict expected).
+**Reclassification (D-0211, D-0212, D-0215, D-0217, D-0222): landed, #122.**
+- #97 to #116 closed unmerged, replaced by #122; their branches are kept.
+- #117 `reclassify-all`: PREVIEW ONLY, never to merge. It also carries the
+  box-spacing and hint-nesting fix and draft `legend-bullets`.
   Preview: https://reclassify-all.osu-physics-labs.pages.dev
 
 **Option D (D-0216, ruled): the theme PR is not built.** Banded cards, Tip
@@ -40,11 +35,13 @@ Ruled and unbuilt: D-0019 validator, D-0062 history scan before going
 public, D-0064 build without the logo, D-0065 README cold test, D-0066
 account holders by role, D-0206 Word tables kept whole with D-0219.
 
-**Handout evaluation (2026-12-09, instructor repo `handout-evaluation-spec`).**
-Q1 to Q7 ruled (`reviews/2026-12-03-handout-evaluation/rulings.md`); each
-library change lands later as a declared, ruled passage (D-0168, D-0195).
-Intent sheets wait on its notes-upgrade spec (DRAFT 1). CI speedup declined:
-"Nevermind, then. Leave it alone."
+**Handout evaluation (instructor ledger 60, 2026-12-14): landing order.**
+(1) the rulings on the instructor repo's main, done; (2) the
+reclassification, done; (3) PH 211 Labs 4 to 7 appendix cuts (D-0192,
+D-0208), next; (4) 34 approved cuts and two rewords, by course; (5) the
+owner's item review: PH 212, PH 213, then PH 211. Every approved passage:
+`landing-order.md` in the instructor repo's evaluation folder. CI speedup
+declined: "Nevermind, then. Leave it alone." The reword and lengthen lists wait.
 
 **Showcase `showcase/2026-11-24-a11y-gate`: kept (owner, 2026-12-11).** "I
 think it should be kept and we earmark an upgrade to a /jimify skill which
