@@ -336,3 +336,18 @@ Found in the browser afterwards: with the table open the page was 30 px
 too tall (the table panel is now 8 rem and its note one line), and the
 tick-position text was visible to sighted students, who could have typed
 it in place of reading the ruler (now for assistive technology only).
+
+### Clearing review (2026-12-14)
+
+A reviewer that wrote none of the diff (Opus, read-only, at eadd4e4)
+found nothing blocking and recomputed section 5's numbers. Taken: the
+1 cm tolerance is tested on the miss itself (1.04 cm passed before); a
+failed check marks the boxes that are off; Check after a run with too
+few marks says so; the two panels close on a click elsewhere, as the
+precedent's do; the test asserts that nothing outside the CORE block
+reads g or a run's acceleration (130 assertions).
+
+Left for the owner: the text for assistive technology can be selected
+and copied by a sighted student, so the check is a nudge and not a lock
+(O5); the page script (run, check, unlock, relock, copy) has no
+automated test, only the browser checks listed in the PR.
