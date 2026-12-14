@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import test_site_chrome as chrome         # noqa: E402  (for SimBar.BAR only)
 import render                             # noqa: E402
 import test_lab_handbook                  # noqa: E402  (ADDRESSES)
+from test_lab_handbook import HANDBOOK_LINKS, HANDBOOK_PAGE  # noqa: E402
 from test_page_contents import without_contents  # noqa: E402
 
 
@@ -211,11 +212,14 @@ class LabHandbook(unittest.TestCase):
         for address in self.ADDRESSES:
             self.assertIn('href="#' + address + '"', page)
 
-    def test_lab3_links_to_the_handbook(self):
-        page = (QSITE / "labs" / "ph211-uncertainty-handout" / "modern" / "index.html").read_text(encoding="utf-8")
-        for address in ("plot-elements", "linearization"):
-            self.assertIn('href="' + render.LIBRARY_URL + "labs/ph21x-lab-handbook/modern/#"
-                          + address + '"', page)
+    def test_appendix_lists_link_to_the_handbook(self):
+        # D-0192: the list is the appendix, each item a link, in order.
+        for doc_id, addresses in HANDBOOK_LINKS.items():
+            with self.subTest(doc=doc_id):
+                page = (QSITE / "labs" / doc_id / "modern" / "index.html").read_text(encoding="utf-8")
+                appendix = page[page.index("Read the Lab Handbook. It holds"):]
+                self.assertEqual(tuple(re.findall('href="' + re.escape(render.LIBRARY_URL + HANDBOOK_PAGE) + '([^"]+)"', appendix)),
+                                 addresses)
 
 
 class NoThirdParty(unittest.TestCase):

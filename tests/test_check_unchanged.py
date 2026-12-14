@@ -488,7 +488,10 @@ class Rebaselined(unittest.TestCase):
     # first. Setting `status: ruled-change` switches both Word checks off, so
     # it edits this list in the same diff.
     REBASELINED = {
+        "curriculum/ph211/ph211-capstone-handout.md": "D-0192",
         "curriculum/ph211/ph211-describing-an-experiment-handout.md": "D-0169",
+        "curriculum/ph211/ph211-designing-an-experiment-handout.md": "D-0192",
+        "curriculum/ph211/ph211-hypothesis-testing-handout.md": "D-0192",
         "curriculum/ph211/ph211-uncertainty-handout.md": "D-0192",
         "curriculum/ph212/ph212-data-analysis-handout.md": "D-0184",
         "curriculum/ph212/ph212-capstone-handout.md": "instructor ledger 59",

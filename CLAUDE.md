@@ -156,9 +156,9 @@ Quarto internals.
   Windows command-line limit). Open Sans in `site/fonts/` is rebuilt only by
   `tools/subset_fonts.py`.
 - One Markdown source feeds one presentation, `themes/modern.css`, and the
-  downloads; never copy content into a second file (one exception, until
-  PH 211 Labs 3 to 7's appendix copies are cut: the Lab Handbook's sections,
-  D-0191, which change only after those cuts, D-0201). D-0108 retired the
+  downloads; never copy content into a second file (D-0191's
+  exception for the Lab Handbook ended with PH 211 Labs 3 to 7's appendix
+  cuts, D-0192, D-0201). D-0108 retired the
   faithful page (amending ledger 28): each `labs/<id>/faithful/` address is
   a redirect stub to `../modern/`, and `render.THEMES` is `("modern",)`.
   `render.pandoc_meta` returns plain text, so every caller escapes what it
