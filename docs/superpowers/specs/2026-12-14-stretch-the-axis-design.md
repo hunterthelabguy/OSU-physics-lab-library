@@ -2,7 +2,8 @@
 
 Status: draft for the owner's review, 2026-12-14. Written by Claude in an
 unattended session. Ledger: D-0221 (proposed). The ledger entry wins over
-this file. Revised once after a critique from a fresh context (section 11).
+this file. Revised after a critique from a fresh context and again after
+the plan was executed in a scratch tree (section 12).
 
 ## 1. Purpose
 
@@ -38,15 +39,22 @@ Everything below is Claude's design, every line open to veto.
 ## 3. Claude's calls
 
 1. **One control: the power p on x,** 0.2 to 4 in tenths, starting at 1.
-   The graph plots y against x^p. Beside the slider, two buttons name the
-   directions: "Stretch (raise the power)" and "Compress (lower the
-   power)".
+   The graph plots y against x^p. Either side of the slider, two buttons
+   name the directions: "Compress (lower)" on the left and "Stretch
+   (raise)" on the right. At an end of the slider, when the points still
+   curve that way, the page says no power on the slider makes them
+   straight, and does not send the student against the stop.
 2. **The x scale is a ruler whose ticks move unevenly.** The horizontal
    axis keeps the numbers of the original x. As p changes, each tick moves
-   to x^p: the far ticks spread more than the near ones. This is the one
-   picture that separates a power from a zoom, and it is the only x scale
-   drawn. Both axes start at zero, so the picture and the sentence below
-   always agree.
+   to x^p: the far ticks spread more than the near ones. The numbers
+   themselves sit just below, on an even ruler that never moves, and a
+   line joins each number to its tick on the graph's axis. At power 1 the
+   lines stand straight up; a power slants the middle ones and leaves the
+   two ends alone, which no zoom does. This is the one picture that
+   separates a power from a zoom. The even ruler carries the same numbers
+   of x, never x^p (section 11's first row is a different thing), and
+   since the numbers are evenly spaced they never crowd. Both axes start
+   at zero, so the picture and the sentence below always agree.
 3. **The same thing in words and numbers,** for every reader:
    - a sentence: "With power 2, the upper half of the x scale takes 3
      times the room of the lower half. A zoom would keep them equal." The
@@ -78,10 +86,10 @@ Everything below is Claude's design, every line open to veto.
 - **G2.** A student who pastes position against time from the cart sim
   and follows the page's directions arrives at powers around 2, and the
   page never sends them the wrong way. Measured in section 5: p = 2 is in
-  the stretch of powers the page does not call curved in 86 to 98% of
-  simulated runs; that stretch is 1 to 4 slider steps wide; in 12,000
-  runs the page never called for a move away from 2 at any power 0.3 or
-  more from it.
+  the stretch of powers the page does not call curved in 85 to 99% of
+  simulated runs; that stretch is 1 to 4 slider steps wide; in 6,000
+  seeded runs the page never called for a move away from 2 at any power
+  0.3 or more from it.
 - **G3.** A reader who cannot see the graph gets the lesson from text
   (section 8). Not verified with a screen reader in this session.
 - **G4.** `sims/stretch-the-axis/test.mjs`, no dependencies, run by CI's
@@ -97,7 +105,9 @@ none of the diff; the owner has tried it on a cart table.
 
 ## 5. Reading the shape
 
-With u = x^p, and z running from -1 to 1 across the range of u, three
+With u = (x / largest x)^p, which is x^p on a scale where the largest x
+is 1 (the shape is the same and no power of a very large or small x
+overflows), and z running from -1 to 1 across the range of u, three
 least-squares fits of y against z: a line, a parabola, a cubic. "Height"
 is the spread of y (largest minus smallest). Four numbers, each a fraction
 of the height:
@@ -144,17 +154,20 @@ Computed, and asserted by the test:
 | | 3.1 | -1.14% | curves down |
 
 On clean data one slider step either side of the right power is called
-curved. On cart data (the Cart on a Track sim, 5 ms timing jitter; 2000
-simulated runs per setting, position against time):
+curved. On cart data (the Cart on a Track sim's rule: 120 cm track, 5 ms
+timing jitter, position against time). The third column is the test's own
+seeded run of 1000 per setting, which asserts the floor beside it and that
+no run is sent the wrong way; the last column is from the 2000-run sizing
+script used to choose the thresholds:
 
-| Run | Points | p = 2 not called curved | Powers not called curved (mean) |
+| Run | Points | p = 2 not called curved (floor asserted) | Powers not called curved (mean) |
 |---|---|---|---|
-| 5 degrees, 0.2 s | 9 | 98% | 1.1 |
-| 10 degrees, 0.1 s | 12 | 95% | 1.2 |
-| 20 degrees, 0.1 s | 9 | 89% | 1.8 |
-| 40 degrees, 0.1 s | 7 | 87% | 2.8 |
-| 80 degrees, 0.05 s | 10 | 87% | 2.7 |
-| 80 degrees, 0.1 s | 5 | 86% | 3.7 |
+| 5 degrees, 0.2 s | 9 | 99.0% (94%) | 1.1 |
+| 10 degrees, 0.1 s | 12 | 96.3% (90%) | 1.2 |
+| 20 degrees, 0.1 s | 9 | 90.5% (84%) | 1.8 |
+| 40 degrees, 0.1 s | 7 | 87.4% (82%) | 2.8 |
+| 80 degrees, 0.05 s | 10 | 85.7% (80%) | 2.7 |
+| 80 degrees, 0.1 s | 5 | 84.5% (80%) | 3.7 |
 
 A steep, fast run is noisy enough that 1.9, 2 and 2.1 cannot be told
 apart; the page says "straight" or "scattered" for each and shows the bow,
@@ -210,6 +223,9 @@ and gives the off, and the model sentence carries the point.
 - The first line is a header when any of its cells is not a number;
   otherwise columns are named "Column 1", "Column 2". Header text is
   shown as pasted, units and all.
+- Under spaces, a header line with more cells than any data row was split
+  inside its names ("Time (s)"); it is set aside and the columns are
+  numbered.
 - A column that is empty in every row (Excel's trailing tab) is dropped.
 - A number is plain or scientific notation with a decimal point. A
   decimal comma is not a number: under tabs the row is skipped and
@@ -218,8 +234,9 @@ and gives the off, and the model sentence carries the point.
 - A row is used when its x and y cells are numbers and x is not negative
   (zero is fine). Other rows are skipped and counted on the page.
 - At most 500 rows are read; any beyond are counted on the page.
-- If a column other than x and y is headed "Angle..." and holds more than
-  one value, the paste holds several cart runs: the page says so, asks
+- If a column other than x and y has "angle" in its header and holds more
+  than one value (blank cells passed over; "5" and "5.0" one value), the
+  paste holds several cart runs: the page says so, asks
   for one run at a time, and draws nothing.
 
 ## 8. Accessibility
@@ -240,8 +257,12 @@ The Electric Force sim is the precedent. WCAG 2.2 effect of each call:
   black on white; nothing is told by colour.
 - **No motion.** The picture changes only as the control moves.
 - **Targets:** 44 px, above the 24 px of 2.5.8. **Reflow (1.4.10):** one
-  column at 320 px; the graph scales with its panel; the table scrolls
-  inside its own focusable region.
+  column at 320 px. The graph is a diagram that needs its width: below
+  about 34 rem it keeps that width, so its numbers stay near 12 px, and
+  scrolls inside its own focusable region, as the table does. Checked at
+  320 px: nothing else scrolls sideways.
+- **Untrusted text.** A pasted header is written to the page as text,
+  never as markup (checked with a header holding an image tag).
 
 ## 9. The page
 
@@ -249,21 +270,24 @@ Title "Stretch the Axis", in the Electric Force sim's visual language
 (palette, embedded Open Sans per D-0026, orange top rule, footer line,
 About with the license placeholder of D-0073, no "Created by" line).
 
-1. **Data.** A text area, "Use this data", "Load the example", the two
-   column menus, and a line counting rows used, skipped and cut.
-2. **Graph.** Points; the best straight line, dashed; a y scale at the
-   left; the x ruler beneath, labelled with the x column's header and the
-   power.
-3. **Power.** The slider with its two buttons and the power in words.
-4. **What the page says.** The status, the halves sentence, the tick
-   line, the formula, the fixed sentence of section 6, and one sentence
-   that stretching the vertical axis does the same job from the other
-   side.
-5. **Table.** x, x^p, y, headed from the pasted header.
+1. **Graph and power** (left). The status in bold, with the bow and the
+   furthest point under it (which way it bows in words); the graph:
+   points, the best straight line, dashed, a y scale at the left, the x
+   ruler of call 2 beneath, titled with the x column's header and the
+   power; the slider between its two buttons, the power in words, and one
+   sentence on how to read the ruler.
+2. **Data** (right). A text area, "Use this data", "Load the example",
+   the two column menus, and a line counting rows used, skipped and cut.
+3. **Table** (right). x, x^p, y, headed from the pasted header.
+4. **What the power does** (below the graph). The halves sentence, the
+   tick line, the formula (at power 1: no calculated column is needed),
+   the fixed sentence of section 6, and one sentence that stretching the
+   vertical axis does the same job from the other side.
 
-Layout target: at 1280 x 720 with the site's 34 px bar, the graph, the
-power control and the status show without scrolling; the table scrolls
-inside its panel. Measured in the PR. Nothing is stored or sent.
+Layout: at 1280 x 720 with the site's 34 px bar (686 px for the page),
+the status, the graph and the power control show without scrolling
+(measured: the power row ends at 584 px); "What the power does" is below
+the fold. The table scrolls inside its panel. Nothing is stored or sent.
 
 ## 10. Open for the owner
 
@@ -319,4 +343,38 @@ findings, all taken:
 - Buttons with no job: "Back to 1" dropped; the two step buttons kept
   for their labels.
 
-The executing critique of the plan is recorded in the plan file.
+### Executing critique of the plan (2026-12-14)
+
+A second reviewer (Opus, fresh context) built the plan as written in a
+scratch tree (110 assertions passed there) and compared the result with
+this spec. Twelve defects; what was done with each:
+
+- The status would not have fit 1280 x 720: it now sits above the graph,
+  the graph's height is capped, and the power row is one line.
+- "Could a first-year still take it for a zoom? Yes": the ticks' motion
+  had to be inferred from a before and an after. Taken: the even ruler
+  and joining lines of call 2.
+- Tick numbers collided for long labels and rendered near 6 px on a
+  phone: the numbers now sit on the even ruler, and the graph keeps a
+  minimum width.
+- x^5 and exponentials read "raise the power" at the top of the slider:
+  the end-of-slider status.
+- x near 1e80 overflowed and read "falling": the shape is now read on
+  x over its largest value.
+- "5" and "5.0", or a blank cell, counted as two runs; "Ramp angle" was
+  missed; a space-separated header with units gave four columns: section 7.
+- Pasted header text could have run as markup: written as text.
+- An all-zero x column gave no drawing rule; negative y had no ticks:
+  both handled in the drawing.
+- When the status is written after a paste was unstated: at once, and a
+  pending half-second timer is cancelled.
+- The plan's simulated-run details were unstated and its floors looser
+  than section 5: the test states the cart sim's rule, runs all six rows
+  and asserts the floors in the table.
+- One sine assertion tested nothing (y exactly proportional to x): cut.
+- Unused style rules copied from the precedent: cut.
+- The bow's sign was not shown: "curving up" or "curving down" in words.
+
+Not taken: the two status regions (rows used; the shape) still speak one
+after the other on a paste. Each says a different thing and both are
+polite.

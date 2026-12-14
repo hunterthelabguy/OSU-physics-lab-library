@@ -352,4 +352,11 @@ State: `table`, `points`, `skipped`, `p`.
 
 ## Executing critique
 
-Filled in after the plan is executed in a scratch tree.
+Executed in a scratch tree on 2026-12-14 by a reviewer that wrote none
+of this plan: 110 assertions passed, 12 defects in the plan. The findings
+and what was done with each are in the spec's "Executing critique of the
+plan". The build that landed differs from the tasks above where that
+record says so (layout, the even ruler with joining lines, the
+end-of-slider status, the shape read on x over its largest value, the
+parser and run-detection rules, the six-row cart test); the spec, not
+this plan, describes the page as built.
