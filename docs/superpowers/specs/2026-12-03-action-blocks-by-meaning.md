@@ -1,8 +1,8 @@
 # Action blocks by meaning, not by bullet (ruled, 2026-12-03)
 
 Status: ruled. Ledger entry: D-0211 in `DECISIONS.md`, promoted with this
-table as drafted ("Promote as proposed", the owner, 2026-12-03). Not yet
-built. D-0212 (ruled the same day) settles item 1 under "Open, before
+table as drafted ("Promote as proposed", the owner, 2026-12-03). Built
+2026-12-14 in one PR for all 20 files (D-0222). D-0212 (ruled the same day) settles item 1 under "Open, before
 building" and amends the rule for equipment lists: plain lists draw an en
 dash, steps the browser's disc, and the 21 equipment lists become
 `::: equipment`, shown as one wrapped run. Where this spec and D-0212
@@ -62,8 +62,8 @@ does this". The fix is at step 2.
   the legend describes that block.
 - **Markup only.** No word, bold or number changes: `tools/check_unchanged.py`
   and `tools/check_numbers.py` do not read block classes, and no tool does
-  (only three made-up test fixtures name `action`). Each handout's change
-  lands in one PR citing D-0211.
+  (only three made-up test fixtures name `action`). All 20 files'
+  changes land in one PR (D-0222, amending D-0211 (4)).
 
 ## Open, before building
 

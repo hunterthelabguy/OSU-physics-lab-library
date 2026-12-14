@@ -150,7 +150,9 @@ def divs(node, name):
 
 class HandoutCounts(unittest.TestCase):
     """A reclassified handout holds the blocks its table rows say (D-0211,
-    D-0212, D-0215), counted through Pandoc's parse of its source."""
+    D-0212, D-0215), counted through Pandoc's parse of its source. Counts
+    only: two lists in one file that swap classes still pass, so placement
+    is checked in review, against the table."""
 
     def test_reclassified_handouts_match_the_table(self):
         sources = {p.stem: p for p in (ROOT / "curriculum").rglob("*.md")}

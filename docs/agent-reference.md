@@ -204,8 +204,9 @@ worktree (D-0119); the main session kept the shared files and the review.
   standard-library Python) rather than trust Pandoc's lists.
 - Markup: the spec's rules, its "Pass 3 additions" (headings, box alt text,
   math-font text, second lists, Symbol-font text, dead links,
-  indentation), round bullets as `::: action` and arrows as `::: hint` by
-  glyph, question styles' bold written as `**...**` until the word check
+  indentation), round-bullet lists by meaning (`::: action` only for
+  steps, `::: equipment` under an Equipment heading, else plain: D-0211,
+  D-0212), arrows as `::: hint` by glyph, question styles' bold written as `**...**` until the word check
   agrees, pictures only from `tools/media.py extract`.
 - Iterate `tools/check_unchanged.py` and `tools/check_numbers.py` to `ok`;
   fix the Markdown, never the checks. A check or test a lab cannot pass
