@@ -21,7 +21,7 @@ const core = new Function(block[1] + `
 return { POWER_MIN, POWER_MAX, POWER_DEFAULT, MIN_POINTS, MAX_ROWS, BOW_SMALL, BOW_BIG,
   WAVE_SMALL, WAVE_BIG, ON_LINE, EXAMPLE, T95, snapPower, toNumber, parseTable, defaultColumns,
   mixedRuns, pickPoints, polyFit, analyze, shape, percent, halvesRatio, tickPlace, excelFormula,
-  niceTicks, stuck };`)();
+  niceTicks, stuck, rulerTicks };`)();
 
 let failures = 0, passes = 0;
 function check(name, ok, detail = "") {
@@ -113,6 +113,8 @@ for (const set of sineSets) {
   check(`${name}: wave ${set.wave}%`, pct2(r.wave) === set.wave, pct2(r.wave));
   check(`${name}: off ${set.off}%`, pct2(r.off) === set.off, pct2(r.off));
   check(`${name}: ${set.st}`, core.shape(r) === set.st, core.shape(r));
+  const lin = set.angles.map((a) => ({ x: Math.sin(a * Math.PI / 180), y: 9.81 * Math.sin(a * Math.PI / 180) }));
+  check(`${name}: against a calculated sin column, straight at 1 and curved at 2`, statusAt(lin, 1) === "straight" && statusAt(lin, 2) === "down", statusAt(lin, 2));
   if (set.neverStraight) {
     const straight = POWERS.filter((q) => statusAt(pts, q) === "straight");
     check(`${name}: never straight`, straight.length === 0, straight.join(","));
@@ -138,6 +140,14 @@ check("five points, one y value, are few", statusAt([1, 2, 3, 4, 5].map((x) => (
   const fifth = [1, 2, 3, 4, 5, 6].map((x) => ({ x, y: x ** 5 }));
   check("x^5 still curves up at 4, and the page is stuck there", statusAt(fifth, 4) === "up" && core.stuck("up", 4) && !core.stuck("up", 3.9) && !core.stuck("down", 4));
   check("stuck at the low end only when curving down", core.stuck("down", 0.2) && !core.stuck("up", 0.2) && !core.stuck("straight", 0.2));
+}
+
+{
+  // A straight line with every other point pushed up or down: no bow, no S, only scatter.
+  const zig = (size) => Array.from({ length: 13 }, (_, i) => ({ x: i, y: i + (i % 2 ? size : -size) * 12 }));
+  const near = core.analyze(zig(0.015), 1), far = core.analyze(zig(0.03), 1);
+  check("points 1.5% of the height off a line read straight", core.shape(near) === "straight" && near.off < 0.02, core.shape(near) + " " + near.off);
+  check("points 3% of the height off a line read scatter", core.shape(far) === "scatter" && far.off > 0.02, core.shape(far) + " " + far.off);
 }
 
 // ---------------------------------------------------------------------------
@@ -218,6 +228,9 @@ section("9. parser");
   const many = "t\ts\n" + Array.from({ length: 502 }, (_, i) => i + "\t" + i).join("\n");
   const mt = core.parseTable(many);
   check("502 data rows give 500 rows and cut 2", mt.rows.length === 500 && mt.cut === 2, mt.rows.length + " " + mt.cut);
+  const nh = core.parseTable("1\t2\t\n3\t4\t\n5\t6\t\n");
+  check("no header and trailing tabs: the first row stays data", nh.rows.length === 3 && nh.headers[0] === "Column 1" && nh.headers.length === 2, JSON.stringify(nh));
+  check("one column gives no default columns", core.defaultColumns(core.parseTable("t\n1\n2\n")) === null);
   const sp = core.parseTable("Time (s) Position (cm)\n0 0\n0.1 1.2\n");
   check("under spaces, a header split inside its names is set aside", sp.headers.length === 2 && sp.headers[0] === "Column 1" && sp.rows.length === 2, JSON.stringify(sp));
   const cs = core.parseTable("t,s,note\n1,2\n3,4\n");
@@ -252,6 +265,8 @@ section("11. halves and ticks");
   check("tickPlace(1.2, 1.2, p) is 1 for every power", POWERS.every((q) => core.tickPlace(1.2, 1.2, q) === 1));
   check("niceTicks(1.2, 6)", JSON.stringify(core.niceTicks(1.2, 6)) === JSON.stringify([0, 0.2, 0.4, 0.6, 0.8, 1, 1.2]), JSON.stringify(core.niceTicks(1.2, 6)));
   check("niceTicks(36, 6)", JSON.stringify(core.niceTicks(36, 6)) === JSON.stringify([0, 10, 20, 30]), JSON.stringify(core.niceTicks(36, 6)));
+  check("rulerTicks(6) ends on 6", JSON.stringify(core.rulerTicks(6)) === JSON.stringify([0, 1, 2, 3, 4, 5, 6]), JSON.stringify(core.rulerTicks(6)));
+  check("rulerTicks(1.6) ends on 1.6 and drops the crowding 1.5", JSON.stringify(core.rulerTicks(1.6)) === JSON.stringify([0, 0.5, 1, 1.6]), JSON.stringify(core.rulerTicks(1.6)));
   check("excelFormula", core.excelFormula(1) === "=A2" && core.excelFormula(2) === "=A2^2" && core.excelFormula(0.5) === "=A2^0.5");
 }
 

@@ -53,7 +53,9 @@ Everything below is Claude's design, every line open to veto.
    two ends alone, which no zoom does. This is the one picture that
    separates a power from a zoom. The even ruler carries the same numbers
    of x, never x^p (section 11's first row is a different thing), and
-   since the numbers are evenly spaced they never crowd. Both axes start
+   since the numbers are evenly spaced they never crowd. The last number is
+   always the largest x itself, so the end that no power moves is
+   labelled; a round number within 7% of it is left out. Both axes start
    at zero, so the picture and the sentence below always agree.
 3. **The same thing in words and numbers,** for every reader:
    - a sentence: "With power 2, the upper half of the x scale takes 3
@@ -86,7 +88,7 @@ Everything below is Claude's design, every line open to veto.
 - **G2.** A student who pastes position against time from the cart sim
   and follows the page's directions arrives at powers around 2, and the
   page never sends them the wrong way. Measured in section 5: p = 2 is in
-  the stretch of powers the page does not call curved in 85 to 99% of
+  the stretch of powers the page does not call curved in 84 to 99% of
   simulated runs; that stretch is 1 to 4 slider steps wide; in 6,000
   seeded runs the page never called for a move away from 2 at any power
   0.3 or more from it.
@@ -131,8 +133,12 @@ The status, first match wins:
 2. the line's slope is not positive: the rule does not apply (falling);
 3. bow over 4%, or over 1% and clear: **curves up** (stretch: raise the
    power) or **curves down** (compress: lower it);
-4. wave over 5%, or over 3% and clear: **S-shaped**: "no power on x makes
-   these points straight";
+4. wave over 5%, or over 3% and clear: **S-shaped**: "At this power the
+   points wind around the line in an S. If they do at every power that
+   takes out the bow, no power on x makes them straight." The page reads
+   one power at a time, so it does not claim more; on a steep, noisy cart
+   run it can show the S at one power and "straight" at the next (in up
+   to 4% of the reviewer's 1000 simulated 80 degree, 0.1 s runs);
 5. off at most 2%: **straight**;
 6. otherwise **scattered**: "No steady curve shows through the scatter of
    the points", with how far off the line they sit.
@@ -378,3 +384,25 @@ this spec. Twelve defects; what was done with each:
 Not taken: the two status regions (rows used; the shape) still speak one
 after the other on a paste. Each says a different thing and both are
 polite.
+
+### Clearing review (2026-12-14)
+
+A reviewer that wrote none of the diff (Opus, read-only, at 00f4073)
+found nothing blocking. Taken:
+
+- A paste with no header and a trailing tab lost its first row to the
+  header test: an empty cell no longer counts as a name.
+- The S-shape sentence claimed "no power" from a reading at one power:
+  reworded as in section 5.
+- With every y negative the left scale dropped its top tick.
+- The sentence said a power leaves the ends where they are, but the last
+  number drawn was a round one short of the end: the ruler now ends on
+  the largest x.
+- "Scattered", the 2% bound on "straight", the sine-column check and the
+  no-columns case had no assertion that could fail: added (143 in all).
+- Section 4 said 85% where the table says 84.5%.
+
+Left for the owner: the power in words is a live region, so a slider user
+hears each step twice; a header with "angle" anywhere in it (even
+"Triangle") counts as the cart sim's angle column; quoted CSV is read as
+text; the page script's drawing has no automated test.

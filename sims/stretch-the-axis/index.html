@@ -157,7 +157,7 @@
       <button type="button" id="stretch">Stretch (raise)</button>
       <output id="power-text" for="power">power 1: x itself</output>
     </div>
-    <p class="note">The numbers under the graph sit on an even ruler. Each line joins a number to where the power puts it on the graph's axis. A power moves the middle numbers and leaves the ends where they are; a zoom cannot do that.</p>
+    <p class="note">The numbers under the graph sit on an even ruler. Each line joins a number to where the power puts it on the graph's axis. A power moves the middle numbers and leaves 0 and the largest x where they are; a zoom cannot do that.</p>
   </section>
 
   <section class="panel reading" aria-labelledby="reading-h">
@@ -238,7 +238,7 @@
     const split = lines.some((l) => l.includes("\t")) ? (l) => l.split("\t")
       : spaces ? (l) => l.trim().split(/\s+/) : (l) => l.split(",");
     let cells = lines.map((l) => split(l).map((c) => c.trim()));
-    let named = cells[0].some((c) => toNumber(c) === null) ? cells.shift() : [];
+    let named = cells[0].some((c) => c !== "" && toNumber(c) === null) ? cells.shift() : [];
     if (spaces && cells.length && named.length > Math.max(...cells.map((r) => r.length))) named = [];
     const width = Math.max(named.length, ...cells.map((r) => r.length));
     const keep = Array.from({ length: width }, (_, i) => i)
@@ -353,6 +353,12 @@
   function excelFormula(p) { return p === 1 ? "=A2" : "=A2^" + snapPower(p); }
 
   // Round tick values from 0 up to max, about `count` of them.
+  // The numbers on the x ruler: round values from 0, ending on the largest x itself, so the
+  // end that no power moves always carries a number. A round value that would crowd the
+  // last number is left out.
+  function rulerTicks(xMax) {
+    return niceTicks(xMax, 6).filter((v) => v <= xMax * 0.93).concat(xMax);
+  }
   function niceTicks(max, count) {
     if (!(max > 0)) return [0];
     const raw = max / count, mag = Math.pow(10, Math.floor(Math.log10(raw)));
@@ -387,7 +393,7 @@
     falling: "These points fall from left to right. The rule on this page is for points that rise; it does not apply here.",
     up: "The points curve up. Stretch the horizontal axis: raise the power.",
     down: "The points curve down. Compress the horizontal axis: lower the power.",
-    wave: "The points wind around the line in an S. No power on x makes these points straight.",
+    wave: "At this power the points wind around the line in an S. If they do at every power that takes out the bow, no power on x makes them straight.",
     straight: "The points lie along a straight line.",
     scatter: "No steady curve shows through the scatter of the points.",
   };
@@ -423,7 +429,7 @@
     // Left scale: a round step from niceTicks of the range, at its multiples inside the range.
     const yt = niceTicks(yTop - yBot, 5);
     const step = yt.length > 1 ? yt[1] : yTop - yBot;
-    for (let k = Math.ceil(yBot / step - 1e-9); k * step <= yTop * (1 + 1e-9) + 1e-300; k++) {
+    for (let k = Math.ceil(yBot / step - 1e-9); k * step <= yTop + Math.abs(yTop) * 1e-9 + 1e-300; k++) {
       const v = Number((k * step).toPrecision(12)), y = Y(v);
       s += line(BOX.left - 6, y, BOX.left, y);
       s += '<text x="' + (BOX.left - 10) + '" y="' + (y + 5) + '" text-anchor="end">' + esc(v) + "</text>";
@@ -432,7 +438,7 @@
     // power gives it on the graph's own axis. The numbers never crowd, and the slant of the
     // joining lines is the stretch.
     s += line(BOX.left, EVEN_Y, BOX.right, EVEN_Y, 'stroke-opacity="0.55"');
-    for (const v of niceTicks(xMax, 6)) {
+    for (const v of rulerTicks(xMax)) {
       const x = X(v), even = BOX.left + W * v / xMax;
       s += line(x, BOX.bottom, x, BOX.bottom + 8, 'stroke-width="1.5"');
       s += '<line x1="' + even + '" y1="' + (EVEN_Y - 5) + '" x2="' + x + '" y2="' + (BOX.bottom + 8) + '" stroke="' + GREY + '"></line>';
@@ -468,7 +474,7 @@
     if (ready && points.length) {
       const xMax = Math.max(...points.map((q) => q.x));
       $("ticks").textContent = xMax > 0
-        ? "Where the ticks sit, as a percent of the axis width: " + niceTicks(xMax, 6).map((v) => v + " at " + placePercent(tickPlace(v, xMax, p))).join(", ") + "."
+        ? "Where the ticks sit, as a percent of the axis width: " + rulerTicks(xMax).map((v) => v + " at " + placePercent(tickPlace(v, xMax, p))).join(", ") + "."
         : "";
       const xh = table.headers[Number($("xcol").value)], yh = table.headers[Number($("ycol").value)];
       $("th-x").textContent = xh;
