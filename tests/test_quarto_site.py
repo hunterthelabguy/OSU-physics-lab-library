@@ -212,14 +212,17 @@ class LabHandbook(unittest.TestCase):
         for address in self.ADDRESSES:
             self.assertIn('href="#' + address + '"', page)
 
-    def test_appendix_lists_link_to_the_handbook(self):
-        # D-0192: the list is the appendix, each item a link, in order.
+    def test_handouts_link_to_the_handbook(self):
+        # D-0192: every handbook link on the page, in order: the main text's
+        # (instructor ledger 60), then the appendix list's, one per item.
+        main_text = {"ph211-hypothesis-testing-handout": ("linearization",),
+                     "ph211-designing-an-experiment-handout": ("what-is-uncertainty", "linearization")}
         for doc_id, addresses in HANDBOOK_LINKS.items():
             with self.subTest(doc=doc_id):
                 page = (QSITE / "labs" / doc_id / "modern" / "index.html").read_text(encoding="utf-8")
-                appendix = page[page.index("Read the Lab Handbook. It holds"):]
-                self.assertEqual(tuple(re.findall('href="' + re.escape(render.LIBRARY_URL + HANDBOOK_PAGE) + '([^"]+)"', appendix)),
-                                 addresses)
+                self.assertEqual(
+                    tuple(re.findall('href="' + re.escape(render.LIBRARY_URL + HANDBOOK_PAGE) + '([^"]+)"', page)),
+                    main_text.get(doc_id, ()) + addresses)
 
 
 class NoThirdParty(unittest.TestCase):
