@@ -27,6 +27,8 @@ RESOURCES = [
     "site/download-all.js",
     # The page contents script (D-0210).
     "site/contents.js",
+    # The light and dark switch (D-0226).
+    "site/theme.js",
 ]
 
 

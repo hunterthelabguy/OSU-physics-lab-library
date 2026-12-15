@@ -27,7 +27,7 @@ BOTTOM = '<footer class="b">B</footer>\n'
 
 
 def dressed(page=SKELETON):
-    return quarto_chrome.dress(page, "site-page", TOP, BOTTOM)
+    return quarto_chrome.dress(page, "site-page", TOP, BOTTOM, 1)
 
 
 class Dress(unittest.TestCase):

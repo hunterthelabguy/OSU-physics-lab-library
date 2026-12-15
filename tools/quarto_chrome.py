@@ -68,10 +68,15 @@ def once(pattern, text, what):
     return found[0]
 
 
-def dress(quarto_html, body_class, top, bottom):
+def dress(quarto_html, body_class, top, bottom, depth):
     """A Quarto page with the old chrome: bare <main> but for the skip
     link's target (D-0166), top chrome right after <body>, bottom chrome
-    right after Quarto's content div."""
+    right after Quarto's content div. The light and dark switch's script
+    goes first in <head> and is not deferred, so the look is set before the
+    page is drawn (D-0226)."""
+    h = once(re.compile(r"<head>"), quarto_html, "<head>")
+    quarto_html = (quarto_html[:h.end()] + '\n<script src="{}site/theme.js"></script>'.format(render.up(depth))
+                   + quarto_html[h.end():])
     m = once(QMAIN, quarto_html, "Quarto <main>")
     text = (quarto_html[:m.start()] + '<main id="content">\n' + m.group(1).strip() + "\n</main>"
             + quarto_html[m.end():])
