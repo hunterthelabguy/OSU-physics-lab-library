@@ -38,6 +38,7 @@ FILTER = os.path.join(render.ROOT, "tools", "filters", "questions.lua")
 MEDIA_FILTER = os.path.join(render.ROOT, "tools", "filters", "media.lua")
 LANDSCAPE_FILTER = os.path.join(render.ROOT, "tools", "filters", "landscape.lua")
 EQUIPMENT_FILTER = os.path.join(render.ROOT, "tools", "filters", "equipment.lua")
+LABELS_FILTER = os.path.join(render.ROOT, "tools", "filters", "labels.lua")
 # The section-break markers tools/filters/landscape.lua writes in Word.
 SECTION_MARKER = re.compile(r"<w:sectPr><!--section:(portrait|landscape)--></w:sectPr>")
 
@@ -58,11 +59,13 @@ def is_relative(url):
 
 
 def pandoc(doc, text, args):
-    """Pandoc on the source text, modern question labels, pictures and
-    figures from the lab's media folder; a warning fails."""
+    """Pandoc on the source text, modern question labels, the tip and step
+    labels, pictures and figures from the lab's media folder; a warning
+    fails."""
     proc = subprocess.run(
         [render.PANDOC, "-f", render.FROM, "--lua-filter", MEDIA_FILTER, "--lua-filter", FILTER,
-         "--lua-filter", LANDSCAPE_FILTER, "--lua-filter", EQUIPMENT_FILTER,
+         "--lua-filter", LABELS_FILTER, "--lua-filter", LANDSCAPE_FILTER,
+         "--lua-filter", EQUIPMENT_FILTER,
          "-M", "theme=" + THEME, "--resource-path", lab_dir(doc),
          "-M", "library-url=" + render.LIBRARY_URL,
          "-M", "media-dir=" + media_dir(doc).replace(os.sep, "/")] + args,

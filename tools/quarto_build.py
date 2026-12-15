@@ -136,6 +136,7 @@ def generate():
                 # a lone picture never gets its alt text as a caption.
                 "filters": [{"path": up + "/tools/filters/media.lua", "at": "pre-ast"},
                             up + "/tools/filters/questions.lua",
+                            up + "/tools/filters/labels.lua",
                             up + "/tools/filters/equipment.lua"],
                 "css": [up + "/themes/" + theme + ".css"],
                 "library-url": render.LIBRARY_URL,
