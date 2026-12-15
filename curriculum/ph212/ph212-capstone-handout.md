@@ -105,7 +105,7 @@ Once you have access to Pro, we can use the power of Custom Curve Fits.
     - For example *y=Ae^x^+Bx-Csin(x)* would be entered as *A\*exp(x)+B\*x-C\*sin(x).*
     - Note that your independent variable must be referred to as *x* in your equation.
 - GA will find the best values of each parameter (in this case A, B, & C) that fit your model to the data!
-- We can show the uncertainty in the fit parameters by clicking the gear that appears in the box. Very helpful!
+- We can show the uncertainty in the fit parameters by clicking the gear that appears in the box.
 :::
 :::
 
@@ -128,7 +128,7 @@ For your project in this lab, you will test a model for **one** of the following
 
 Your lab should investigate [quantitative]{.underline} relationships. A quantitative relationship allows you to calculate a value such as force, e.g., **F** = m**g**. That is, given the values of the inputs (like mass and gravity), your model should be able to calculate *numbers* for the result (like force). You will use your model to make quantitative predictions to be experimentally tested.
 
-To help you, we provide equations and information below on each phenomenon. They include algebraic *factors* that are determined through fits to the data. You should relate the factors in the provided equation to the topics you need to explore. That is, think about the physics meaning of each factor. You may research your topics online to help your understanding. You should cite any sources you use.
+To help you, we provide equations and information below on each phenomenon. They include algebraic *factors* that are determined through fits to the data. You should relate the factors in the provided equation to the topics you need to explore. That is, think about the physics meaning of each factor. You may research your topics online to help your understanding.
 
 ## Models and equations for each phenomenon
 
@@ -207,10 +207,6 @@ $$x\left( t \right) = Ae^{- Bt}\cos\left( Ct + D \right) + E$$
 ## Week 1
 
 This week you’ll be developing your plans for the capstone experiment. Use this opportunity to ask your instructor lots of questions, and feel free to try out equipment to get a sense of what you can measure.
-
-::: hint
-- You are encouraged to try out the equipment before finalizing your experiment.
-:::
 
 ::: {.question #ph212-capstone:brainstorm-model}
 **Brainstorm the model for your phenomenon with your lab group. Consider:**
@@ -385,7 +381,7 @@ Common sources of uncertainty include:
 5.  approximations and assumptions that you make while doing the experiment
 6.  variations in repeated readings made under apparently identical conditions (statistical uncertainty)
 
-A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you are aware that you have made a mistake, then you should repeat your experiment. **“Human error” is not a valid source of uncertainty**. If you know that you did something “wrong”, then the right course of action is to redo it correctly.
+A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you notice a mistake, fix it and redo only the measurements it affected. **“Human error” is not a valid source of uncertainty**.
 
 ### Linearization
 

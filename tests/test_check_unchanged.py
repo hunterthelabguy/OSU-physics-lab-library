@@ -499,6 +499,8 @@ class Rebaselined(unittest.TestCase):
         "curriculum/ph211/ph211-uncertainty-handout.md": "D-0192",
         "curriculum/ph212/ph212-data-analysis-handout.md": "D-0184",
         "curriculum/ph212/ph212-capstone-handout.md": "instructor ledger 59",
+        "curriculum/ph212/ph212-designing-experiments-handout.md": "instructor ledger 60",
+        "curriculum/ph212/ph212-extending-a-model-handout.md": "instructor ledger 60",
         "curriculum/ph212/ph212-hypothesis-testing-handout.md": "instructor ledger 59",
         "curriculum/ph212/ph212-sharing-and-comparing-handout.md": "instructor ledger 59",
         "curriculum/ph213/ph213-data-analysis-handout.md": "D-0218",

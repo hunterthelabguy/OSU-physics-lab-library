@@ -125,7 +125,7 @@ b.  **Describe your proposed analysis. This will be based on your rearranged equ
 
 ## Part 3: Collect Data
 
-Now you’re ready to run your experiment. Remember that good experiments involve many trials, not just one or two.
+Remember that good experiments involve many trials, not just one or two.
 
 ::: {.question #ph212-sharing-and-comparing:perform-experiment}
 **Perform your experiment, recording your data in an organized and easily understandable form. Include a sketch of each mode that you find. If you change the mode, find as many as possible. If you work with one mode, find a wide range of frequency and mass pairs that make a standing wave. While taking data, make sure you are also considering uncertainty, outlined in the question below.**
@@ -234,7 +234,7 @@ Common sources of uncertainty include:
 5.  approximations and assumptions that you make while doing the experiment
 6.  variations in repeated readings made under apparently identical conditions (statistical uncertainty)
 
-A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you are aware that you have made a mistake, then you should repeat your experiment. **“Human error” is not a valid source of uncertainty**. If you know that you did something “wrong”, then the right course of action is to redo it correctly.
+A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you notice a mistake, fix it and redo only the measurements it affected. **“Human error” is not a valid source of uncertainty**.
 
 ### Linearization
 

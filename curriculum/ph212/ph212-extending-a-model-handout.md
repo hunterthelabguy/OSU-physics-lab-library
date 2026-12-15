@@ -8,17 +8,7 @@ visibility: public
 layer: curriculum
 source_file: "originals/PH212/Lab 2 - Extending a Model - Handout.docx"
 source_sha256: "11bfff3e11b12fc77bbe359c06d94e21e4f6a63aec9ea151cf67101dde738170"
-status: converted
-ruled_omissions:
-  - text: "[removed under D-0104]"
-    ledger: "D-0133"
-  - text: "[removed under D-0104]."
-    ledger: "D-0133"
-ruled_additions:
-  - text: "<https://graphicalanalysis.app>."
-    ledger: "D-0161"
-  - text: "posted on the wall of the classroom."
-    ledger: "D-0161"
+status: ruled-change
 images:
   - file: "ph212-extending-a-model-handout-media/graphical-analysis-graph-tools-icon.png"
     source_part: "word/media/image1.png"
@@ -91,9 +81,9 @@ We have tested this for a small amplitude and found it to be a valid model. **We
 ::: box
 ### What is a Model?
 
-An equation and its assumptions are a **model**—a representation of physical behavior that may be expected to apply to a real system under certain conditions as stated. A model should both explain and predict physical behavior. Experiments are designed to check our understanding by testing a prediction made using the model, or *hypothesis*, of the situation.
+An equation and its assumptions are a **model**, a representation of physical behavior that may be expected to apply to a real system under certain conditions as stated. A model should both explain and predict physical behavior. Experiments are designed to check our understanding by testing a prediction made using the model, or *hypothesis*, of the situation.
 
-1.  Start by using a hypothesis, or model, to make a [prediction]{.underline} about the expected behavior of a specific system. (In this activity the hypothesis is provided.)
+1.  Start by using a hypothesis, or model, to make a [prediction]{.underline} about the expected behavior of a specific system.
 2.  Design an experiment to check this prediction. The experiment should be designed such that the data (and subsequent analysis) can either agree or disagree with prediction.
 
 If your results agree with your prediction, then we say that the experiment supports the hypothesis or model. If not, we say that the experiment refutes the hypothesis. All models have limitations in their applicability; experiments are the means by which we explore those limits.
@@ -102,8 +92,6 @@ If your results agree with your prediction, then we say that the experiment supp
 [In this lab the models and predictions have been provided to you.]{.underline} To test the model of Eq. (1), you will need to determine a method for precisely measuring the period of a pendulum at several different amplitudes.
 
 ## Part 2: Plan the Experiment
-
-As stated above, the goal of today’s experiment is to test whether the model $T = 2\pi\sqrt{\frac{L}{g}\ }$ is valid for motion across a wide range of starting angles (also called amplitudes).
 
 ::: action
 - As a group, plan an experiment that allows you to test whether the model is valid across a wide range of angles.
@@ -207,8 +195,6 @@ b.  **Include a data table representing your entire experiment, with column labe
 
 ## Part 4: Analyze the Data
 
-Now, plot the data that you collected.
-
 ::: {.question #ph212-extending-a-model:perform-analysis}
 **Perform the analysis that you planned previously. Include any graphs you make, with all the required elements. Add the total uncertainty to your plot as error bars – make sure to adjust the size to match the actual values of uncertainty you found.**
 :::
@@ -279,7 +265,7 @@ Common sources of uncertainty include:
 5.  approximations and assumptions that you make while doing the experiment
 6.  variations in repeated readings made under apparently identical conditions (statistical uncertainty)
 
-A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you are aware that you have made a mistake, then you should repeat your experiment. **“Human error” is not a valid source of uncertainty**. If you know that you did something “wrong”, then the right course of action is to redo it correctly.
+A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you notice a mistake, fix it and redo only the measurements it affected. **“Human error” is not a valid source of uncertainty**.
 
 ### Linearization
 

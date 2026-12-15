@@ -108,8 +108,6 @@ c.  **Describe your procedure for data collection.**
 
 ## Part 3: Collect Data
 
-Now you’re ready to run your experiment.
-
 ::: {.question #ph212-hypothesis-testing:record-observations}
 **Perform the experiment and record your observations in a clear form. If there are any significant sources of measurement uncertainty in the dependent variable, estimate and record those values as well and state the sources.**
 :::
@@ -176,7 +174,7 @@ Common sources of uncertainty include:
 5.  approximations and assumptions that you make while doing the experiment
 6.  variations in repeated readings made under apparently identical conditions (statistical uncertainty)
 
-A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you are aware that you have made a mistake, then you should repeat your experiment. **“Human error” is not a valid source of uncertainty**. If you know that you did something “wrong”, then the right course of action is to redo it correctly.
+A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you notice a mistake, fix it and redo only the measurements it affected. **“Human error” is not a valid source of uncertainty**.
 
 ### Linearization
 
