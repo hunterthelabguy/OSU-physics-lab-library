@@ -1,8 +1,10 @@
 # State
 
-Volatile handoff, capped at one screen. Updated 2026-12-14.
+Volatile handoff, capped at one screen. Updated 2026-12-14 (after #123).
 
-**Main (2026-12-14).** #122, 2026-12-14: lists by meaning, all 19 handouts
+**Main (2026-12-14).** #123, 2026-12-14: PH 211 Labs 4 to 7 appendix
+sections cut to links into the Lab Handbook (D-0192, D-0208); Labs 4 to 7
+are all `ruled-change`. #122, 2026-12-14: lists by meaning, all 19 handouts
 and the Lab Handbook (D-0222). #119, 2026-12-11: PH 212 Labs 4 to 6 name the
 varied and measured variables the right way round (instructor ledger 59);
 all three are now `ruled-change`.
@@ -19,14 +21,16 @@ check waived, D-0214) and #87 strip tool (D-0213), 2026-12-03.
   box-spacing and hint-nesting fix and draft `legend-bullets`.
   Preview: https://reclassify-all.osu-physics-labs.pages.dev
 
-**Option D (D-0216, ruled): the theme PR is not built.** Banded cards, Tip
-box, box spacing fix, 2.6rem list indent. Mockups only, on branch
+**Option D (D-0216, ruled; D-0223 proposed): the theme PR is next, before
+step 4 below (owner, 2026-12-14: "Yes, merge and build").** Banded cards,
+Tip box, box spacing fix, 2.6rem list indent, and D-0223's contents column
+that fits without scrolling. Mockups only, on branch
 `showcase/2026-11-30-style-guide`, never merged. D-0218 (ruled 2026-12-08):
 delete the "As you work through the lab" legend (PH 211, 212, 213
 Lab 1) in that PR; the legend drafts on `reclassify-all` never land. The
 PR's labels sit on #76's label headings.
-Open for the build: "Tip" and "Things to do" written by the filter or drawn
-by the theme; the off-palette `--rule` and `--tint`.
+D-0223 settles the two open calls (labels as real text from a filter;
+`--tint` off the page, `--rule` for hairlines only) and awaits promotion.
 
 **Ledger: no entry `proposed` (2026-12-08).** That day's triage: 29
 ruled, 5 superseded, D-0063 and D-0207 declined; D-0219 ruled (page breaks
@@ -38,7 +42,7 @@ account holders by role, D-0206 Word tables kept whole with D-0219.
 **Handout evaluation (instructor ledger 60, 2026-12-14): landing order.**
 (1) the rulings on the instructor repo's main, done; (2) the
 reclassification, done; (3) PH 211 Labs 4 to 7 appendix cuts (D-0192,
-D-0208), next; (4) 34 approved cuts and two rewords, by course; (5) the
+D-0208), done (#123), so the handbook may change again (D-0201 (3)); (4) 34 approved cuts and two rewords, by course; (5) the
 owner's item review: PH 212, PH 213, then PH 211. Every approved passage:
 `landing-order.md` in the instructor repo's evaluation folder. CI speedup
 declined: "Nevermind, then. Leave it alone." The reword and lengthen lists wait.
@@ -63,7 +67,7 @@ transcripts (searched 2026-12-11): locate it before building on it.
 **Parked.** Stretch sandbox (D-0143 to D-0145): designed, not built (no
 sandbox content on main); its wait on pass 5 is over, current status
 unverified. Capstone restructure, web-only rubric (D-0141) after all other
-work. Labs 4 to 7 appendix cuts may be planned (D-0208, ruled 2026-12-08).
+work. Labs 4 to 7 appendix cuts landed (#123).
 
 **Cut for length 2026-12-08, not re-checked; read STATE.md at `3e415f5`:**
 D-0091 TA minutes per report; paper vs typed; D-0057 Word legend box (may
