@@ -1,8 +1,10 @@
 # State
 
-Volatile handoff, capped at one screen. Updated 2026-12-15 (after #124).
+Volatile handoff, capped at one screen. Updated 2026-12-15 (after #125).
 
-**Main (2026-12-15).** #124, 2026-12-15: Option D (D-0216, D-0218, D-0223):
+**Main (2026-12-15).** #125, 2026-12-15: links in a lab page's text take the
+site's link colour, light and dark (D-0224).
+#124, 2026-12-15: Option D (D-0216, D-0218, D-0223):
 banded cards, Tip and step labels from `tools/filters/labels.lua`, contents
 that fit at 510 px, the Lab 1 legends deleted (instructor ledger 61). #123, 2026-12-14: PH 211 Labs 4 to 7 appendix
 sections cut to links into the Lab Handbook (D-0192, D-0208); Labs 4 to 7
@@ -23,14 +25,14 @@ check waived, D-0214) and #87 strip tool (D-0213), 2026-12-03.
   box-spacing and hint-nesting fix and draft `legend-bullets`.
   Preview: https://reclassify-all.osu-physics-labs.pages.dev
 
-**Proposed 2026-12-15, awaiting his ruling; build none before it.**
-- D-0225: the Word handout is the lab report (website look, an answer space
-  per question, name, date and Lab Instructor lines); no separate template
-  (supersedes that part of D-0074 to D-0076). Pilot: PH 212 Lab 1.
-- D-0226: a light and dark switch in the site header.
-- D-0227: the Markdown download goes; no `.odt`.
-- D-0224 (lab-page link colour in dark mode) is on branch `lab-link-colour`,
-  handled in its own session.
+**Ruled 2026-12-15, to build in this order.**
+1. D-0226, a light and dark switch in the site header, and D-0227, the
+   Markdown download goes (no `.odt`).
+2. D-0225: the Word handout is the lab report: website look, name, date and
+   Lab Instructor lines, an answer space per lettered part (or per question
+   without parts), Word only. It supersedes the separate template of D-0074
+   to D-0076. Pilot PH 212 Lab 1; the owner checks Word and Google Docs and
+   tries it with a few TAs before the other 18.
 
 **Ledger triage, 2026-12-08:** 29
 ruled, 5 superseded, D-0063 and D-0207 declined; D-0219 ruled (page breaks

@@ -2350,7 +2350,10 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: in the Option D PR, as D-0216 lists, plus: every hint carries the text "Tip" and every step list "Things to do" on the page and in the HTML and Word downloads, and no U+27A2 anywhere in the build; the question box's Word colours unchanged; a contents-column check that at 1440 x 800 no handout's or the handbook's column scrolls with its tallest section open, and every link row is at least 24 px tall
 
 ### D-0225  The Word handout is the lab report: an answer space in each question; no separate report template
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-15, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("All else is good, promote it.", asked "Promote D-0225, D-0226 and D-0227 as drafted?" with the decisions pasted in chat)
+- corrected: 2026-12-15, two changes the owner made in ruling it, which win over the text below. (3): a question with lettered parts gets one answer space for each part, and a question with none gets one: "Ideally multi-part questions would get one "type your answer here" for each part, so that grading is simplified." (4): the website's look, "Except the website does not have the "type your answer here" blurbs": the answer spaces are in the Word file only, as (5) says. The test follows: one space per part, or per question without parts
 - proposed-by: owner for the answer prompt and the names, date and Lab Instructor lines; claude for the one document
 - date: 2026-12-15
 - decision: Supersedes D-0074's separate template file, D-0075's layout and D-0076's button; keeps D-0074's one PDF per group to Gradescope, D-0076's AI-use slot and D-0077's numbers. (1) One document: the handout's Word download is what a group fills in. No `-report-template.docx` is built. (2) At the top, lines for three group members, the date and the Lab Instructor. (3) At the end of each question's box, one space reading "Type your answer here", one per question whether or not it has lettered parts. A question that asks for no answer (PH 212 Lab 1, Question 4) is marked in the source and gets none. (4) The Word file takes the website's look: banded question, checkpoint and box cards, and the Tip and "Things to do" labels. A question's box may run onto the next page, so a long answer does. (5) All of it is written by the build; no handout's words change (D-0168). The web page, HTML and PDF carry no answer spaces and no name lines. (6) One lab first, PH 212 Lab 1: the owner checks it in Word and Google Docs and tries it with a few TAs before the other 18 handouts get it.
@@ -2360,7 +2363,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: with the build: in the pilot's Word file, one answer space per question that asks for an answer and none elsewhere, the name, date and Lab Instructor lines once, and the words otherwise the source's; no answer space on the page, in the HTML or in the PDF. How Google Docs treats the click-to-type prompt is unverified until the owner's check; plain text is the fallback
 
 ### D-0226  The site gets a light and dark switch; it follows the device until a reader chooses
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-15, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("All else is good, promote it.", asked "Promote D-0225, D-0226 and D-0227 as drafted?" with the decisions pasted in chat)
 - proposed-by: owner
 - date: 2026-12-15
 - decision: WCAG effect: a new control, held to 2.1.1 (keyboard), 4.1.2 (name and state) and 2.5.8 (24 px target); both looks must each pass 1.4.3 and 1.4.11 as now. (1) One button in the site header, on every page that carries it, switches between light and dark. (2) Until a reader uses it the site follows the device, as today. The choice is then kept in that browser only: no cookie, nothing sent anywhere. (3) Printing is always the light look, whatever is chosen. (4) The HTML download and the sims do not change. (5) With scripts off there is no button and the site follows the device.
@@ -2370,7 +2375,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: with the build: the button switches every colour token both ways against either device setting, the choice survives a reload and another page, print is light with dark chosen, the first paint is already the chosen look, and the button has a name, a state and at least a 24 px target
 
 ### D-0227  The Markdown download goes; Word, HTML and PDF stay; no OpenDocument file
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-15, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("All else is good, promote it.", asked "Promote D-0225, D-0226 and D-0227 as drafted?" with the decisions pasted in chat)
 - proposed-by: owner for dropping Markdown; claude for no OpenDocument file
 - date: 2026-12-15
 - decision: Amends D-0053 and D-0067. The lab page's download row and the "Download all" dialog offer Word, HTML and PDF. The build no longer publishes `labs/<id>/<id>.md`, so an old link to one stops working. The source stays in this repo, unchanged. No `.odt` is offered in its place.
