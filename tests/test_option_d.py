@@ -186,13 +186,15 @@ MEASURE = r"""(doc, win) => {
 }"""
 
 
-def measure(dark, height=800):
+def measure(dark, height=800, script=MEASURE, files=None):
+    """`script`'s findings for each of `files` (id to path; the lab pages)."""
+    files = files or {d: QSITE / "labs" / d / "modern" / "index.html" for d in PAGES}
     frames = "\n".join(
         '<iframe data-id="{}" src="{}" style="width:1440px;height:{}px;border:0"></iframe>'.format(
-            d, (QSITE / "labs" / d / "modern" / "index.html").as_uri(), height) for d in PAGES)
+            d, path.as_uri(), height) for d, path in files.items())
     with tempfile.TemporaryDirectory() as tmp:
         page = Path(tmp) / "measure.html"
-        page.write_text(WRAPPER.format(frames=frames, measure=MEASURE), encoding="utf-8")
+        page.write_text(WRAPPER.format(frames=frames, measure=script), encoding="utf-8")
         flags = ["--force-dark-mode"] if dark else []
         dom = subprocess.run([downloads.CHROME, "--headless", "--disable-gpu",
                               "--allow-file-access-from-files", "--virtual-time-budget=30000"]

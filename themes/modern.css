@@ -90,6 +90,10 @@ th, td {
 th { font-weight: 700; }
 .table-scroll { overflow-x: auto; }  /* a wide table scrolls, not the page */
 a { overflow-wrap: anywhere; }       /* a long address as link text wraps */
+/* A link in the text takes the site's link colour, --heading, in both
+   schemes (D-0224; WCAG 1.4.3: the browser's own blue was 1.9:1 on the
+   dark page). On screen only: in print it would outrank site.css's black. */
+@media screen { main a { color: var(--heading); } }
 
 blockquote > :last-child { margin-bottom: 0; }   /* the quote's own margin ends it */
 
