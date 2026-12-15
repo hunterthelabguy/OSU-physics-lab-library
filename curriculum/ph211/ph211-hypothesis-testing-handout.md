@@ -140,8 +140,6 @@ b.  **Discuss how you will use them to check the hypotheses, stating explicitly 
 
 ## Part 3: Collect Data
 
-You are now ready to perform your experiment.
-
 ::: {.question #ph211-hypothesis-testing:data-table}
 **For each run that you do, record your measurements in the form of a data table with labeled columns, including units. This should include only what you measured (no analysis/calculations). It should also include the uncertainty in each measurement, which you estimated for one of the questions in Part 2. You can report each value in** $\mathbf{A \pm \mathrm{\Delta}A}$ **format, or you can use separate columns with your measurement in one column and the uncertainty in another.**
 :::

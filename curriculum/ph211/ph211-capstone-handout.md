@@ -123,7 +123,7 @@ c.  **What physics assumptions are made in the model? For example, is friction n
 
 ### Part 2: Plan the Experiment
 
-Now start thinking about the experiment you’ll do and the equipment you can use to test your model. You can refer to the [equipment list at the end of the lab](#appendix-a-equipment-list) to refresh yourself on what is available to you.
+Now start thinking about the experiment you’ll do and the equipment you can use to test your model.
 
 ::: {.question #ph211-capstone:design-experiment}
 **Design your experiment:**

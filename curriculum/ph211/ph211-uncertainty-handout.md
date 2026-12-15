@@ -30,7 +30,7 @@ images:
 
 **Experimental goal: Quantify the uncertainty in the time of flight for a ball bearing. Use error bars to compare class results.**
 
-Uncertainty refers to limitations on our ability to make accurate measurements due to equipment and experimental design. This lab will investigate why we have uncertainty and how uncertainty in measurements leads to uncertainty in results.
+Uncertainty refers to limitations on our ability to make accurate measurements due to equipment and experimental design.
 
 ### Learning Objectives
 
@@ -97,7 +97,7 @@ d)  the rating or stated calibration of the instrument; (see Part 2)
 e)  approximations and assumptions that you make while doing the experiment; and
 f)  variations in repeated readings made under apparently identical conditions (see Part 2).
 
-A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you are aware that you have made a mistake, then you should repeat your experiment. “Human error” is not a valid source of uncertainty. If you know that you did something “wrong”, then the right course of action is to do it correctly.
+A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you notice a mistake, fix it and redo the measurements it affected. “Human error” is not a valid source of uncertainty.
 
 ::: {.question #ph211-uncertainty:flat-surface-humid-air}
 **How might your estimate of the height of the ball change if it were on a flat surface instead of a ramp? What might your uncertainty be in that case? What if the air were very humid, causing your wooden meter stick to expand slightly? (These are examples of the effects of environmental conditions on your measurement.)**
@@ -118,8 +118,6 @@ Below is a table showing a digital readout of a stopwatch with different levels 
 ::: {.question #ph211-uncertainty:fill-in-blanks-rule}
 **Fill in the blanks in the last two rows of the table. Write a description of the general rule for estimating the uncertainty in a digital instrument based on the information in the table.**
 :::
-
-Remember, uncertainty typically comes from multiple sources! Uncertainty from the instrument used to make a measurement is just one source of uncertainty.
 
 +------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------+
 | **The stopwatch display reads:**                                                                                                               | **Inference about the time in the air, based only on the reading:**                                                                         |
@@ -152,8 +150,6 @@ One example of a factor that can affect our measurements is the *reaction time* 
 :::
 
 ### Part 3: Collect Data
-
-Now that you understand your measurement tools and process a bit more, you are ready to collect some data.
 
 ::: action
 - Place the provided ball on your track and measure the height of the ball. Make the most accurate determination you can. Estimate how accurate you think this measurement is.
@@ -209,8 +205,6 @@ c.  **Is this what you expected?**
 When each group has had a chance to complete their measurements, your instructor will lead a class discussion about this activity.
 
 ### Part 5: Reflect and Conclude
-
-This lab activity was designed to show how limitations on how well we can measure things creates a level of uncertainty in our results.
 
 :::: {.question #ph211-uncertainty:individual-reflection}
 **Each lab member should write an individual concise paragraph reflecting on the lab. Identify each contribution by name. Each should specifically address the following:**
