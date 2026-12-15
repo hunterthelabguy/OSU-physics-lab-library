@@ -318,7 +318,7 @@ class Built(unittest.TestCase):
 
 def built_text_files():
     for path in QSITE.rglob("*"):
-        if path.suffix in (".html", ".css", ".js", ".md"):
+        if path.suffix in (".html", ".css", ".js"):
             yield path, path.read_text(encoding="utf-8", errors="replace")
 
 

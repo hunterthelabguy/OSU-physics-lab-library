@@ -82,8 +82,8 @@ Quarto internals.
   `/labs/`, `/sims/index.qmd`) are gitignored and rebuilt every run; never
   edit them. Its warning gate fails on any Quarto or Pandoc warning.
 - Downloads (D-0052 to D-0054): `tools/downloads.py`, run at the end of
-  `tools/quarto_build.py`, writes `labs/<id>/<id>.md` (the source, byte for
-  byte), `.docx`, `.html` and `.pdf`, all from modern, each with "Department of Physics, Oregon State University" in place of
+  `tools/quarto_build.py`, writes `labs/<id>/<id>.docx`, `.html` and `.pdf` (no
+  Markdown, D-0227), all from modern, each with "Department of Physics, Oregon State University" in place of
   the logo and no draft banner (D-0156). The HTML is a plain Pandoc render with no site chrome; the PDF
   is the built modern page printed by Chrome with the `@page` rules. Word's
   page footer, Letter page, body spacing and
