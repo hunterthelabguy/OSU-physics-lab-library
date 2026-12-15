@@ -2338,7 +2338,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: `HandoutCounts` for all 20 files and the totals; the Word and number checks on the `converted` files
 
 ### D-0223  Option D build: label words written into the page, the off-palette fill dropped, a contents column that fits
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-14, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("yes", asked "Hunter: promote D-0223 as drafted?" with the entry pasted in chat)
 - proposed-by: claude for (1) and (2); owner for (3)
 - date: 2026-12-14
 - decision: Settles the two calls D-0216 left open for the build, and adds a contents-column fix to the same PR. (1) The label words "Tip" (on every `::: hint`) and "Things to do" (on every `::: action`) are written by a filter at build time as real text, so the page, a screen reader, a copy and the Word and HTML downloads all carry them; no handout's Markdown changes (D-0168). (2) `--tint`, the off-palette fill, leaves the web page: question, checkpoint and box bodies are white (dark: the page), as D-0216 draws them. `--rule` stays for neutral hairlines only (heading rules, tables), never to mark a block type. The Word download's question box keeps its current rule and fill (`downloads.box_colours()`). (3) The contents column (D-0210), from 64rem: smaller text, tighter rows and no trailing padding, so no handout's or the handbook's list scrolls in a window at least about 510 px tall; every link row stays at least 24 px tall (WCAG 2.5.8); the column keeps `overflow-y: auto` as the fallback for shorter windows and high zoom.
