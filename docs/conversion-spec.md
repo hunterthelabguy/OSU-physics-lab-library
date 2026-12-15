@@ -182,8 +182,7 @@ table.
   size, a cropped one in a span that shows Word's part. The Word download
   embeds the figure's PNG at the SVG's size, alt text the figure's and its
   pictures', and writes Word's crop back into each picture. The HTML
-  download embeds both; its equations are MathML. The course download's
-  Markdown carries each lab's media in the lab's folder.
+  download embeds both; its equations are MathML.
 
 ## Equation rule (S5; pass 2a's probe, D-0113)
 

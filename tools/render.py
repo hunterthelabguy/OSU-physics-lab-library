@@ -244,8 +244,8 @@ def raw_html(fragment):
 
 
 # The course download (D-0067, amended by D-0071 and D-0227): D-0053's names
-# for the three formats, in the order of the lab page's download row, each with its
-# published file's extension.
+# for the three formats, in the order of the lab page's download row, each
+# with its published file's extension.
 DOWNLOAD_FORMATS = (("docx", "Word"), ("html", "HTML"), ("pdf", "PDF"))
 # Claude's words, for the owner's approval (D-0071): the button and the
 # dialog's title name the course and say files; the note says what the zip
