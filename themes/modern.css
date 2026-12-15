@@ -217,7 +217,9 @@ main ul > li::marker { color: var(--quiet); }
 .box > :is(h2, h3, h4, h5, h6):first-child + * { margin-top: 0; }
 /* Every element that ends a card or a box inside one: a last child with
    no ancestor in the card, other than such a box, that has a sibling
-   after it, at any depth. */
+   after it, at any depth. Its specificity is (0,5,0), so it beats any
+   later margin-bottom rule on an element that ends a card: a new block
+   rule that must keep a bottom margin there has to name it here. */
 :is(.question, .checkpoint, .box) :last-child:not(:is(.question, .checkpoint, .box) :not(:last-child):not(.box) *) {
   margin-bottom: 0;
 }

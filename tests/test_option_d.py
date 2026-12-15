@@ -144,7 +144,7 @@ MEASURE = r"""(doc, win) => {
       if (b.height === 0 && b.width === 0) continue;
       lo = Math.min(lo, b.top); hi = Math.max(hi, b.bottom);
     }
-    out.gaps.push({text: (lead || card).textContent.trim().slice(0, 40),
+    out.gaps.push({nested, text: (lead || card).textContent.trim().slice(0, 40),
       above: lo - start, below: end - hi});
     for (const list of card.querySelectorAll(":scope > ul, :scope > ol")) {
       out.lists.push(cs(list).paddingLeft);
@@ -285,11 +285,15 @@ class Built(unittest.TestCase):
         self.assertEqual(counts, {"hint": 2 * hints, "action": 2 * actions})
 
     def test_space_above_a_cards_content_equals_the_space_below(self):
-        # D-0216 (3); within half a CSS pixel, the layout's sub-pixel rounding.
+        # D-0216 (3); within half a CSS pixel, the layout's sub-pixel
+        # rounding. The space is the padding: .9rem in a card, .1rem in a
+        # box inside one (16px rem), so a padding lost on both sides fails.
         for doc_id, found in self.each():
             for gap in found["gaps"]:
                 with self.subTest(doc=doc_id, card=gap["text"]):
-                    self.assertAlmostEqual(gap["above"], gap["below"], delta=0.5)
+                    padding = 1.6 if gap["nested"] else 14.4
+                    self.assertAlmostEqual(gap["above"], padding, delta=0.5)
+                    self.assertAlmostEqual(gap["below"], padding, delta=0.5)
 
     def test_a_list_directly_in_a_card_is_indented_2_6rem(self):
         for doc_id, found in self.each():
