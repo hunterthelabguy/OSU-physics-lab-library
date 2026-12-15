@@ -23,21 +23,16 @@ check waived, D-0214) and #87 strip tool (D-0213), 2026-12-03.
   box-spacing and hint-nesting fix and draft `legend-bullets`.
   Preview: https://reclassify-all.osu-physics-labs.pages.dev
 
-**Owner's direction, 2026-12-15 (chat); none is a ledger entry yet.** Draft
-each, paste it, build after his ruling.
-- A light/dark toggle on the site: "it would be better to just build a
-  toggle into the site". Claude adds: print must stay light whatever is chosen.
-- The Markdown download button goes; no `.odt` in its place (he agreed to
-  add one only if someone needs it). Amends D-0053.
-- The Word handout to look like the website (its boxes are raw OpenXML in
-  `tools/filters/questions.lua`, untouched by #124).
-- Report template: names, date and Lab Instructor lines, "type your answer
-  here". D-0074 to D-0080 already rule the template (pass 6). Its wait on
-  the conversions is over, its target is Winter 2027, and it is unbuilt.
-- D-0224 (lab-page link colour in dark mode): drafted on local branch
-  `lab-link-colour`, waiting on his ruling in that session.
+**Proposed 2026-12-15, awaiting his ruling; build none before it.**
+- D-0225: the Word handout is the lab report (website look, an answer space
+  per question, name, date and Lab Instructor lines); no separate template
+  (supersedes that part of D-0074 to D-0076). Pilot: PH 212 Lab 1.
+- D-0226: a light and dark switch in the site header.
+- D-0227: the Markdown download goes; no `.odt`.
+- D-0224 (lab-page link colour in dark mode) is on branch `lab-link-colour`,
+  handled in its own session.
 
-**Ledger: no entry `proposed` (2026-12-08).** That day's triage: 29
+**Ledger triage, 2026-12-08:** 29
 ruled, 5 superseded, D-0063 and D-0207 declined; D-0219 ruled (page breaks
 never forced, short parts under half a page kept whole; replaces D-0207).
 Ruled and unbuilt: D-0019 validator, D-0062 history scan before going
