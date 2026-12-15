@@ -8,7 +8,7 @@ visibility: public
 layer: curriculum
 source_file: "originals/PH213/Lab 4 - Model Building - Handout.docx"
 source_sha256: "41751d161c90744186adef447ccf198b58cf2d4d5dfe52763126907ebc60a078"
-status: converted
+status: ruled-change
 images:
   - file: "ph213-model-building-handout-media/excel-linest-function.png"
     source_part: "word/media/image5.png"
@@ -239,7 +239,7 @@ Common sources of uncertainty include:
 4.  approximations and assumptions that you make while doing the experiment
 5.  variations in repeated readings made under apparently identical conditions (statistical uncertainty)
 
-A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you are aware that you have made a mistake, then you should repeat your experiment. **“Human error” is not a valid source of uncertainty**. If you know that you did something “wrong”, then the right course of action is to redo it correctly.
+A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you notice a mistake, fix it and redo the measurements it affected. **“Human error” is not a valid source of uncertainty**.
 
 When a measurement has multiple sources of uncertainty, we can combine them by:
 
