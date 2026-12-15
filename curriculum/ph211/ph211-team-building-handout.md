@@ -8,7 +8,7 @@ visibility: public
 layer: curriculum
 source_file: "originals/PH211/Lab 1 - Team Building - Handout.docx"
 source_sha256: "aed082da8a25ecd8b5adc75dae1aa696c9d7d1503df4bb196cc8996c9e01fd00"
-status: converted
+status: ruled-change
 ---
 
 # Lab 1 – Team Building
@@ -20,24 +20,6 @@ status: converted
 Working with a team is one of the most crucial skills in physics and other technical disciplines. You will likely collaborate with many people throughout your academic and non-academic careers. Employers frequently cite the ability to work well on a team as one of the most desirable traits they look for in candidates. In this lab course, all of the work is done in groups as well.
 
 The learning objectives below give a summary of the key skills for teamwork. If you run into issues with group dynamics at any point in the course, don’t hesitate to ask your instructor for help.
-
-:::: box
-**[As you work through the lab:]{.underline}**
-
-::: legend-question
-Bold, numbered items reference things that need to be included in your lab report – questions to answer, data, plots, or drawings.
-:::
-
-::: action
-- Items with a round bullet are action items you’ll need to do to progress through the lab.
-:::
-
-::: hint
-- Items with an arrow are hints, tips, or things to keep in mind when completing tasks.
-:::
-
-Boxed information is about either the expectations for your lab reports or key concepts for the course.
-::::
 
 ## Learning Objectives
 
