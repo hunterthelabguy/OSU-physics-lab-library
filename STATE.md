@@ -1,8 +1,10 @@
 # State
 
-Volatile handoff, capped at one screen. Updated 2026-12-14 (after #123).
+Volatile handoff, capped at one screen. Updated 2026-12-15 (after #124).
 
-**Main (2026-12-14).** #123, 2026-12-14: PH 211 Labs 4 to 7 appendix
+**Main (2026-12-15).** #124, 2026-12-15: Option D (D-0216, D-0218, D-0223):
+banded cards, Tip and step labels from `tools/filters/labels.lua`, contents
+that fit at 510 px, the Lab 1 legends deleted (instructor ledger 61). #123, 2026-12-14: PH 211 Labs 4 to 7 appendix
 sections cut to links into the Lab Handbook (D-0192, D-0208); Labs 4 to 7
 are all `ruled-change`. #122, 2026-12-14: lists by meaning, all 19 handouts
 and the Lab Handbook (D-0222). #119, 2026-12-11: PH 212 Labs 4 to 6 name the
@@ -21,16 +23,19 @@ check waived, D-0214) and #87 strip tool (D-0213), 2026-12-03.
   box-spacing and hint-nesting fix and draft `legend-bullets`.
   Preview: https://reclassify-all.osu-physics-labs.pages.dev
 
-**Option D (D-0216, ruled; D-0223 proposed): the theme PR is next, before
-step 4 below (owner, 2026-12-14: "Yes, merge and build").** Banded cards,
-Tip box, box spacing fix, 2.6rem list indent, and D-0223's contents column
-that fits without scrolling. Mockups only, on branch
-`showcase/2026-11-30-style-guide`, never merged. D-0218 (ruled 2026-12-08):
-delete the "As you work through the lab" legend (PH 211, 212, 213
-Lab 1) in that PR; the legend drafts on `reclassify-all` never land. The
-PR's labels sit on #76's label headings.
-D-0223 settles the two open calls (labels as real text from a filter;
-`--tint` off the page, `--rule` for hairlines only) and awaits promotion.
+**Owner's direction, 2026-12-15 (chat); none is a ledger entry yet.** Draft
+each, paste it, build after his ruling.
+- A light/dark toggle on the site: "it would be better to just build a
+  toggle into the site". Claude adds: print must stay light whatever is chosen.
+- The Markdown download button goes; no `.odt` in its place (he agreed to
+  add one only if someone needs it). Amends D-0053.
+- The Word handout to look like the website (its boxes are raw OpenXML in
+  `tools/filters/questions.lua`, untouched by #124).
+- Report template: names, date and Lab Instructor lines, "type your answer
+  here". D-0074 to D-0080 already rule the template (pass 6). Its wait on
+  the conversions is over, its target is Winter 2027, and it is unbuilt.
+- D-0224 (lab-page link colour in dark mode): drafted on local branch
+  `lab-link-colour`, waiting on his ruling in that session.
 
 **Ledger: no entry `proposed` (2026-12-08).** That day's triage: 29
 ruled, 5 superseded, D-0063 and D-0207 declined; D-0219 ruled (page breaks
@@ -42,7 +47,7 @@ account holders by role, D-0206 Word tables kept whole with D-0219.
 **Handout evaluation (instructor ledger 60, 2026-12-14): landing order.**
 (1) the rulings on the instructor repo's main, done; (2) the
 reclassification, done; (3) PH 211 Labs 4 to 7 appendix cuts (D-0192,
-D-0208), done (#123), so the handbook may change again (D-0201 (3)); (4) 34 approved cuts and two rewords, by course; (5) the
+D-0208), done (#123), so the handbook may change again (D-0201 (3)); (4) next, #124 having landed: 34 approved cuts and two rewords, by course; (5) the
 owner's item review: PH 212, PH 213, then PH 211. Every approved passage:
 `landing-order.md` in the instructor repo's evaluation folder. CI speedup
 declined: "Nevermind, then. Leave it alone." The reword and lengthen lists wait.
