@@ -55,8 +55,6 @@ All the lab computers have Excel installed on them, but you are welcome to work 
 
 If you have trouble installing Excel, you may contact OSU help desk [[here]{.underline}](https://oregonstate.teamdynamix.com/TDClient/1935/Portal/Requests/TicketRequests/NewForm?ID=Dr9c0T7BaSI_). If you need help while going through this lab, reach out to peers in the class or your lab instructor.
 
-If no one in your group can install Excel, you can use the lab computer at your station.
-
 ## Part 1: Creating an inclusive learning environment
 
 We want to create an inclusive learning environment in the lab, where everyone is able to contribute their ideas and feel respected by their peers.
@@ -107,7 +105,7 @@ Common sources of uncertainty include:
 5.  approximations and assumptions that you make while doing the experiment
 6.  variations in repeated readings made under apparently identical conditions (statistical uncertainty)
 
-A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you are aware that you have made a mistake, then you should repeat your experiment. **“Human error” is not a valid source of uncertainty**. If you know that you did something “wrong”, then the right course of action is to redo it correctly.
+A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you notice a mistake, fix it and redo the measurements it affected. **“Human error” is not a valid source of uncertainty**.
 :::
 
 a.  **List which sources you expect will contribute significantly to the uncertainty in each measurement of the period (for simplicity, we will not consider uncertainty in the angle or length measurements).**
@@ -115,8 +113,6 @@ b.  **For each source, state specifically where the uncertainty comes from and e
 ::::
 
 ## Part 3: Collect Data
-
-You are now ready to perform your experiment and collect data.
 
 ::: {.question #ph212-data-analysis:data-table}
 **Collect your data and report it in a table with labeled columns, including units.**

@@ -8,14 +8,7 @@ visibility: public
 layer: curriculum
 source_file: "originals/PH212/Lab 3 - Designing Experiments - Handout.docx"
 source_sha256: "4713cbfe3ebb4e3cdb2fe2ef80534268122710295b65c9b56ae18a87418ac76f"
-status: converted
-ruled_equations:
-  - original: "Iα=∑τi=∑Fidisinθi"
-    converted: "Iα=∑τi=∑Fidisinθi"
-    ledger: "D-0167"
-  - original: "ma=∑Fi"
-    converted: "ma=∑Fi"
-    ledger: "D-0167"
+status: ruled-change
 images:
   - file: "ph212-designing-experiments-handout-media/excel-linest-entry.png"
     source_part: "word/media/image3.png"
@@ -35,7 +28,7 @@ images:
 
 **Week 2: Determine the moment of inertia of a flywheel.**
 
-This is a two-week lab. The first week, you will develop a model of the system, determine how the moment of inertia relates to quantities you can measure, and explore physical considerations before coming up with an experimental design.
+The first week, you will develop a model of the system, determine how the moment of inertia relates to quantities you can measure, and explore physical considerations before coming up with an experimental design.
 
 The second week, you will collect data using the procedure you determined, calculate the moment of inertia (with uncertainty), and use the experimental value to predict future motion of the flywheel.
 
@@ -452,7 +445,7 @@ Common sources of uncertainty include:
 5.  approximations and assumptions that you make while doing the experiment
 6.  variations in repeated readings made under apparently identical conditions (statistical uncertainty)
 
-A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you are aware that you have made a mistake, then you should repeat your experiment. **“Human error” is not a valid source of uncertainty**. If you know that you did something “wrong”, then the right course of action is to redo it correctly.
+A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you notice a mistake, fix it and redo the measurements it affected. **“Human error” is not a valid source of uncertainty**.
 
 ### Linearization
 
