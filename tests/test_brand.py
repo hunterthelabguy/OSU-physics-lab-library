@@ -192,8 +192,9 @@ class PaletteOnly(unittest.TestCase):
 
 
 class CheckpointColours(unittest.TestCase):
-    """D-0115: the checkpoint block is Candela with a Luminance rule on the
-    light page, the dark tint with a Luminance rule on the dark page."""
+    """D-0115: the checkpoint block is Candela with a Luminance rule; since
+    Option D (D-0216, D-0223 (2)) Candela and the tint fill only Word's
+    boxes, and the page's checkpoint is a card in a Luminance border."""
 
     MODERN = re.sub(r"/\*.*?\*/", "", (ROOT / "themes" / "modern.css").read_text(encoding="utf-8"), flags=re.S)
 
@@ -210,12 +211,14 @@ class CheckpointColours(unittest.TestCase):
         self.assertGreaterEqual(contrast(light["--ink"], light["--checkpoint-fill"]), AA_NORMAL)
         self.assertGreaterEqual(contrast(light["--quiet"], light["--checkpoint-fill"]), AA_NORMAL)
 
-    def test_dark_rule_shows_on_the_dark_tint(self):
+    def test_dark_rule_shows_on_the_dark_page(self):
         dark = self.tokens(r":root:not\(\[data-theme=\"light\"\]\)\s*\{(.*?)\}")
         light = self.tokens(r":root\s*\{(.*?)\}")
-        self.assertEqual(dark["--checkpoint-fill"], dark["--tint"])
+        # The fills are Word's only, so the dark page sets none (D-0223 (2)).
+        self.assertNotIn("--checkpoint-fill", dark)
+        self.assertNotIn("--tint", dark)
         self.assertNotIn("--checkpoint-rule", dark, "the rule stays Luminance")
-        self.assertGreaterEqual(contrast(light["--checkpoint-rule"], dark["--checkpoint-fill"]), 3)
+        self.assertGreaterEqual(contrast(light["--checkpoint-rule"], dark["--paper"]), 3)
 
 
 class DrawnFigurePaper(unittest.TestCase):

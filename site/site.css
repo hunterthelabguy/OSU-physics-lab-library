@@ -440,11 +440,15 @@ body.site-page .lab-table .lab-prefix {
   }
   .page-contents details { border: 0; border-right: 1px solid var(--chrome-rule); border-radius: 0; padding: 0 .5rem 0 0; }
   /* Open at this width: the summary is a label, not a control. */
-  .page-contents summary { pointer-events: none; min-height: 0; padding: .35rem .75rem .5rem; }
+  .page-contents summary { pointer-events: none; min-height: 0; padding: .25rem .5rem .35rem; }
   .page-contents details[open] > summary::after, .page-contents summary::after { content: none; }
   .page-contents details > ol { padding-bottom: 0; }
+  /* Measured 2026-12-14 at 1440 x 510, each section open and each link
+     current (bold) in turn: the tallest list, PH 212 Sharing and
+     Comparing's, 476 px of the 478 the window leaves. Most of a list's
+     height is its titles that wrap to two lines. */
   .page-contents a, .page-contents ol ol a {
-    min-height: 24px; padding: .2rem .75rem; font-size: .875rem; line-height: 1.25;
+    min-height: 24px; padding: .15rem .5rem; font-size: .875rem; line-height: 1.15;
   }
   /* With the script, only the current section's subsections show; without
      it, all of them do. */

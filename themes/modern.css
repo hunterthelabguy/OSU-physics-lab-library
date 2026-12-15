@@ -192,7 +192,7 @@ main ul > li::marker { color: var(--quiet); }
 }
 .action { border-left-color: var(--steps); }
 .block-label {
-  display: inline-block;
+  display: table;              /* as wide as its word, no line box around it */
   margin: 0 0 .45rem;
   padding: .1rem .5rem;
   border-radius: 3px;
@@ -253,8 +253,8 @@ main svg.drawn-figure { background: var(--figure-paper); }
   .question, .checkpoint, .box { border-color: #000; }
   :is(.question, .checkpoint, .box) .box, .hint, .action { border-left-color: #000; }
   .question-label, .checkpoint-label, .box > :is(h2, h3, h4, h5, h6):first-child,
-  .block-label { background: none; color: #000; }
-  .block-label { padding: 0; }
+  :is(.hint, .action) > .block-label { background: none; color: #000; }
+  :is(.hint, .action) > .block-label { padding: 0; }
   .question, .checkpoint, .box, svg.drawn-figure, .picture-crop { break-inside: avoid; }
   h1, h2, h3, h4 { break-after: avoid; }
   th, td { border-color: #000; }

@@ -37,8 +37,9 @@ D-0223 ruled). Rulings win over this file; the mockups on the never-merged
 Counted on main with Pandoc's parse (this session, `survey.py` in the
 scratchpad): 201 questions and 2 checkpoints, all top level; 35 boxes (33
 top level, 2 inside questions; 29 open with a heading, 6 with a paragraph);
-96 hints (67 top level, 15 in boxes, 13 in questions); 36 actions (33 top
-level, 3 in boxes); 2 `legend-question`. The legends hold 3 actions, 3 hints
+96 hints and 36 actions (the survey's walk skipped list items and found 95
+hints: 67 top level, 15 in boxes, 13 in questions; one sits in a list
+item); 2 `legend-question`. The legends hold 3 actions, 3 hints
 and 3 boxes, so after D-0218: 33 actions, 93 hints, 32 boxes (5 opening
 with a paragraph).
 
@@ -51,8 +52,9 @@ with a paragraph).
    `tools/downloads.py`. Why apart from `questions.lua`: that filter numbers
    and boxes questions; this one only names two block types. Cost of the
    alternative (fold it in): no new wiring, a filter doing two jobs.
-2. **Word: a plain paragraph.** In the Word download the label is a Normal
-   paragraph holding the word, no new style, so `tools/reference.docx` and
+2. **Word: a plain paragraph.** In the Word download the label is a body
+   paragraph holding the word (Pandoc gives it Body Text, First Paragraph
+   or Compact, as it would any paragraph there), no new style, so `tools/reference.docx` and
    `tools/make_reference_docx.py` do not change. Alternative: a "Block
    Label" style (a reference rebuild, and a style the owner has not seen).
    The owner's one Word check covers how it reads.
@@ -71,10 +73,13 @@ with a paragraph).
    uses either, and their dark-mode values go.
 6. **The legend's CSS goes with it.** `.legend-question` rules are deleted;
    no block of that class remains.
-7. **Contents column**, from 64rem: every link .875rem, line height 1.25,
-   padding .2rem .75rem, `min-height: 24px`; the list's bottom padding 0.
-   These are the values measured on #123's preview (tallest lists 419 and
-   472 px); the build re-measures them.
+7. **Contents column**, from 64rem: every link .875rem, `min-height: 24px`;
+   the list's bottom padding 0. The ruling's measured values (line height
+   1.25, padding .2rem) left two pages scrolling at 510 px once the current
+   link's bold wraps it (the critique's finding): PH 211 Lab 2 500 px and
+   PH 212 Sharing and Comparing 519 px, against 478. Built: line height
+   1.15, padding .15rem .5rem, the summary .25rem .5rem .35rem; tallest 476
+   px. Widening the column was D-0223's declined alternative.
 
 ## Tests (each measured on built pages unless it says otherwise)
 
@@ -90,8 +95,9 @@ New `tests/test_option_d.py`:
   "Things to do"; every box's and card's space above its content equals the
   space below, within half a CSS pixel (sub-pixel rounding); every list
   directly in a question, checkpoint or box has `padding-left` 2.6rem; the
-  contents column with each top-level section open in turn has
-  `scrollHeight <= clientHeight`, and every link row is at least 24 px.
+  contents column, at 800 and at 510 px tall, with each top-level section
+  open and each link current in turn, never scrolls, and every link row is
+  at least 24 px.
 - Built files: no U+27A2 (nor `\27A2`) in any built page, HTML download,
   Word `document.xml` or stylesheet; the HTML and Word downloads carry
   "Tip" and "Things to do" as often as the source has hints and actions.
@@ -126,5 +132,3 @@ diff read.
 - Folding the label into each handout's Markdown (D-0223 (1) forbids it).
 - A Word style for the label (call 2).
 - Colour in print (call 4).
-- A hard 510 px test: the ruling says "about"; the PR reports the measured
-  tallest list instead.

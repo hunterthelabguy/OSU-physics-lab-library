@@ -27,7 +27,9 @@ import check_unchanged  # noqa: E402
 import figure_fixture as fx  # noqa: E402
 
 PANDOC = os.environ.get("PANDOC", "pandoc")
-PH211 = ROOT / "curriculum" / "ph211" / "ph211-team-building-handout.md"
+# D-0082 anchored the check on PH 211 Lab 1 until D-0218 made it a ruled
+# change; Lab 2 is the PH 211 handout still `converted`.
+PH211 = ROOT / "curriculum" / "ph211" / "ph211-data-analysis-handout.md"
 
 MATH = (r"Inline $v_{0} = \frac{d}{t}$ and $\vec{F}$, then"
         "\n\n$$x(t) = x_{0} + v_{0}t + \\frac{1}{2}at^{2}$$\n\n"
@@ -120,11 +122,12 @@ class WordCheck(unittest.TestCase):
         self.assertTrue(any(w in p for p in problems for w in [words]), problems)
 
     def test_ph211_unchanged(self):
-        # D-0082's test: 989 words identical, bold on 943, and no equations.
+        # D-0082's test, on PH 211 Lab 2 since D-0218: words, bold and
+        # equations identical, counted 2026-12-14 (Lab 1 held 989 and 943).
         n, problems = check_unchanged.check(str(PH211), str(ROOT))
         self.assertEqual(problems, [])
         self.assertEqual((n["words"], n["bold"], n["equations"], n["pictures"]),
-                         (989, 943, 0, 0))
+                         (2698, 2622, 29, 0))
 
     def test_equations_identical_pass(self):
         n, problems = self.check(MATH, MATH)

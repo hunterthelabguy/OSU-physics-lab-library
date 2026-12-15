@@ -160,18 +160,28 @@ MEASURE = r"""(doc, win) => {
       tab: tab ? [cs(tab).backgroundColor, cs(tab).color] : null});
   }
   out.legend = doc.querySelectorAll(".legend-question").length;
-  // The contents column with each top-level section open in turn.
+  // The contents column with each top-level section open in turn, and in
+  // it each visible link in turn marked current (bold, so it may wrap):
+  // the tallest the list gets, and the shortest link row.
   const nav = doc.querySelector(".page-contents");
   const tops = [...nav.querySelectorAll("details > ol > li")];
+  const links = [...nav.querySelectorAll("a")];
   out.overflowY = cs(nav).overflowY;
-  out.column = [];
+  out.tallest = 0;
+  out.over = 0;
   let row = Infinity;
   for (const li of tops) {
     tops.forEach(t => t.classList.toggle("open", t === li));
-    out.column.push([nav.scrollHeight, nav.clientHeight]);
-    for (const a of nav.querySelectorAll("a")) {
-      const h = a.getBoundingClientRect().height;
-      if (h > 0) row = Math.min(row, h);
+    for (const a of links) {
+      if (a.getBoundingClientRect().height === 0) continue;
+      links.forEach(l => l.removeAttribute("aria-current"));
+      a.setAttribute("aria-current", "location");
+      out.tallest = Math.max(out.tallest, nav.scrollHeight);
+      out.over = Math.max(out.over, nav.scrollHeight - nav.clientHeight);
+      for (const b of links) {
+        const h = b.getBoundingClientRect().height;
+        if (h > 0) row = Math.min(row, h);
+      }
     }
   }
   out.row = row;
@@ -179,10 +189,10 @@ MEASURE = r"""(doc, win) => {
 }"""
 
 
-def measure(dark):
+def measure(dark, height=800):
     frames = "\n".join(
-        '<iframe data-id="{}" src="{}" style="width:1440px;height:800px;border:0"></iframe>'.format(
-            d, (QSITE / "labs" / d / "modern" / "index.html").as_uri()) for d in PAGES)
+        '<iframe data-id="{}" src="{}" style="width:1440px;height:{}px;border:0"></iframe>'.format(
+            d, (QSITE / "labs" / d / "modern" / "index.html").as_uri(), height) for d in PAGES)
     with tempfile.TemporaryDirectory() as tmp:
         page = Path(tmp) / "measure.html"
         page.write_text(WRAPPER.format(frames=frames, measure=MEASURE), encoding="utf-8")
@@ -221,6 +231,7 @@ class Built(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.light, cls.dark = measure(False), measure(True)
+        cls.short = measure(False, height=510)
 
     def each(self, dark=False):
         for doc_id, found in (self.dark if dark else self.light).items():
@@ -295,15 +306,16 @@ class Built(unittest.TestCase):
                 self.assertEqual(found["legend"], 0)
 
     def test_contents_column_fits_with_any_section_open(self):
-        # D-0223 (3): at 1440 x 800 no list scrolls, whichever section is
-        # open; every link row is at least 24 px; scrolling stays the
-        # fallback for shorter windows.
-        for doc_id, found in self.each():
-            with self.subTest(doc=doc_id):
-                self.assertEqual(found["overflowY"], "auto")
-                for scroll, client in found["column"]:
-                    self.assertLessEqual(scroll, client)
-                self.assertGreaterEqual(found["row"], 24)
+        # D-0223 (3): no list scrolls at 1440 x 800, nor at 510 px tall
+        # (the ruling's "about 510"), whichever section is open and
+        # whichever link is current; every link row is at least 24 px;
+        # scrolling stays the fallback for shorter windows.
+        for height, pages in ((800, self.light), (510, self.short)):
+            for doc_id, found in pages.items():
+                with self.subTest(doc=doc_id, height=height):
+                    self.assertEqual(found["overflowY"], "auto")
+                    self.assertEqual(found["over"], 0, "tallest list {} px".format(found["tallest"]))
+                    self.assertGreaterEqual(found["row"], 24)
 
 
 def built_text_files():

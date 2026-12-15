@@ -84,9 +84,9 @@ class Pin(unittest.TestCase):
 
     def test_reordering_a_ruled_change_file_fails_the_pin(self):
         # D-0195: re-baselining skips the Word checks, never the pin.
+        # PH 211 Lab 1 is itself `ruled-change` since D-0218.
         text = PH211.read_text(encoding="utf-8")
-        self.assertIn("\nstatus: converted\n", text)
-        text = text.replace("\nstatus: converted\n", "\nstatus: ruled-change\n", 1)
+        self.assertIn("\nstatus: ruled-change\n", text)
         a = text.index("::: {.question #ph211-team-building:good-lab-partner}")
         b = text.index("::: {.question #ph211-team-building:sketches}")
         end = text.index(":::\n", b) + 4
