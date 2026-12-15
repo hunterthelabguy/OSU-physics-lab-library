@@ -117,7 +117,6 @@ blockquote > :last-child { margin-bottom: 0; }   /* the quote's own margin ends 
    the card's padding, so the space above the content equals the space
    below it (D-0216 (3)); a box with no title keeps the padding above. */
 .question-label, .checkpoint-label, .box > :is(h2, h3, h4, h5, h6):first-child {
-  display: block;
   margin: -.9rem -1.1rem .9rem;
   padding: .4rem 1.1rem;
 }
@@ -152,7 +151,6 @@ blockquote > :last-child { margin-bottom: 0; }   /* the quote's own margin ends 
 :is(.question, .checkpoint, .box) .box > :is(h2, h3, h4, h5, h6):first-child {
   margin: 0 0 .4rem;
   padding: 0;
-  font-size: 1rem;
   color: var(--heading);
   background: none;
 }
@@ -252,9 +250,8 @@ main svg.drawn-figure { background: var(--figure-paper); }
      black label words. */
   .question, .checkpoint, .box { border-color: #000; }
   :is(.question, .checkpoint, .box) .box, .hint, .action { border-left-color: #000; }
-  .question-label, .checkpoint-label, .box > :is(h2, h3, h4, h5, h6):first-child,
-  :is(.hint, .action) > .block-label { background: none; color: #000; }
-  :is(.hint, .action) > .block-label { padding: 0; }
+  .question-label, .checkpoint-label, .box > :is(h2, h3, h4, h5, h6):first-child { background: none; color: #000; }
+  :is(.hint, .action) > .block-label { background: none; color: #000; padding: 0; }
   .question, .checkpoint, .box, svg.drawn-figure, .picture-crop { break-inside: avoid; }
   h1, h2, h3, h4 { break-after: avoid; }
   th, td { border-color: #000; }

@@ -447,7 +447,7 @@ body.site-page .lab-table .lab-prefix {
      current (bold) in turn: the tallest list, PH 212 Sharing and
      Comparing's, 476 px of the 478 the window leaves. Most of a list's
      height is its titles that wrap to two lines. */
-  .page-contents a, .page-contents ol ol a {
+  .page-contents a {
     min-height: 24px; padding: .15rem .5rem; font-size: .875rem; line-height: 1.15;
   }
   /* With the script, only the current section's subsections show; without

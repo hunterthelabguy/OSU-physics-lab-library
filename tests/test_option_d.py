@@ -32,9 +32,9 @@ SOURCES = {p.stem: p for p in (ROOT / "curriculum").rglob("*.md")}
 PAGES = sorted(d for d in SOURCES if quarto_build.carries_contents(d))
 
 
-def run(markdown, to="html5"):
+def run(markdown):
     out = subprocess.run(
-        [render.PANDOC, "-f", render.FROM, "-t", to, "--lua-filter", str(FILTERS / "questions.lua"),
+        [render.PANDOC, "-f", render.FROM, "-t", "html5", "--lua-filter", str(FILTERS / "questions.lua"),
          "--lua-filter", str(FILTERS / "labels.lua")] + downloads.box_colours(),
         input=markdown, capture_output=True, encoding="utf-8", check=True)
     return out.stdout
@@ -119,15 +119,13 @@ MEASURE = r"""(doc, win) => {
   const cs = (el, pseudo) => win.getComputedStyle(el, pseudo);
   const CARD = ".question, .checkpoint, .box";
   const BAND = ".question-label, .checkpoint-label";
-  const isBand = (card, el) => el && el.parentElement === card && el === card.firstElementChild
-    && (el.matches(BAND) || /^H[2-6]$/.test(el.tagName));
   const out = {cards: [], edges: [], lists: [], gaps: []};
   for (const card of doc.querySelectorAll(CARD)) {
     const kind = card.classList.contains("question") ? "question"
       : card.classList.contains("checkpoint") ? "checkpoint" : "box";
     const nested = !!card.parentElement.closest(CARD);
     const first = card.firstElementChild;
-    const band = isBand(card, first) ? first : null;
+    const band = first && (first.matches(BAND) || /^H[2-6]$/.test(first.tagName)) ? first : null;
     const s = cs(card);
     out.cards.push({kind, nested, body: s.backgroundColor, top: s.borderTopWidth,
       topColor: s.borderTopColor, left: s.borderLeftWidth, leftColor: s.borderLeftColor,
@@ -146,7 +144,7 @@ MEASURE = r"""(doc, win) => {
       if (b.height === 0 && b.width === 0) continue;
       lo = Math.min(lo, b.top); hi = Math.max(hi, b.bottom);
     }
-    out.gaps.push({kind, nested, text: (lead || card).textContent.trim().slice(0, 40),
+    out.gaps.push({text: (lead || card).textContent.trim().slice(0, 40),
       above: lo - start, below: end - hi});
     for (const list of card.querySelectorAll(":scope > ul, :scope > ol")) {
       out.lists.push(cs(list).paddingLeft);
@@ -159,7 +157,6 @@ MEASURE = r"""(doc, win) => {
       word: tab && tab.classList.contains("block-label") ? tab.textContent.trim() : null,
       tab: tab ? [cs(tab).backgroundColor, cs(tab).color] : null});
   }
-  out.legend = doc.querySelectorAll(".legend-question").length;
   // The contents column with each top-level section open in turn, and in
   // it each visible link in turn marked current (bold, so it may wrap):
   // the tallest the list gets, and the shortest link row.
@@ -300,11 +297,6 @@ class Built(unittest.TestCase):
                 with self.subTest(doc=doc_id):
                     self.assertEqual(padding, "41.6px")   # 2.6rem of 16px
 
-    def test_no_legend(self):
-        for doc_id, found in self.each():
-            with self.subTest(doc=doc_id):
-                self.assertEqual(found["legend"], 0)
-
     def test_contents_column_fits_with_any_section_open(self):
         # D-0223 (3): no list scrolls at 1440 x 800, nor at 510 px tall
         # (the ruling's "about 510"), whichever section is open and
@@ -351,15 +343,11 @@ class Files(unittest.TestCase):
 
     def test_word_box_colours_unchanged(self):
         # D-0223 (2): the question box keeps its rule and fill in Word, and
-        # the checkpoint its own, the values before Option D.
+        # the checkpoint its own, the values before Option D; that the boxes
+        # wear them is test_downloads.py's (test_word_box_is_the_modern_block).
         self.assertEqual(downloads.box_colours(),
                          ["-M", "box-rule=D73F09", "-M", "box-fill=F4F7F9",
                           "-M", "checkpoint-rule=FFB500", "-M", "checkpoint-fill=FDD26E"])
-        xml = zipfile.ZipFile(QSITE / "labs" / "ph213-capstone-handout" / "ph213-capstone-handout.docx").read(
-            "word/document.xml").decode("utf-8")
-        for colour in ('w:color="D73F09"', 'w:fill="F4F7F9"', 'w:color="FFB500"', 'w:fill="FDD26E"'):
-            with self.subTest(colour=colour):
-                self.assertIn(colour, xml)
 
 
 class Legend(unittest.TestCase):
