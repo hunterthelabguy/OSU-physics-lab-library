@@ -387,10 +387,13 @@ body.site-page .lab-table .lab-prefix {
 /* Page contents (D-0210, building D-0141 item 3): tools/filters/contents.lua writes the list and its wrapper,
    site/contents.js marks the section in view. Below 64rem the list is a
    folded "On this page" panel above the page; from 64rem it is a column
-   left of the reading column that stays in view, scrolling on its own when
-   it is taller than the window. The reading column keeps its 68ch: `main`
-   grows by the list's column and the gap. Every target is at least 44 px
-   tall on a phone (WCAG 2.5.8 asks 24). */
+   left of the reading column that stays in view. There its text is
+   smaller and its rows tighter, with no padding after the list, so no
+   handout's or the handbook's list scrolls in a window about 510 px tall
+   or taller (D-0223 (3)); in a shorter window or at high zoom it scrolls
+   on its own. The reading column keeps its 68ch: `main` grows by the
+   list's column and the gap. Every target is at least 44 px tall on a
+   phone and 24 px in the column (WCAG 2.5.8 asks 24). */
 .page-contents {
   font-family: "Open Sans", ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: .9375rem; line-height: 1.35; margin: 0 0 1.5rem;
@@ -437,9 +440,16 @@ body.site-page .lab-table .lab-prefix {
   }
   .page-contents details { border: 0; border-right: 1px solid var(--chrome-rule); border-radius: 0; padding: 0 .5rem 0 0; }
   /* Open at this width: the summary is a label, not a control. */
-  .page-contents summary { pointer-events: none; min-height: 0; padding: .35rem .75rem .5rem; }
+  .page-contents summary { pointer-events: none; min-height: 0; padding: .25rem .5rem .35rem; }
   .page-contents details[open] > summary::after, .page-contents summary::after { content: none; }
-  .page-contents a { min-height: 0; padding: .4rem .75rem; }
+  .page-contents details > ol { padding-bottom: 0; }
+  /* Measured 2026-12-14 at 1440 x 510, each section open and each link
+     current (bold) in turn: the tallest list, PH 212 Sharing and
+     Comparing's, 476 px of the 478 the window leaves. Most of a list's
+     height is its titles that wrap to two lines. */
+  .page-contents a {
+    min-height: 24px; padding: .15rem .5rem; font-size: .875rem; line-height: 1.15;
+  }
   /* With the script, only the current section's subsections show; without
      it, all of them do. */
   .page-contents.scripted details > ol > li > ol { display: none; }

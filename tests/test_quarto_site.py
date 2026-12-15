@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 QSITE = ROOT / "build" / "quarto-site"
 PANDOC = os.environ.get("PANDOC", "pandoc")
 FILTER = ROOT / "tools" / "filters" / "questions.lua"
+LABELS_FILTER = ROOT / "tools" / "filters" / "labels.lua"
 sys.path.insert(0, str(ROOT / "tests"))
 sys.path.insert(0, str(ROOT / "tools"))
 import test_site_chrome as chrome         # noqa: E402  (for SimBar.BAR only)
@@ -246,10 +247,12 @@ class Documents(unittest.TestCase):
     """LEDGER 28 and the question filter, as Quarto renders them."""
 
     def reference_words(self, source, theme):
-        # Read as the build reads (D-0118), its math as MathML (D-0040).
+        # Read as the build reads (D-0118), its math as MathML (D-0040),
+        # with the tip and step labels (D-0223 (1)).
         out = subprocess.run(
             [PANDOC, str(source), "-f", render.FROM, "-t", "html", "--mathml",
-             "--lua-filter", str(FILTER), "-M", "theme-name=" + theme],
+             "--lua-filter", str(FILTER), "--lua-filter", str(LABELS_FILTER),
+             "-M", "theme-name=" + theme],
             check=True, capture_output=True, text=True, encoding="utf-8").stdout
         return words(out)
 

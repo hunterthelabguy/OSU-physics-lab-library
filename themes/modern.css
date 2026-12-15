@@ -11,9 +11,12 @@
   --accent: #d73f09;         /* Beaver Orange: accents only */
   --rule: #d6dbe0;
   --quiet: #0d5257;          /* Rogue Wave, 8.9:1 on white */
-  --tint: #f4f7f9;
+  --tint: #f4f7f9;            /* Word's question fill only (D-0223 (2)) */
   --checkpoint-rule: #ffb500; /* Luminance (D-0115) */
-  --checkpoint-fill: #fdd26e; /* Candela: black 14.6:1, --quiet 6.2:1 */
+  --checkpoint-fill: #fdd26e; /* Candela: Word's checkpoint fill only */
+  --box-edge: #003b5c;        /* Star Canvas (D-0216 (2)) */
+  --tip: #006a8e;             /* Stratosphere: white on it 6.08:1 */
+  --steps: #4a773c;           /* Pine Stand: white on it 5.26:1 */
   --table-gap: 1rem;          /* under a table (D-0130) */
   --cell-pad: .35rem .6rem;   /* inside a table cell (D-0130) */
   --figure-paper: #fff;       /* Word's page behind a drawn figure; not themed */
@@ -26,8 +29,7 @@
     --heading: #b8dde1;      /* Seafoam, 14.5:1 on black */
     --rule: #33393f;
     --quiet: #c6dae7;        /* Moondust */
-    --tint: #1c2227;
-    --checkpoint-fill: #1c2227; /* the dark tint; Luminance rule 9.1:1 on it */
+    --box-edge: #b8dde1;     /* Seafoam: Star Canvas is about 1.6:1 here */
   }
 }
 
@@ -92,39 +94,71 @@ a { overflow-wrap: anywhere; }       /* a long address as link text wraps */
 blockquote > :last-child { margin-bottom: 0; }   /* the quote's own margin ends it */
 
 /* One cue, one meaning: graded questions are a labeled block, so bold is
-   free to mean emphasis again (ledger 29). A checkpoint, a numbered item
-   needing no answer, is the same block in the caution colours (D-0110,
-   D-0115); its label word, not its colour, tells it from a question. */
-.question, .checkpoint {
-  border-left: 4px solid var(--accent);
-  background: var(--tint);
-  padding: .9rem 1.1rem .1rem;
+   free to mean emphasis again (ledger 29). Option D (D-0216 (2)): a
+   question, a checkpoint (a numbered item needing no answer, D-0110,
+   D-0115) and a box are banded cards, a body of the page's colour in a
+   2px border of the type's colour under a band of that colour holding the
+   label. The label word, not the colour, tells the types apart. Every
+   colour is an OSU palette value at full strength: white on Beaver Orange
+   4.56:1 (bold), black on Luminance, white on Star Canvas 11.8:1. */
+.question, .checkpoint, .box {
+  background: var(--paper);
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  padding: .9rem 1.1rem;
   margin: 1.5rem 0;
-  border-radius: 0 6px 6px 0;
+  overflow: hidden;
 }
+.checkpoint { border-color: var(--checkpoint-rule); }
+.box { border-color: var(--box-edge); }
 
-.checkpoint {
-  border-left-color: var(--checkpoint-rule);
-  background: var(--checkpoint-fill);
+/* The band: the question or checkpoint label, a heading one level below
+   its section (D-0176), and a box's title heading. Its gap below equals
+   the card's padding, so the space above the content equals the space
+   below it (D-0216 (3)); a box with no title keeps the padding above. */
+.question-label, .checkpoint-label, .box > :is(h2, h3, h4, h5, h6):first-child {
+  margin: -.9rem -1.1rem .9rem;
+  padding: .4rem 1.1rem;
 }
-
-/* The label is a heading one level below its section (D-0176), drawn as
-   the small capitals line it was: everything a heading brings is undone. */
 .question-label, .checkpoint-label {
   font-size: .8rem;
-  font-weight: 400;
+  font-weight: 700;
   line-height: 1.6;
   letter-spacing: .08em;
   text-transform: uppercase;
-  color: var(--quiet);
-  margin: 0 0 .35rem;
+  color: #fff;
+  background: var(--accent);
 }
+.checkpoint-label { color: #000; background: var(--checkpoint-rule); }
+.box > :is(h2, h3, h4, h5, h6):first-child { font-size: 1rem; color: #fff; background: #003b5c; }
 
 .question > p, .checkpoint > p { margin-bottom: .9rem; }
 
+/* D-0216 (4): a list directly inside a card is indented from the text
+   edge; lists in the page body keep 1.4rem. */
+:is(.question, .checkpoint, .box) > :is(ol, ul) { padding-left: 2.6rem; }
+
+/* A block inside another block never becomes a card of its own: a box
+   inside a card keeps its edge and its title, no band (D-0216 (2)). */
+:is(.question, .checkpoint, .box) .box {
+  border: 0;
+  border-left: 4px solid var(--box-edge);
+  border-radius: 0;
+  background: transparent;
+  padding: .1rem 0 .1rem 1rem;
+  overflow: visible;
+}
+:is(.question, .checkpoint, .box) .box > :is(h2, h3, h4, h5, h6):first-child {
+  margin: 0 0 .4rem;
+  padding: 0;
+  color: var(--heading);
+  background: none;
+}
+
 /* Lists by meaning (D-0211, D-0212). A plain list draws an en dash, so it
    never reads as the round bullet the originals' legend gives to actions;
-   steps (`.action`) draw the browser's own disc; a hint keeps its arrow;
+   steps (`.action`) draw the browser's own disc; a tip's items carry no
+   mark, its tab names it (D-0216 (1));
    numbered lists keep their numbers. The dash and the equipment dot are in
    the Open Sans subset; U+25CF, the steps' old mark, was not, so each
    device drew it from another font. */
@@ -145,37 +179,50 @@ main ul > li::marker { color: var(--quiet); }
   color: var(--quiet);
 }
 
-.hint ul { list-style: none; padding-left: 0; }
-
-.hint li {
-  position: relative;
-  padding-left: 1.75rem;
-}
-
-.hint {
-  border-left: 2px solid var(--rule);
-  padding-left: 1rem;
+/* A tip and a step list are not cards: a 4px edge and a small label tab
+   in the type's colour (D-0216 (1), (2)). tools/filters/labels.lua writes
+   the tab's word, "Tip" or "Things to do", as real text (D-0223 (1)). A
+   tip's own items carry no mark; a list nested in one keeps the dash. */
+.hint, .action {
+  border-left: 4px solid var(--tip);
+  padding: .1rem 0 .1rem 1rem;
   margin: 1.25rem 0;
 }
-
-.hint li::before {
-  content: "\27A2";
-  position: absolute;
-  left: .25rem;
-  color: var(--quiet);
+.action { border-left-color: var(--steps); }
+.block-label {
+  display: table;              /* as wide as its word, no line box around it */
+  margin: 0 0 .45rem;
+  padding: .1rem .5rem;
+  border-radius: 3px;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--tip);
 }
+.action > .block-label { background: var(--steps); }
+:is(.hint, .action) > :is(ul, ol) { margin: 0; }
+:is(.hint, .action) > :is(ul, ol) > li:last-child { margin-bottom: 0; }
+.hint > ul { list-style: none; padding-left: 0; }
 
-.box {
-  border: 1px solid var(--rule);
-  background: var(--tint);
-  border-radius: 8px;
-  padding: 1.1rem 1.25rem .35rem;
-  margin: 1.75rem 0;
+.box .action, .box .hint { margin: .5rem 0; }
+
+/* D-0216 (3): the first and last child lose their outer margins, so
+   nothing stacks on the padding or the band's gap. At the end that is the
+   whole chain of last children: a loose list item's paragraph or a nested
+   list's last item would otherwise pass its margin out through the list. */
+.box > :first-child,
+:is(.question-label, .checkpoint-label) + *,
+.box > :is(h2, h3, h4, h5, h6):first-child + * { margin-top: 0; }
+/* Every element that ends a card or a box inside one: a last child with
+   no ancestor in the card, other than such a box, that has a sibling
+   after it, at any depth. Its specificity is (0,5,0), so it beats any
+   later margin-bottom rule on an element that ends a card: a new block
+   rule that must keep a bottom margin there has to name it here. */
+:is(.question, .checkpoint, .box) :last-child:not(:is(.question, .checkpoint, .box) :not(:last-child):not(.box) *) {
+  margin-bottom: 0;
 }
-
-.box .action, .box .hint, .box .legend-question { margin: .5rem 0; }
-
-.legend-question p { font-weight: 700; }
 
 /* Pictures and drawn figures at Word's size (four-items call 4.3; D-0117,
    D-0118), never wider than the column; the attributes keep the shape. A
@@ -201,7 +248,12 @@ main svg.drawn-figure { background: var(--figure-paper); }
 @media print {
   body { font-size: 11pt; }
   main { max-width: none; padding: 0; }
-  .question, .checkpoint { background: none; border-left: 3px solid #000; }
+  /* Print stays in black, as before Option D: no fills, black lines,
+     black label words. */
+  .question, .checkpoint, .box { border-color: #000; }
+  :is(.question, .checkpoint, .box) .box, .hint, .action { border-left-color: #000; }
+  .question-label, .checkpoint-label, .box > :is(h2, h3, h4, h5, h6):first-child { background: none; color: #000; }
+  :is(.hint, .action) > .block-label { background: none; color: #000; padding: 0; }
   .question, .checkpoint, .box, svg.drawn-figure, .picture-crop { break-inside: avoid; }
   h1, h2, h3, h4 { break-after: avoid; }
   th, td { border-color: #000; }

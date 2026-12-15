@@ -17,22 +17,6 @@ status: ruled-change
 
 **Experimental goal: Determine the period *T* of a pendulum with a set length. Then investigate how the period of a pendulum depends on its length and compare to a given hypothesis.**
 
-:::: box
-### As you work through the lab:
-
-1.  Numbered items reference things that need to be included in your lab report.
-
-::: action
-- Bulleted items are activities or tasks you’ll need to do to answer questions.
-:::
-
-::: hint
-- Items with an arrow are hints or suggestions.
-:::
-
-Boxed information is about either the expectations for your lab reports or key concepts for the course.
-::::
-
 In this lab activity, you will create a simple experiment to investigate periodic motion and practice data analysis techniques to compare your data to a given hypothesis.
 
 ## Learning Objectives

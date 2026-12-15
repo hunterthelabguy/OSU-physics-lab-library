@@ -22,6 +22,7 @@ QSITE = ROOT / "build" / "quarto-site"
 PANDOC = os.environ.get("PANDOC", "pandoc")
 PDFTOTEXT = os.environ.get("PDFTOTEXT", "pdftotext")
 FILTER = ROOT / "tools" / "filters" / "questions.lua"
+LABELS_FILTER = ROOT / "tools" / "filters" / "labels.lua"
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "tests"))
 import check_unchanged                    # noqa: E402
@@ -252,7 +253,8 @@ class MarkdownAndWord(unittest.TestCase):
             with self.subTest(doc=doc_id):
                 got, _, _ = read_words(str(self.docx(doc_id)))
                 want, math, api = read_words(str(source), "-f", render.FROM,
-                                             "--lua-filter", str(FILTER), "-M", "theme=modern")
+                                             "--lua-filter", str(FILTER), "--lua-filter", str(LABELS_FILTER),
+                                             "-M", "theme=modern")
                 self.assertEqual(got, want)
                 if doc_id not in COURSE_WIDE:
                     self.assertIn("Question", got)
@@ -1090,7 +1092,10 @@ class PrintKeeps(unittest.TestCase):
         text = "\f".join(" ".join(words(p)) for p in pages)
         start = -1
         tall = {n for d, n in self.TALLER_THAN_A_PAGE if d == doc_id}
-        for n, rest in re.findall(r'<h[2-6] class="question-label">Question (\d+)</h[2-6]>(.*?)</div>', main, re.S):
+        # A tip's or step list's label is a div of its own (D-0223 (1)); out
+        # of the way, a question still runs to its first closing div.
+        body = re.sub(r'<div class="block-label">.*?</div>', "", main, flags=re.S)
+        for n, rest in re.findall(r'<h[2-6] class="question-label">Question (\d+)</h[2-6]>(.*?)</div>', body, re.S):
             end = " ".join(self.last_words(rest))
             # In order: after a restart (S9), "Question 1" comes again.
             start = text.find("QUESTION " + n, start + 1)

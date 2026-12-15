@@ -114,23 +114,25 @@ class Wiring(unittest.TestCase):
 # D-0212 (3) and D-0215 amend them: a row the table gives as "action" or
 # "action (legend)" stays `::: action`, and a list under an Equipment
 # heading is `::: equipment`. One line per file, landed together (D-0222).
+# The three Lab 1 legends' "action (legend)" rows went with the legends
+# (D-0218), one each from PH 211, PH 212 and PH 213 Lab 1.
 RECLASSIFIED = {
     "ph211-capstone-handout": (2, 4),
     "ph211-data-analysis-handout": (3, 1),
     "ph211-describing-an-experiment-handout": (5, 2),
     "ph211-designing-an-experiment-handout": (0, 1),
     "ph211-hypothesis-testing-handout": (0, 1),
-    "ph211-team-building-handout": (5, 1),
+    "ph211-team-building-handout": (4, 1),
     "ph211-uncertainty-handout": (1, 1),
     "ph212-capstone-handout": (0, 0),
-    "ph212-data-analysis-handout": (4, 1),
+    "ph212-data-analysis-handout": (3, 1),
     "ph212-designing-experiments-handout": (2, 1),
     "ph212-extending-a-model-handout": (3, 1),
     "ph212-hypothesis-testing-handout": (0, 1),
     "ph212-sharing-and-comparing-handout": (1, 1),
     "ph213-analysis-and-testing-handout": (1, 1),
     "ph213-capstone-handout": (2, 5),
-    "ph213-data-analysis-handout": (2, 1),
+    "ph213-data-analysis-handout": (1, 1),
     "ph213-data-taking-handout": (5, 1),
     "ph213-hypothesis-testing-handout": (0, 1),
     "ph213-model-building-handout": (0, 1),
@@ -164,11 +166,12 @@ class HandoutCounts(unittest.TestCase):
                 self.assertEqual((divs(blocks, "action"), divs(blocks, "equipment")), expected)
 
     def test_every_handout_is_counted_and_the_totals_are_the_ruled_ones(self):
-        # D-0217 (3): of the 152 blocks, 36 stay `action` and 26 are
-        # `equipment`; the other 90 are plain lists, which no class marks.
+        # D-0217 (3): of the 152 blocks, 36 stayed `action` (33 steps and 3
+        # legend items) and 26 are `equipment`; the other 90 are plain lists,
+        # which no class marks. D-0218 deleted the three legends, so 33.
         files = {p.stem for p in (ROOT / "curriculum").rglob("*-handout.md")}
         self.assertEqual(set(RECLASSIFIED), files | {"ph21x-lab-handbook"})
-        self.assertEqual(tuple(map(sum, zip(*RECLASSIFIED.values()))), (36, 26))
+        self.assertEqual(tuple(map(sum, zip(*RECLASSIFIED.values()))), (33, 26))
 
 
 # A page as the lab page and the HTML download build it: the chrome's
@@ -232,7 +235,7 @@ class Markers(unittest.TestCase):
     def test_the_rest_are_untouched(self):
         self.assertEqual(self.out["numbered"], "decimal")
         self.assertEqual(self.out["hint"], "none")
-        self.assertEqual(self.out["hintMark"], '"➢"')  # its arrow, as before
+        self.assertEqual(self.out["hintMark"], "none")  # no arrow; its tab names it (D-0216 (1))
         self.assertEqual(self.out["chrome"], "disc")     # the browser's, outside main
         # The contents column (D-0210) is an ordered list inside main.
         self.assertEqual(self.out["contents"], "none")

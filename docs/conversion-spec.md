@@ -57,6 +57,15 @@ handouts and the Lab Handbook were reclassified in one PR (D-0222),
 following the table in
 `docs/superpowers/specs/2026-12-03-action-blocks-by-meaning.md`.
 
+Amended 2026-12-14 (D-0216, D-0218, D-0223): the markup above is unchanged;
+what a reader sees is not. Questions, checkpoints and boxes are banded
+cards; a hint and a step list are a coloured edge and a tab, and
+`tools/filters/labels.lua` writes their words, "Tip" and "Things to do", as
+real text on the page and in the Word and HTML downloads (no arrow; no
+handout's Markdown holds the words). The legend ("As you work through the
+lab") is deleted from PH 211, PH 212 and PH 213 Lab 1, so no handout holds
+a `::: legend-question` block any more.
+
 ## Markup rules per structure (D-0101)
 
 Ruled 2026-10-07 from pass 1's survey (`docs/handout-survey.md`, which
