@@ -384,8 +384,16 @@ body.site-page .lab-table .lab-prefix {
 .osu-nav .theme-switch[aria-checked="true"]::after {
   background: radial-gradient(circle at calc(100% - .6rem) 50%, #fff .3rem, #000 .35rem);
 }
-/* Windows' contrast themes drop the drawn knob unless told to keep it. */
-@media (forced-colors: active) { .osu-nav .theme-switch::after { forced-color-adjust: none; } }
+/* Windows' contrast themes: the same switch in the reader's own colours. */
+@media (forced-colors: active) {
+  .osu-nav .theme-switch::after {
+    forced-color-adjust: none; border-color: ButtonText;
+    background: radial-gradient(circle at .6rem 50%, ButtonText .3rem, ButtonFace .35rem);
+  }
+  .osu-nav .theme-switch[aria-checked="true"]::after {
+    background: radial-gradient(circle at calc(100% - .6rem) 50%, ButtonFace .3rem, ButtonText .35rem);
+  }
+}
 .osu-nav .theme-switch:hover { text-decoration: underline; }
 .osu-nav .theme-switch:focus-visible { outline: 3px solid #003b5c; outline-offset: 2px; }
 

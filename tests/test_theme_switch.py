@@ -148,6 +148,19 @@ class Pages(unittest.TestCase):
                 self.assertLessEqual(found["right"], found["window"])
                 self.assertLessEqual(found["scroll"], found["window"], "the page scrolls sideways")
 
+    def test_the_script_sets_the_look_as_it_loads(self):
+        # Not once the page is ready, which would flash the other look.
+        with tempfile.TemporaryDirectory() as tmp:
+            page = Path(tmp) / "page.html"
+            page.write_text('<!doctype html><html><head><script>localStorage.setItem("theme", "dark")</script>'
+                            '<script src="{}"></script><script>'
+                            'document.documentElement.dataset.then = document.documentElement.dataset.theme;'
+                            'localStorage.removeItem("theme")</script></head><body></body></html>'
+                            .format((ROOT / "site" / "theme.js").as_uri()), encoding="utf-8")
+            dom = subprocess.run([downloads.CHROME, "--headless", "--disable-gpu", "--dump-dom", page.as_uri()],
+                                 check=True, capture_output=True, encoding="utf-8").stdout
+        self.assertIn('data-then="dark"', dom)
+
     def test_every_headed_page_sets_the_look_before_it_draws(self):
         self.assertGreater(len(HEADED), 21)
         for path in HEADED:
