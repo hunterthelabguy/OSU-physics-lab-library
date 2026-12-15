@@ -2380,7 +2380,9 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - test: with the build: no `.md` file in the published site, and three formats in the row and the dialog
 
 ### D-0224  Links in a lab page's text take the site's link colour: Star Canvas, Seafoam in the dark
-- status: proposed
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-15, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Rule as written", asked "Do you approve D-0224, the lab page link colours, as written?" with the entry pasted in chat)
 - proposed-by: claude
 - date: 2026-12-15
 - decision: WCAG effect: fixes a live 1.4.3 (contrast, AA) failure in dark mode. `themes/modern.css` gives every link inside `main` the heading colour it already defines, `--heading`: Star Canvas `#003b5c` in light mode, Seafoam `#b8dde1` in dark. These are the colours the site pages' links and the contents column already use. Links stay underlined, so colour is never the only cue (1.4.1). The rule applies on screen only, so the PDF's links stay black. It reaches every lab page, the Lab Handbook and their HTML downloads; the Word and Markdown downloads, the header and the footer do not change.
