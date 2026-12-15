@@ -243,10 +243,10 @@ def raw_html(fragment):
     return "```{=html}\n" + fragment + "\n```\n"
 
 
-# The course download (D-0067, amended by D-0071): D-0053's names for the
-# four formats, in the order of the lab page's download row, each with its
-# published file's extension.
-DOWNLOAD_FORMATS = (("docx", "Word"), ("html", "HTML"), ("pdf", "PDF"), ("md", "Markdown"))
+# The course download (D-0067, amended by D-0071 and D-0227): D-0053's names
+# for the three formats, in the order of the lab page's download row, each
+# with its published file's extension.
+DOWNLOAD_FORMATS = (("docx", "Word"), ("html", "HTML"), ("pdf", "PDF"))
 # Claude's words, for the owner's approval (D-0071): the button and the
 # dialog's title name the course and say files; the note says what the zip
 # holds; the formats are grouped as the handouts they apply to.
@@ -261,7 +261,7 @@ def downloadable_files(course, docs):
     """The files a course's download offers, as D-0071's rule counts them.
 
     Each format of each converted lab's handout is a file, so one handout
-    in four formats is four (the owner, 2026-10-06: "Four files"), and a
+    in three formats is three (the owner's count, D-0071; D-0227), and a
     course with a converted lab always shows the control. A lab's data files
     and simulations would count one each, but no way to attach them to a lab
     is designed, so none is counted or listed.
@@ -273,7 +273,7 @@ def download_all(course, docs, depth):
     """The course download control (HTML), or "" under two files.
 
     A quiet button beside the course page's h1, "Download PH 211 files",
-    opens a dialog with the same title, a note, the four formats as
+    opens a dialog with the same title, a note, the three formats as
     checkboxes under "Handouts", none ticked, and "Download selected" and
     "Close" (D-0067 as amended by D-0071). Each checkbox carries its
     format's published files for the course's converted labs, written here
@@ -289,11 +289,6 @@ def download_all(course, docs, depth):
     boxes = []
     for ext, name in DOWNLOAD_FORMATS:
         paths = ["labs/{0}/{0}.{1}".format(doc_id, ext) for doc_id in ids]
-        if ext == "md":
-            # A Markdown file names its pictures and figures by relative
-            # path, so they travel with it (four-items call 4.3).
-            paths += ["labs/{0}/{0}-media/{1}".format(doc_id, f)
-                      for doc_id in ids for f in docs[doc_id].get("published", [])]
         files = " ".join(up(depth) + p for p in paths)
         boxes.append('<label><input type="checkbox" value="{}" data-files="{}">'
                      ' {}</label>'.format(ext, e(files), e(name)))

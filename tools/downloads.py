@@ -1,11 +1,11 @@
-"""Lab downloads: Markdown, Word, HTML and PDF (D-0052, D-0053).
+"""Lab downloads: Word, HTML and PDF (D-0052, D-0053, D-0227).
 
 Run by tools/quarto_build.py after the site is built and dressed; never on
 its own. Every file comes from the modern presentation, carries no draft
 banner (D-0156) and names the Department of Physics in place of the
 logo, and is written beside the presentations as labs/<id>/<id>.<ext>, so
-a saved file is named after the lab. Markdown is the source, byte for
-byte (LEDGER 28). Word is Pandoc's, from the source, with the department in
+a saved file is named after the lab. The Markdown source is not
+published (D-0227). Word is Pandoc's, from the source, with the department in
 its page footer, from
 tools/reference.docx with the page size and question label (D-0057). HTML is
 a plain Pandoc render of the source: the department line and
@@ -30,7 +30,7 @@ import render
 
 THEME = "modern"
 CHROME = os.environ.get("CHROME", "google-chrome")
-EXTENSIONS = ("md", "docx", "html", "pdf")
+EXTENSIONS = ("docx", "html", "pdf")
 # The owner's words in every download, in place of the logo (chat, 2026-10-01).
 PHYSICS = "Department of Physics, Oregon State University"
 REFERENCE_DOCX = os.path.join(render.ROOT, "tools", "reference.docx")
@@ -72,10 +72,6 @@ def pandoc(doc, text, args):
         input=text, capture_output=True, text=True, encoding="utf-8")
     if proc.returncode != 0 or "[WARNING]" in proc.stderr:
         raise SystemExit("Pandoc failed on {}:\n{}".format(doc["path"], proc.stderr))
-
-
-def markdown(doc, dest):
-    shutil.copyfile(doc["path"], dest)
 
 
 def box_colours():
@@ -265,7 +261,6 @@ def build(out, docs):
     """Write every lab's downloads into out/labs/<id>/."""
     for doc_id, doc in docs.items():
         folder = os.path.join(out, "labs", doc_id)
-        markdown(doc, os.path.join(folder, doc_id + ".md"))
         word(doc, os.path.join(folder, doc_id + ".docx"))
         html(doc, os.path.join(folder, doc_id + ".html"))
         pdf(os.path.join(folder, THEME, "index.html"), os.path.join(folder, doc_id + ".pdf"))

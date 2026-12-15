@@ -56,7 +56,7 @@ The standard for the later phase, when wording does change, is still open
 ## Outputs
 
 Each resource is one Markdown file, and every other form is built from it:
-a web page to read on screen, and downloads (Markdown, HTML, Word, PDF) for
+a web page to read on screen, and downloads (Word, HTML, PDF) for
 anyone who wants a copy or a printed page. Students read on screen today, so
 the site is the way in, but print is first class: paper may become the
 graded artifact in the lab.

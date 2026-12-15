@@ -35,7 +35,7 @@ from test_page_contents import without_contents  # noqa: E402
 from test_lab_handbook import HANDBOOK_LINKS, HANDBOOK_PAGE  # noqa: E402
 import test_quarto_site                   # noqa: E402
 
-LABELS = {"docx": "Word", "html": "HTML", "pdf": "PDF", "md": "Markdown"}
+LABELS = {"docx": "Word", "html": "HTML", "pdf": "PDF"}
 # Course-wide documents are no lab and may hold no question (D-0160).
 COURSE_WIDE = {doc_id for doc_id, _ in render.course_wide(render.converted_documents())}
 
@@ -127,7 +127,7 @@ class Links(unittest.TestCase):
                         doc_id, ext, LABELS[ext]), nav)
 
     def test_approved_wording(self):
-        # D-0059: the label and the four names as D-0053 approved them; the
+        # D-0059: the label and D-0053's names, less Markdown (D-0227); the
         # buttons' gaps replace the middots.
         for doc_id, _ in converted():
             row = re.search(r'<span class="download-row">.*?</a></span>',
@@ -135,7 +135,7 @@ class Links(unittest.TestCase):
             with self.subTest(doc=doc_id):
                 self.assertIsNotNone(row, "no download-row")
                 text = flat(re.sub(r"<[^>]+>", " ", row.group(0)))
-                self.assertEqual(text, "Download: Word HTML PDF Markdown")
+                self.assertEqual(text, "Download: Word HTML PDF")
                 self.assertNotIn("&middot;", row.group(0))
                 self.assertIn('<span class="download-label">Download:</span>', row.group(0))
 
@@ -186,7 +186,7 @@ def same_equations(test, source_math, api, docx):
                      [(e["kind"], e["norm"], e["shape"]) for e in want])
 
 
-class MarkdownAndWord(unittest.TestCase):
+class Word(unittest.TestCase):
 
     def docx(self, doc_id):
         return QSITE / "labs" / doc_id / (doc_id + ".docx")
@@ -215,12 +215,6 @@ class MarkdownAndWord(unittest.TestCase):
             for address in addresses:
                 with self.subTest(doc=doc_id, address=address):
                     self.assertIn((render.LIBRARY_URL + HANDBOOK_PAGE + address).encode("ascii"), pdf)
-
-    def test_markdown_is_the_source_byte_for_byte(self):
-        for doc_id, source in converted():
-            with self.subTest(doc=doc_id):
-                got = (QSITE / "labs" / doc_id / (doc_id + ".md")).read_bytes()
-                self.assertEqual(got, source.read_bytes())
 
     def test_word_carries_no_build_path(self):
         # D-0177: no Word download names the folder it was built in, in a
@@ -697,7 +691,6 @@ class MediaDownloads(unittest.TestCase):
         # The picture, the figure's SVG and the lab's file; the PNG is for
         # Word only.
         self.assertEqual(self.published, ["square.png", "panel.svg", "data.gambl"])
-        self.assertEqual(media.published(self.doc), self.published)
         folder = Path(downloads.media_dir(self.doc))
         self.assertTrue((folder / "panel.png").is_file())
         self.assertEqual((folder / "data.gambl").read_bytes(), self.DATA)

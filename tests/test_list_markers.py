@@ -70,7 +70,6 @@ class Filter(unittest.TestCase):
         self.assertIn('<ul role="list"><li>Meter stick</li><li>Ruler</li></ul>', out.stdout)
 
     def test_word_keeps_the_bulleted_list(self):
-        # The Markdown download is the source, copied (downloads.markdown).
         with tempfile.TemporaryDirectory() as tmp:
             docx = Path(tmp) / "out.docx"
             out = pandoc(EQUIPMENT, "docx", "-o", str(docx))

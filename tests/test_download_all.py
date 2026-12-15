@@ -5,7 +5,7 @@ write a zip of a course's published files, reads the zip back with Python's
 zipfile, and checks the control: its words, its group, its file list, its
 CSS and its script, as render.download_all() writes it for a course with two
 converted labs, and on the course pages Quarto built, where it shows only
-with two files or more, four to a converted handout (D-0071). Needs
+with two files or more, three to a converted handout (D-0071, D-0227). Needs
 build/quarto-site/ and node; either missing is an error, never a skip
 (LEDGER 53).
 """
@@ -25,7 +25,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import downloads                          # noqa: E402
-import media                              # noqa: E402
 import render                             # noqa: E402
 
 QSITE = ROOT / "build" / "quarto-site"
@@ -141,7 +140,6 @@ class ZipReadBack(unittest.TestCase):
             with zipfile.ZipFile(out) as z:
                 self.assertIsNone(z.testzip(), "a CRC-32 does not match")
                 infos = z.infolist()
-                # A lab's folder, its media inside it (D-0118 call 6).
                 self.assertEqual([i.filename for i in infos],
                                  [p.split("/labs/", 1)[1] for p in paths])
                 for info, path in zip(infos, paths):
@@ -154,17 +152,13 @@ class ZipReadBack(unittest.TestCase):
     def test_every_format_of_ph211(self):
         self.assertTrue(self.ids(), "PH 211 has no converted lab")
         paths = [p for _, files in self.course_files() for p in files]
-        docs = render.converted_documents()
-        media_files = ["../../labs/{0}/{0}-media/{1}".format(i, f)
-                       for i in self.ids() for f in media.published(docs[i])]
-        want = [p for ext, _ in render.DOWNLOAD_FORMATS for p in published(self.ids(), ext)
-                + (media_files if ext == "md" else [])]
+        want = [p for ext, _ in render.DOWNLOAD_FORMATS for p in published(self.ids(), ext)]
         self.assertEqual(paths, want)
-        self.assertEqual(len(paths), len(downloads.EXTENSIONS) * len(self.ids()) + len(media_files))
+        self.assertEqual(len(paths), len(downloads.EXTENSIONS) * len(self.ids()))
         self.check_zip(paths)
 
     def test_one_format_only(self):
-        self.check_zip(dict(self.course_files())["md"])
+        self.check_zip(dict(self.course_files())["docx"])
 
     def test_no_format_writes_nothing(self):
         with tempfile.TemporaryDirectory() as d:
@@ -181,15 +175,15 @@ class Control(unittest.TestCase):
         self.assertEqual(len(found), 1)
         return found[0]
 
-    def test_hidden_under_two_files_four_to_a_handout(self):
+    def test_hidden_under_two_files_three_to_a_handout(self):
         # D-0071: hidden under [2] files (the owner's "6 hide"), each format
-        # of a converted handout a file (the owner's "Four files"), so one
+        # of a converted handout a file (three since D-0227), so one
         # converted lab already shows the control.
         self.assertEqual(render.DOWNLOAD_MIN_FILES, 2)
         one = {"code": "PH 211", "labs": TWO["labs"][:1]}
-        self.assertEqual(render.downloadable_files(one, TWO_DOCS), 4)
+        self.assertEqual(render.downloadable_files(one, TWO_DOCS), 3)
         self.assertNotEqual(render.download_all(one, TWO_DOCS, 2), "")
-        self.assertEqual(render.downloadable_files(TWO, TWO_DOCS), 8)
+        self.assertEqual(render.downloadable_files(TWO, TWO_DOCS), 6)
         unconverted = {"code": "PH 212", "labs": [{"number": "1", "title": "Not yet"}]}
         self.assertEqual(render.downloadable_files(unconverted, TWO_DOCS), 0)
         self.assertEqual(render.download_all(unconverted, TWO_DOCS, 2), "")
@@ -197,12 +191,12 @@ class Control(unittest.TestCase):
 
     def test_words(self):
         # D-0071: the button and the dialog's title name the course and say
-        # files; the note; the group; the four names are the lab page's
+        # files; the note; the group; the three names are the lab page's
         # download row's, read from the template; "Download selected"
         # (D-0067) and "Close" (Q8's lean).
         row = re.findall(r'<a class="download-button"[^>]*>([^<]+)</a>',
                          (ROOT / "tools" / "template.html").read_text(encoding="utf-8"))
-        self.assertEqual(len(row), 4)
+        self.assertEqual(len(row), 3)
         fragment = render.download_all(TWO, TWO_DOCS, 2)
         control = self.control()
         self.assertEqual(OPENER.findall(fragment), ["Download PH 211 files"])
@@ -229,15 +223,6 @@ class Control(unittest.TestCase):
         self.assertEqual(sorted(v for v, _, _, _ in listed), sorted(downloads.EXTENSIONS))
         for value, files, _, _ in listed:
             self.assertEqual(files, published(["lab-one", "lab-two"], value))
-
-    def test_markdown_carries_its_labs_media(self):
-        # Four-items call 4.3: a zipped .md opens with its pictures, each in
-        # its lab's media folder.
-        docs = {"lab-one": {"published": ["a.png", "panel.svg"]}, "lab-two": {}}
-        listed = {v: files for v, files, _, _ in boxes(controls(render.download_all(TWO, docs, 2))[0])}
-        self.assertEqual(listed["md"], published(["lab-one", "lab-two"], "md")
-                         + ["../../labs/lab-one/lab-one-media/a.png", "../../labs/lab-one/lab-one-media/panel.svg"])
-        self.assertEqual(listed["docx"], published(["lab-one", "lab-two"], "docx"))
 
     def test_zip_named_by_course_code(self):
         self.assertIn('data-zip="ph211.zip"', self.control())
@@ -325,9 +310,6 @@ class BuiltPages(unittest.TestCase):
         # Quarto rewrites boolean attributes (hidden="") but must not change
         # the boxes, their files, or a word.
         docs = render.converted_documents()
-        for doc in docs.values():
-            # What the build published beside each lab (tools/media.py).
-            doc["published"] = media.published(doc)
         for course, ids in courses():
             if files_of(ids) < 2:
                 continue

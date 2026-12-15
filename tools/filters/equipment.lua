@@ -6,7 +6,7 @@
 -- nothing between one item and the next: whitespace there would show as a
 -- gap and let a line start with a dot. Each item's own inlines are still Pandoc's, so
 -- emphasis and links render as anywhere else. HTML only: the Word download
--- keeps its bulleted list, and the Markdown download is the source.
+-- keeps its bulleted list.
 
 if not FORMAT:match("html") then return {} end
 

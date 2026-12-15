@@ -34,8 +34,7 @@ function isRelative(path) {
 }
 
 // labs/<id>/<id>.<ext> becomes <id>/<id>.<ext>, the lab's folder and the
-// file's name; a lab's picture, labs/<id>/<id>-media/<name>, keeps its media
-// folder inside the lab's, so the Markdown's relative paths still resolve.
+// file's name.
 function entryName(path) {
   const parts = path.split("/").filter(Boolean);
   return parts.slice(parts.lastIndexOf("labs") + 1).join("/");

@@ -13,7 +13,7 @@ to read on a phone or laptop.
 [Browse courses](courses/){.button .primary}
 :::::
 
-Each handout downloads from its page as Word, PDF, HTML or Markdown.
+Each handout downloads from its page as Word, PDF or HTML.
 
 ::: link-cards
 - [Course index](courses/)

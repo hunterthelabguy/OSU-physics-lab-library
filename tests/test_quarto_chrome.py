@@ -444,10 +444,9 @@ class Published(unittest.TestCase):
         brand = sorted(p.name for p in (QSITE / "site" / "brand").iterdir())
         self.assertEqual(brand, ["OSU_horizontal_2C_W_over_B.png"])
 
-    def test_only_markdown_downloads_published(self):
-        # D-0053: each lab's source is a download; no other Markdown goes out.
-        want = sorted("labs/{0}/{0}.md".format(doc_id) for doc_id, _ in converted())
-        self.assertEqual(sorted(p.relative_to(QSITE).as_posix() for p in QSITE.rglob("*.md")), want)
+    def test_no_markdown_published(self):
+        # D-0227: a lab's source is no download, and no other Markdown goes out.
+        self.assertEqual([p.relative_to(QSITE).as_posix() for p in QSITE.rglob("*.md")], [])
 
 
 class PageShell(unittest.TestCase):

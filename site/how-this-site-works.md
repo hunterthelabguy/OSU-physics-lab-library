@@ -6,9 +6,9 @@ accounts, and nothing loaded from other sites.
 
 ## One file per handout
 
-Each handout is kept as one plain-text file. The web page and the four
-downloads (Word, PDF, HTML and the plain text itself) are all made from
-that one file, so they always say the same thing.
+Each handout is kept as one plain-text file. The web page and the three
+downloads (Word, PDF and HTML) are all made from that one file, so they
+always say the same thing.
 
 ## How a page is made
 
