@@ -90,6 +90,8 @@ def parse(markdown):
             return c[1]
         if kind == "Link":
             links.append(c[2][0])
+        if kind == "Note":
+            walk(c)
         if kind in ("Image", "Note", "RawInline"):
             return ""
         return text(c[1] if kind in ("Link", "Span", "Quoted", "Cite") else c)
@@ -120,7 +122,7 @@ def handbook_sections(markdown):
                 continue
             block = block[2]
         if here is not None:
-            here += [s for s in re.split(r"(?<=[.?!])\s+(?=[A-Z“(])", block) if words(s)]
+            here += [s for s in re.split(r"(?:(?<=[.?!])|(?<=[.?!]\)))\s+(?=[A-Z“(])", block) if words(s)]
     return sections
 
 
@@ -192,7 +194,8 @@ class Rules(unittest.TestCase):
 
     BOOK = ("# Book\n\nIntroduction that no handout has to carry at all.\n\n"
             "## Plots {#plots}\n\n- Always label *both* axes with their units.\n- Use scatter plots.\n\n"
-            "## Lines {#lines}\n\nA straight line has one slope and one intercept.\n")
+            "## Lines {#lines}\n\nA straight line has one slope and one intercept. "
+            "(It may also be perfectly flat.) For example, $y = 2x + 1$ has a slope of two.\n")
     PLOTS = "> Always label both axes, with their **units**. Use scatter plots.\n"
     LINK = f"See [plots]({HANDBOOK}#plots).\n"
     FULL = {("PH1", "plots"): "a"}
@@ -223,6 +226,17 @@ class Rules(unittest.TestCase):
 
     def test_repeat_of_a_section_no_lab_holds_fails(self):
         self.one(self.check(b="A straight line has one slope and one intercept.\n"), "b repeats", "lines")
+
+    def test_one_sentence_out_of_a_paragraph_fails(self):
+        self.one(self.check(b="For example, $y = 2x + 1$ has a slope of two.\n"), "b repeats", "lines", ": For example")
+
+    def test_repeat_and_link_in_a_footnote_fail(self):
+        note = f"Text.[^1]\n\n[^1]: Always label both axes with their units. [Lines]({HANDBOOK}#lines)\n"
+        found = self.check(b=note)
+        self.assertEqual([f.split()[1] for f in found], ["repeats", "links"], found)
+
+    def test_link_to_the_labs_own_full_copy_passes(self):
+        self.assertEqual(self.check(a=self.PLOTS + "\n" + self.LINK), [])
 
     def test_phrase_under_the_floor_passes(self):
         self.assertEqual(self.check(b="Use scatter plots.\n"), [])

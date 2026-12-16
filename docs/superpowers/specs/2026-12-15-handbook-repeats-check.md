@@ -69,6 +69,14 @@ and PH 213 have no handbook links yet.
   checklist line the owner already ruled, "does this change restate a
   handbook passage without the marker?", becomes "does this change restate a
   handbook passage in other words?".
+- **Changes inside a `pending` entry.** An entry covers its whole handout and
+  section, so a full copy listed as `pending` can drift further unseen until
+  its course's review removes the entry.
+- **Order, signs and additions in a full copy.** Every handbook sentence must
+  be there, but words added to one, sentences reordered, or a plus sign
+  changed to a minus all pass.
+- **Unusual markup.** A sentence split over two paragraphs, or a handbook link
+  written as a full web address, is not recognized. No handout has either.
 - **A use with no link.** A lab can ask for a linearized plot and neither
   explain nor link. No text match shows that.
 
