@@ -1,8 +1,12 @@
 # State
 
-Volatile handoff, capped at one screen. Updated 2026-12-15 (after #125).
+Volatile handoff, capped at one screen. Updated 2026-12-15 (after #130).
 
-**Main (2026-12-15).** #125, 2026-12-15: links in a lab page's text take the
+**Main (2026-12-15).** #126, #129, #130, 2026-12-15: the handout evaluation's
+step 4, PH 212, PH 213, then PH 211 Labs 3 to 7 with the Lab Handbook; every
+lab handout but PH 211 Lab 2 is now `ruled-change`. #128, 2026-12-15: a light and
+dark switch in the header (D-0226). #127, 2026-12-15: the Markdown download
+is gone (D-0227). #125, 2026-12-15: links in a lab page's text take the
 site's link colour, light and dark (D-0224).
 #124, 2026-12-15: Option D (D-0216, D-0218, D-0223):
 banded cards, Tip and step labels from `tools/filters/labels.lua`, contents
@@ -25,14 +29,12 @@ check waived, D-0214) and #87 strip tool (D-0213), 2026-12-03.
   box-spacing and hint-nesting fix and draft `legend-bullets`.
   Preview: https://reclassify-all.osu-physics-labs.pages.dev
 
-**Ruled 2026-12-15, to build in this order.**
-1. D-0226, a light and dark switch in the site header, and D-0227, the
-   Markdown download goes (no `.odt`).
-2. D-0225: the Word handout is the lab report: website look, name, date and
-   Lab Instructor lines, an answer space per lettered part (or per question
-   without parts), Word only. It supersedes the separate template of D-0074
-   to D-0076. Pilot PH 212 Lab 1; the owner checks Word and Google Docs and
-   tries it with a few TAs before the other 18.
+**Ruled 2026-12-15, next to build.**
+D-0225: the Word handout is the lab report: website look, name, date and
+Lab Instructor lines, an answer space per lettered part (or per question
+without parts), Word only. It supersedes the separate template of D-0074
+to D-0076. Pilot PH 212 Lab 1; the owner checks Word and Google Docs and
+tries it with a few TAs before the other 18.
 
 **Ledger triage, 2026-12-08:** 29
 ruled, 5 superseded, D-0063 and D-0207 declined; D-0219 ruled (page breaks
@@ -44,8 +46,11 @@ account holders by role, D-0206 Word tables kept whole with D-0219.
 **Handout evaluation (instructor ledger 60, 2026-12-14): landing order.**
 (1) the rulings on the instructor repo's main, done; (2) the
 reclassification, done; (3) PH 211 Labs 4 to 7 appendix cuts (D-0192,
-D-0208), done (#123), so the handbook may change again (D-0201 (3)); (4) next, #124 having landed: 34 approved cuts and two rewords, by course; (5) the
-owner's item review: PH 212, PH 213, then PH 211. Every approved passage:
+D-0208), done (#123), so the handbook may change again (D-0201 (3)); (4) the approved cuts and two rewords, done (#126,
+#129, #130; instructor ledger 62 to 64 amend the list), except PH 211 Lab 2's
+three cuts, which go with its sim's handout change; (5) next, the owner's
+item review: PH 212, PH 213, then PH 211. Before it: rebuild the review page,
+and build Q1's automated check before its first PR. Every approved passage:
 `landing-order.md` in the instructor repo's evaluation folder. CI speedup
 declined: "Nevermind, then. Leave it alone." The reword and lengthen lists wait.
 
