@@ -16,13 +16,17 @@
   --checkpoint-fill: #fdd26e; /* Candela: Word's checkpoint fill only */
   --box-edge: #003b5c;        /* Star Canvas (D-0216 (2)) */
   --tip: #006a8e;             /* Stratosphere: white on it 6.08:1 */
+  --tip-edge: var(--tip);
   --steps: #4a773c;           /* Pine Stand: white on it 5.26:1 */
   --table-gap: 1rem;          /* under a table (D-0130) */
   --cell-pad: .35rem .6rem;   /* inside a table cell (D-0130) */
   --figure-paper: #fff;       /* Word's page behind a drawn figure; not themed */
 }
 
-@media (prefers-color-scheme: dark) {
+/* The dark look, when the device asks for it or the reader switches to it
+   (D-0226; site/theme.js sets data-theme). Two copies of one list, held
+   equal by tests/test_theme_switch.py. On screen only: print is light. */
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --ink: #f2f4f6;
     --paper: #14181b;
@@ -30,6 +34,18 @@
     --rule: #33393f;
     --quiet: #c6dae7;        /* Moondust */
     --box-edge: #b8dde1;     /* Seafoam: Star Canvas is about 1.6:1 here */
+    --tip-edge: #00859b;     /* High Tide: Stratosphere is 2.93:1 here */
+  }
+}
+@media screen {
+  :root[data-theme="dark"] {
+    --ink: #f2f4f6;
+    --paper: #14181b;
+    --heading: #b8dde1;      /* Seafoam, 14.5:1 on black */
+    --rule: #33393f;
+    --quiet: #c6dae7;        /* Moondust */
+    --box-edge: #b8dde1;     /* Seafoam: Star Canvas is about 1.6:1 here */
+    --tip-edge: #00859b;     /* High Tide: Stratosphere is 2.93:1 here */
   }
 }
 
@@ -188,7 +204,7 @@ main ul > li::marker { color: var(--quiet); }
    the tab's word, "Tip" or "Things to do", as real text (D-0223 (1)). A
    tip's own items carry no mark; a list nested in one keeps the dash. */
 .hint, .action {
-  border-left: 4px solid var(--tip);
+  border-left: 4px solid var(--tip-edge);
   padding: .1rem 0 .1rem 1rem;
   margin: 1.25rem 0;
 }

@@ -30,6 +30,8 @@ project:
     - site/download-all.js
     # The page contents script (D-0210; tools/filters/contents.lua).
     - site/contents.js
+    # The light and dark switch (D-0226).
+    - site/theme.js
 
 website:
   title: "Physics Lab Library"

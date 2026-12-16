@@ -132,6 +132,10 @@ Quarto internals.
   `quarto-only: start` and `quarto-only: end` comments, because that file
   is embedded in the HTML download too; `QuartoOnlyCss` requires each selector there
   to name `#quarto-content` or `.quarto-light`.
+- Light and dark (D-0226): `site/theme.js` sets `data-theme` on `<html>`. Each
+  stylesheet lists its dark tokens twice, for a dark device and for a reader's
+  choice, so a dark colour changes in both; `tests/test_theme_switch.py`
+  holds the two equal.
 - Quarto traps: it reserves the `theme` metadata key, so the presentation
   travels as `theme-name`. Never use the Cosmo theme (it imports Google
   Fonts) and never enable `algolia:` search (a third-party CDN the scans

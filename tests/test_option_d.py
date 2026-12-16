@@ -220,8 +220,10 @@ CARDS = {
            "checkpoint": (DARK_PAGE, LUMINANCE, [LUMINANCE, BLACK]),
            "box": (DARK_PAGE, SEAFOAM, [STAR, WHITE])},
 }
-EDGES = {"hint": ("4px " + STRATOSPHERE, [STRATOSPHERE, WHITE], "Tip"),
-         "action": ("4px " + PINE, [PINE, WHITE], "Things to do")}
+# A tip's edge is High Tide in the dark, where Stratosphere is 2.93:1 (D-0226).
+EDGES = {dark: {"hint": ("4px " + edge, [STRATOSPHERE, WHITE], "Tip"),
+                "action": ("4px " + PINE, [PINE, WHITE], "Things to do")}
+         for dark, edge in ((False, STRATOSPHERE), (True, "rgb(0, 133, 155)"))}
 
 
 class Built(unittest.TestCase):
@@ -279,7 +281,7 @@ class Built(unittest.TestCase):
                 for el in found["edges"]:
                     counts[el["kind"]] += 1
                     with self.subTest(doc=doc_id, dark=dark, kind=el["kind"]):
-                        self.assertEqual((el["edge"], el["tab"], el["word"]), EDGES[el["kind"]])
+                        self.assertEqual((el["edge"], el["tab"], el["word"]), EDGES[dark][el["kind"]])
         # On these 20 pages: every tip and step list in the sources (D-0218
         # took three of each with the legends), light and dark.
         hints = sum(divs(parse(SOURCES[d]), "hint") for d in PAGES)

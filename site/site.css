@@ -47,8 +47,20 @@
   --leading-body: 1.6;
 }
 
-@media (prefers-color-scheme: dark) {
+/* The dark look, when the device asks for it or the reader switches to it
+   (D-0226; site/theme.js sets data-theme). Two copies of one list, held
+   equal by tests/test_theme_switch.py. On screen only: print is light. */
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    --chrome-ink: #fff;
+    --chrome-paper: #000;
+    --chrome-heading: #b8dde1; /* Seafoam, 14.5:1 on black */
+    --chrome-rule: #8e9089; /* Crater */
+    --chrome-quiet: #c6dae7;   /* Moondust */
+  }
+}
+@media screen {
+  :root[data-theme="dark"] {
     --chrome-ink: #fff;
     --chrome-paper: #000;
     --chrome-heading: #b8dde1; /* Seafoam, 14.5:1 on black */
@@ -352,9 +364,38 @@ body.site-page .lab-table .lab-prefix {
 .osu-sitename:hover, .osu-sitename:focus { text-decoration: underline; }
 
 .osu-nav { background: #fff; border-bottom: 1px solid var(--chrome-rule); }
-.osu-nav .osu-inner { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; padding-top: .6rem; padding-bottom: .6rem; }
+.osu-nav .osu-inner { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; padding-top: .6rem; padding-bottom: .6rem; }
 .osu-nav a { color: #000; font-weight: 700; text-decoration: none; font-size: .95rem; }
 .osu-nav a:hover, .osu-nav a:focus { text-decoration: underline; }
+/* The light and dark switch (D-0226): words and a track whose knob
+   sits left when off and right, on a filled track, when on, so its state
+   never rests on colour. Fixed black on the nav's white in both looks. */
+.osu-nav .theme-switch {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 1.75rem;
+  margin: 0 0 0 auto; padding: 0; border: 0; background: none; cursor: pointer;
+  color: #000; font: inherit; font-size: .95rem; font-weight: 700;
+}
+.osu-nav .theme-switch[hidden] { display: none; }
+.osu-nav .theme-switch::after {
+  content: ""; box-sizing: border-box; width: 2.5rem; height: 1.375rem;
+  border: 2px solid #000; border-radius: 1rem;
+  background: radial-gradient(circle at .6rem 50%, #000 .3rem, #fff .35rem);
+}
+.osu-nav .theme-switch[aria-checked="true"]::after {
+  background: radial-gradient(circle at calc(100% - .6rem) 50%, #fff .3rem, #000 .35rem);
+}
+/* Windows' contrast themes: the same switch in the reader's own colours. */
+@media (forced-colors: active) {
+  .osu-nav .theme-switch::after {
+    forced-color-adjust: none; border-color: ButtonText;
+    background: radial-gradient(circle at .6rem 50%, ButtonText .3rem, ButtonFace .35rem);
+  }
+  .osu-nav .theme-switch[aria-checked="true"]::after {
+    background: radial-gradient(circle at calc(100% - .6rem) 50%, ButtonFace .3rem, ButtonText .35rem);
+  }
+}
+.osu-nav .theme-switch:hover { text-decoration: underline; }
+.osu-nav .theme-switch:focus-visible { outline: 3px solid #003b5c; outline-offset: 2px; }
 
 /* Course tabs (D-0069): under the site nav on every course page, one link
    per course, 44 px tall with the current course's orange rule inside that
