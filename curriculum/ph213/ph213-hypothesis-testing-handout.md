@@ -8,7 +8,7 @@ visibility: public
 layer: curriculum
 source_file: "originals/PH213/Lab 2 - Hypothesis Testing - Handout.docx"
 source_sha256: "52bb40c81369f95310ee1de828b3f83d5f787e1c4c6b64dab4e05f43156130fc"
-status: converted
+status: ruled-change
 images:
   - file: "ph213-hypothesis-testing-handout-media/crt-schematic.png"
     source_part: "word/media/image1.png"
@@ -181,7 +181,7 @@ Common sources of uncertainty include:
 5.  approximations and assumptions that you make while doing the experiment
 6.  variations in repeated readings made under apparently identical conditions (statistical uncertainty)
 
-A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you are aware that you have made a mistake, then you should repeat your experiment. **“Human error” is not a valid source of uncertainty**. If you know that you did something “wrong”, then the right course of action is to redo it correctly.
+A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you notice a mistake, fix it and redo the measurements it affected. **“Human error” is not a valid source of uncertainty**.
 
 When a measurement has multiple sources of uncertainty, we can combine them by:
 

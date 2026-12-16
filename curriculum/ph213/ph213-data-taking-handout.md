@@ -8,7 +8,7 @@ visibility: public
 layer: curriculum
 source_file: "originals/PH213/Lab 3 - Data Taking - Handout.docx"
 source_sha256: "d1b09d299bcc9fc9fdbc48c06cb7949eb5b82dc9f230fd382adfd4f5588ac6d2"
-status: converted
+status: ruled-change
 images:
   - file: "ph213-data-taking-handout-media/electrode-configurations.png"
     source_part: "word/media/image1.png"
@@ -117,7 +117,7 @@ You should have two more sheets of conductive paper, one with each of the config
 
 ::: action
 - Connect one lead to each of the electrodes in your chosen configuration. Again, using an existing hole will minimize damage to the electrode. Have your instructor check your set up.
-- Draw your configuration *to scale* on graph paper or an electronic grid. (If you use graph paper, make sure it matches the units in your tray – cm or inches).
+- Draw your configuration *to scale* on graph paper or in a drawing app that shows a grid. (If you use graph paper, make sure it matches the units in your tray – cm or inches).
 :::
 
 We can now start looking at the electric field in the region of interest. Recall that the *magnitude* of the electric field is given by:
@@ -179,7 +179,7 @@ In this part of the activity you will determine the electric potential around th
 The negative probe of the multimeter should be attached to one electrode. The positive probe of the multimeter then measures the difference in the potential between it and the negative electrode. Since the zero point of electrical potential is arbitrary, we will choose the negative probe as zero. In other words, the electrode it’s attached to will be at *V =* 0. Then the meter tells us the value of the potential at the measured point.
 
 ::: action
-- Use the graph paper to make a scale drawing of your electrode configuration. Mark the point of zero potential on the drawing.
+- Mark the point of zero potential on your scale drawing from Part 2.
 - Use the positive probe to find locations of the integer-valued potentials (the places with potential values of 1 V, 2 V, 3 V, …, 10 V.)
 - Mark the location and value of the electric potential at each point that you measure on the grid with the scale drawing of your configuration. Find enough points that you can accurately draw the equipotential lines for each integer potential value. You do not need to include the scale drawing in your report yet.
 :::
@@ -261,7 +261,7 @@ Common sources of uncertainty include:
 4.  approximations and assumptions that you make while doing the experiment
 5.  variations in repeated readings made under apparently identical conditions (statistical uncertainty)
 
-A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you are aware that you have made a mistake, then you should repeat your experiment. **“Human error” is not a valid source of uncertainty**. If you know that you did something “wrong”, then the right course of action is to redo it correctly.
+A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you notice a mistake, fix it and redo the measurements it affected. **“Human error” is not a valid source of uncertainty**.
 
 When a measurement has multiple sources of uncertainty, we can combine them by:
 

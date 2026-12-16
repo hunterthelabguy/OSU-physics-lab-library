@@ -504,6 +504,11 @@ class Rebaselined(unittest.TestCase):
         "curriculum/ph212/ph212-hypothesis-testing-handout.md": "instructor ledger 59",
         "curriculum/ph212/ph212-sharing-and-comparing-handout.md": "instructor ledger 59",
         "curriculum/ph213/ph213-data-analysis-handout.md": "D-0218",
+        "curriculum/ph213/ph213-analysis-and-testing-handout.md": "instructor ledger 60",
+        "curriculum/ph213/ph213-capstone-handout.md": "instructor ledger 60",
+        "curriculum/ph213/ph213-data-taking-handout.md": "instructor ledger 60",
+        "curriculum/ph213/ph213-hypothesis-testing-handout.md": "instructor ledger 60",
+        "curriculum/ph213/ph213-model-building-handout.md": "instructor ledger 60",
         "curriculum/ph21x/ph21x-lab-handbook.md": "D-0197",
     }
 

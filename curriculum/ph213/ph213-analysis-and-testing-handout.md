@@ -8,7 +8,7 @@ visibility: public
 layer: curriculum
 source_file: "originals/PH213/Lab 5 - Analysis and Testing - Handout.docx"
 source_sha256: "bfb7ea415becb8a754a6d714a78b93c5ff1f63e52976a6c746dc519d043a511f"
-status: converted
+status: ruled-change
 images:
   - file: "ph213-analysis-and-testing-handout-media/circuit-component-symbols.jpg"
     source_part: "word/media/image1.jpg"
@@ -58,7 +58,7 @@ This activity was designed to help you practice the following skills:
 
 ## Circuits Background
 
-One obstacle to understanding current and voltage is that they cannot be sensed directly. To clarify these terms, some people make the comparison between electrical circuits and water flowing in pipes. Here is a chart of the three electrical units we will study in this experiment and their analogous quantities in water flow. You may find it useful to think in terms of water flow as your working through the activities, so we provide an analogy with water flow.
+One obstacle to understanding current and voltage is that they cannot be sensed directly. To clarify these terms, some people make the comparison between electrical circuits and water flowing in pipes. Here is a chart of the three electrical units we will study in this experiment and their analogous quantities in water flow.
 
 | Electrical Quantity | Description | Unit | Water Analogy |
 |:-----------------|:-------------------------------------------------|:-----------|:-----------------|
@@ -70,8 +70,6 @@ One obstacle to understanding current and voltage is that they cannot be sensed 
 - If the resistance of the component stays constant as the voltage and current change, we say that the component is *ohmic*.
 - If it changes, we say the component is *non-ohmic*.
 :::
-
-**In this activity you will determine the resistance of components over a range of currents and voltages to see whether or not they’re ohmic.**
 
 ## Representing Circuits
 
@@ -106,7 +104,7 @@ We will use probes with Graphical Analysis (GA) to monitor the values of voltage
 - You should zero the sensors by clicking on the displayed value and choosing “Zero” from the menu.
 :::
 
-The GA default is not how you want to record data. You want to choose when GA collects data, instead of letting it collect continuously for a period of time. To set up Graphical Analysis:
+You want to choose when GA collects data, instead of letting it collect continuously for a period of time. To set up Graphical Analysis:
 
 1.  Click on the *Mode* box in the lower left corner.
 2.  From the window that opens, click on the *Mode* box and choose *Event Based.*
@@ -154,8 +152,6 @@ Turn off the power and reset the voltage to zero. You can now apply power and ta
 
 a.  **Estimate the measurement uncertainty for the current and voltage data. Be sure to explain the source(s) of measurement uncertainty.**
 :::
-
-Once you have your data, use it to answer the following questions.
 
 ::: {.question #ph213-analysis-and-testing:voltage-current-relationship}
 **Based on the plot of your data, what is the relationship between voltage and current? Fit your data and use the result to write an equation giving voltage in terms of current. What feature of the graph allows you to find the resistance?**
@@ -267,7 +263,7 @@ Common sources of uncertainty include:
 4.  approximations and assumptions that you make while doing the experiment
 5.  variations in repeated readings made under apparently identical conditions (statistical uncertainty)
 
-A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you are aware that you have made a mistake, then you should repeat your experiment. **“Human error” is not a valid source of uncertainty**. If you know that you did something “wrong”, then the right course of action is to redo it correctly.
+A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you notice a mistake, fix it and redo the measurements it affected. **“Human error” is not a valid source of uncertainty**.
 
 When a measurement has multiple sources of uncertainty, we can combine them by:
 

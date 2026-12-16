@@ -8,7 +8,7 @@ visibility: public
 layer: curriculum
 source_file: "originals/PH213/Lab 6 - Capstone - Handout.docx"
 source_sha256: "85f3878c4886976fc096b3ec1feded06a52604d15e5630cdac18a6d247b41d2d"
-status: converted
+status: ruled-change
 images:
   - file: "ph213-capstone-handout-media/spreadsheet-linest-function.png"
     source_part: "word/media/image1.png"
@@ -363,7 +363,7 @@ PH 213
 
 **[What makes two experiments different?]{.underline}**
 
-It may be easier to state what doesn’t make them different. Simply changing the value of the independent variable or a parameter isn’t a different design. You must change something about the method that you use. This might be a different way to measure a variable, or it might be an entirely different approach.
+Simply changing the value of the independent variable or a parameter isn’t a different design. You must change something about the method that you use. This might be a different way to measure a variable, or it might be an entirely different approach.
 
 For example, you could experiment on thermal expansion by measuring how much building height increases with temperature. You could do this with a long tape measure. Or you could go to the top of the building, drop a rope, and measure the length needed to reach the ground. Or you could go a known distance from the building, measure the horizontal angle to the top, and use trigonometry to determine the height. These are all different experiments. However, simply measuring a second building the same way as the first is not a different experiment.
 
@@ -536,7 +536,7 @@ Common sources of uncertainty include:
 4.  approximations and assumptions that you make while doing the experiment
 5.  variations in repeated readings made under apparently identical conditions (statistical uncertainty)
 
-A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you are aware that you have made a mistake, then you should repeat your experiment. **“Human error” is not a valid source of uncertainty**. If you know that you did something “wrong”, then the right course of action is to redo it correctly.
+A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you notice a mistake, fix it and redo the measurements it affected. **“Human error” is not a valid source of uncertainty**.
 
 When a measurement has multiple sources of uncertainty, we can combine them by:
 
