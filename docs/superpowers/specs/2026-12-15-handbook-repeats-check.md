@@ -1,6 +1,6 @@
 # The handbook repeats check
 
-DRAFT, 2026-12-15. Not ruled; nothing is built. Proposed as D-0228.
+2026-12-15. Ruled as D-0228 and built in the same PR.
 
 ## What it protects
 
@@ -28,6 +28,10 @@ markup. It fails when:
 4. **An exception is stale.** A listed exception is no longer needed.
 
 Each failure names the handout, the section and the sentence.
+
+Added in the build: the site's course pages take their lab order from
+`site/courses.md`, and nothing tied that to `sequence`. A second test holds
+the two equal, so a reorder made in one place alone fails.
 
 **Exceptions.** One table, keyed by handout and section. Each entry is either
 `pending`, a known repeat or mismatch waiting for its course's review, or the
