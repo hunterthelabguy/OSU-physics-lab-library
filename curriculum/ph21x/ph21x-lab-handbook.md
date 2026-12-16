@@ -93,7 +93,7 @@ We do not refer to hypotheses as “correct” or “incorrect”, rather we dis
 - Change what is shown on either axis of a graph by clicking on the axis label.
 :::
 
-Change the data collection by clicking on *Mode* (bottom left) and choosing *Data Collection Settings*. You can adjust other items as well using the *Mode* menu.
+Change the data collection by clicking on *Mode* (bottom left) and choosing *Data Collection Settings*.
 
 ## Variables and Parameters {#variables-and-parameters}
 

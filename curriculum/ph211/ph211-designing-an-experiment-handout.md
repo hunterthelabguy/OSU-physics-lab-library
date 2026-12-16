@@ -134,7 +134,7 @@ Exactly how does the cart’s acceleration depend on the angle ϴ above horizont
 
 $$\mathbf{a = \beta\ }\mathbf{sin}\mathbf{(\theta)}$$
 
-where $\beta$ is the acceleration due to gravity. This is the model you’ll test in this lab.
+where $\beta$ is the acceleration due to gravity.
 
 ## Part 2: Plan the Experiment
 
@@ -219,7 +219,7 @@ c.  **How will you determine the acceleration of gravity from your data?**
 
 ## Part 3: Collect Data
 
-You should now be ready to run your experiment. Remember, every good experiment should involve doing multiple trials!
+You should now be ready to run your experiment.
 
 ::: {.question #ph211-designing-an-experiment:run-the-experiment}
 **Run the experiment that you planned and record what you observe. Don’t try to explain the results, simply record your observations.**

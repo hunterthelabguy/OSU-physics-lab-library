@@ -86,8 +86,6 @@ When an object is on a ramp at an angle $\theta$ from the horizontal, gravity cr
 
 Below are two possible experiments. You should do the one that fits the equipment at your station. (Your lab instructor may move you to a different station to even out the number of groups doing each experiment.)
 
-In both experiments, your objective is to determine the coefficient of static friction between a wooden block and a whiteboard (both supplied)
-
 **[Experiment 1 (Ramp):]{.underline} Use the block on the ramp to determine the coefficient of static friction. Use the fact that the block will start moving at a ramp angle** $\theta$ **related to the coefficient by** $\mathbf{\tan}\left( \mathbf{\theta} \right)\mathbf{= \ }\mathbf{\mu}_{\mathbf{s}}$**.**
 
 **[Experiment 2 (Force sensor):]{.underline} Measure the force necessary to move the block to determine the coefficient of static friction. Use the fact that the block will start moving when the force just overcomes the maximum possible static friction,** $\mathbf{F}_{\mathbf{\max}}^{\mathbf{s}}\mathbf{= \ }\mathbf{\mu}_{\mathbf{s}}\mathbf{F}^{\mathbf{N}}$**.**
@@ -132,8 +130,6 @@ b.  **Describe the procedure, including how to collect relevant data and what da
 5.  Deselect *Position*.
 6.  Click *Done*.
 7.  At the bottom left, click *Mode* to open *Data Collection Settings*. Change *End Collection* from a set duration to *Manually*, and click *Done*.
-
-Now you’re ready to run your experiment.
 
 ::: action
 - **If necessary, prepare the force sensor as described above.**
