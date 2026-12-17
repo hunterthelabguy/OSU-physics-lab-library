@@ -1,8 +1,9 @@
 -- The Word handout as the group's lab report (D-0225; spec
 -- docs/superpowers/specs/2026-12-15-word-report-pilot-design.md): the
 -- website's cards, lines for names, date and Lab Instructor under the title,
--- and "Type your answer here" after each lettered part, or at the end of a
--- question without parts. Runs last, and only for a Word file whose metadata
+-- and an answer space after each lettered part, or at the end of a question
+-- without parts; tools/answer-prompts.json gives its words, and a question
+-- it lists its own spaces. Runs last, and only for a Word file whose metadata
 -- says `report` (tools/downloads.py). questions.lua hands it each question
 -- and checkpoint with its `label` and `level`; labels.lua has already put
 -- the words of a tip and a step list first in their blocks.
@@ -20,7 +21,7 @@ local GAP = '<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="280" w:line
 -- A table cell must end in a paragraph; this one is 1 pt tall.
 local END = '<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr></w:p>'
 
-local colours, controls = {}, 0
+local colours, controls, prompts, listed = {}, 0, nil, nil
 
 local function raw(xml) return pandoc.RawBlock("openxml", xml) end
 
@@ -48,12 +49,21 @@ local function edges(colour, size, names)
 end
 local ALL = { top = true, left = true, bottom = true, right = true }
 
-local function answer(title, indent)
-  return raw(control(title, "LabAnswer", "Type your answer here",
-    '<w:pPr><w:pStyle w:val="BodyText"/><w:pBdr>'
-    .. edges(ANSWER_EDGE, 4, { top = true, left = true, bottom = true, right = true, space = 6 })
-    .. '</w:pBdr><w:spacing w:before="160" w:after="200"/><w:ind w:left="' .. indent + 140
-    .. '" w:right="140"/></w:pPr>'))
+-- An answer space is a one-cell table, not a bordered paragraph: Word's
+-- backspace on an empty indented line moves its indent first, which split
+-- a bordered paragraph's box in two (the owner's check, 2026-12-17).
+-- Inset as far from the card's right edge as from its left.
+local SPACER = raw('<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="200" w:lineRule="exact"/></w:pPr></w:p>')
+local function answer(title, kind, indent, room)
+  local width = room - indent - 100
+  return raw('<w:tbl><w:tblPr><w:tblW w:w="' .. width .. '" w:type="dxa"/><w:tblInd w:w="' .. indent + 140
+    .. '" w:type="dxa"/><w:tblBorders>' .. edges(ANSWER_EDGE, 4, ALL) .. '<w:insideH w:val="nil"/></w:tblBorders>'
+    .. '<w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="80" w:type="dxa"/><w:left w:w="140" w:type="dxa"/>'
+    .. '<w:bottom w:w="80" w:type="dxa"/><w:right w:w="140" w:type="dxa"/></w:tblCellMar><w:tblLook w:val="0000"/>'
+    .. '</w:tblPr><w:tblGrid><w:gridCol w:w="' .. width .. '"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="' .. width
+    .. '" w:type="dxa"/></w:tcPr>' .. control(title, "Lab" .. kind, prompts[kind],
+      '<w:pPr><w:pStyle w:val="BodyText"/><w:spacing w:before="0" w:after="0"/></w:pPr>')
+    .. '</w:tc></w:tr></w:tbl>')
 end
 
 -- A card `width` wide: a band of `colour` with the title in `ink`, or, for a
@@ -93,19 +103,30 @@ end
 
 local draw
 
-local function answers(el)
+-- `room`: the card's inner width.
+local function answers(el, room)
   local title = "Answer to " .. el.attributes.label
+  -- A spacer parts a box from what follows it, and two boxes, which Word
+  -- would otherwise join (D-0179); none after the card's last box, or it can
+  -- spill onto the next page under a repeated band.
   local out, parts = pandoc.Blocks({}), false
-  for _, b in ipairs(el.content) do
+  for n, b in ipairs(el.content) do
     if b.t == "OrderedList" and b.style == "LowerAlpha" then
       parts = true
       for i, item in ipairs(b.content) do
-        item:insert(answer(title .. ", part " .. string.char(96 + b.start - 1 + i), LIST))
+        item:insert(answer(title .. ", part " .. string.char(96 + b.start - 1 + i), "text", LIST, room))
+        if i < #b.content or n < #el.content then item:insert(SPACER) end
       end
     end
     out:insert(b)
   end
-  if not parts then out:insert(answer(title, 0)) end
+  local kinds = listed[el.identifier]
+  if kinds and parts then error(el.identifier .. " has lettered parts; tools/answer-prompts.json cannot list it") end
+  for i, kind in ipairs(parts and {} or kinds or { "text" }) do
+    if not prompts[kind] then error("tools/answer-prompts.json has no words for " .. kind) end
+    if i > 1 then out:insert(SPACER) end
+    out:insert(answer(title .. (i > 1 and ", " .. kind or ""), kind, 0, room))
+  end
   return out
 end
 
@@ -118,7 +139,7 @@ local function drawn(el, room, nested, left)
   local inner = width - 2 * PAD
   if is("question") or is("checkpoint") then
     local question = is("question")
-    return card(draw(question and answers(el) or el.content, inner, true), width, indent,
+    return card(draw(question and answers(el, inner) or el.content, inner, true), width, indent,
       colours[question and "box-rule" or "checkpoint-rule"], el.attributes.label,
       "QuestionLabel" .. el.attributes.level, question and "FFFFFF" or "000000")
   elseif is("hint") or is("action") then
@@ -178,6 +199,11 @@ function Pandoc(doc)
     if not doc.meta[key] then error("report.lua needs the colour " .. key .. "; tools/downloads.py passes it") end
     colours[key] = pandoc.utils.stringify(doc.meta[key])
   end
+  local dir = pandoc.path.directory(pandoc.path.directory(PANDOC_SCRIPT_FILE))
+  local fh = assert(io.open(pandoc.path.join({ dir, "answer-prompts.json" }), "rb"))
+  local data = pandoc.json.decode(fh:read("a"), false)
+  fh:close()
+  prompts, listed = data.prompts, data.questions
   local blocks, at = draw(doc.blocks, WIDTH, false), 1
   while blocks[at] and blocks[at].t == "Header" do at = at + 1 end
   blocks:insert(at, name_lines())

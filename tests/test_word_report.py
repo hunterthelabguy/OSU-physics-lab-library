@@ -25,7 +25,8 @@ import render          # noqa: E402
 DOCS = render.converted_documents()
 PILOT = "ph212-data-analysis-handout"
 NAMES = ["Group member 1", "Group member 2", "Group member 3", "Date", "Lab Instructor"]
-PROMPTS = {"LabAnswer": "Type your answer here", "LabName": "Type a name", "LabDate": "Type the date"}
+ASKED = json.loads((ROOT / "tools" / "answer-prompts.json").read_text(encoding="utf-8"))
+PROMPTS = dict({"Lab" + k: v for k, v in ASKED["prompts"].items()}, LabName="Type a name", LabDate="Type the date")
 CONTROL = re.compile(r"<w:sdt>.*?</w:sdt>", re.S)
 
 
@@ -72,8 +73,9 @@ def wanted(path):
             parts = [chr(96 + lst["c"][0][0] + k) for lst in b["c"][1]
                      if lst["t"] == "OrderedList" and lst["c"][0][1]["t"] == "LowerAlpha"
                      for k in range(len(lst["c"][1]))]
+            kinds = ASKED["questions"].get(b["c"][0][0], ["text"])
             out.extend(["Answer to Question {}, part {}".format(n, p) for p in parts]
-                       or ["Answer to Question {}".format(n)])
+                       or ["Answer to Question {}".format(n) + (", " + k if i else "") for i, k in enumerate(kinds)])
     walk(blocks)
     return out
 
@@ -91,7 +93,7 @@ class Pilot(unittest.TestCase):
 
     def test_name_lines_then_an_answer_space_per_part(self):
         want = wanted(DOCS[PILOT]["path"])
-        self.assertEqual(len(want), 21)
+        self.assertEqual(len(want), 22)
         self.assertEqual(titles(self.doc), NAMES + want)
         for name in NAMES:
             self.assertEqual(self.doc.count("<w:t>" + name + "</w:t>"), 1)
@@ -119,6 +121,12 @@ class Pilot(unittest.TestCase):
         stored = {re.search(r'<w:name w:val="(\w+)"', p).group(1): text(p) for p in
                   re.findall(r"<w:docPart>.*?</w:docPart>", part(self.path, "word/glossary/document.xml"), re.S)}
         self.assertEqual(stored, PROMPTS)
+        # The listed questions' own prompts, where the spec puts them.
+        words = {title: text(c) for title, c in zip(titles(self.doc), CONTROL.findall(self.doc))}
+        self.assertEqual(words["Answer to Question 2"], "Type your answer here")
+        self.assertEqual(words["Answer to Question 2, diagram"], "Paste your diagram here")
+        for n in (8, 10, 12):
+            self.assertEqual(words["Answer to Question {}".format(n)], "Paste your plot here")
         # And Word finds them: the part is linked and typed, with its styles.
         self.assertRegex(part(self.path, "word/_rels/document.xml.rels"),
                          r'Type="[^"]*/glossaryDocument" Target="glossary/document.xml"')
@@ -128,7 +136,7 @@ class Pilot(unittest.TestCase):
         self.assertIn('PartName="/word/glossary/styles.xml"', types)
         self.assertIn("PlaceholderText", part(self.path, "word/glossary/styles.xml"))
         controls = CONTROL.findall(self.doc)
-        self.assertEqual(len(controls), len(NAMES) + 21)
+        self.assertEqual(len(controls), len(NAMES) + 22)
         for c in controls:
             with self.subTest(control=titles(c)):
                 name = re.search(r'<w:placeholder><w:docPart w:val="(\w+)"/></w:placeholder>', c).group(1)
@@ -177,6 +185,25 @@ class Pilot(unittest.TestCase):
             for name in z.namelist():
                 if name.endswith((".xml", ".rels")):
                     xml.dom.minidom.parseString(z.read(name))
+
+
+class Prompts(unittest.TestCase):
+    """tools/answer-prompts.json names real questions without parts, and
+    words for every kind it uses."""
+
+    def test_every_listed_question_exists_without_parts(self):
+        ids = {}
+        for doc in DOCS.values():
+            text = Path(doc["path"]).read_text(encoding="utf-8")
+            for m in re.finditer(r"::: \{\.question[^}]*#([\w:-]+)[^}]*\}\n(.*?)\n:::\n", text, re.S):
+                ids[m.group(1)] = m.group(2)
+        for qid, kinds in ASKED["questions"].items():
+            with self.subTest(question=qid):
+                self.assertIn(qid, ids)
+                self.assertNotRegex(ids[qid], r"(?m)^a\.\s")
+                self.assertTrue(kinds)
+                for kind in kinds:
+                    self.assertIn(kind, ASKED["prompts"])
 
 
 class Elsewhere(unittest.TestCase):
