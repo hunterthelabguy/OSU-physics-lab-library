@@ -6,6 +6,7 @@ clears a prompt on typing is checked by hand, since CI has no Word; what it
 needs to do so is pinned here. Needs build/quarto-site/.
 """
 
+import html
 import json
 import re
 import subprocess
@@ -36,7 +37,7 @@ def part(path, name="word/document.xml"):
 
 
 def text(xml_text):
-    return "".join(re.findall(r"<w:t(?: [^>]*)?>([^<]*)</w:t>", xml_text))
+    return html.unescape("".join(re.findall(r"<w:t(?: [^>]*)?>([^<]*)</w:t>", xml_text)))
 
 
 def titles(xml_text):
@@ -259,6 +260,14 @@ b.  Two.
 
 c.  Three.
 :::
+
+::: {.question #t}
+**Fill in the table.**
+
+| x | y |
+|---|---|
+|   |   |
+:::
 """
 
 
@@ -279,7 +288,7 @@ class MadeUp(unittest.TestCase):
 
     def test_parts_after_a_break_in_the_list_keep_their_letters(self):
         self.assertEqual(titles(self.doc)[len(NAMES):],
-                         ["Answer to Question 1, part " + p for p in "abc"])
+                         ["Answer to Question 1, part " + p for p in "abc"] + ["Answer to Question 2"])
 
     def test_a_checkpoint_takes_no_answer(self):
         card = self.doc[self.doc.index("Checkpoint 1"):self.doc.index("No title")]

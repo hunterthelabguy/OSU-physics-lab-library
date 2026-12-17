@@ -52,8 +52,9 @@ local ALL = { top = true, left = true, bottom = true, right = true }
 -- An answer space is a one-cell table, not a bordered paragraph: Word's
 -- backspace on an empty indented line moves its indent first, which split
 -- a bordered paragraph's box in two (the owner's check, 2026-12-17).
--- Word measures tblInd to the table's edge, so the box sits in line with
--- the card's text on both sides.
+-- Word 16 drew these boxes in line with the card's text on both sides
+-- (rendered 2026-12-17, the file in Compatibility Mode). A change of
+-- compatibility mode moves table indents: render it again then.
 local SPACER = raw('<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="200" w:lineRule="exact"/></w:pPr></w:p>')
 local function answer(title, kind, indent, room)
   local width = room - indent
