@@ -94,7 +94,9 @@ Quarto internals.
   list items (probe, 2026-10-01), so the question box is a one-cell table
   that `questions.lua` writes as raw OpenXML around Pandoc's paragraphs
   (D-0082), its colours `--accent` and `--tint` read from
-  `themes/modern.css` by `downloads.box_colours()`. To see what Word draws
+  `themes/modern.css` by `downloads.box_colours()`. The labs in
+  `downloads.REPORTS` (the D-0225 pilot) get `tools/filters/report.lua`'s
+  cards and answer spaces instead. To see what Word draws
   or to compare downloads with production, read the reference's "Checking a
   built page". The
   tests read the Word file's XML; only the owner, in Word and Google Docs,
