@@ -110,10 +110,11 @@ local function answers(el)
 end
 
 -- The card a Div draws as, or nil for any other Div. `room` is the width
--- around it; a card inside another sits 100 in from each side.
-local function drawn(el, room, nested)
+-- around it, `left` how far a list has indented it; a card inside another
+-- sits 100 in from each side.
+local function drawn(el, room, nested, left)
   local is = function(class) return el.classes:includes(class) end
-  local width, indent = nested and room - 200 or room, nested and 100 or 0
+  local width, indent = nested and room - 200 or room, left + (nested and 100 or 0)
   local inner = width - 2 * PAD
   if is("question") or is("checkpoint") then
     local question = is("question")
@@ -134,17 +135,18 @@ local function drawn(el, room, nested)
   end
 end
 
-draw = function(blocks, room, nested)
+draw = function(blocks, room, nested, left)
+  left = left or 0
   local out = pandoc.Blocks({})
   for i, b in ipairs(blocks) do
-    local made = b.t == "Div" and drawn(b, room, nested)
+    local made = b.t == "Div" and drawn(b, room, nested, left)
     if made then
       -- Word joins two tables that touch (D-0179).
       if i > 1 and blocks[i - 1].t == "Table" then out:insert(raw(GAP)) end
       out:extend(made)
     else
       if b.t == "OrderedList" or b.t == "BulletList" then
-        for k, item in ipairs(b.content) do b.content[k] = draw(item, room - LIST, true) end
+        for k, item in ipairs(b.content) do b.content[k] = draw(item, room - LIST, true, left + LIST) end
       end
       out:insert(b)
     end
@@ -172,8 +174,6 @@ end
 
 function Pandoc(doc)
   if FORMAT ~= "docx" or not doc.meta.report then return nil end
-  -- Pandoc writes a field it does not know into the file's properties.
-  doc.meta.report = nil
   for _, key in ipairs({ "box-rule", "checkpoint-rule", "box-edge", "tip", "steps" }) do
     if not doc.meta[key] then error("report.lua needs the colour " .. key .. "; tools/downloads.py passes it") end
     colours[key] = pandoc.utils.stringify(doc.meta[key])

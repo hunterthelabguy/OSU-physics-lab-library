@@ -42,6 +42,17 @@ def titles(xml_text):
     return re.findall(r'<w:sdtPr><w:alias w:val="([^"]*)"', xml_text)
 
 
+def tables(xml_text):
+    """Every table, nested ones too, each whole with its nested tables."""
+    out, open_at = [], []
+    for m in re.finditer(r"<w:tbl>|</w:tbl>", xml_text):
+        if m.group(0) == "<w:tbl>":
+            open_at.append(m.start())
+        else:
+            out.append(xml_text[open_at.pop():m.end()])
+    return out
+
+
 def wanted(path):
     """The answer spaces a source asks for, read from its own blocks: one
     for each lettered part, or one for a question without parts."""
@@ -88,11 +99,18 @@ class Pilot(unittest.TestCase):
         self.assertLess(self.doc.index("Lab Instructor</w:t>"), self.doc.index("Experimental goal"))
 
     def test_each_answer_space_is_in_its_own_card(self):
-        cards = re.split(r"<w:t>(Question \d+)</w:t>", self.doc)
-        for label, body in zip(cards[1::2], cards[2::2]):
-            with self.subTest(card=label):
-                for title in titles(body):
+        # A card's own table holds its answers; a card nested in it closes
+        # before them, so the answers lie between its band and its end.
+        cards = [t for t in tables(self.doc) if re.match(r"<w:tbl>(?:(?!<w:tbl>).)*?<w:t>Question \d+</w:t>", t, re.S)]
+        self.assertEqual(len(cards), 16)
+        inside = []
+        for card in cards:
+            label = re.search(r"<w:t>(Question \d+)</w:t>", card).group(1)
+            for title in titles(card):
+                with self.subTest(card=label):
                     self.assertEqual(title.split(",")[0], "Answer to " + label)
+                inside.append(title)
+        self.assertEqual(inside, wanted(DOCS[PILOT]["path"]))
 
     def test_each_prompt_clears_and_leaves_nothing_behind(self):
         # What Word needs to clear a prompt on typing (its words stored
@@ -101,6 +119,14 @@ class Pilot(unittest.TestCase):
         stored = {re.search(r'<w:name w:val="(\w+)"', p).group(1): text(p) for p in
                   re.findall(r"<w:docPart>.*?</w:docPart>", part(self.path, "word/glossary/document.xml"), re.S)}
         self.assertEqual(stored, PROMPTS)
+        # And Word finds them: the part is linked and typed, with its styles.
+        self.assertRegex(part(self.path, "word/_rels/document.xml.rels"),
+                         r'Type="[^"]*/glossaryDocument" Target="glossary/document.xml"')
+        types = part(self.path, "[Content_Types].xml")
+        self.assertIn('PartName="/word/glossary/document.xml" ContentType="application/vnd.openxmlformats-'
+                      'officedocument.wordprocessingml.document.glossary+xml"', types)
+        self.assertIn('PartName="/word/glossary/styles.xml"', types)
+        self.assertIn("PlaceholderText", part(self.path, "word/glossary/styles.xml"))
         controls = CONTROL.findall(self.doc)
         self.assertEqual(len(controls), len(NAMES) + 21)
         for c in controls:
