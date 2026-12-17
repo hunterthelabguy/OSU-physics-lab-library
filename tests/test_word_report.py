@@ -247,6 +247,12 @@ Show your setup.
 No title & no band.
 :::
 
+::: box
+## Mass & length < 2 m
+
+Inside.
+:::
+
 ::: {.question #q}
 **Stem.**
 
@@ -297,6 +303,10 @@ class MadeUp(unittest.TestCase):
     def test_a_box_without_a_title_has_no_band(self):
         before = self.doc[:self.doc.index("No title")]
         self.assertNotIn("<w:tblHeader/>", before[before.rindex("<w:tbl>"):])
+
+    def test_a_title_with_markup_characters_reads_true(self):
+        self.assertIn("Mass &amp; length &lt; 2 m</w:t>", self.doc)
+        self.assertIn("Mass & length < 2 m", text(self.doc))
 
     def test_tables_never_touch(self):
         self.assertNotRegex(self.doc, r"</w:tbl>\s*<w:tbl[\s>]")
