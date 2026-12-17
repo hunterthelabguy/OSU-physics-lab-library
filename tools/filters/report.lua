@@ -52,16 +52,17 @@ local ALL = { top = true, left = true, bottom = true, right = true }
 -- An answer space is a one-cell table, not a bordered paragraph: Word's
 -- backspace on an empty indented line moves its indent first, which split
 -- a bordered paragraph's box in two (the owner's check, 2026-12-17).
--- Inset as far from the card's right edge as from its left.
+-- Word measures tblInd to the table's edge, so the box sits in line with
+-- the card's text on both sides.
 local SPACER = raw('<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="200" w:lineRule="exact"/></w:pPr></w:p>')
 local function answer(title, kind, indent, room)
-  local width = room - indent - 100
-  return raw('<w:tbl><w:tblPr><w:tblW w:w="' .. width .. '" w:type="dxa"/><w:tblInd w:w="' .. indent + 140
+  local width = room - indent
+  return raw('<w:tbl><w:tblPr><w:tblW w:w="' .. width .. '" w:type="dxa"/><w:tblInd w:w="' .. indent
     .. '" w:type="dxa"/><w:tblBorders>' .. edges(ANSWER_EDGE, 4, ALL) .. '<w:insideH w:val="nil"/></w:tblBorders>'
     .. '<w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="80" w:type="dxa"/><w:left w:w="140" w:type="dxa"/>'
     .. '<w:bottom w:w="80" w:type="dxa"/><w:right w:w="140" w:type="dxa"/></w:tblCellMar><w:tblLook w:val="0000"/>'
     .. '</w:tblPr><w:tblGrid><w:gridCol w:w="' .. width .. '"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="' .. width
-    .. '" w:type="dxa"/></w:tcPr>' .. control(title, "Lab" .. kind, prompts[kind],
+    .. '" w:type="dxa"/></w:tcPr>' .. control(title, "Lab" .. kind, escape(prompts[kind]),
       '<w:pPr><w:pStyle w:val="BodyText"/><w:spacing w:before="0" w:after="0"/></w:pPr>')
     .. '</w:tc></w:tr></w:tbl>')
 end
@@ -114,6 +115,8 @@ local function answers(el, room)
     if b.t == "OrderedList" and b.style == "LowerAlpha" then
       parts = true
       for i, item in ipairs(b.content) do
+        -- Word joins two tables that touch (D-0179).
+        if item[#item] and item[#item].t == "Table" then item:insert(SPACER) end
         item:insert(answer(title .. ", part " .. string.char(96 + b.start - 1 + i), "text", LIST, room))
         if i < #b.content or n < #el.content then item:insert(SPACER) end
       end
@@ -124,7 +127,7 @@ local function answers(el, room)
   if kinds and parts then error(el.identifier .. " has lettered parts; tools/answer-prompts.json cannot list it") end
   for i, kind in ipairs(parts and {} or kinds or { "text" }) do
     if not prompts[kind] then error("tools/answer-prompts.json has no words for " .. kind) end
-    if i > 1 then out:insert(SPACER) end
+    if i > 1 or (out[#out] and out[#out].t == "Table") then out:insert(SPACER) end
     out:insert(answer(title .. (i > 1 and ", " .. kind or ""), kind, 0, room))
   end
   return out

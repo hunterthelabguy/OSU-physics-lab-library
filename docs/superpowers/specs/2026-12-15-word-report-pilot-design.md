@@ -45,8 +45,9 @@ Word's Backspace on an empty indented line moves the indent first, and a
 line with another indent draws its own border. A cell cannot split.
 
 Costs: an answer typed and then emptied leaves an empty box, with no prompt.
-Where a card is longer than a page (Question 4 today), Word may put an
-answer space on the page after its question; elsewhere they stay together.
+Word does not always keep an answer space on the page of the line before
+it: in this build Question 6's part b, after its Tip, starts page 6
+alone. Students' answers move every page break, so nothing more is done.
 Google Docs has no such control, so there the prompt is plain text that a
 student selects and types over.
 

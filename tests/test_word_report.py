@@ -54,30 +54,42 @@ def tables(xml_text):
     return out
 
 
-def wanted(path):
-    """The answer spaces a source asks for, read from its own blocks: one
-    for each lettered part, or one for a question without parts."""
+def questions(path):
+    """(id, lettered part letters) of each question in a source, in order,
+    read from Pandoc's own blocks."""
     blocks = json.loads(subprocess.run([render.PANDOC, "-f", render.FROM, "-t", "json", str(path)],
                                        check=True, capture_output=True, encoding="utf-8").stdout)["blocks"]
-    out, n = [], 0
+    out = []
 
     def walk(blocks):
-        nonlocal n
         for b in blocks:
             if b["t"] != "Div":
                 continue
             if "question" not in b["c"][0][1]:
                 walk(b["c"][1])
                 continue
-            n += 1
-            parts = [chr(96 + lst["c"][0][0] + k) for lst in b["c"][1]
-                     if lst["t"] == "OrderedList" and lst["c"][0][1]["t"] == "LowerAlpha"
-                     for k in range(len(lst["c"][1]))]
-            kinds = ASKED["questions"].get(b["c"][0][0], ["text"])
-            out.extend(["Answer to Question {}, part {}".format(n, p) for p in parts]
-                       or ["Answer to Question {}".format(n) + (", " + k if i else "") for i, k in enumerate(kinds)])
+            out.append((b["c"][0][0], [chr(96 + lst["c"][0][0] + k) for lst in b["c"][1]
+                                       if lst["t"] == "OrderedList" and lst["c"][0][1]["t"] == "LowerAlpha"
+                                       for k in range(len(lst["c"][1]))]))
     walk(blocks)
     return out
+
+
+def spaces(path):
+    """(title, prompt) of each answer space a source asks for: one for each
+    lettered part, or those tools/answer-prompts.json lists, or one."""
+    out = []
+    for n, (qid, parts) in enumerate(questions(path), 1):
+        title = "Answer to Question {}".format(n)
+        out.extend([(title + ", part " + p, ASKED["prompts"]["text"]) for p in parts]
+                   or [(title + (", " + k if i else ""), ASKED["prompts"][k])
+                       for i, k in enumerate(ASKED["questions"].get(qid, ["text"]))])
+    return out
+
+
+def wanted(path):
+    """The answer spaces' titles, in order."""
+    return [title for title, _ in spaces(path)]
 
 
 class Pilot(unittest.TestCase):
@@ -121,8 +133,10 @@ class Pilot(unittest.TestCase):
         stored = {re.search(r'<w:name w:val="(\w+)"', p).group(1): text(p) for p in
                   re.findall(r"<w:docPart>.*?</w:docPart>", part(self.path, "word/glossary/document.xml"), re.S)}
         self.assertEqual(stored, PROMPTS)
-        # The listed questions' own prompts, where the spec puts them.
+        # Every space's own prompt, and the listed questions' where the spec
+        # puts them.
         words = {title: text(c) for title, c in zip(titles(self.doc), CONTROL.findall(self.doc))}
+        self.assertEqual([(t, words[t]) for t in wanted(DOCS[PILOT]["path"])], spaces(DOCS[PILOT]["path"]))
         self.assertEqual(words["Answer to Question 2"], "Type your answer here")
         self.assertEqual(words["Answer to Question 2, diagram"], "Paste your diagram here")
         for n in (8, 10, 12):
@@ -192,15 +206,11 @@ class Prompts(unittest.TestCase):
     words for every kind it uses."""
 
     def test_every_listed_question_exists_without_parts(self):
-        ids = {}
-        for doc in DOCS.values():
-            text = Path(doc["path"]).read_text(encoding="utf-8")
-            for m in re.finditer(r"::: \{\.question[^}]*#([\w:-]+)[^}]*\}\n(.*?)\n:::\n", text, re.S):
-                ids[m.group(1)] = m.group(2)
+        ids = dict(q for doc in DOCS.values() for q in questions(doc["path"]))
         for qid, kinds in ASKED["questions"].items():
             with self.subTest(question=qid):
                 self.assertIn(qid, ids)
-                self.assertNotRegex(ids[qid], r"(?m)^a\.\s")
+                self.assertEqual(ids[qid], [])
                 self.assertTrue(kinds)
                 for kind in kinds:
                     self.assertIn(kind, ASKED["prompts"])
