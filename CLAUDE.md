@@ -60,6 +60,11 @@ Quarto internals.
   or "Matrix rows touched: none". A ruled change that moves a skill's code
   updates that file by its own PR there. CI cannot read the private file,
   so review is the gate.
+- **Handbook repeats (D-0228):** in each course one lab holds a Lab Handbook
+  section in full and later labs link to it; `tests/test_handbook_repeats.py`
+  names the lab and lists what still waits. It matches exact words, so review
+  every handout PR for one more thing: does this change restate a handbook
+  passage in other words?
 - **Commit trailer:** none. Identity `hunterthelabguy` with the noreply email.
 - **Remote:** `git@github-hunterthelabguy:hunterthelabguy/OSU-physics-lab-library.git`
 

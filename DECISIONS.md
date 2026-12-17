@@ -2400,3 +2400,15 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - alternatives: Stratosphere `#006a8e` for light mode, Seafoam for dark (6.08:1 on white, stands out more from black text; but it is a second link colour on the site, and Option D's "Tip" colour); change dark mode only (light mode keeps the browser's blue, which is not a palette colour); declare `color-scheme: light dark` and let the browser choose its own dark link colour (not a palette colour, differs by browser, and restyles scrollbars and form controls); leave it (a live 1.4.3 failure).
 - binds: D-0008; D-0054; D-0216; themes/modern.css; site/site.css (the print rule `a { color: #000; }`)
 - test: with the build: Chrome's computed colour of every link in `main`, on every built lab page and HTML download, is Star Canvas in light and Seafoam in dark, at least 4.5:1 against the background behind it, and underlined outside the contents column; printed, the links are black
+
+### D-0228  A test keeps Lab Handbook passages from repeating: one full copy per course, then links
+- status: ruled
+- ruled-by: owner
+- corrected: 2026-12-15, status promoted from proposed to ruled and ruled-by added on the owner's explicit statement in chat ("Approve as written", asked "Do you approve D-0228 as written, so I can build the check?" with the decision pasted in chat)
+- proposed-by: owner for a deterministic check; claude for its form
+- date: 2026-12-15
+- decision: For each course, a table in the tests names the one lab that holds each handbook section in full. The test fails if: (1) that copy stops matching the handbook word for word; (2) another handout in the course repeats a handbook sentence of six words or more; (3) a handout links to a section before the lab that explains it, for example after labs are reordered; (4) a listed exception is no longer needed. Known repeats start as "pending" exceptions. One the owner decides to keep is listed with its ruling number. The handouts carry no markers; the table does that job. What it cannot see: a reworded copy, or a lab that uses an idea without explaining it or linking to it. Review covers those.
+- rationale: The owner, 2026-12-09: "Is there a way to enforce a deterministic check on that so that, when later revisions and potential reordering come around, we can be fully confident that we're not missing anything?" Context (Claude): that day's ruling (instructor repo, the handout evaluation's Q1) had each full copy marked in its handout; this replaces the marker with the table, since the text itself proves the copy. Run on main `6e01a42`, all 19 handouts: 46 known repeats and mismatches, 5 in PH 211, 22 in PH 212, 19 in PH 213, all listed as pending.
+- alternatives: a marker on each full copy (a warning to whoever edits it, for markup in the handouts that only a machine reads); fuzzy matching (catches reworded copies, and raises false alarms); review alone.
+- binds: D-0168; D-0190; D-0192; tests/test_handbook_repeats.py; docs/superpowers/specs/2026-12-15-handbook-repeats-check.md
+- test: tests/test_handbook_repeats.py, each rule on made-up handouts and then the 19 real ones
