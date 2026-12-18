@@ -179,6 +179,10 @@ draw = function(blocks, room, nested, left)
   return out
 end
 
+-- D-0230: Tab in a table's last cell adds a row Backspace cannot remove, and
+-- every answer space is a last cell. The owner's ruled words, Word file only.
+local TAB_HINT = "In Word, Tab in an answer box adds a row: press Ctrl+Z to remove it."
+
 local function name_lines()
   local function cell(width, inside)
     return '<w:tc><w:tcPr><w:tcW w:w="' .. width .. '" w:type="dxa"/></w:tcPr><w:p>' .. inside .. '</w:p></w:tc>'
@@ -194,7 +198,7 @@ local function name_lines()
     .. '<w:top w:w="60" w:type="dxa"/><w:left w:w="100" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/>'
     .. '<w:right w:w="100" w:type="dxa"/></w:tblCellMar><w:tblLook w:val="0000"/></w:tblPr><w:tblGrid>'
     .. '<w:gridCol w:w="2600"/><w:gridCol w:w="' .. WIDTH - 2600 .. '"/></w:tblGrid>' .. table.concat(rows)
-    .. '</w:tbl>' .. GAP)
+    .. '</w:tbl><w:p><w:pPr><w:pStyle w:val="BodyText"/></w:pPr><w:r><w:t>' .. TAB_HINT .. '</w:t></w:r></w:p>' .. GAP)
 end
 
 function Pandoc(doc)

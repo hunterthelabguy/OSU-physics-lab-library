@@ -57,8 +57,9 @@ student selects and types over.
   get `-M report=true`; when every lab is in, the list and the old box go.
 - `tools/filters/questions.lua` still numbers and checks every question. For
   a report it hands the card on, its label and number as attributes.
-- `tools/filters/report.lua` runs last and draws the cards, the name lines
-  and the answer spaces, colours from `themes/modern.css`.
+- `tools/filters/report.lua` runs last and draws the cards, the name lines,
+  the line under them on the Tab key (D-0230) and the answer spaces, colours
+  from `themes/modern.css`.
 - `downloads.report_parts()` finishes the file: the stored prompts, their
   style, and each question's last line kept with its answer space.
 
@@ -77,7 +78,7 @@ student selects and types over.
 
 In the built Word file: one answer space per part or question, two for
 Question 2, named for it, in order and inside its card; the listed
-questions' prompts, and every listed id a question without parts; the name, date and Lab Instructor lines once; each control
+questions' prompts, and every listed id a question without parts; the name, date and Lab Instructor lines once, then the Tab line once (D-0230); each control
 stores its prompt, removes itself and shows no frame; the bands and edges in
 the theme's colours; the words otherwise the page's. No other handout's Word
 file, and no page, HTML or PDF, has a prompt. What Word does on typing is

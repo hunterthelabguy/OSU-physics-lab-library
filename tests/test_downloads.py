@@ -181,7 +181,8 @@ def word_equations(path):
 
 def without_report(path, dest):
     """`dest`, a copy of a Word file without what a lab report adds to the
-    handout (D-0225): the name lines and the answer prompts. Any other
+    handout (D-0225): the name lines, the Tab line under them (D-0230) and
+    the answer prompts. Any other
     file's copy is the same file."""
     with zipfile.ZipFile(path) as z, zipfile.ZipFile(dest, "w") as out:
         for name in z.namelist():
@@ -189,6 +190,7 @@ def without_report(path, dest):
             if name == "word/document.xml":
                 text = re.sub(r"<w:tbl>(?:(?!</w:tbl>).)*?Lab Instructor</w:t>.*?</w:tbl>", "",
                               data.decode("utf-8"), count=1, flags=re.S)
+                text = re.sub(r"<w:p>(?:(?!</w:p>).)*?Tab in an answer box.*?</w:p>", "", text, count=1, flags=re.S)
                 data = re.sub(r"<w:sdt>.*?</w:sdt>", "", text, flags=re.S).encode("utf-8")
             out.writestr(name, data)
     return str(dest)

@@ -28,6 +28,7 @@ PILOT = "ph212-data-analysis-handout"
 NAMES = ["Group member 1", "Group member 2", "Group member 3", "Date", "Lab Instructor"]
 ASKED = json.loads((ROOT / "tools" / "answer-prompts.json").read_text(encoding="utf-8"))
 PROMPTS = dict({"Lab" + k: v for k, v in ASKED["prompts"].items()}, LabName="Type a name", LabDate="Type the date")
+TAB_HINT = "In Word, Tab in an answer box adds a row: press Ctrl+Z to remove it."  # D-0230, ruled words
 CONTROL = re.compile(r"<w:sdt>.*?</w:sdt>", re.S)
 
 
@@ -112,6 +113,12 @@ class Pilot(unittest.TestCase):
             self.assertEqual(self.doc.count("<w:t>" + name + "</w:t>"), 1)
         # Under the title, before the handout's first paragraph.
         self.assertLess(self.doc.index("Lab Instructor</w:t>"), self.doc.index("Experimental goal"))
+
+    def test_the_tab_line_follows_the_name_lines(self):
+        # D-0230: once, after the name lines, before the handout's first paragraph.
+        self.assertEqual(text(self.doc).count(TAB_HINT), 1)
+        self.assertLess(self.doc.index("Lab Instructor</w:t>"), self.doc.index(TAB_HINT))
+        self.assertLess(self.doc.index(TAB_HINT), self.doc.index("Experimental goal"))
 
     def test_each_answer_space_is_in_its_own_card(self):
         # A card's own table holds its answers; a card nested in it closes
@@ -226,9 +233,12 @@ class Elsewhere(unittest.TestCase):
                 with self.subTest(file=path.name):
                     self.assertNotIn("<w:sdt>", part(path))
                     self.assertNotIn("word/glossary/document.xml", zipfile.ZipFile(path).namelist())
+                    self.assertNotIn("Ctrl+Z", text(part(path)))
         for path in QSITE.rglob("*.html"):
             with self.subTest(file=path.relative_to(QSITE).as_posix()):
-                self.assertNotIn("Type your answer here", path.read_text(encoding="utf-8"))
+                page = path.read_text(encoding="utf-8")
+                self.assertNotIn("Type your answer here", page)
+                self.assertNotIn("Tab in an answer box", page)
 
 
 MADE_UP = """# A lab
