@@ -78,6 +78,11 @@ redraws in Word as a one-cell shaded table (D-0082); "Template" is pass
 Amended 2026-10-07: the faithful page is retired (D-0108), so the Faithful
 column lapses; S1 at the top level is a checkpoint (D-0109, D-0110).
 
+Amended 2026-12-15: in the labs `tools/downloads.py` lists in `REPORTS`
+(one, the D-0225 pilot), the Word file is also the lab report:
+`tools/filters/report.lua` draws each box as the website's card and adds
+the answer spaces.
+
 Amended 2026-10-08 (pass 2b; D-0117, D-0118): S12 and S13 as built, below
 the table under "Pictures and drawn figures".
 

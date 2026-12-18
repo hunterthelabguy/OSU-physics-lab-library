@@ -347,7 +347,8 @@ class Files(unittest.TestCase):
             for words, n in want.items():
                 with self.subTest(doc=doc_id, words=words):
                     self.assertEqual(page.count('<div class="block-label">\n' + words + "\n</div>"), n)
-                    self.assertEqual(word.count(words), n)
+                    # A lab report pads its tabs with no-break spaces (D-0225).
+                    self.assertEqual([p.strip("\u00a0") for p in word].count(words), n)
 
     def test_word_box_colours_unchanged(self):
         # D-0223 (2): the question box keeps its rule and fill in Word, and
