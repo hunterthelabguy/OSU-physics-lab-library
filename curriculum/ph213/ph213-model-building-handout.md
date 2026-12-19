@@ -112,33 +112,33 @@ a.  **Estimate the measurement and statistical uncertainty in your resistance me
 **Use each graph to determine a resistivity for the paper. What values do you get? What are the units? Considering the uncertainty in your result (see the next question) are your values consistent with each other?**
 :::
 
+::: hint
+- Use the agreement ratio in [Do Two Results Agree?](ph21x-lab-handbook#do-two-results-agree).
+:::
+
 ::: {.question #ph213-model-building:resistivity-uncertainty}
 **Determine the uncertainty in your calculation of the resistivity.**
 
 - **Depending on how you plotted the data, you can use Excel or Graphical Analysis to determine the uncertainty in the slope of your data**
-- **The error propagation formula can then be used to find the uncertainty in the resistivity.**
+- **The equations in [Uncertainty in a Calculated Quantity](ph21x-lab-handbook#uncertainty-in-a-calculated-quantity) can then be used to find the uncertainty in the resistivity.**
 
 :::
 
-### FINDING UNCERTAINTY IN A SLOPE:
+### Finding Uncertainty in a Slope
 
-Type the function shown below into a cell in your Excel spreadsheet.
+1.  Using Graphical Analysis: Highlight the data on the plot and select “Apply Fit”, then hit the options button and select the “Show Uncertainty of Fit Parameters” box.
+
+    ![Graphical Analysis menu labeled "Fit Options." Menu contains a single checkbox labeled "Show Uncertainty of Fit Parameters."](ph213-model-building-handout-media/graphical-analysis-fit-options.png){width="2.8100in" height="1.7200in"}![Graphical Analysis textbox with results of a linear curve fit. In the lower right corner is a green button with a gear icon. ](ph213-model-building-handout-media/graphical-analysis-curve-fit.png){width="1.7089in" height="1.6197in" crop="10822 9940 7992 10517"}
+
+2.  Using Excel: Type the function shown below into a cell in your Excel spreadsheet.
+
+=LINEST(*y-data range*, *x-data range*, TRUE, TRUE)
 
 ![A spreadsheet with one cell showing the function "=LINEST(B2:B10,A2:A10, TRUE,TRUE)" where the cells B2 to B10 contain the y-axis values and A2:A10 contain the x-axis values.](ph213-model-building-handout-media/excel-linest-function.png){width="3.2028in" height="1.4833in" crop="0 3262 0 0"}
 
 The function outputs two columns of values. The uncertainty in the slope is the second box down in the left column.
 
 ![Data cells in which the slope is in the first row and the uncertainty in the slope is in the second row.](ph213-model-building-handout-media/slope-and-uncertainty-cells.png){width="2.8705in" height="1.3083in"}
-
-When using Graphical Analysis, adding uncertainty to fit parameters is an option after performing a curve fit. Clicking on the gear icon on the curve fit opens the Fit Options menu, where uncertainty in fit parameters can be added.
-
-![Graphical Analysis textbox with results of a linear curve fit. In the lower right corner is a green button with a gear icon. ](ph213-model-building-handout-media/graphical-analysis-curve-fit.png){width="1.7089in" height="1.6197in" crop="10822 9940 7992 10517"}![Graphical Analysis menu labeled "Fit Options." Menu contains a single checkbox labeled "Show Uncertainty of Fit Parameters."](ph213-model-building-handout-media/graphical-analysis-fit-options.png){width="2.8100in" height="1.7200in"}
-
-### FINDING UNCERTAINTY IN A CALCULATED VALUE:
-
-Suppose we have a quantity $w\ $that depends on three other quantities $x,\ y,\ z$, such that $w = \frac{x^{\alpha}y^{\beta}}{z^{\gamma}}$. Each measured quantity has its own uncertainty, $\Delta x,\ \Delta y,\ \Delta z$. Then the uncertainty in $w$ is given by the equation:
-
-$$\Delta w = w*\sqrt{{\alpha\left( \frac{\Delta x}{x} \right)}^{2} + {\beta\left( \frac{\Delta y}{y} \right)}^{2} + {\gamma\left( \frac{\Delta z}{z} \right)}^{2}\ }$$
 
 ::: {.question #ph213-model-building:compare-conclusions-predictions}
 **Compare your conclusions to your predictions and discuss any discrepancies.**
@@ -187,12 +187,14 @@ Make sure everyone’s name is on your group’s lab report. If you submit throu
 
 ## Appendix – Reference Information
 
-This section contains key information from previous labs:
+This section contains key information from previous labs. The linked items are in the Lab Handbook.
 
 1.  Required Plot Elements
 2.  Linearization
-3.  Uncertainty
-4.  Propagating Uncertainty
+3.  [What is Uncertainty?](ph21x-lab-handbook#what-is-uncertainty)
+4.  [Sources of Uncertainty](ph21x-lab-handbook#sources-of-uncertainty)
+5.  [Do Two Results Agree?](ph21x-lab-handbook#do-two-results-agree)
+6.  [Uncertainty in a Calculated Quantity](ph21x-lab-handbook#uncertainty-in-a-calculated-quantity)
 
 **[Required Plot Elements]{.underline}**
 
@@ -222,39 +224,3 @@ In practice, **linearization is done by calculating a new column of data** that 
 - Linear data is typically easier to understand and analyze.
 - There are analysis methods we can apply to linear data that don’t work as well (or at all) with nonlinear data.
 - It is relatively easy to fit a line to data - there are just two important values to determine: the slope and intercept of the data.
-
-**[Sources of Uncertainty:]{.underline}**
-
-The uncertainty in a measurement can be due to a combination of several factors. A crucial aspect of experimentation is to identify all such sources of uncertainty and to numerically estimate their effect on your measurement result.
-
-Common sources of uncertainty include:
-
-1.  your judgement in reading analogue instruments
-
-<!-- -->
-
-1.  the effects of environmental conditions on the measurement
-2.  the sensitivity of your instruments (e.g. a digital scale, a meter stick)
-3.  the rating or stated calibration of the instrument
-4.  approximations and assumptions that you make while doing the experiment
-5.  variations in repeated readings made under apparently identical conditions (statistical uncertainty)
-
-A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you notice a mistake, fix it and redo the measurements it affected. **“Human error” is not a valid source of uncertainty**.
-
-When a measurement has multiple sources of uncertainty, we can combine them by:
-
-$$\Delta t_{total} = \sqrt{\left( \Delta t_{1} \right)^{2} + \ \left( \Delta t_{2} \right)^{2} + \ \left( \Delta t_{3} \right)^{2} + \ldots}$$
-
-This is called *adding in quadrature*.
-
-**[Uncertainty in a Calculated Quantity (Propagating Uncertainty)]{.underline}**
-
-Suppose we have a quantity $f\ $that depends on three other quantities $x,\ y,\ z$, such that $w = \frac{x^{\alpha}y^{\beta}}{z^{\gamma}}$. Each measured quantity has its own uncertainty, $\Delta x,\ \Delta y,\ \Delta z$. Then the uncertainty in $f$ is given by the equation:
-
-$$\delta w = w*\sqrt{{\alpha\left( \frac{\Delta x}{x} \right)}^{2} + {\beta\left( \frac{\Delta y}{y} \right)}^{2} + {\gamma\left( \frac{\Delta z}{z} \right)}^{2}\ }$$
-
-This is very similar to the equation used to find total uncertainty from multiple sources, with a few important changes.
-
-Each quantity may have different units; by dividing each uncertainty by the measured value, everything in the square root is unitless. You can also think of this as adding the percent uncertainties together (also called relative uncertainty), instead of the uncertainties themselves.
-
-Exponents are just repeated multiplication – for example, $x^{2} = x*x$. In this case, the uncertainty in $x$ would come up twice in the square root, so we would add $\left( \frac{\Delta x}{x} \right)^{2} + \left( \frac{\Delta x}{x} \right)^{2} = 2\left( \frac{\Delta x}{x} \right)^{2}$, which is why exponents become multiplication factors.

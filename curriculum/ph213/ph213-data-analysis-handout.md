@@ -101,7 +101,11 @@ Although your data is supplied electronically, you should design your experiment
 
 *Uncertainty* is the acknowledgement that we cannot measure things exactly, and so any conclusion based on measurements will always include a range of possible answers. When making a measurement, there is no single “true value” of the measurand (measured quantity) that we can determine. Instead, we can define an interval that defines the range of values that we think are *probable* for the measurand. The narrower the interval, the more precisely we can approximate the measurand.
 
-When including uncertainty in a value, we report it as **A ± Δ~A~**. We believe the value is **A**, but we’re unable to rule out the possibility that it’s higher or lower by an amount **Δ~A~**. (Sometimes it’s written +Δ~1~ / -Δ~2~ if the higher and lower ranges are different.) For example, a time might be reported as 2.45 s ± 0.03 s.
+When including uncertainty in a value, we report it as **A ± δA**. **A** is our best value. **δA** is about one standard deviation of the result: if we repeated the whole measurement many times, about two-thirds of the results would land within δA of their average. About one in three would land farther away, so A ± δA is a likely range, not a limit. (Sometimes it’s written +δ~+~ / −δ~−~ if the uncertainty is larger on one side.) For example, a time might be reported as 2.45 s ± 0.03 s.
+
+A lowercase δ means “the uncertainty in”. A capital Δ means “the change in”.
+
+**The uncertainty in an average.** When you repeat a measurement N times, the standard deviation (SD) of your readings tells you how far a single reading typically lands from the average. The average is known better than any single reading: its statistical uncertainty is SD/√N. For example, nine timings with an SD of 0.06 s give an average with a statistical uncertainty of 0.06 s/√9 = 0.02 s. More readings shrink the uncertainty in the average, but not an offset that repeats every trial.
 
 There are two main kinds of uncertainty: *measurement uncertainty* (from sources such as your judgement in reading analogue instruments and the rating or stated calibration of the instrument) and *statistical uncertainty* (variations in repeated readings made under apparently identical conditions).
 ::::
@@ -112,8 +116,9 @@ When recording data, we also want to keep track of the uncertainty in our measur
 **Create a data table for each run. (A run is a set of values for one independent variable.) Included with each table should be the values of other parameters that you hold constant. You'll need multiple runs to get an idea of the statistical uncertainty in the results. Include your data tables in your report.**
 
 ::: hint
-- **One method for calculating statistical uncertainty is to take half of the difference between the largest and smallest measurement you made.**
+- **One method for calculating the spread is to take half of the difference between the largest and smallest measurement you made. With three to five measurements this is close to the standard deviation. With more, use the other method.**
 - **Another method is to calculate the standard deviation of your measurements.**
+- **Divide the spread by √N, where N is the number of runs. That is the statistical uncertainty in the average, so plot the average.**
 :::
 :::
 
@@ -129,7 +134,7 @@ Whenever you create a plot, you should
 
 You will want to fit a trendline to test your data. You can try a trendline based on expectations from a hypothesis. Or you can try functions that seem like they should fit the data.
 
-One way to see which function fits best is to check the correlation coefficient, *R^2^*. Values close to 1 signify that the fit does a good job of predicting the data, whereas values below (roughly) 0.8 signify that the fit poorly predicts the data. Another thing to check is the y-intercept. Does it make physical sense for the system you’re examining?
+One way to see which function fits best is to check the coefficient of determination, *R^2^*. Values close to 1 signify that the fit does a good job of predicting the data, whereas values closer to zero signify that the fit poorly predicts the data. Another thing to check is the y-intercept. Does it make physical sense for the system you’re examining?
 
 **When examining fits, you may want to *linearize* your data. (It’s relatively easy to fit a line to data; there are just two important values to decide: the slope and intercept of the data.) The appendix at the end of the handout describes linearization.**
 

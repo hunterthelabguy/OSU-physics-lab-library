@@ -87,14 +87,25 @@ b.  **List the members of your group and the responsibilities of each as you do 
 :::
 
 :::: {.question #ph212-data-analysis:uncertainty-sources}
-**Read the box below on sources of uncertainty.**
+**Read the two boxes below on uncertainty and its sources.**
 
 ::: box
 #### What is Uncertainty?
 
 *Uncertainty* is the acknowledgement that we cannot measure things exactly, and so any conclusion based on measurements will always include a range of possible answers. When making a measurement, there is no single “true value” of the measurand (measured quantity) that we can determine. Instead, we can define an interval that defines the range of values that we think are *probable* for the measurand. The narrower the interval, the more precisely we can approximate the measurand.
 
-When including uncertainty in a value, we report it as **A ± Δ~A~**. We believe the value is **A**, but we’re unable to rule out the possibility that it’s higher or lower by an amount **Δ~A~**. (Sometimes it’s written +Δ~1~ / -Δ~2~ if the higher and lower ranges are different.) For example, a time might be reported as 2.45 s ± 0.03 s.
+When including uncertainty in a value, we report it as **A ± δA**. **A** is our best value. **δA** is about one standard deviation of the result: if we repeated the whole measurement many times, about two-thirds of the results would land within δA of their average. About one in three would land farther away, so A ± δA is a likely range, not a limit. (Sometimes it’s written +δ~+~ / −δ~−~ if the uncertainty is larger on one side.) For example, a time might be reported as 2.45 s ± 0.03 s.
+
+A lowercase δ means “the uncertainty in”. A capital Δ means “the change in”.
+
+**The uncertainty in an average.** When you repeat a measurement N times, the standard deviation (SD) of your readings tells you how far a single reading typically lands from the average. The average is known better than any single reading: its statistical uncertainty is SD/√N. For example, nine timings with an SD of 0.06 s give an average with a statistical uncertainty of 0.06 s/√9 = 0.02 s. More readings shrink the uncertainty in the average, but not an offset that repeats every trial.
+
+:::
+
+::: box
+#### Sources of Uncertainty
+
+The uncertainty in a measurement can be due to a combination of several factors. A crucial aspect of experimentation is to identify all such sources of uncertainty and to numerically estimate their effect on your measurement result.
 
 Common sources of uncertainty include:
 
@@ -105,7 +116,7 @@ Common sources of uncertainty include:
 5.  approximations and assumptions that you make while doing the experiment
 6.  variations in repeated readings made under apparently identical conditions (statistical uncertainty)
 
-A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you notice a mistake, fix it and redo the measurements it affected. **“Human error” is not a valid source of uncertainty**.
+A mistake is not an uncertainty. If you notice a mistake, fix it and redo the measurements it affected. A person’s limits are a source: for example, the reaction time of whoever runs the stopwatch. To put a number on a limit like this, test it: repeat the action several times on something you can check, and use your results to estimate rather than guessing. “Human error” is too vague to be a source. Say what mistake the human made and what was done to fix it.
 :::
 
 a.  **List which sources you expect will contribute significantly to the uncertainty in each measurement of the period (for simplicity, we will not consider uncertainty in the angle or length measurements).**
@@ -121,22 +132,20 @@ b.  **For each source, state specifically where the uncertainty comes from and e
 ::: {.question #ph212-data-analysis:period-and-uncertainty}
 **Determine the period at 5˚ and at 10˚.**
 
-a.  **Find the statistical uncertainty (the uncertainty associated with the spread of all of the measurements you made) using one of the two methods below.**
+a.  **Find the statistical uncertainty in your average period. First find the spread of your measurements using one of the two methods below. Then divide the spread by √N, where N is the number of measurements.**
 
-    i.  **One method for calculating this uncertainty is to take half of the difference between the largest and smallest measurement you made.**
+    i.  **One method for calculating the spread is to take half of the difference between the largest and smallest measurement you made. With three to five measurements this is close to the standard deviation. With more, use the other method.**
     ii. **Another method is to calculate the standard deviation of your measurements.**
 
-b.  **Find the total uncertainty by combining the uncertainties from all sources (those you estimated in question 4 as well as the statistical uncertainty) using the following equation:**
+b.  **Find the total uncertainty by combining the uncertainties from all sources (those you estimated in question 4 as well as the statistical uncertainty).** When a measurement has several sources of uncertainty that do not depend on each other, combine them with:
 
-    $$\Delta T_{\text{total}} = \ \sqrt{\left( \Delta T_{1} \right)^{2} + \left( \Delta T_{2} \right)^{2} + \left( \Delta T_{3} \right)^{2}}$$
+    $$\delta t_{\text{total}} = \sqrt{(\delta t_1)^2 + (\delta t_2)^2 + (\delta t_3)^2 + \ldots}$$
 
-    **Where** $\Delta T_{1}$**,** $\Delta T_{2}$**, and** $\Delta T_{3}$ **are the uncertainty values you estimated for each source.**
+    **Where** $\delta t_1$**,** $\delta t_2$**, and** $\delta t_3$ **are the uncertainty values you estimated for each source.**
 
-    ::: hint
-    - This is called *adding in quadrature* and it’s the method you’ll use to combine sources of uncertainty throughout the course.
-    :::
+    This is called *adding in quadrature*. If one source is much smaller than the others, you can leave it out. When you average repeated trials, divide only the spread by √N, and add the other sources at full size. If the same thing is off in the same direction every time, such as a timer who is always a little late, repeating the trials cannot show it.
 
-c.  **Report the period you found for each angle and report in the A ± Δ~A~ format.**
+c.  **Report the period you found for each angle and report in the A ± δA format.**
 :::
 
 ::: action
@@ -188,19 +197,40 @@ Error bars are a way to visually represent the range of values that the measuran
 **Attach the plot of the** $5°$ **and the** $10°$ **data with the error bars to your report.**
 :::
 
-::: {.question #ph212-data-analysis:two-data-sets}
-**What do you notice about the two sets of data? Do they seem distinct? How can you tell? Your answer should reference the error bars.**
+::: box
+#### Do Two Results Agree?
+
+Two measurements of the same quantity almost never come out exactly equal. To decide whether they agree, compare the gap between them with the total uncertainty in that gap. For results A ± δA and B ± δB, calculate:
+
+$$\frac{|A - B|}{\sqrt{(\delta A)^2 + (\delta B)^2}}$$
+
+The top is the gap. The bottom is the total uncertainty in the gap: both results are uncertain, so their uncertainties are added in quadrature, the same way you combine several sources in one measurement. This is the *agreement ratio*. It counts how many total uncertainties apart the two results are.
+
+- **Below 1:** no evidence of a difference. Check that your uncertainties are not larger than they should be.
+- **Between 1 and 3:** you cannot tell. Improve the measurement.
+- **Above 3:** likely a real difference.
+
+**What a real difference means depends on what you compared.**
+
+- **Two measurements:** look for a mistake, or an offset that repeats every trial, in either one.
+- **A measurement and a prediction:** look for those in your measurement first. If you find none, the model may leave something out. For δB, use the prediction’s own uncertainty if you calculated it from measured values. Use zero if it is exact or an accepted constant like g.
+
+The agreement ratio is not percent error, which measures the distance from an accepted value and ignores the uncertainties.
+
+Error bars alone do not settle it. Two results whose bars do not quite touch can still be in the “cannot tell” range.
+
+To see why this works, read [Why Compare Results This Way?](ph21x-lab-handbook#why-compare-results-this-way) in the Lab Handbook.
 :::
 
-::: hint
-- **Note that if the error bars for two measurements overlap, you cannot rule out the possibility that the measurements are the same.**
+::: {.question #ph212-data-analysis:two-data-sets}
+**What do you notice about the two sets of data? Do they seem distinct? How can you tell? Your answer should use the error bars and the agreement ratio in the box.**
 :::
 
 ## Part 4.2: Analyze the Data – Fitting
 
 Fitting a function to a dataset is a key part of experimental work because it allows us to understand how the *dependent* variable relates to the *independent* variable. Most of the plots you’ll create will include a fit to your data. Fits are typically used to determine how well the data agrees with a particular (mathematical) model of the system’s behavior.
 
-The correlation coefficient, *R^2^*, is one measure of how well the model fits the data. Values close to 1 signify that the fit does a good job of predicting the data, whereas values closer to zero signify that the fit poorly predicts the data. While there are no hard cutoffs, below 0.7 is indicative of a poor fit, and above 0.9 or 0.95 is generally indicative of a good or very good fit.
+The coefficient of determination, *R^2^*, is one measure of how well the model fits the data. Values close to 1 signify that the fit does a good job of predicting the data, whereas values closer to zero signify that the fit poorly predicts the data.
 
 While you can use visual inspection to make rough evaluations of each trendline, *R^2^* is often useful for distinguishing among equally good-looking fits. Note that the *R^2^* value is just one of many ways to evaluate the quality of a fit. Other techniques include
 
@@ -268,11 +298,11 @@ We can now compare the linearized fit to the best fit line that you first determ
 **Analyze the y-intercepts.**
 
 a.  **Based on your understanding of pendulums (not an equation), what should the period be when** $L = 0$**? In other words, what should the y-intercept be? Explain your physical reasoning.**
-b.  **What are the y-intercepts from the fits to your two plots of 5˚ data (general best fit and linearized)? Which more closely matches your physical expectations? Is the difference between the two significant?**
+b.  **What are the y-intercepts from the fits to your two plots of 5˚ data (general best fit and linearized)? Which more closely matches your physical expectations?**
 :::
 
 ::: {.question #ph212-data-analysis:compare-r-squared}
-**Compare the linearized fit to the best fit you chose for the non-linearized data in question 11. Which one has a higher *R^2^* value? Is the difference between the two significant?**
+**Compare the linearized fit to the best fit you chose for the non-linearized data in question 11. Which one has a higher *R^2^* value?**
 :::
 
 ::: {.question #ph212-data-analysis:best-fit-conclusion}

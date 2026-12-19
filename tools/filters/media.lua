@@ -17,7 +17,9 @@
 -- and for each picture in it. A figure's `label` (D-0166) names the whole:
 -- on a page the SVG becomes a group with that name, so a screen reader
 -- hears what the drawing's arrows and shapes show before the pictures'
--- own alt text; in Word it leads the PNG's alt text.
+-- own alt text; in Word it leads the PNG's alt text. A figure with no
+-- `drawings` is an SVG written by hand and committed (D-0229 (5)); it is
+-- placed the same way, and its `label` is its whole description.
 --
 -- A table (D-0130) is wrapped, in HTML only, in a `table-scroll` box the
 -- theme scrolls sideways, so a table wider than a phone (PH 211 Lab 2's

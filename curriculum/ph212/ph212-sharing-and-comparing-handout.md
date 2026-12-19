@@ -9,19 +9,6 @@ layer: curriculum
 source_file: "originals/PH212/Lab 5 - Sharing & Comparing - Handout.docx"
 source_sha256: "2d9802178887e6ea3f89062cf750e105e725872ab35dfd790f2b025951862cd7"
 status: ruled-change
-images:
-  - file: "ph212-sharing-and-comparing-handout-media/excel-linest-entry.png"
-    source_part: "word/media/image1.png"
-    sha256: "c1780b525dfb75b82a35a2a45e8e329389f45c132621068f1f7d0bceb778e883"
-  - file: "ph212-sharing-and-comparing-handout-media/excel-linest-output.png"
-    source_part: "word/media/image2.png"
-    sha256: "fd741e1f619325033a14d34fdda0682abde6956a971f00bb528137f8b7b9724f"
-  - file: "ph212-sharing-and-comparing-handout-media/ga-fit-options.png"
-    source_part: "word/media/image3.png"
-    sha256: "e0e60732e68a0bb9b45fb4586b2751ade66d5ee81f944db2be61a77368582fd7"
-  - file: "ph212-sharing-and-comparing-handout-media/ga-linear-fit-result.png"
-    source_part: "word/media/image4.png"
-    sha256: "6329f5bac4d2575adf516eefc293bfe3ca342ebea4a555f0f1573f90b53239f5"
 ---
 
 # Lab 5 – Sharing & Comparing
@@ -30,7 +17,7 @@ images:
 
 **Experimental goal: Find the linear mass density of a string using standing waves on the string.**
 
-After any scientific experiment, we rely on comparison to the results that others obtain to validate our own. In this lab activity, you will compare your results with your classmates’ and use the uncertainty ranges to determine whether they agree.
+After any scientific experiment, we rely on comparison to the results that others obtain to validate our own. In this lab activity, you will compare your results with your classmates’ and use the uncertainties to decide whether they agree.
 
 ## Learning Objectives
 
@@ -41,7 +28,7 @@ This lab activity is designed to help you practice the following skills:
 1.  Choose an appropriate model of a physical system to be tested.
 2.  Linearize data and fit simple functions to data sets.
 3.  Understand the relationship between measured quantities and parameters of interest.
-4.  Use uncertainty ranges to determine if two or more values agree.
+4.  Use uncertainties to decide whether two or more values agree.
 
 ## Equipment
 
@@ -155,24 +142,51 @@ You should now be ready to use your data to determine the quantity of interest �
 :::
 
 ::: box
-**[Propagating Uncertainty]{.underline}**
+### Uncertainty in a Calculated Quantity
 
-We would also like to be able to report the uncertainty in the mass density. There is an equation that we can use to calculate the total uncertainty in a quantity that depends on several other quantities, each with its own uncertainty.
+We would also like to be able to report the uncertainty in the mass density.
 
-Suppose the quantity $w\ $depends on three other quantities $x,\ y,\ z$, such that $w = \frac{x^{\alpha}y^{\beta}}{z^{\gamma}}$. Each measured quantity has its own uncertainty, $\Delta x,\ \Delta y,\ \Delta z$. Then the uncertainty in $w$ is given by the equation:
+Suppose you calculate a quantity $w$ from measured quantities $x$, $y$ and $z$. Each has its own uncertainty, and these do not depend on each other. If each uncertainty is small compared with its value, the uncertainty in $w$ is:
 
-$$\Delta w = w \times \sqrt{{\alpha\left( \frac{\Delta x}{x} \right)}^{2} + {\beta\left( \frac{\Delta y}{y} \right)}^{2} + {\gamma\left( \frac{\Delta z}{z} \right)}^{2}\ }$$
+$$\delta w = \sqrt{\left(\frac{\partial w}{\partial x}\,\delta x\right)^2 + \left(\frac{\partial w}{\partial y}\,\delta y\right)^2 + \left(\frac{\partial w}{\partial z}\,\delta z\right)^2}$$
 
-You might notice that this looks very similar to the equation you have been using to find total uncertainty from multiple sources, with a few important changes.
+$\partial w/\partial x$ is a *partial derivative*: the ordinary derivative of $w$ with respect to $x$, treating everything else as a constant. It says how fast $w$ changes as $x$ changes. Multiplied by $\delta x$, it says how far $w$ moves when $x$ moves by its uncertainty. So each term is the uncertainty in $w$ caused by one measurement, and the terms are added in quadrature.
 
-::: hint
-- Each quantity may have different units; by dividing each uncertainty by the measured value everything in the square root is unitless. You can also think of this as adding the percent uncertainties together (also called relative uncertainty), instead of the uncertainties themselves.
-- Exponents are just repeated multiplication – for example, $x^{2} = x \times x$. In this case, the uncertainty in $x$ would come up twice in the square root, so we would add $\left( \frac{\Delta x}{x} \right)^{2} + \left( \frac{\Delta x}{x} \right)^{2} = 2\left( \frac{\Delta x}{x} \right)^{2}$, which is why exponents become multiplication factors.
-:::
+**When $w$ is only multiplied and divided.** If $w = \frac{x^{\alpha}y^{\beta}}{z^{\gamma}}$, the equation above becomes:
+
+$$\frac{\delta w}{|w|} = \sqrt{\left(\alpha\frac{\delta x}{x}\right)^2 + \left(\beta\frac{\delta y}{y}\right)^2 + \left(\gamma\frac{\delta z}{z}\right)^2}$$
+
+Each $\delta x/x$ is a *relative uncertainty*, often written as a percent. A constant multiplier, such as 2 or π, does not change $\delta w/|w|$.
+
+**Example.** A ball moves in a circle with speed $v = 2.00 \pm 0.06$ m/s and radius $r = 0.50 \pm 0.02$ m. What is its acceleration, $a = v^2/r$, with its uncertainty?
+
+*Solve with symbols first.* The two partial derivatives are:
+
+$$\frac{\partial a}{\partial v} = \frac{2v}{r} \qquad \frac{\partial a}{\partial r} = -\frac{v^2}{r^2}$$
+
+Put them in the general equation, then factor out $v^2/r$:
+
+$$\delta a = \sqrt{\left(\frac{2v}{r}\,\delta v\right)^2 + \left(-\frac{v^2}{r^2}\,\delta r\right)^2} = \frac{v^2}{r}\sqrt{\left(2\,\frac{\delta v}{v}\right)^2 + \left(\frac{\delta r}{r}\right)^2}$$
+
+This is the second equation above, with exponent 2 on $v$ and 1 on $r$.
+
+*Check the units.* $\delta v/v$ and $\delta r/r$ have no units, so $\delta a$ has the units of $v^2/r$: (m/s)²/m = m/s², an acceleration.
+
+*Then put in the numbers.*
+
+$$a = \frac{(2.00\ \text{m/s})^2}{0.50\ \text{m}} = 8.0\ \text{m/s}^2$$
+
+$$\delta a = (8.0\ \text{m/s}^2)\sqrt{\left(2 \times \frac{0.06\ \text{m/s}}{2.00\ \text{m/s}}\right)^2 + \left(\frac{0.02\ \text{m}}{0.50\ \text{m}}\right)^2} = 0.6\ \text{m/s}^2$$
+
+The result is $a = 8.0 \pm 0.6$ m/s².
 :::
 
 ::: {.question #ph212-sharing-and-comparing:uncertainty-expression}
-**Starting from the expression you used to find the mass density, write a symbolic expression for the uncertainty in the mass density in the form of the equation above. Use this equation to calculate the uncertainty in the mass density of the string.**
+**Starting from the expression you used to find the mass density, write a symbolic expression for the uncertainty in the mass density using either equation in the box above. Use this equation to calculate the uncertainty in the mass density of the string.**
+:::
+
+::: hint
+- Your slope is one of the measured quantities. Use the slope’s uncertainty from your fit, and do not add the uncertainties of the plotted points again.
 :::
 
 ## Part 5: Discuss Results
@@ -190,21 +204,26 @@ Be ready to answer the following question in your lab report after the discussio
 **Did the results from every group agree? How might you explain any significant differences between results? (Think about what is meant by significant.)**
 :::
 
+::: hint
+- Use the agreement ratio in [Do Two Results Agree?](ph21x-lab-handbook#do-two-results-agree).
+:::
+
 ## Part 6: Submit Your Group’s Lab Report
 
 Make sure everyone’s name is on your group’s lab report. If you submit through Gradescope remember to add everyone in your group to the assignment. This is done at the end of the submission process.
 
 ## Appendix – Reference Information
 
-This section contains key information from previous labs.
+This section contains key information from previous labs. The linked items are in the Lab Handbook.
 
 1.  Required Plot Elements
-2.  What Is Uncertainty?
-3.  Sources of Uncertainty
-4.  Linearization
-5.  Assumptions
-6.  Designing a reliable experiment
-7.  Finding uncertainty in a slope
+2.  [What is Uncertainty?](ph21x-lab-handbook#what-is-uncertainty)
+3.  [Sources of Uncertainty](ph21x-lab-handbook#sources-of-uncertainty)
+4.  [Do Two Results Agree?](ph21x-lab-handbook#do-two-results-agree)
+5.  [Finding Uncertainty in a Slope](ph21x-lab-handbook#uncertainty-in-a-slope)
+6.  Linearization
+7.  Assumptions
+8.  Designing a reliable experiment
 
 ### Required Plot Elements
 
@@ -214,27 +233,6 @@ This section contains key information from previous labs.
 - Include a descriptive title and labels on each axis, always including physical units.
 - Add a legend, unless you only have one set of data and the title describes it.
 - Display the equation and R^2^ value for any trendline you include.
-
-### What is Uncertainty?
-
-*Uncertainty* is the acknowledgement that we cannot measure things exactly, and so any conclusion based on measurements will always include a range of possible answers. When making a measurement, there is no single “true value” of the measurand (measured quantity) that we can determine. Instead, we can define an interval that defines the range of values that we think are *probable* for the measurand. The narrower the interval, the more precisely we can approximate the measurand.
-
-When including uncertainty in a value, we report it as **A ± Δ~A~**. We believe the value is **A**, but we’re unable to rule out the possibility that it’s higher or lower by an amount **Δ~A~**. (Sometimes it’s written +Δ~1~ / -Δ~2~ if the higher and lower ranges are different.) For example, a time might be reported as 2.45 s ± 0.03 s.
-
-### Sources of Uncertainty
-
-The uncertainty in a measurement can be due to a combination of several factors. A crucial aspect of experimentation is to identify all such sources of uncertainty and to numerically estimate their effect on your measurement result.
-
-Common sources of uncertainty include:
-
-1.  your judgement in reading analogue instruments
-2.  the effects of environmental conditions on the measurement
-3.  the sensitivity of your instruments (e.g. a digital scale, a meter stick)
-4.  the rating or stated calibration of the instrument
-5.  approximations and assumptions that you make while doing the experiment
-6.  variations in repeated readings made under apparently identical conditions (statistical uncertainty)
-
-A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you notice a mistake, fix it and redo the measurements it affected. **“Human error” is not a valid source of uncertainty**.
 
 ### Linearization
 
@@ -282,17 +280,3 @@ Identifying, justifying, and checking assumptions is an important part of an exp
 - Identify the quantity to control and change – the independent variable. A good experiment changes only one quantity at a time, so that it’s clear what causes any changes to the de-pendent variables.
 - Identify the quantities to be held constant. These are the things that shouldn’t be changed from trial to trial so that you can expect the same outcome each time. While your outcome will in fact vary, if you’ve done a good job here the variations should be small. (Large variations are often a sign of something unexpected.)
 - Describe your experimental set-up, explaining what is held constant, how you’ll vary the independent variable, and what dependent variable(s) you’ll measure. Often, this will include a well-labeled diagram.
-
-### Finding uncertainty in a slope:
-
-1.  Using Excel: Type the function shown below into a cell in your Excel spreadsheet.
-
-=LINEST(*y-data range*, *x-data range*, TRUE, TRUE)
-
-![Excel sheet with two columns of data on the left and the LINEST function on the right](ph212-sharing-and-comparing-handout-media/excel-linest-entry.png){width="3.2028in" height="1.4833in" crop="0 3262 0 0"}
-
-The function outputs two columns of values. The uncertainty in the slope is the second box down in the left column.
-
-![Output of the Excel LINEST function. An arrow labeled "slope" is pointing to the first cell in the first column, and an arrow labeled "uncertainty in slope" is pointing to the second cell in the first column. ](ph212-sharing-and-comparing-handout-media/excel-linest-output.png){width="2.8705in" height="1.3083in"}
-
-5.  Using Graphical Analysis: Highlight the data on the plot and select “Apply Fit”, then hit the options button and select the “Display Fit Parameters” box.![Graphical Analysis menu labeled "Fit Options." Menu contains a single checkbox labeled "Show Uncertainty of Fit Parameters."](ph212-sharing-and-comparing-handout-media/ga-fit-options.png){width="2.8097in" height="1.7194in"}![Graphical Analysis textbox with results of a linear curve fit. In the lower right corner is a green button with a gear icon. ](ph212-sharing-and-comparing-handout-media/ga-linear-fit-result.png){width="1.7089in" height="1.6197in" crop="10822 9940 7992 10517"}

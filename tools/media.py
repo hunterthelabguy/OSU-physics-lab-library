@@ -17,6 +17,9 @@ drawn figure's SVG (tools/figures.py) and the PNG the Word download embeds.
 Pictures sit beside the source as `curriculum/<course>/<id>-media/<name>`,
 named in front matter `images:` (file, source_part, sha256); a figure is an
 image with class `drawn` whose file is made, never committed (D-0101). A
+figure with no `drawings` is an SVG written by hand (D-0229 (5)): its file
+is committed and named in `images:` like a picture, and is drawn like a
+figure, inline on a page and as a PNG in Word. A
 lab's own file that is not a picture sits there too, named in `files:`
 (file, sha256), and is published as it is (D-0165).
 """
@@ -73,6 +76,11 @@ def lab_media(doc):
     for e in images:
         if "/" in e["file"][len(prefix):] or not e["file"].startswith(prefix):
             raise SystemExit("{}: image {} is not in {}".format(doc["path"], e["file"], prefix))
+    named = {e["file"][len(prefix):] for e in images}
+    for f in out["figures"]:
+        if not f["drawings"] and f["file"] not in named:
+            raise SystemExit("{}: a figure with no drawings is a committed SVG named in images: {}".format(
+                doc["path"], f["file"]))
     out["files"] = doc["meta"].get("files") or []
     for e in out["files"]:
         if "/" in e["file"][len(prefix):] or not e["file"].startswith(prefix):
@@ -102,12 +110,14 @@ def build(doc, dest, chrome):
         shutil.copyfile(src, os.path.join(dest, name))
         published.append(name)
     for f in media["figures"]:
-        text, _ = figures.svg(original, f["drawings"])
         svg_path = os.path.join(dest, f["file"])
-        with open(svg_path, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(text)
+        if f["drawings"]:
+            text, _ = figures.svg(original, f["drawings"])
+            with open(svg_path, "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(text)
+            published.append(f["file"])
+        # else an SVG written by hand, copied and pinned above (D-0229 (5))
         figures.png(svg_path, svg_path[:-4] + ".png", chrome)
-        published.append(f["file"])
     # A lab's own file (D-0165), such as a Graphical Analysis data file: its
     # bytes are the ones read and ruled, so a change stops the build.
     for e in media["files"]:

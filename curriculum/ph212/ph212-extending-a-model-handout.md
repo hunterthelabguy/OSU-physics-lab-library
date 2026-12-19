@@ -137,15 +137,15 @@ For each trial, you will make one measurement of the period, which will have an 
 :::
 
 ::: hint
-- You can refer to the uncertainty information in the appendix for a list of common sources of measurement uncertainty.
+- You can refer to [Sources of Uncertainty](ph21x-lab-handbook#sources-of-uncertainty) in the Lab Handbook for a list of common sources of measurement uncertainty.
 :::
 
 ::: action
 - If you allow the pendulum to swing more than once during a single trial, will that increase or decrease your measurement uncertainty?
 - Based on this, decide how many times you’ll let the pendulum swing during each trial. If you decide to let it swing more than once, the tips below will be helpful.
   - Clicking and dragging on a graph allows you to highlight portions of it. After highlighting a portion of the data, an options menu pops up (or you can click the *Graph Tools* ![](ph212-extending-a-model-handout-media/graphical-analysis-graph-tools-icon.png){width="0.1437in" height="0.1437in"} button near the bottom of the graph.
-  - You can select “View Statistics” to get an info box that includes the average value and the standard deviation (uncertainty) of the highlighted data. The standard deviation within a single trial should be used as a *measurement uncertainty* for that trial.
-- Estimate the size of the measurement uncertainty and write it down for later use.
+  - You can select “View Statistics” to get an info box that includes the average value of the highlighted data.
+- Estimate the size of the measurement uncertainty, such as the resolution of your timer, and write it down for later use.
 - To produce a reliable result, you should repeat the measurement at the same angle multiple times. The collection of results at one angle allows you to find the *statistical uncertainty* at each angle.
 :::
 
@@ -165,7 +165,7 @@ b.  **Make sure to address how you will get a value for the period from each mea
 
 Recall from the previous lab that we can never know the “true value” of a measurand (measured quantity). Error bars, more properly but virtually never called uncertainty bars, represent the uncertainty in a data point and are crucial to fully represent what we know about a measurand.
 
-The error bars in the graph represent a range of possible values for the measurand. For two points to be confirmed as different, their error bars shouldn’t overlap – in other words, if the error bars for two measurements overlap, you cannot rule out the possibility that they are the same. To confirm that a data point deviates from your expectations, the full range of its error bars should be outside your expectation.
+The error bars show about one standard deviation either way. Two points whose bars do not quite touch may still have the same value. To decide, calculate the agreement ratio in [Do Two Results Agree?](ph21x-lab-handbook#do-two-results-agree) from the Lab Handbook: above 3 is likely a real difference, and from 1 to 3 you cannot tell. To check whether the period changes with angle, compare each point with your smallest angle.
 
 ::: {.question #ph212-extending-a-model:analysis-plan}
 **Read the paragraph above about error bars. Then plan your analysis. Describe how you will use your data to check if there is a relationship between starting amplitude and period.**
@@ -186,9 +186,9 @@ Perform your experiment and record your data. This should include the value and 
 ::: {.question #ph212-extending-a-model:report-data}
 **Report your data:**
 
-a.  **Calculate the total uncertainty at each angle $\Delta T_{\text{total}}$ by adding the measurement and statistical uncertainties in quadrature.**
+a.  **Calculate the total uncertainty at each angle $\delta T_{\text{total}}$ by adding the measurement and statistical uncertainties in quadrature.**
 
-    $$\Delta T_{\text{total}} = \sqrt{\left( \Delta T_{m} \right)^{2} + \left( \Delta T_{s} \right)^{2}}$$
+    $$\delta T_{\text{total}} = \sqrt{\left( \delta T_{m} \right)^{2} + \left( \delta T_{s} \right)^{2}}$$
 
 b.  **Include a data table representing your entire experiment, with column labels and units, and the total uncertainty values for each angle.**
 :::
@@ -230,12 +230,13 @@ Make sure everyone’s name is on your group’s lab report. If you submit throu
 
 ## Appendix: Reference Information
 
-This section contains key information from previous labs.
+This section contains key information from previous labs. The linked items are in the Lab Handbook.
 
 1.  Required Plot Elements
-2.  What Is Uncertainty?
-3.  Sources of Uncertainty
-4.  Linearization
+2.  [What is Uncertainty?](ph21x-lab-handbook#what-is-uncertainty)
+3.  [Sources of Uncertainty](ph21x-lab-handbook#sources-of-uncertainty)
+4.  [Do Two Results Agree?](ph21x-lab-handbook#do-two-results-agree)
+5.  Linearization
 
 ### Required Plot Elements
 
@@ -245,27 +246,6 @@ This section contains key information from previous labs.
 - Include a descriptive title and labels on each axis, always including physical units.
 - Add a legend, unless you only have one set of data and the title describes it.
 - Display the equation and R^2^ value for any trendline you include.
-
-### What is Uncertainty?
-
-*Uncertainty* is the acknowledgement that we cannot measure things exactly, and so any conclusion based on measurements will always include a range of possible answers. When making a measurement, there is no single “true value” of the measurand (measured quantity) that we can determine. Instead, we can define an interval that defines the range of values that we think are *probable* for the measurand. The narrower the interval, the more precisely we can approximate the measurand.
-
-When including uncertainty in a value, we report it as **A ± Δ~A~**. We believe the value is **A**, but we’re unable to rule out the possibility that it’s higher or lower by an amount **Δ~A~**. (Sometimes it’s written +Δ~1~ / -Δ~2~ if the higher and lower ranges are different.) For example, a time might be reported as 2.45 s ± 0.03 s.
-
-### Sources of Uncertainty
-
-The uncertainty in a measurement can be due to a combination of several factors. A crucial aspect of experimentation is to identify all such sources of uncertainty and to numerically estimate their effect on your measurement result.
-
-Common sources of uncertainty include:
-
-1.  your judgement in reading analogue instruments
-2.  the effects of environmental conditions on the measurement
-3.  the sensitivity of your instruments (e.g. a digital scale, a meter stick)
-4.  the rating or stated calibration of the instrument
-5.  approximations and assumptions that you make while doing the experiment
-6.  variations in repeated readings made under apparently identical conditions (statistical uncertainty)
-
-A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you notice a mistake, fix it and redo the measurements it affected. **“Human error” is not a valid source of uncertainty**.
 
 ### Linearization
 

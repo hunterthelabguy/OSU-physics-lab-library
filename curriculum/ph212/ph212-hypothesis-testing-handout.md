@@ -138,13 +138,15 @@ Make sure everyone’s name is on your group’s lab report. If you submit throu
 
 ## Appendix – Reference Information
 
-This section contains key information from previous labs.
+This section contains key information from previous labs. The linked items are in the Lab Handbook.
 
 1.  Required Plot Elements
-2.  What Is Uncertainty?
-3.  Sources of Uncertainty
-4.  Linearization
-5.  Assumptions
+2.  [What is Uncertainty?](ph21x-lab-handbook#what-is-uncertainty)
+3.  [Sources of Uncertainty](ph21x-lab-handbook#sources-of-uncertainty)
+4.  [Do Two Results Agree?](ph21x-lab-handbook#do-two-results-agree)
+5.  [Finding Uncertainty in a Slope](ph21x-lab-handbook#uncertainty-in-a-slope)
+6.  Linearization
+7.  Assumptions
 
 ### Required Plot Elements
 
@@ -154,27 +156,6 @@ This section contains key information from previous labs.
 - Include a descriptive title and labels on each axis, always including physical units.
 - Add a legend, unless you only have one set of data and the title describes it.
 - Display the equation and R^2^ value for any trendline you include.
-
-### What is Uncertainty?
-
-*Uncertainty* is the acknowledgement that we cannot measure things exactly, and so any conclusion based on measurements will always include a range of possible answers. When making a measurement, there is no single “true value” of the measurand (measured quantity) that we can determine. Instead, we can define an interval that defines the range of values that we think are *probable* for the measurand. The narrower the interval, the more precisely we can approximate the measurand.
-
-When including uncertainty in a value, we report it as **A ± Δ~A~**. We believe the value is **A**, but we’re unable to rule out the possibility that it’s higher or lower by an amount **Δ~A~**. (Sometimes it’s written +Δ~1~ / -Δ~2~ if the higher and lower ranges are different.) For example, a time might be reported as 2.45 s ± 0.03 s.
-
-### Sources of Uncertainty
-
-The uncertainty in a measurement can be due to a combination of several factors. A crucial aspect of experimentation is to identify all such sources of uncertainty and to numerically estimate their effect on your measurement result.
-
-Common sources of uncertainty include:
-
-1.  your judgement in reading analogue instruments
-2.  the effects of environmental conditions on the measurement
-3.  the sensitivity of your instruments (e.g. a digital scale, a meter stick)
-4.  the rating or stated calibration of the instrument
-5.  approximations and assumptions that you make while doing the experiment
-6.  variations in repeated readings made under apparently identical conditions (statistical uncertainty)
-
-A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you notice a mistake, fix it and redo the measurements it affected. **“Human error” is not a valid source of uncertainty**.
 
 ### Linearization
 

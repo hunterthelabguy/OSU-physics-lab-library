@@ -216,8 +216,12 @@ class LabHandbook(unittest.TestCase):
     def test_handouts_link_to_the_handbook(self):
         # D-0192: every handbook link on the page, in order: the main text's
         # (instructor ledger 60), then the appendix list's, one per item.
-        main_text = {"ph211-hypothesis-testing-handout": ("linearization",),
-                     "ph211-designing-an-experiment-handout": ("what-is-uncertainty", "linearization")}
+        agree = "do-two-results-agree"
+        main_text = {"ph211-uncertainty-handout": ("why-compare-results-this-way",),
+                     "ph211-hypothesis-testing-handout": ("linearization",),
+                     "ph211-designing-an-experiment-handout": ("sources-of-uncertainty", "what-is-uncertainty", "linearization", agree),
+                     "ph211-describing-an-experiment-handout": (agree,),
+                     "ph211-capstone-handout": (agree,)}
         for doc_id, addresses in HANDBOOK_LINKS.items():
             with self.subTest(doc=doc_id):
                 page = (QSITE / "labs" / doc_id / "modern" / "index.html").read_text(encoding="utf-8")

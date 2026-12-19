@@ -9,19 +9,6 @@ layer: curriculum
 source_file: "originals/PH213/Lab 6 - Capstone - Handout.docx"
 source_sha256: "85f3878c4886976fc096b3ec1feded06a52604d15e5630cdac18a6d247b41d2d"
 status: ruled-change
-images:
-  - file: "ph213-capstone-handout-media/spreadsheet-linest-function.png"
-    source_part: "word/media/image1.png"
-    sha256: "c1780b525dfb75b82a35a2a45e8e329389f45c132621068f1f7d0bceb778e883"
-  - file: "ph213-capstone-handout-media/slope-and-uncertainty-data-cells.png"
-    source_part: "word/media/image2.png"
-    sha256: "fd741e1f619325033a14d34fdda0682abde6956a971f00bb528137f8b7b9724f"
-  - file: "ph213-capstone-handout-media/graphical-analysis-fit-results.png"
-    source_part: "word/media/image3.png"
-    sha256: "6329f5bac4d2575adf516eefc293bfe3ca342ebea4a555f0f1573f90b53239f5"
-  - file: "ph213-capstone-handout-media/graphical-analysis-fit-options.png"
-    source_part: "word/media/image4.png"
-    sha256: "e0e60732e68a0bb9b45fb4586b2751ade66d5ee81f944db2be61a77368582fd7"
 ---
 
 # PH 213 Capstone Project
@@ -143,7 +130,7 @@ Within your group, narrow your research question to settle on a single idea.
 Here is a reminder of techniques we have used to analyze our data throughout the term.
 
 - To verify or test a relationship between quantities, we usually fit a particular trendline to our data and see how well it fits
-- To know whether different values are truly distinct from each other, we put error bars on our data points and see whether they overlap. If our error bars overlap, we cannot conclude that the measurements are distinct.
+- To know whether different values are truly distinct from each other, we calculate how many [combined uncertainties apart](ph21x-lab-handbook#do-two-results-agree) they are.
 - To find the value of a constant from our model equation, we can often relate the slope of a plot to that constant. (Sometimes we have to linearize the plot in order to do this!), then use the slope from the equation of our trendline to calculate it.
 
 It can be tempting to solve the model equation for the constant and then calculate it for each data point separately, but using the fit equation is an easy way to find a single value without doing many separate calculations. It also provides better guidance to the stability and uncertainty of your result.
@@ -483,13 +470,15 @@ Available if you know how to use it:
 
 ### APPENDIX D: Reference Information
 
-This section contains key information from previous labs:
+This section contains key information from previous labs. The linked items are in the Lab Handbook.
 
 1.  Required Plot Elements
 2.  Linearization
-3.  Uncertainty
-4.  Propagating Uncertainty
-5.  Finding Uncertainty in a Slope
+3.  [What is Uncertainty?](ph21x-lab-handbook#what-is-uncertainty)
+4.  [Sources of Uncertainty](ph21x-lab-handbook#sources-of-uncertainty)
+5.  [Do Two Results Agree?](ph21x-lab-handbook#do-two-results-agree)
+6.  [Uncertainty in a Calculated Quantity](ph21x-lab-handbook#uncertainty-in-a-calculated-quantity)
+7.  [Finding Uncertainty in a Slope](ph21x-lab-handbook#uncertainty-in-a-slope)
 
 **[Required Plot Elements]{.underline}**
 
@@ -519,51 +508,3 @@ In practice, **linearization is done by calculating a new column of data** that 
 - Linear data is typically easier to understand and analyze.
 - There are analysis methods we can apply to linear data that don’t work as well (or at all) with nonlinear data.
 - It is relatively easy to fit a line to data - there are just two important values to determine: the slope and intercept of the data.
-
-**[Sources of Uncertainty:]{.underline}**
-
-The uncertainty in a measurement can be due to a combination of several factors. A crucial aspect of experimentation is to identify all such sources of uncertainty and to numerically estimate their effect on your measurement result.
-
-Common sources of uncertainty include:
-
-1.  your judgement in reading analogue instruments
-
-<!-- -->
-
-1.  the effects of environmental conditions on the measurement
-2.  the sensitivity of your instruments (e.g. a digital scale, a meter stick)
-3.  the rating or stated calibration of the instrument
-4.  approximations and assumptions that you make while doing the experiment
-5.  variations in repeated readings made under apparently identical conditions (statistical uncertainty)
-
-A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you notice a mistake, fix it and redo the measurements it affected. **“Human error” is not a valid source of uncertainty**.
-
-When a measurement has multiple sources of uncertainty, we can combine them by:
-
-$$\Delta t_{total} = \sqrt{\left( \Delta t_{1} \right)^{2} + \ \left( \Delta t_{2} \right)^{2} + \ \left( \Delta t_{3} \right)^{2} + \ldots}$$
-
-This is called *adding in quadrature*.
-
-**[Uncertainty in a Calculated Quantity (Propagating Uncertainty)]{.underline}**
-
-Suppose we have a quantity $f$ that depends on three other quantities $x,\ y,\ z$, such that $w = \frac{x^{\alpha}y^{\beta}}{z^{\gamma}}$. Each measured quantity has its own uncertainty, $\Delta x,\ \Delta y,\ \Delta z$. Then the uncertainty in $f$ is given by the equation:
-
-$$\Delta w = w*\sqrt{{\alpha\left( \frac{\Delta x}{x} \right)}^{2} + {\beta\left( \frac{\Delta y}{y} \right)}^{2} + {\gamma\left( \frac{\Delta z}{z} \right)}^{2}\ }$$
-
-This is very similar to the equation used to find total uncertainty from multiple sources, with a few important changes.
-
-Each quantity likely has different units, so by dividing each uncertainty by the measured value, everything in the square root is unitless. You can also think of this as adding the percent uncertainties together (also called relative uncertainty), instead of the uncertainties themselves.
-
-Exponents are just repeated multiplication – for example, $x^{2} = x*x$. In this case, the uncertainty in $x$ would come up twice in the square root, so we would add $\left( \frac{\Delta x}{x} \right)^{2} + \left( \frac{\Delta x}{x} \right)^{2} = 2\left( \frac{\Delta x}{x} \right)^{2}$, which is why exponents become multiplication factors.
-
-#### Finding uncertainty in a slope:
-
-Type the function shown below into a cell in your Excel spreadsheet.
-
-![A spreadsheet with one cell showing the function "=LINEST(B2:B10,A2:A10, TRUE,TRUE)" where the cells B2 to B10 contain the y-axis values and A2:A10 contain the x-axis values.](ph213-capstone-handout-media/spreadsheet-linest-function.png){width="3.2076in" height="1.4812in" crop="0 3262 0 0"}
-
-The function outputs two columns of values. The uncertainty in the slope is the second box down in the left column.
-
-![Data cells in which the slope is in the first row and the uncertainty in the slope is in the second row.](ph213-capstone-handout-media/slope-and-uncertainty-data-cells.png){width="2.8771in" height="1.3111in"}
-
-When using Graphical Analysis, adding uncertainty to fit parameters is an option after performing a curve fit. Clicking on the gear icon on the curve fit opens the Fit Options menu, where uncertainty in fit parameters can be added.![Graphical Analysis textbox with results of a linear curve fit. In the lower right corner is a green button with a gear icon. ](ph213-capstone-handout-media/graphical-analysis-fit-results.png){width="1.7090in" height="1.6194in" crop="10822 9940 7993 10516"}![Graphical Analysis menu labeled "Fit Options." Menu contains a single checkbox labeled "Show Uncertainty of Fit Parameters."](ph213-capstone-handout-media/graphical-analysis-fit-options.png){width="2.8097in" height="1.7201in"}

@@ -150,7 +150,7 @@ b.  **Using the decisions you made in the previous question, describe your data 
 Here is a reminder of techniques we have used to analyze our data throughout the term.
 
 - To verify or test a relationship between quantities, we usually fit a particular trendline to our data and see how well it fits
-- To know whether different values are truly distinct from each other, we put error bars on our data points and see whether they overlap. If our error bars overlap, we cannot conclude that the measurements are distinct.
+- To know whether different values are truly distinct from each other, we calculate how many [combined uncertainties apart](ph21x-lab-handbook#do-two-results-agree) they are.
 - To find the value of a constant from our model equation, we can often relate the slope of a plot to that constant. (Sometimes we have to linearize the plot in order to do this!), then use the slope from the equation of our trendline to calculate it.
 - It can be tempting to solve the model equation for the constant and then calculate it for each data point separately, but using the fit equation is an easy way to find a single value without doing many separate calculations. It also provides better guidance to the stability and uncertainty of your result.
 
@@ -281,6 +281,8 @@ Read the Lab Handbook. It holds the key information from previous labs:
 2.  [Linearization](ph21x-lab-handbook#linearization)
 3.  [What is Uncertainty?](ph21x-lab-handbook#what-is-uncertainty)
 4.  [Sources of Uncertainty](ph21x-lab-handbook#sources-of-uncertainty)
-5.  [Predictions, Hypotheses, and Models](ph21x-lab-handbook#predictions-hypotheses-models)
-6.  [Tips for Using Graphical Analysis](ph21x-lab-handbook#graphical-analysis-tips)
-7.  [Variables and Parameters](ph21x-lab-handbook#variables-and-parameters)
+5.  [Do Two Results Agree?](ph21x-lab-handbook#do-two-results-agree)
+6.  [Finding Uncertainty in a Slope](ph21x-lab-handbook#uncertainty-in-a-slope)
+7.  [Predictions, Hypotheses, and Models](ph21x-lab-handbook#predictions-hypotheses-models)
+8.  [Tips for Using Graphical Analysis](ph21x-lab-handbook#graphical-analysis-tips)
+9.  [Variables and Parameters](ph21x-lab-handbook#variables-and-parameters)

@@ -117,9 +117,8 @@ When designing an experiment, it is typically important to explore the system be
 We will be estimating uncertainty in linear and angular accelerations measured by different methods to help determine which method is best.
 
 1.  Start by determining the uncertainty in your measurement.
-    a.  If you choose to measure the acceleration directly in Graphical Analysis, GA will also give you the uncertainty. You can either i) take half of the range between the minimum and maximum or ii) have GA calculate a standard deviation. To get this information, highlight the region of the graph with your data and click “View Statistics”. (If you don’t highlight any data, GA will analyze the entire graph.)
-    b.  If you choose to find acceleration from the slope of the velocity vs. time data, Graphical Analysis can give you the uncertainty in the slope. After you click “Apply Fit”, select “Options”, and check the box to show the uncertainty in the fit parameters.
-    c.  If you calculate the acceleration from measured data (e.g., time), you can find both the acceleration and its uncertainty by
+    a.  If you choose to find acceleration from the slope of the velocity vs. time data, Graphical Analysis can give you the uncertainty in the slope. After you click “Apply Fit”, select “Options”, and check the box to show the uncertainty in the fit parameters.
+    b.  If you calculate the acceleration from measured data (e.g., time), you can find both the acceleration and its uncertainty by
         i.  Estimate the uncertainty in your measurement.
         ii. Calculate the acceleration using the measurement *minus* its uncertainty.
         iii. Calculate the acceleration using the measurement *plus* its uncertainty.
@@ -133,7 +132,7 @@ We will be estimating uncertainty in linear and angular accelerations measured b
 
 a.  **What quantities will you measure and how will you calculate acceleration?**
 b.  **What sources do you expect to contribute significantly to the uncertainty in a single measurement of the time? List the source(s) and estimate a value for each. If there is more than one source, find the total measurement uncertainty by adding in quadrature.**
-c.  **Use the method described above (under Estimating Uncertainty) to estimate the uncertainty in the acceleration. Note that because you are only doing a single measurement, there is no statistical uncertainty. Report the average acceleration you found in the $A \pm \Delta A$ format.**
+c.  **Use the method described above (under Estimating Uncertainty) to estimate the uncertainty in the acceleration. Note that because you are only doing a single measurement, there is no statistical uncertainty. Report the average acceleration you found in the $A \pm \delta A$ format.**
 :::
 
 ::: {.question #ph212-designing-experiments:linear-motion-detector}
@@ -141,7 +140,7 @@ c.  **Use the method described above (under Estimating Uncertainty) to estimate 
 
 a.  **What quantity is the motion detector measuring directly and what quantities are being calculated in Graphical Analysis? How will you find a value for the average acceleration from the data it records?**
 b.  **Use the method described above (under Estimating Uncertainty) to estimate the uncertainty in the acceleration.**
-c.  **Report the average acceleration you found in the $A \pm \Delta A$ format.**
+c.  **Report the average acceleration you found in the $A \pm \delta A$ format.**
 :::
 
 Now compare the measurements you got using each method to determine which is more reliable – which is more consistent over time and more consistent from run to run. Don’t get caught up in the number of digits provided by the measuring instrument. Focus on the precision to which you believe the results.
@@ -167,7 +166,7 @@ Before going on, save any data you may want to access later.
 
 a.  **What quantities will you measure and how will you calculate the angular acceleration?**
 b.  **What sources do you expect to contribute to the uncertainty in a single measurement of the time? List the source(s) and determine a value for each, then find the total measurement uncertainty.**
-c.  **Use the method described above (under Estimating Uncertainty) to estimate the uncertainty in the acceleration, including statistical uncertainty. Then report the average acceleration you found in the $A \pm \Delta A$ format.**
+c.  **Use the method described above (under Estimating Uncertainty) to estimate the uncertainty in the acceleration, including statistical uncertainty. Then report the average acceleration you found in the $A \pm \delta A$ format.**
 :::
 
 ::: {.question #ph212-designing-experiments:rotational-photogate}
@@ -175,7 +174,7 @@ c.  **Use the method described above (under Estimating Uncertainty) to estimate 
 
 a.  **What quantity is the photogate measuring directly and what quantities are being calculated in Graphical Analysis? How will you find a value for the average angular acceleration from the data it records?**
 b.  **Use the method described above (under Estimating Uncertainty) to estimate the uncertainty in the acceleration.**
-c.  **Report the average acceleration you found in the $A \pm \Delta A$ format.**
+c.  **Report the average acceleration you found in the $A \pm \delta A$ format.**
 :::
 
 Compare the two measurement methods using the same ideas as before.
@@ -328,14 +327,14 @@ a.  **Use your graph to determine a single, final [result for the moment of iner
 b.  **Use one of the methods below to find the uncertainty in the slope. State what method you used and report the value.**
 c.  **Because the slope is equal to the moment of inertia multiplied by constants that don’t have significant uncertainties, the *relative* uncertainties of the slope and moment are equal. Mathematically:**
 
-    $$\frac{\Delta_{\text{slope}}}{\text{slope}} \approx \frac{\Delta_{I}}{I}$$
+    $$\frac{\delta_{\text{slope}}}{\text{slope}} \approx \frac{\delta_{I}}{I}$$
 
     **Use this equation to determine the uncertainty in the moment of inertia.**
 :::
 
-#### Finding uncertainty in a slope:
+#### Finding Uncertainty in a Slope
 
-1.  Using Graphical Analysis: Highlight the data on the plot and select “Apply Fit”, then hit the options button and select the “Display Fit Parameters” box.
+1.  Using Graphical Analysis: Highlight the data on the plot and select “Apply Fit”, then hit the options button and select the “Show Uncertainty of Fit Parameters” box.
 
     ![](ph212-designing-experiments-handout-media/fit-options.svg){.drawn drawings="484604076 2090172472 475339996 389621496" label="Two Graphical Analysis screenshots. Left, a linear fit's results box, with an arrow pointing to the gear button in its lower right corner. Right, the Fit Options dialog that button opens, with an arrow pointing to its checkbox, Show Uncertainty of Fit Parameters."}
 
@@ -357,11 +356,15 @@ We can’t measure the moment of inertia of the flywheel directly, but we would 
 **Pick a value of accelerating mass that you *did not* use when taking data in Part 1. Think about whether you want this mass to be within the range of values you tested or outside the range.**
 
 a.  **Calculate an expected acceleration for that mass using your experimental value for the flywheel’s moment of inertia. Show symbolically the equation you used to do so and report your answer.**
-b.  **Calculate the range of possible accelerations for the minimum expected moment of inertia ($I - \Delta I$) and the maximum expected moment of inertia ($I + \Delta I$). Use this to write down your prediction in $A \pm \Delta A$ format.**
+b.  **Calculate the range of possible accelerations for the minimum expected moment of inertia ($I - \delta I$) and the maximum expected moment of inertia ($I + \delta I$). Use this to write down your prediction in $A \pm \delta A$ format.**
 :::
 
 ::: {.question #ph212-designing-experiments:prediction-test}
 **Perform your experiment with the new mass and measure the acceleration of the system. Include the uncertainty in your measurement. How does the result compare to your prediction? Are they similar? How did you decide? If the result differs from the prediction, what does that suggest, i.e., what might explain the difference?**
+:::
+
+::: hint
+- Use the agreement ratio in [Do Two Results Agree?](ph21x-lab-handbook#do-two-results-agree).
 :::
 
 ::: {.question #ph212-designing-experiments:experimental-value}
@@ -410,12 +413,13 @@ the equation at the beginning of this handout for the motion of the flywheel in 
 
 ## Appendix B – Reference Information
 
-This section contains key information from previous labs.
+This section contains key information from previous labs. The linked items are in the Lab Handbook.
 
 1.  Required Plot Elements
-2.  What Is Uncertainty?
-3.  Sources of Uncertainty
-4.  Linearization
+2.  [What is Uncertainty?](ph21x-lab-handbook#what-is-uncertainty)
+3.  [Sources of Uncertainty](ph21x-lab-handbook#sources-of-uncertainty)
+4.  [Do Two Results Agree?](ph21x-lab-handbook#do-two-results-agree)
+5.  Linearization
 
 ### Required Plot Elements
 
@@ -425,27 +429,6 @@ This section contains key information from previous labs.
 - Include a descriptive title and labels on each axis, always including physical units.
 - Add a legend, unless you only have one set of data and the title describes it.
 - Display the equation and R^2^ value for any trendline you include.
-
-### What is Uncertainty?
-
-*Uncertainty* is the acknowledgement that we cannot measure things exactly, and so any conclusion based on measurements will always include a range of possible answers. When making a measurement, there is no single “true value” of the measurand (measured quantity) that we can determine. Instead, we can define an interval that defines the range of values that we think are *probable* for the measurand. The narrower the interval, the more precisely we can approximate the measurand.
-
-When including uncertainty in a value, we report it as **A ± Δ~A~**. We believe the value is **A**, but we’re unable to rule out the possibility that it’s higher or lower by an amount **Δ~A~**. (Sometimes it’s written +Δ~1~ / -Δ~2~ if the higher and lower ranges are different.) For example, a time might be reported as 2.45 s ± 0.03 s.
-
-### Sources of Uncertainty
-
-The uncertainty in a measurement can be due to a combination of several factors. A crucial aspect of experimentation is to identify all such sources of uncertainty and to numerically estimate their effect on your measurement result.
-
-Common sources of uncertainty include:
-
-1.  your judgement in reading analogue instruments
-2.  the effects of environmental conditions on the measurement
-3.  the sensitivity of your instruments (e.g. a digital scale, a meter stick)
-4.  the rating or stated calibration of the instrument
-5.  approximations and assumptions that you make while doing the experiment
-6.  variations in repeated readings made under apparently identical conditions (statistical uncertainty)
-
-A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you notice a mistake, fix it and redo the measurements it affected. **“Human error” is not a valid source of uncertainty**.
 
 ### Linearization
 
