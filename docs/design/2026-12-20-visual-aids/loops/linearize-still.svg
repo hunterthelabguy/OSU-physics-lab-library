@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" aria-labelledby="lin-still-t lin-still-d" font-family='"Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif' font-size="14">
+<title id="lin-still-t">Linearization in three steps</title>
+<desc id="lin-still-d">Three panels. First, mass plotted against side: five points that curve upward. Second, the data table with a new third column, side squared. Third, mass plotted against side squared: the same five points now lie along a straight line.</desc>
+<rect width="720" height="330" fill="#FFFFFF"/>
+<text x="20" y="24" font-weight="700" font-size="15">1. A curve</text>
+<text x="262" y="24" font-weight="700" font-size="15">2. A new column</text>
+<text x="492" y="24" font-weight="700" font-size="15">3. A straight line</text>
+<path d="M62 62V262H232" fill="none" stroke="#000000" stroke-width="1.5"/>
+<path d="M57 262H62" stroke="#000000"/><text x="54" y="266" text-anchor="end" font-size="11">0</text>
+<path d="M57 199.5H62" stroke="#000000"/><text x="54" y="203.5" text-anchor="end" font-size="11">10</text>
+<path d="M57 137H62" stroke="#000000"/><text x="54" y="141" text-anchor="end" font-size="11">20</text>
+<path d="M57 74.5H62" stroke="#000000"/><text x="54" y="78.5" text-anchor="end" font-size="11">30</text>
+<path d="M96 262v5" stroke="#000000"/><text x="96" y="281" text-anchor="middle" font-size="11">2</text>
+<path d="M130 262v5" stroke="#000000"/><text x="130" y="281" text-anchor="middle" font-size="11">4</text>
+<path d="M164 262v5" stroke="#000000"/><text x="164" y="281" text-anchor="middle" font-size="11">6</text>
+<path d="M198 262v5" stroke="#000000"/><text x="198" y="281" text-anchor="middle" font-size="11">8</text>
+<path d="M232 262v5" stroke="#000000"/><text x="232" y="281" text-anchor="middle" font-size="11">10</text>
+<text x="147" y="300" text-anchor="middle" font-size="11" font-weight="700">side (cm)</text>
+<text transform="translate(28 162) rotate(-90)" text-anchor="middle" font-size="11" font-weight="700">mass (g)</text>
+<circle cx="96" cy="253.3" r="5" fill="#D73F09" stroke="#000000" stroke-width="1.5"/>
+<circle cx="130" cy="233.9" r="5" fill="#D73F09" stroke="#000000" stroke-width="1.5"/>
+<circle cx="164" cy="192" r="5" fill="#D73F09" stroke="#000000" stroke-width="1.5"/>
+<circle cx="198" cy="145.1" r="5" fill="#D73F09" stroke="#000000" stroke-width="1.5"/>
+<circle cx="232" cy="72.6" r="5" fill="#D73F09" stroke="#000000" stroke-width="1.5"/>
+<rect x="262" y="60" width="202" height="41.6" fill="#fff3ee"/>
+<g><text x="293" y="77" text-anchor="middle" font-weight="700">side</text><text x="293" y="94" text-anchor="middle" font-size="12">(cm)</text><text x="293" y="119.6" text-anchor="middle">2</text><text x="293" y="145.6" text-anchor="middle">4</text><text x="293" y="171.6" text-anchor="middle">6</text><text x="293" y="197.6" text-anchor="middle">8</text><text x="293" y="223.6" text-anchor="middle">10</text></g>
+<g><text x="355" y="77" text-anchor="middle" font-weight="700">mass</text><text x="355" y="94" text-anchor="middle" font-size="12">(g)</text><text x="355" y="119.6" text-anchor="middle">1.4</text><text x="355" y="145.6" text-anchor="middle">4.5</text><text x="355" y="171.6" text-anchor="middle">11.2</text><text x="355" y="197.6" text-anchor="middle">18.7</text><text x="355" y="223.6" text-anchor="middle">30.3</text></g>
+<g><rect x="386" y="60" width="78" height="171.6" fill="none" stroke="#D73F09" stroke-width="2.5"/><text x="425" y="77" text-anchor="middle" font-weight="700">side²</text><text x="425" y="94" text-anchor="middle" font-size="12">(cm²)</text><text x="425" y="119.6" text-anchor="middle">4</text><text x="425" y="145.6" text-anchor="middle">16</text><text x="425" y="171.6" text-anchor="middle">36</text><text x="425" y="197.6" text-anchor="middle">64</text><text x="425" y="223.6" text-anchor="middle">100</text></g>
+<path d="M262 101.6h202" stroke="#767676" stroke-width="1.5"/>
+<path d="M262 127.6h202" stroke="#767676" stroke-width="0.5"/>
+<path d="M262 153.6h202" stroke="#767676" stroke-width="0.5"/>
+<path d="M262 179.6h202" stroke="#767676" stroke-width="0.5"/>
+<path d="M262 205.6h202" stroke="#767676" stroke-width="0.5"/>
+<path d="M262 231.6h202" stroke="#767676" stroke-width="0.5"/>
+<path d="M536 62V262H706" fill="none" stroke="#000000" stroke-width="1.5"/>
+<path d="M531 262H536" stroke="#000000"/><text x="528" y="266" text-anchor="end" font-size="11">0</text>
+<path d="M531 199.5H536" stroke="#000000"/><text x="528" y="203.5" text-anchor="end" font-size="11">10</text>
+<path d="M531 137H536" stroke="#000000"/><text x="528" y="141" text-anchor="end" font-size="11">20</text>
+<path d="M531 74.5H536" stroke="#000000"/><text x="528" y="78.5" text-anchor="end" font-size="11">30</text>
+<path d="M542.8 262v5" stroke="#000000"/><text x="542.8" y="281" text-anchor="middle" font-size="11">4</text>
+<path d="M563.2 262v5" stroke="#000000"/><text x="563.2" y="281" text-anchor="middle" font-size="11">16</text>
+<path d="M597.2 262v5" stroke="#000000"/><text x="597.2" y="281" text-anchor="middle" font-size="11">36</text>
+<path d="M644.8 262v5" stroke="#000000"/><text x="644.8" y="281" text-anchor="middle" font-size="11">64</text>
+<path d="M706 262v5" stroke="#000000"/><text x="706" y="281" text-anchor="middle" font-size="11">100</text>
+<text x="621" y="300" text-anchor="middle" font-size="11" font-weight="700">side squared (cm²)</text>
+<text transform="translate(502 162) rotate(-90)" text-anchor="middle" font-size="11" font-weight="700">mass (g)</text>
+<path d="M536 262.1L706 74.1" stroke="#000000" stroke-width="1.5" stroke-dasharray="6 4"/>
+<circle cx="542.8" cy="253.3" r="5" fill="#D73F09" stroke="#000000" stroke-width="1.5"/>
+<circle cx="563.2" cy="233.9" r="5" fill="#D73F09" stroke="#000000" stroke-width="1.5"/>
+<circle cx="597.2" cy="192" r="5" fill="#D73F09" stroke="#000000" stroke-width="1.5"/>
+<circle cx="644.8" cy="145.1" r="5" fill="#D73F09" stroke="#000000" stroke-width="1.5"/>
+<circle cx="706" cy="72.6" r="5" fill="#D73F09" stroke="#000000" stroke-width="1.5"/>
+<text x="20" y="320" font-size="12" fill="#4d4d4d">Illustrative numbers for square tiles cut from one sheet, not measurements.</text>
+</svg>

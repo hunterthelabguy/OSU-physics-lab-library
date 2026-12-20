@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>How Wide a Range?</title>
+<style>
+  /* Palette of the sims: Beaver Orange, black, white; the greys and the tint are the sims' placeholder neutrals. */
+  :root { --orange: #D73F09; --black: #000000; --white: #FFFFFF; --muted: #4d4d4d; --line: #767676; --tint: #fff3ee; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--white); color: var(--black); font-size: 1rem; line-height: 1.4;
+    font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  .wrap { width: 100%; max-width: 64rem; margin: 0 auto; padding: 0 16px 32px; }
+  .topbar { border-top: 6px solid var(--orange); }
+  h1 { font-size: 1.5rem; line-height: 1.2; margin: 12px 0 4px; }
+  h2 { font-size: 1.125rem; margin: 20px 0 6px; }
+  p { margin: 0 0 8px; }
+  ul.rules { margin: 0 0 8px; padding-left: 1.25rem; }
+  .note { font-size: 0.875rem; color: var(--muted); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; }
+  .field { display: flex; flex-direction: column; gap: 2px; }
+  label, legend { font-weight: 700; }
+  input[type="text"], select { font: inherit; min-height: 44px; padding: 6px 10px; width: 8rem;
+    border: 2px solid var(--line); border-radius: 6px; background: var(--white); color: var(--black); }
+  input[aria-invalid="true"] { border: 3px solid var(--black); background: var(--tint); }
+  button { font: inherit; min-height: 44px; min-width: 44px; padding: 6px 16px; cursor: pointer;
+    border: 2px solid var(--black); border-radius: 6px; background: var(--white); color: var(--black); }
+  button:hover { background: var(--tint); }
+  button.primary { background: var(--orange); border-color: var(--orange); color: var(--white); font-weight: 700; }
+  button.primary:hover { background: var(--black); border-color: var(--black); }
+  button:disabled { border-style: dashed; color: var(--muted); background: var(--white); cursor: default; }
+  :focus-visible { outline: 3px solid var(--black); outline-offset: 2px; }
+  .msg { padding: 6px 10px; border-left: 4px solid var(--orange); background: var(--tint); font-weight: 700; margin: 8px 0; }
+  .msg:empty { display: none; }
+  .plots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 720px) { .plots { grid-template-columns: minmax(0, 1fr); } }
+  .plots svg { display: block; width: 100%; height: auto; }
+  .plots p { font-variant-numeric: tabular-nums; }
+  table { border-collapse: collapse; }
+  th, td { padding: 4px 14px 4px 0; text-align: right; font-variant-numeric: tabular-nums; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  fieldset { border: 2px solid var(--line); border-radius: 6px; margin: 0; padding: 4px 12px 8px; }
+  .choices label { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 400; }
+  input[type="radio"] { width: 22px; height: 22px; accent-color: var(--orange); margin: 0; flex: none; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+<h1>How Wide a Range?</h1>
+<p>A machine turns an input <b>x</b> into an output <b>y</b>. It follows one of two rules, and you do not know which:</p>
+<ul class="rules">
+  <li><b>Rule A:</b> y is proportional to x.</li>
+  <li><b>Rule B:</b> y squared is proportional to x.</li>
+</ul>
+<p>Choose where to measure. Every reading scatters a little, as a real one does. Then decide which rule the machine follows.</p>
+
+<h2>1. Choose where to measure</h2>
+<div class="row">
+  <div class="field"><label for="lo">Lowest x</label><input type="text" id="lo" inputmode="decimal" autocomplete="off" aria-describedby="limits"></div>
+  <div class="field"><label for="hi">Highest x</label><input type="text" id="hi" inputmode="decimal" autocomplete="off" aria-describedby="limits"></div>
+  <div class="field"><label for="n">Settings of x</label><select id="n"></select></div>
+  <button type="button" class="primary" id="measure">Measure</button>
+</div>
+<p class="note" id="limits"></p>
+<p class="msg" id="problem" role="alert"></p>
+
+<div id="results" hidden>
+  <h2>2. Read the data</h2>
+  <div id="table"></div>
+  <div class="plots">
+    <div><div id="plotA"></div><p id="statA"></p></div>
+    <div><div id="plotB"></div><p id="statB"></p></div>
+  </div>
+  <p class="note">Each graph has the straight line that fits its points best, drawn solid where you measured and dashed where you did not. The open circle is where that line meets x = 0.</p>
+
+  <h2>3. Decide</h2>
+  <fieldset>
+    <legend>Which rule does this machine follow?</legend>
+    <div class="choices">
+      <label><input type="radio" name="pick" value="line"> Rule A: y is proportional to x</label>
+      <label><input type="radio" name="pick" value="root"> Rule B: y squared is proportional to x</label>
+      <label><input type="radio" name="pick" value="none"> I cannot tell from this data</label>
+    </div>
+  </fieldset>
+  <div class="row" style="margin-top:12px">
+    <button type="button" id="check">Check</button>
+    <button type="button" id="again">New machine</button>
+  </div>
+  <p class="msg" id="outcome" role="status" aria-live="polite"></p>
+  <p id="score"></p>
+</div>
+<p class="note" style="margin-top:16px">Mockup for the owner's ruling; not part of the site. Nothing is stored; a new machine forgets the last.</p>
+</div></div>
+
+<script>
+// BEGIN CORE (test.mjs runs exactly this block)
+const X_LOW = 5, X_HIGH = 100;        // the machine accepts inputs in this range
+const MIN_WIDTH = 5;                  // highest x must exceed lowest x by at least this
+const N_MIN = 3, N_MAX = 8, N_DEFAULT = 5;
+const LO_DEFAULT = 60, HI_DEFAULT = 100;
+const SCATTER_REL = 0.03, SCATTER_ABS = 0.3;   // one standard deviation: 3% of the reading plus 0.3
+// Both rules give y = 100 at x = 100, so neither is recognisable by its size.
+const RULES = {
+  line: { name: "Rule A", label: "y is proportional to x", f: (x) => x },
+  root: { name: "Rule B", label: "y squared is proportional to x", f: (x) => 10 * Math.sqrt(x) },
+};
+
+const round1 = (v) => Math.round(v * 10) / 10;
+
+// n settings evenly spaced from lo to hi, to a tenth.
+function settings(lo, hi, n) {
+  return Array.from({ length: n }, (_, i) => round1(lo + (hi - lo) * i / (n - 1)));
+}
+
+// A standard normal draw from a uniform source on [0, 1) (Box and Muller).
+function standardNormal(rand) {
+  return Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand());
+}
+
+// One reading at each setting, to a tenth.
+function measure(rule, xs, rand) {
+  return xs.map((x) => { const y = RULES[rule].f(x); return round1(y + (SCATTER_REL * y + SCATTER_ABS) * standardNormal(rand)); });
+}
+
+// Ordinary least squares with R squared and the standard uncertainty of the intercept.
+function linfit(xs, ys) {
+  const n = xs.length;
+  const mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
+  let sxx = 0, sxy = 0, syy = 0;
+  for (let i = 0; i < n; i++) { sxx += (xs[i] - mx) ** 2; sxy += (xs[i] - mx) * (ys[i] - my); syy += (ys[i] - my) ** 2; }
+  const slope = sxy / sxx, intercept = my - slope * mx;
+  let sse = 0;
+  for (let i = 0; i < n; i++) sse += (ys[i] - (slope * xs[i] + intercept)) ** 2;
+  const seIntercept = Math.sqrt(sse / (n - 2)) * Math.sqrt(1 / n + mx * mx / sxx);
+  return { slope, intercept, r2: syy === 0 ? 1 : 1 - sse / syy, seIntercept };
+}
+
+// The two graphs a student would make: y against x, and y squared against x.
+function analyse(xs, ys) {
+  return { direct: linfit(xs, ys), squared: linfit(xs, ys.map((y) => y * y)) };
+}
+
+// A typed number: digits with an optional decimal part, nothing else.
+const NUMBER_RE = /^\d+(\.\d+)?$/;
+function parseX(text) {
+  const t = String(text).trim();
+  return NUMBER_RE.test(t) ? Number(t) : null;
+}
+
+// Returns "" when the range is usable, or the sentence to show.
+function problemWith(lo, hi) {
+  if (lo === null || hi === null) return "Type a number for the lowest and the highest x.";
+  if (lo < X_LOW || hi > X_HIGH) return `The machine only accepts x from ${X_LOW} to ${X_HIGH}.`;
+  if (hi - lo < MIN_WIDTH) return `The highest x must be at least ${MIN_WIDTH} more than the lowest.`;
+  return "";
+}
+
+// A value and its uncertainty, the value rounded to the uncertainty's first figure.
+function plusMinus(value, unc) {
+  if (!(unc > 0) || !isFinite(unc)) return String(round1(value));
+  const place = Math.pow(10, Math.floor(Math.log10(unc)));
+  const u = Math.round(unc / place) * place, v = Math.round(value / place) * place;
+  const digits = Math.max(0, -Math.floor(Math.log10(place)));
+  return `${v.toFixed(digits)} ± ${u.toFixed(digits)}`;
+}
+function statText(fit) {
+  return `R² = ${fit.r2.toFixed(3)}. The line meets x = 0 at ${plusMinus(fit.intercept, fit.seIntercept)}.`;
+}
+
+function niceStep(raw) {
+  const p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p;
+  return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p;
+}
+
+// One graph. The x axis always runs 0 to 100 so the part measured is seen against the whole.
+const PLOT = { W: 440, H: 340, L: 78, R: 14, T: 32, B: 54 };
+function plotSvg(title, yName, xs, ys, fit) {
+  const P = PLOT, f1 = (v) => v.toFixed(1);
+  const at = (x) => fit.slope * x + fit.intercept;
+  const top = Math.max(...ys, at(0), at(X_HIGH)), bottom = Math.min(0, ...ys, at(0), at(X_HIGH));
+  const step = niceStep((top - bottom) / 5);
+  const yMax = Math.ceil(top / step) * step, yMin = Math.floor(bottom / step) * step;
+  const px = (v) => P.L + v / X_HIGH * (P.W - P.L - P.R);
+  const py = (v) => P.H - P.B - (v - yMin) / (yMax - yMin) * (P.H - P.T - P.B);
+  const lo = Math.min(...xs), hi = Math.max(...xs);
+  const label = `${title}. ${xs.length} points from x = ${lo} to x = ${hi}, with the best straight line. ${statText(fit)}`;
+  let s = `<svg viewBox="0 0 ${P.W} ${P.H}" role="img" aria-label="${label}" font-size="16">`;
+  s += `<text x="${P.L}" y="18" font-weight="700" font-size="18">${title}</text>`;
+  s += `<rect x="${f1(px(lo))}" y="${P.T}" width="${f1(px(hi) - px(lo))}" height="${P.H - P.T - P.B}" fill="#fff3ee"/>`;
+  s += `<path d="M${P.L} ${P.T}V${P.H - P.B}" stroke="#000" stroke-width="1.5"/><path d="M${P.L} ${f1(py(0))}H${P.W - P.R}" stroke="#000" stroke-width="1.5"/>`;
+  for (let v = 0; v <= X_HIGH; v += 20) s += `<path d="M${f1(px(v))} ${f1(py(0))}v5" stroke="#000"/><text x="${f1(px(v))}" y="${P.H - P.B + 24}" text-anchor="middle">${v}</text>`;
+  for (let v = yMin; v <= yMax + step / 2; v += step) s += `<path d="M${P.L - 5} ${f1(py(v))}h5" stroke="#000"/><text x="${P.L - 8}" y="${f1(py(v) + 5)}" text-anchor="end">${Number(v.toPrecision(6))}</text>`;
+  s += `<text x="${(P.L + P.W - P.R) / 2}" y="${P.H - 8}" text-anchor="middle" font-weight="700">x</text>`;
+  s += `<text transform="translate(14 ${(P.T + P.H - P.B) / 2}) rotate(-90)" text-anchor="middle" font-weight="700">${yName}</text>`;
+  s += `<path d="M${f1(px(0))} ${f1(py(at(0)))}L${f1(px(lo))} ${f1(py(at(lo)))}M${f1(px(hi))} ${f1(py(at(hi)))}L${f1(px(X_HIGH))} ${f1(py(at(X_HIGH)))}" stroke="#000" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+  s += `<path d="M${f1(px(lo))} ${f1(py(at(lo)))}L${f1(px(hi))} ${f1(py(at(hi)))}" stroke="#000" stroke-width="2"/>`;
+  s += `<circle cx="${f1(px(0))}" cy="${f1(py(at(0)))}" r="6" fill="#fff" stroke="#000" stroke-width="2"/>`;
+  xs.forEach((x, i) => { s += `<circle cx="${f1(px(x))}" cy="${f1(py(ys[i]))}" r="5" fill="#D73F09" stroke="#000" stroke-width="1.5"/>`; });
+  return s + "</svg>";
+}
+
+function tableHtml(xs, ys) {
+  return `<table><caption class="note" style="text-align:left">Your readings</caption><thead><tr><th scope="col">x</th><th scope="col">y</th><th scope="col">y²</th></tr></thead><tbody>` +
+    xs.map((x, i) => `<tr><td>${x.toFixed(1)}</td><td>${ys[i].toFixed(1)}</td><td>${(ys[i] * ys[i]).toFixed(0)}</td></tr>`).join("") + "</tbody></table>";
+}
+
+// What the page says after Check. pick is "line", "root" or "none".
+function outcomeText(pick, rule) {
+  if (pick === "none") return "Then change where you measure, and measure again.";
+  const truth = `This machine follows ${RULES[rule].name}: ${RULES[rule].label}.`;
+  return (pick === rule ? "Yes. " : "No. ") + truth;
+}
+function scoreText(right, checked) {
+  return checked === 0 ? "" : `Machines identified: ${right} of ${checked}.`;
+}
+// END CORE
+
+const $ = (id) => document.getElementById(id);
+const state = { rule: null, xs: null, ys: null, right: 0, checked: 0, revealed: false };
+
+function newMachine() {
+  state.rule = Math.random() < 0.5 ? "line" : "root";
+  state.xs = state.ys = null; state.revealed = false;
+  $("results").hidden = true; $("outcome").textContent = ""; $("check").disabled = false;
+  for (const r of document.querySelectorAll('input[name="pick"]')) r.checked = false;
+}
+
+function measureNow() {
+  const lo = parseX($("lo").value), hi = parseX($("hi").value);
+  const problem = problemWith(lo, hi);
+  $("problem").textContent = problem;
+  $("lo").setAttribute("aria-invalid", problem ? "true" : "false");
+  $("hi").setAttribute("aria-invalid", problem ? "true" : "false");
+  if (problem) return;
+  state.xs = settings(lo, hi, Number($("n").value));
+  state.ys = measure(state.rule, state.xs, Math.random);
+  const a = analyse(state.xs, state.ys);
+  $("table").innerHTML = tableHtml(state.xs, state.ys);
+  $("plotA").innerHTML = plotSvg("y against x", "y", state.xs, state.ys, a.direct);
+  $("plotB").innerHTML = plotSvg("y squared against x", "y²", state.xs, state.ys.map((y) => y * y), a.squared);
+  $("statA").textContent = statText(a.direct);
+  $("statB").textContent = statText(a.squared);
+  if (!state.revealed) $("outcome").textContent = "";
+  $("results").hidden = false;
+}
+
+function checkNow() {
+  const picked = document.querySelector('input[name="pick"]:checked');
+  if (!picked) { $("outcome").textContent = "Choose one of the three answers first."; return; }
+  $("outcome").textContent = outcomeText(picked.value, state.rule);
+  if (picked.value === "none") return;
+  state.checked++; if (picked.value === state.rule) state.right++;
+  state.revealed = true; $("check").disabled = true;
+  $("score").textContent = scoreText(state.right, state.checked);
+}
+
+$("lo").value = LO_DEFAULT; $("hi").value = HI_DEFAULT;
+$("n").innerHTML = Array.from({ length: N_MAX - N_MIN + 1 }, (_, i) => N_MIN + i)
+  .map((n) => `<option${n === N_DEFAULT ? " selected" : ""}>${n}</option>`).join("");
+$("limits").textContent = `x can be anything from ${X_LOW} to ${X_HIGH}. Each press of Measure takes one new reading at every setting and replaces the last set.`;
+$("measure").addEventListener("click", measureNow);
+$("check").addEventListener("click", checkNow);
+$("again").addEventListener("click", newMachine);
+for (const id of ["lo", "hi"]) $(id).addEventListener("keydown", (e) => { if (e.key === "Enter") measureNow(); });
+newMachine();
+</script>
+</body>
+</html>

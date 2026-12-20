@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" aria-labelledby="agree-t agree-d" font-family='"Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif' font-size="14">
+<title id="agree-t">Do two measurements agree? Three cases</title>
+<desc id="agree-d">Three panels of points with error bars on a vertical scale. First: A is 0.46 plus or minus 0.02 and B is 0.53 plus or minus 0.02; the bars do not overlap, so the measurements are distinct. Second: the same values with plus or minus 0.05; the bars overlap, so you cannot rule out that they are the same. Third: a prediction of 0.50 drawn as a line. C is 0.57 plus or minus 0.04 and its whole bar is above the line, so C deviates from the prediction. D is 0.53 plus or minus 0.04 and its bar reaches the line, so D does not.</desc>
+<rect width="720" height="330" fill="#FFFFFF"/>
+<text x="20" y="26" font-weight="700" font-size="16">1. No overlap</text>
+<path d="M64 52V238" stroke="#000000" stroke-width="1.5"/>
+<path d="M59 216.9H64" stroke="#000000"/><text x="56" y="220.9" text-anchor="end" font-size="12">0.40</text>
+<path d="M59 184.2H64" stroke="#000000"/><text x="56" y="188.2" text-anchor="end" font-size="12">0.45</text>
+<path d="M59 151.5H64" stroke="#000000"/><text x="56" y="155.5" text-anchor="end" font-size="12">0.50</text>
+<path d="M59 118.8H64" stroke="#000000"/><text x="56" y="122.8" text-anchor="end" font-size="12">0.55</text>
+<path d="M59 86.2H64" stroke="#000000"/><text x="56" y="90.2" text-anchor="end" font-size="12">0.60</text>
+<path d="M114 164.6V190.8M105 164.6h18M105 190.8h18" stroke="#000000" stroke-width="2"/><circle cx="114" cy="177.7" r="6" fill="#D73F09" stroke="#000000" stroke-width="1.5"/><text x="127" y="182.7" font-weight="700">A</text>
+<path d="M174 118.8V145M165 118.8h18M165 145h18" stroke="#000000" stroke-width="2"/><circle cx="174" cy="131.9" r="6" fill="#D73F09" stroke="#000000" stroke-width="1.5"/><text x="187" y="136.9" font-weight="700">B</text>
+<text x="20" y="266" font-size="14">The two measurements</text>
+<text x="20" y="285" font-size="14">are distinct.</text>
+<text x="255" y="26" font-weight="700" font-size="16">2. Overlap</text>
+<path d="M299 52V238" stroke="#000000" stroke-width="1.5"/>
+<path d="M294 216.9H299" stroke="#000000"/><text x="291" y="220.9" text-anchor="end" font-size="12">0.40</text>
+<path d="M294 184.2H299" stroke="#000000"/><text x="291" y="188.2" text-anchor="end" font-size="12">0.45</text>
+<path d="M294 151.5H299" stroke="#000000"/><text x="291" y="155.5" text-anchor="end" font-size="12">0.50</text>
+<path d="M294 118.8H299" stroke="#000000"/><text x="291" y="122.8" text-anchor="end" font-size="12">0.55</text>
+<path d="M294 86.2H299" stroke="#000000"/><text x="291" y="90.2" text-anchor="end" font-size="12">0.60</text>
+<rect x="299" y="145" width="161" height="19.6" fill="#fff3ee" stroke="#D73F09" stroke-dasharray="4 3"/><text x="460" y="140" text-anchor="end" font-size="12">shared range</text>
+<path d="M349 145V210.4M340 145h18M340 210.4h18" stroke="#000000" stroke-width="2"/><circle cx="349" cy="177.7" r="6" fill="#D73F09" stroke="#000000" stroke-width="1.5"/><text x="362" y="182.7" font-weight="700">A</text>
+<path d="M409 99.2V164.6M400 99.2h18M400 164.6h18" stroke="#000000" stroke-width="2"/><circle cx="409" cy="131.9" r="6" fill="#D73F09" stroke="#000000" stroke-width="1.5"/><text x="422" y="136.9" font-weight="700">B</text>
+<text x="255" y="266" font-size="14">Same values, larger uncertainty:</text>
+<text x="255" y="285" font-size="14">you cannot rule out that</text>
+<text x="255" y="304" font-size="14">they are the same.</text>
+<text x="490" y="26" font-weight="700" font-size="16">3. Against a prediction</text>
+<path d="M534 52V238" stroke="#000000" stroke-width="1.5"/>
+<path d="M529 216.9H534" stroke="#000000"/><text x="526" y="220.9" text-anchor="end" font-size="12">0.40</text>
+<path d="M529 184.2H534" stroke="#000000"/><text x="526" y="188.2" text-anchor="end" font-size="12">0.45</text>
+<path d="M529 151.5H534" stroke="#000000"/><text x="526" y="155.5" text-anchor="end" font-size="12">0.50</text>
+<path d="M529 118.8H534" stroke="#000000"/><text x="526" y="122.8" text-anchor="end" font-size="12">0.55</text>
+<path d="M529 86.2H534" stroke="#000000"/><text x="526" y="90.2" text-anchor="end" font-size="12">0.60</text>
+<path d="M534 151.5H695" stroke="#000000" stroke-width="2" stroke-dasharray="7 4"/><text x="695" y="167.5" text-anchor="end" font-size="12">prediction</text>
+<path d="M584 79.6V131.9M575 79.6h18M575 131.9h18" stroke="#000000" stroke-width="2"/><circle cx="584" cy="105.8" r="6" fill="#D73F09" stroke="#000000" stroke-width="1.5"/><text x="597" y="110.8" font-weight="700">C</text>
+<path d="M644 105.8V158.1M635 105.8h18M635 158.1h18" stroke="#000000" stroke-width="2"/><circle cx="644" cy="131.9" r="6" fill="#D73F09" stroke="#000000" stroke-width="1.5"/><text x="657" y="136.9" font-weight="700">D</text>
+<text x="490" y="266" font-size="14">C's whole bar misses the line:</text>
+<text x="490" y="285" font-size="14">C deviates from the prediction.</text>
+<text x="490" y="304" font-size="14">D's bar reaches it: D does not.</text>
+</svg>

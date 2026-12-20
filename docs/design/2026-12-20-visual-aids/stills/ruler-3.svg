@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" role="img" aria-labelledby="ruler3-t ruler3-d" font-family='"Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif' font-size="15">
+<title id="ruler3-t">3. Value and uncertainty</title>
+<desc id="ruler3-d">The same block and ruler. The interval from 7.3 to 7.4 cm is reported as its middle, plus or minus half its width: 7.35 cm ± 0.05 cm.</desc>
+<rect width="320" height="280" fill="#FFFFFF"/>
+<text x="12" y="24" font-weight="700" font-size="16">3. Value and uncertainty</text>
+<rect x="0" y="90" width="120.8" height="60" fill="#d9d9d9" stroke="#000000" stroke-width="1.5"/>
+<rect x="8" y="150" width="304" height="64" fill="#fff3ee" stroke="#000000" stroke-width="1.5"/>
+<path d="M20 150v26" stroke="#000000" stroke-width="2"/>
+<path d="M48 150v14" stroke="#000000" stroke-width="1.2"/>
+<path d="M76 150v14" stroke="#000000" stroke-width="1.2"/>
+<path d="M104 150v14" stroke="#000000" stroke-width="1.2"/>
+<path d="M132 150v14" stroke="#000000" stroke-width="1.2"/>
+<path d="M160 150v20" stroke="#000000" stroke-width="1.2"/>
+<path d="M188 150v14" stroke="#000000" stroke-width="1.2"/>
+<path d="M216 150v14" stroke="#000000" stroke-width="1.2"/>
+<path d="M244 150v14" stroke="#000000" stroke-width="1.2"/>
+<path d="M272 150v14" stroke="#000000" stroke-width="1.2"/>
+<path d="M300 150v26" stroke="#000000" stroke-width="2"/>
+<text x="20" y="198" text-anchor="middle" font-weight="700">7</text>
+<text x="300" y="198" text-anchor="middle" font-weight="700">8</text>
+<text x="160" y="202" text-anchor="middle" fill="#4d4d4d" font-size="13">cm</text>
+<path d="M104 66V164" stroke="#D73F09" stroke-width="2.5" stroke-dasharray="5 3"/>
+<path d="M132 66V164" stroke="#D73F09" stroke-width="2.5" stroke-dasharray="5 3"/>
+<path d="M104 66H132" stroke="#D73F09" stroke-width="7"/>
+<circle cx="118" cy="66" r="5" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="140" y="71">middle 7.35</text>
+<text x="12" y="250" font-weight="700" font-size="18">7.35 cm ± 0.05 cm</text>
+<text x="12" y="271">The uncertainty is half the range.</text>
+</svg>

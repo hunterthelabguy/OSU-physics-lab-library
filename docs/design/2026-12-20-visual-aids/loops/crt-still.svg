@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="crt-still-t crt-still-d" font-family='"Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif' font-size="14">
+<title id="crt-still-t">An electron's path through the three regions of the tube</title>
+<desc id="crt-still-d">A side view of the tube with dots marking one electron at equal time intervals. Region 1, the accelerating field: electrons start at rest and speed up along the tube. Region 2, the deflecting field: while they are between the plates they are pushed sideways and their path curves. Region 3, no field: they travel in a straight line to the screen. The total deflection is how far the spot lands from where an undeflected beam would land. In region 1 the dots start close together and spread apart. In region 2 the path curves. In region 3 the dots are evenly spaced on a straight, slanted line.</desc>
+<rect width="720" height="360" fill="#FFFFFF"/>
+<defs><marker id="crt-still-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#000000"/></marker></defs>
+<rect x="80" y="66" width="160" height="232" fill="#fff3ee"/><rect x="400" y="66" width="260" height="232" fill="#fff3ee"/>
+<text x="160" y="54" text-anchor="middle" font-weight="700" font-size="16">1. Speed up</text>
+<text x="320" y="54" text-anchor="middle" font-weight="700" font-size="16">2. Deflect</text>
+<text x="530" y="54" text-anchor="middle" font-weight="700" font-size="16">3. Coast</text>
+<rect x="54" y="220" width="22" height="24" fill="#000000"/><text x="74" y="262" text-anchor="end" font-size="12">source</text>
+<path d="M80 96V220M80 244V282M240 96V220M240 244V282" stroke="#000000" stroke-width="3"/>
+<path d="M254 178H386M254 268H386" stroke="#000000" stroke-width="5"/>
+<path d="M660 66V298" stroke="#000000" stroke-width="6"/><text x="660" y="54" text-anchor="middle" font-size="12">screen</text>
+<path d="M120 120H200" stroke="#000000" stroke-width="1.5" marker-end="url(#crt-still-ah)"/><text x="160" y="112" text-anchor="middle" font-size="12">push along the tube</text>
+<path d="M274 258V196" stroke="#000000" stroke-width="1.5" marker-end="url(#crt-still-ah)"/><text x="284" y="254" font-size="12">sideways push</text>
+<path d="M240 232H660" stroke="#767676" stroke-width="1.5" stroke-dasharray="3 5"/>
+<path d="M676 232V104.5" stroke="#000000" stroke-width="1.5" marker-start="url(#crt-still-ah)" marker-end="url(#crt-still-ah)"/><text x="684" y="173.3" font-weight="700" font-size="16">Δy</text>
+<path d="M82 314H238" stroke="#000000" marker-start="url(#crt-still-ah)" marker-end="url(#crt-still-ah)"/><text x="160" y="332" text-anchor="middle" font-size="13">L1</text>
+<path d="M242 314H398" stroke="#000000" marker-start="url(#crt-still-ah)" marker-end="url(#crt-still-ah)"/><text x="320" y="332" text-anchor="middle" font-size="13">L2</text>
+<path d="M402 314H658" stroke="#000000" marker-start="url(#crt-still-ah)" marker-end="url(#crt-still-ah)"/><text x="530" y="332" text-anchor="middle" font-size="13">L3</text>
+<text x="20" y="352" font-size="12" fill="#4d4d4d">A schematic of the model, not to scale.</text>
+<path d="M80 232L80.1 232L80.5 232L81.2 232L82.1 232L83.3 232L84.8 232L86.6 232L88.6 232L90.8 232L93.4 232L96.2 232L99.3 232L102.6 232L106.2 232L110.1 232L114.2 232L118.6 232L123.3 232L128.3 232L133.5 232L139 232L144.7 232L150.7 232L157 232L163.6 232L170.4 232L177.5 232L184.8 232L192.4 232L200.3 232L208.5 232L216.9 232L225.6 232L234.5 232L243.7 232L253 231.8L262.3 231.4L271.5 230.8L280.7 230.1L290 229.1L299.2 227.9L308.5 226.5L317.7 224.9L327 223.1L336.3 221.1L345.5 219L354.8 216.6L364 214L373.3 211.2L382.5 208.2L391.7 205L401 201.6L410.2 198.2L419.5 194.7L428.7 191.2L438 187.8L447.2 184.3L456.5 180.8L465.8 177.3L475 173.9L484.2 170.4L493.5 166.9L502.7 163.5L512 160L521.2 156.5L530.5 153.1L539.8 149.6L549 146.1L558.3 142.7L567.5 139.2L576.7 135.7L586 132.3L595.2 128.8L604.5 125.3L613.8 121.8L623 118.4L632.3 114.9L641.5 111.4L650.8 108L660 104.5" fill="none" stroke="#D73F09" stroke-width="2"/>
+<circle cx="80" cy="232" r="5" fill="#D73F09" stroke="#000000" stroke-width="1.5"/>
+<circle cx="82.1" cy="232" r="5" fill="#D73F09" stroke="#000000" stroke-width="1.5"/>
+<circle cx="88.6" cy="232" r="5" fill="#D73F09" stroke="#000000" stroke-width="1.5"/>
+<circle cx="99.3" cy="232" r="5" fill="#D73F09" stroke="#000000" stroke-width="1.5"/>
+<circle cx="114.2" cy="232" r="5" fill="#D73F09" stroke="#000000" stroke-width="1.5"/>
+<circle cx="133.5" cy="232" r="5" fill="#D73F09" stroke="#000000" stroke-width="1.5"/>
+<circle cx="157" cy="232" r="5" fill="#D73F09" stroke="#000000" stroke-width="1.5"/>
+<circle cx="184.8" cy="232" r="5" fill="#D73F09" stroke="#000000" stroke-width="1.5"/>
+<circle cx="216.9" cy="232" r="5" fill="#D73F09" stroke="#000000" stroke-width="1.5"/>
+<circle cx="253" cy="231.8" r="5" fill="#D73F09" stroke="#000000" stroke-width="1.5"/>
+<circle cx="290" cy="229.1" r="5" fill="#D73F09" stroke="#000000" stroke-width="1.5"/>
+<circle cx="327" cy="223.1" r="5" fill="#D73F09" stroke="#000000" stroke-width="1.5"/>
+<circle cx="364" cy="214" r="5" fill="#D73F09" stroke="#000000" stroke-width="1.5"/>
+<circle cx="401" cy="201.6" r="5" fill="#D73F09" stroke="#000000" stroke-width="1.5"/>
+<circle cx="438" cy="187.8" r="5" fill="#D73F09" stroke="#000000" stroke-width="1.5"/>
+<circle cx="475" cy="173.9" r="5" fill="#D73F09" stroke="#000000" stroke-width="1.5"/>
+<circle cx="512" cy="160" r="5" fill="#D73F09" stroke="#000000" stroke-width="1.5"/>
+<circle cx="549" cy="146.1" r="5" fill="#D73F09" stroke="#000000" stroke-width="1.5"/>
+<circle cx="586" cy="132.3" r="5" fill="#D73F09" stroke="#000000" stroke-width="1.5"/>
+<circle cx="623" cy="118.4" r="5" fill="#D73F09" stroke="#000000" stroke-width="1.5"/>
+<circle cx="660" cy="104.5" r="5" fill="#D73F09" stroke="#000000" stroke-width="1.5"/>
+<text x="700" y="352" text-anchor="end" font-size="12" fill="#4d4d4d">Dots: one electron at equal time intervals.</text>
+</svg>

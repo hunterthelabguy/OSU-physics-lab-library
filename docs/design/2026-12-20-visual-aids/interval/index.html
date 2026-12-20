@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Push an Interval Through a Formula</title>
+<style>
+  /* Palette of the sims: Beaver Orange, black, white; the greys and the tint are the sims' placeholder neutrals. */
+  :root { --orange: #D73F09; --black: #000000; --white: #FFFFFF; --muted: #4d4d4d; --line: #767676; --tint: #fff3ee; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--white); color: var(--black); font-size: 1rem; line-height: 1.4;
+    font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  .wrap { width: 100%; max-width: 60rem; margin: 0 auto; padding: 0 16px 32px; }
+  .topbar { border-top: 6px solid var(--orange); }
+  h1 { font-size: 1.5rem; line-height: 1.2; margin: 12px 0 4px; }
+  p { margin: 0 0 8px; }
+  .note { font-size: 0.875rem; color: var(--muted); }
+  fieldset { border: 2px solid var(--line); border-radius: 6px; margin: 12px 0; padding: 4px 12px 8px; }
+  legend { font-weight: 700; padding: 0 4px; }
+  .choices { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .choices label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 1.125rem; }
+  input[type="radio"] { width: 22px; height: 22px; accent-color: var(--orange); margin: 0; }
+  .slider label { font-weight: 700; display: block; }
+  input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--orange); }
+  :focus-visible { outline: 3px solid var(--black); outline-offset: 2px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; align-items: start; }
+  @media (max-width: 720px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  svg { display: block; width: 100%; height: auto; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .msg { padding: 6px 10px; border-left: 4px solid var(--orange); background: var(--tint); font-weight: 700; margin-top: 12px; }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+<h1>Push an Interval Through a Formula</h1>
+<p>A measured value <b>x</b> has an uncertainty, so it is an interval. Put the low end and the high end of that interval through a formula, and the result <b>w</b> is an interval too. Move <b>x</b> and change the formula to see how wide the result's interval is.</p>
+
+<fieldset>
+  <legend>Formula</legend>
+  <div class="choices" id="choices"></div>
+</fieldset>
+
+<div class="slider">
+  <label for="x">Measured value: <span id="xlabel"></span></label>
+  <input type="range" id="x">
+</div>
+
+<div class="grid">
+  <div id="plot"></div>
+  <div>
+    <table>
+      <caption class="sr-only" style="position:absolute;left:-9999px">The interval before and after the formula</caption>
+      <thead><tr><th scope="col">Quantity</th><th scope="col">Value</th><th scope="col">Relative uncertainty</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="msg" id="growth" role="status" aria-live="polite"></p>
+    <p class="note" style="margin-top:8px">The result is reported the way the lab handouts do when a value is calculated from one measurement: the middle of the two results, plus or minus half their difference.</p>
+  </div>
+</div>
+<p class="note" style="margin-top:16px">Mockup for the owner's ruling; not part of the site. Numbers have no units on purpose.</p>
+</div></div>
+
+<script>
+// BEGIN CORE (test.mjs runs exactly this block)
+const DX = 0.4;                 // the uncertainty in x, fixed
+const X_MIN = 2, X_MAX = 10, X_STEP = 0.1, X_DEFAULT = 4;
+const FORMULAS = [
+  { id: "p1", label: "w = x", say: "w equals x", power: 1 },
+  { id: "p2", label: "w = x²", say: "w equals x squared", power: 2 },
+  { id: "ph", label: "w = √x", say: "w equals the square root of x", power: 0.5 },
+  { id: "m2", label: "w = 1/x²", say: "w equals one over x squared", power: -2 },
+];
+const FORMULA_DEFAULT = "p2";
+
+function evaluate(power, x) { return Math.pow(x, power); }
+
+// Put both ends of x ± dx through the formula. The result is reported as the middle of the two
+// ends plus or minus half their difference.
+function pushInterval(power, x, dx) {
+  const a = evaluate(power, x - dx), b = evaluate(power, x + dx);
+  const lo = Math.min(a, b), hi = Math.max(a, b);
+  const mid = (lo + hi) / 2, half = (hi - lo) / 2;
+  const relIn = dx / x, relOut = half / mid;
+  return { lo, hi, mid, half, relIn, relOut, growth: relOut / relIn, direct: evaluate(power, x) };
+}
+
+// A number to n significant figures, without exponent notation in this page's range.
+function sig(v, n) {
+  if (v === 0) return "0";
+  const digits = Math.max(0, n - 1 - Math.floor(Math.log10(Math.abs(v))));
+  return v.toFixed(Math.min(digits, 6));
+}
+const percent = (v) => sig(100 * v, 2) + "%";
+
+function growthText(r) {
+  const g = sig(r.growth, 2);
+  if (Math.abs(r.growth - 1) < 0.05) return "The relative uncertainty of w is the same as that of x.";
+  return `The relative uncertainty of w is ${g} times that of x.`;
+}
+
+// The picture: the curve, the interval in x as a column, the interval in w as a row.
+const PLOT = { W: 560, H: 400, L: 76, R: 16, T: 16, B: 64, X_LO: 1, X_HI: 11 };
+function plotSvg(power, x, dx) {
+  const P = PLOT, r = pushInterval(power, x, dx);
+  const wTop = Math.max(evaluate(power, X_MIN - DX), evaluate(power, X_MAX + DX)) * 1.05;
+  const px = (v) => P.L + (v - P.X_LO) / (P.X_HI - P.X_LO) * (P.W - P.L - P.R);
+  const py = (v) => P.H - P.B - (v / wTop) * (P.H - P.T - P.B);
+  const f1 = (v) => v.toFixed(1);
+  let curve = "";
+  for (let i = 0; i <= 100; i++) {
+    const v = X_MIN - DX + (X_MAX + DX - (X_MIN - DX)) * i / 100;
+    curve += (i ? "L" : "M") + f1(px(v)) + " " + f1(py(evaluate(power, v)));
+  }
+  const xa = px(x - dx), xb = px(x + dx), ya = py(r.lo), yb = py(r.hi), base = P.H - P.B;
+  const formula = FORMULAS.find((f) => f.power === power);
+  const label = `Graph of ${formula ? formula.say : "the formula"}. The interval in x from ${sig(x - dx, 3)} to ${sig(x + dx, 3)} becomes the interval in w from ${sig(r.lo, 3)} to ${sig(r.hi, 3)}.`;
+  let s = `<svg viewBox="0 0 ${P.W} ${P.H}" role="img" aria-label="${label}" font-size="19">`;
+  // The two bands.
+  s += `<rect x="${f1(xa)}" y="${f1(Math.min(ya, yb))}" width="${f1(xb - xa)}" height="${f1(base - Math.min(ya, yb))}" fill="#fff3ee" stroke="#D73F09" stroke-dasharray="4 3"/>`;
+  s += `<rect x="${P.L}" y="${f1(yb)}" width="${f1(xb - P.L)}" height="${f1(ya - yb)}" fill="#fff3ee" stroke="#D73F09" stroke-dasharray="4 3"/>`;
+  // Axes and their ticks.
+  s += `<path d="M${P.L} ${P.T}V${base}H${P.W - P.R}" fill="none" stroke="#000" stroke-width="1.5"/>`;
+  for (let v = 2; v <= 10; v += 2) s += `<path d="M${f1(px(v))} ${base}v5" stroke="#000"/><text x="${f1(px(v))}" y="${base + 26}" text-anchor="middle">${v}</text>`;
+  const step = niceStep(wTop / 4);
+  for (let v = 0; v <= wTop; v += step) s += `<path d="M${P.L - 5} ${f1(py(v))}h5" stroke="#000"/><text x="${P.L - 8}" y="${f1(py(v) + 6)}" text-anchor="end">${Number(sig(v, 3))}</text>`;
+  s += `<text x="${(P.L + P.W - P.R) / 2}" y="${P.H - 10}" text-anchor="middle" font-weight="700">x</text>`;
+  s += `<text x="16" y="${(P.T + base) / 2}" text-anchor="middle" font-weight="700">w</text>`;
+  s += `<path d="${curve}" fill="none" stroke="#000" stroke-width="2"/>`;
+  // Thick bars on the axes: the two intervals themselves.
+  s += `<path d="M${f1(xa)} ${base}H${f1(xb)}" stroke="#D73F09" stroke-width="7"/>`;
+  s += `<path d="M${P.L} ${f1(ya)}V${f1(yb)}" stroke="#D73F09" stroke-width="7"/>`;
+  s += `<circle cx="${f1(px(x - dx))}" cy="${f1(py(evaluate(power, x - dx)))}" r="5" fill="#fff" stroke="#000" stroke-width="2"/>`;
+  s += `<circle cx="${f1(px(x + dx))}" cy="${f1(py(evaluate(power, x + dx)))}" r="5" fill="#fff" stroke="#000" stroke-width="2"/>`;
+  return s + "</svg>";
+}
+function niceStep(raw) {
+  const p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p;
+  return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p;
+}
+
+function rowsHtml(power, x, dx) {
+  const r = pushInterval(power, x, dx);
+  const row = (name, value, rel) => `<tr><th scope="row">${name}</th><td class="num">${value}</td><td class="num">${rel}</td></tr>`;
+  return row("x", `${sig(x, 3)} ± ${sig(dx, 1)}`, percent(r.relIn)) +
+    row("w from the low end of x", sig(evaluate(power, x - dx), 3), "") +
+    row("w from the high end of x", sig(evaluate(power, x + dx), 3), "") +
+    row("w", `${sig(r.mid, 3)} ± ${sig(r.half, 2)}`, percent(r.relOut));
+}
+// END CORE
+
+const $ = (id) => document.getElementById(id);
+const slider = $("x");
+slider.min = X_MIN; slider.max = X_MAX; slider.step = X_STEP; slider.value = X_DEFAULT;
+$("choices").innerHTML = FORMULAS.map((f) =>
+  `<label><input type="radio" name="formula" value="${f.id}"${f.id === FORMULA_DEFAULT ? " checked" : ""}><span aria-hidden="true">${f.label}</span><span style="position:absolute;left:-9999px">${f.say}</span></label>`).join("");
+
+function draw() {
+  const id = document.querySelector('input[name="formula"]:checked').value;
+  const power = FORMULAS.find((f) => f.id === id).power, x = Number(slider.value);
+  $("xlabel").textContent = `x = ${sig(x, 3)} ± ${sig(DX, 1)}`;
+  slider.setAttribute("aria-valuetext", `x equals ${sig(x, 3)}, plus or minus ${sig(DX, 1)}`);
+  $("plot").innerHTML = plotSvg(power, x, DX);
+  $("rows").innerHTML = rowsHtml(power, x, DX);
+  $("growth").textContent = growthText(pushInterval(power, x, DX));
+}
+slider.addEventListener("input", draw);
+$("choices").addEventListener("change", draw);
+draw();
+</script>
+</body>
+</html>
