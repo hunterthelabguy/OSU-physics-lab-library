@@ -95,7 +95,7 @@ d)  the rating or stated calibration of the instrument
 e)  approximations and assumptions that you make while doing the experiment
 f)  variations in repeated readings made under apparently identical conditions (statistical uncertainty)
 
-A mistake is not an uncertainty. If you notice a mistake, fix it and redo the measurements it affected. A person’s limits are a source: for example, the reaction time of whoever runs the stopwatch. To put a number on a limit like this, test it: repeat the action several times on something you can check, and use your results to estimate rather than guessing. “Human error” is too vague to be a source. Say what mistake the human made and what was done to fix it.
+A mistake is not an uncertainty. If you notice a mistake, fix it and redo the measurements it affected. A person’s limits are a source: for example, the reaction time of whoever runs the stopwatch. To put a number on a limit like this, test it: repeat the action several times on something you can check, and use your results to estimate rather than guessing. “Human error” is too vague to be a source.
 
 When a measurement has several sources of uncertainty that do not depend on each other, combine them with:
 
@@ -184,13 +184,13 @@ The result is $a = 8.0 \pm 0.6$ m/s².
 
 2.  Using Excel: Type the function shown below into a cell in your Excel spreadsheet.
 
-=LINEST(*y-data range*, *x-data range*, TRUE, TRUE)
+    =LINEST(*y-data range*, *x-data range*, TRUE, TRUE)
 
-![Excel sheet with two columns of data on the left and the LINEST function on the right](ph21x-lab-handbook-media/excel-linest-entry.png){width="3.2028in" height="1.4833in" crop="0 3262 0 0"}
+    ![Excel sheet with two columns of data on the left and the LINEST function on the right](ph21x-lab-handbook-media/excel-linest-entry.png){width="3.2028in" height="1.4833in" crop="0 3262 0 0"}
 
-The function outputs two columns of values. The uncertainty in the slope is the second box down in the left column.
+    The function outputs two columns of values. The uncertainty in the slope is the second box down in the left column.
 
-![Output of the Excel LINEST function. An arrow labeled "slope" is pointing to the first cell in the first column, and an arrow labeled "uncertainty in slope" is pointing to the second cell in the first column.](ph21x-lab-handbook-media/excel-linest-output.png){width="2.8705in" height="1.3083in"}
+    ![Output of the Excel LINEST function. An arrow labeled "slope" is pointing to the first cell in the first column, and an arrow labeled "uncertainty in slope" is pointing to the second cell in the first column.](ph21x-lab-handbook-media/excel-linest-output.png){width="2.8705in" height="1.3083in"}
 
 ## Predictions, Hypotheses, and Models {#predictions-hypotheses-models}
 

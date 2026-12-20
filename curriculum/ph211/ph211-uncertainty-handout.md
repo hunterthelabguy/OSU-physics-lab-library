@@ -97,7 +97,7 @@ d)  the rating or stated calibration of the instrument; (see Part 2)
 e)  approximations and assumptions that you make while doing the experiment; and
 f)  variations in repeated readings made under apparently identical conditions (statistical uncertainty) (see Part 3).
 
-A mistake is not an uncertainty. If you notice a mistake, fix it and redo the measurements it affected. A person’s limits are a source: for example, the reaction time of whoever runs the stopwatch. To put a number on a limit like this, test it: repeat the action several times on something you can check, and use your results to estimate rather than guessing. “Human error” is too vague to be a source. Say what mistake the human made and what was done to fix it.
+A mistake is not an uncertainty. If you notice a mistake, fix it and redo the measurements it affected. A person’s limits are a source: for example, the reaction time of whoever runs the stopwatch. To put a number on a limit like this, test it: repeat the action several times on something you can check, and use your results to estimate rather than guessing. “Human error” is too vague to be a source.
 
 ::: {.question #ph211-uncertainty:flat-surface-humid-air}
 **How might your estimate of the height of the ball change if it were on a flat surface instead of a ramp? What might your uncertainty be in that case? What if the air were very humid, causing your wooden meter stick to expand slightly? (These are examples of the effects of environmental conditions on your measurement.)**

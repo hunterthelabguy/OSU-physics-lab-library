@@ -18,7 +18,7 @@
 -- on a page the SVG becomes a group with that name, so a screen reader
 -- hears what the drawing's arrows and shapes show before the pictures'
 -- own alt text; in Word it leads the PNG's alt text. A figure with no
--- `drawings` is an SVG written by hand and committed (D-0229 (5)); it is
+-- `drawings` is an SVG written by hand and committed (D-0231 (5)); it is
 -- placed the same way, and its `label` is its whole description.
 --
 -- A table (D-0130) is wrapped, in HTML only, in a `table-scroll` box the

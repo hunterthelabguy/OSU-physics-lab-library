@@ -145,7 +145,7 @@ For each trial, you will make one measurement of the period, which will have an 
 - Based on this, decide how many times you’ll let the pendulum swing during each trial. If you decide to let it swing more than once, the tips below will be helpful.
   - Clicking and dragging on a graph allows you to highlight portions of it. After highlighting a portion of the data, an options menu pops up (or you can click the *Graph Tools* ![](ph212-extending-a-model-handout-media/graphical-analysis-graph-tools-icon.png){width="0.1437in" height="0.1437in"} button near the bottom of the graph.
   - You can select “View Statistics” to get an info box that includes the average value of the highlighted data.
-- Estimate the size of the measurement uncertainty, such as the resolution of your timer, and write it down for later use.
+- Estimate the size of the measurement uncertainty and write it down for later use.
 - To produce a reliable result, you should repeat the measurement at the same angle multiple times. The collection of results at one angle allows you to find the *statistical uncertainty* at each angle.
 :::
 

@@ -258,7 +258,7 @@ class Built(unittest.TestCase):
                             self.assertEqual(card["band"], band)
         # Four boxes open with a paragraph, not a title, so carry no band: six
         # once, less the PH 211 Lab 1 legend (D-0218) and PH 212 Lab 5's
-        # uncertainty box, which has a title now (D-0229); light and dark.
+        # uncertainty box, which has a title now (D-0231); light and dark.
         self.assertEqual(untitled, 8)
 
     def test_a_box_inside_a_card_takes_the_light_form(self):
@@ -348,7 +348,8 @@ class Files(unittest.TestCase):
             for words, n in want.items():
                 with self.subTest(doc=doc_id, words=words):
                     self.assertEqual(page.count('<div class="block-label">\n' + words + "\n</div>"), n)
-                    self.assertEqual(word.count(words), n)
+                    # A lab report pads its tabs with no-break spaces (D-0225).
+                    self.assertEqual([p.strip("\u00a0") for p in word].count(words), n)
 
     def test_word_box_colours_unchanged(self):
         # D-0223 (2): the question box keeps its rule and fill in Word, and

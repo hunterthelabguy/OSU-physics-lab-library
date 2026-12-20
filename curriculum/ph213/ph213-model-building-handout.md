@@ -132,13 +132,13 @@ a.  **Estimate the measurement and statistical uncertainty in your resistance me
 
 2.  Using Excel: Type the function shown below into a cell in your Excel spreadsheet.
 
-=LINEST(*y-data range*, *x-data range*, TRUE, TRUE)
+    =LINEST(*y-data range*, *x-data range*, TRUE, TRUE)
 
-![A spreadsheet with one cell showing the function "=LINEST(B2:B10,A2:A10, TRUE,TRUE)" where the cells B2 to B10 contain the y-axis values and A2:A10 contain the x-axis values.](ph213-model-building-handout-media/excel-linest-function.png){width="3.2028in" height="1.4833in" crop="0 3262 0 0"}
+    ![A spreadsheet with one cell showing the function "=LINEST(B2:B10,A2:A10, TRUE,TRUE)" where the cells B2 to B10 contain the y-axis values and A2:A10 contain the x-axis values.](ph213-model-building-handout-media/excel-linest-function.png){width="3.2028in" height="1.4833in" crop="0 3262 0 0"}
 
-The function outputs two columns of values. The uncertainty in the slope is the second box down in the left column.
+    The function outputs two columns of values. The uncertainty in the slope is the second box down in the left column.
 
-![Data cells in which the slope is in the first row and the uncertainty in the slope is in the second row.](ph213-model-building-handout-media/slope-and-uncertainty-cells.png){width="2.8705in" height="1.3083in"}
+    ![Data cells in which the slope is in the first row and the uncertainty in the slope is in the second row.](ph213-model-building-handout-media/slope-and-uncertainty-cells.png){width="2.8705in" height="1.3083in"}
 
 ::: {.question #ph213-model-building:compare-conclusions-predictions}
 **Compare your conclusions to your predictions and discuss any discrepancies.**

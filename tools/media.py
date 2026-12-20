@@ -17,7 +17,7 @@ drawn figure's SVG (tools/figures.py) and the PNG the Word download embeds.
 Pictures sit beside the source as `curriculum/<course>/<id>-media/<name>`,
 named in front matter `images:` (file, source_part, sha256); a figure is an
 image with class `drawn` whose file is made, never committed (D-0101). A
-figure with no `drawings` is an SVG written by hand (D-0229 (5)): its file
+figure with no `drawings` is an SVG written by hand (D-0231 (5)): its file
 is committed and named in `images:` like a picture, and is drawn like a
 figure, inline on a page and as a PNG in Word. A
 lab's own file that is not a picture sits there too, named in `files:`
@@ -116,7 +116,7 @@ def build(doc, dest, chrome):
             with open(svg_path, "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
             published.append(f["file"])
-        # else an SVG written by hand, copied and pinned above (D-0229 (5))
+        # else an SVG written by hand, copied and pinned above (D-0231 (5))
         figures.png(svg_path, svg_path[:-4] + ".png", chrome)
     # A lab's own file (D-0165), such as a Graphical Analysis data file: its
     # bytes are the ones read and ruled, so a change stops the build.

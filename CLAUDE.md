@@ -102,7 +102,9 @@ Quarto internals.
   list items (probe, 2026-10-01), so the question box is a one-cell table
   that `questions.lua` writes as raw OpenXML around Pandoc's paragraphs
   (D-0082), its colours `--accent` and `--tint` read from
-  `themes/modern.css` by `downloads.box_colours()`. To see what Word draws
+  `themes/modern.css` by `downloads.box_colours()`. The labs in
+  `downloads.REPORTS` (the D-0225 pilot) get `tools/filters/report.lua`'s
+  cards and answer spaces instead. To see what Word draws
   or to compare downloads with production, read the reference's "Checking a
   built page". The
   tests read the Word file's XML; only the owner, in Word and Google Docs,
@@ -122,7 +124,8 @@ Quarto internals.
   with a lab's pictures and each figure's SVG (`tools/figures.py`, from the
   original) and PNG (headless Chrome, so the build needs `CHROME`); the page
   lists them under `resources`. A figure with no `drawings` is an SVG
-  written by hand (D-0229 (5)): committed, pinned in `images:`, and it must
+  written by hand (D-0231 (5): the name means committed, not made
+  from a Word drawing): committed, pinned in `images:`, and it must
   open with `<svg ... width=".." height=".."` and carry
   `class="drawn-figure"`. `tools/filters/media.lua` places them and
   must run at Quarto's `pre-ast`: later, Quarto turns a lone picture into a

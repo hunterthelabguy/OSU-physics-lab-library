@@ -340,13 +340,13 @@ c.  **Because the slope is equal to the moment of inertia multiplied by constant
 
 2.  Using Excel: Type the function shown below into a cell in your Excel spreadsheet.
 
-=LINEST(*y-data range*, *x-data range*, TRUE, TRUE)
+    =LINEST(*y-data range*, *x-data range*, TRUE, TRUE)
 
-![Excel sheet with two columns of data on the left and the LINEST function on the right](ph212-designing-experiments-handout-media/excel-linest-entry.png){width="3.2028in" height="1.4833in" crop="0 3262 0 0"}
+    ![Excel sheet with two columns of data on the left and the LINEST function on the right](ph212-designing-experiments-handout-media/excel-linest-entry.png){width="3.2028in" height="1.4833in" crop="0 3262 0 0"}
 
-The function outputs two columns of values. The uncertainty in the slope is the second box down in the left column.
+    The function outputs two columns of values. The uncertainty in the slope is the second box down in the left column.
 
-![Output of the Excel LINEST function. An arrow labeled "slope" is pointing to the first cell in the first column, and an arrow labeled "uncertainty in slope" is pointing to the second cell in the first column. ](ph212-designing-experiments-handout-media/excel-linest-output.png){width="2.8705in" height="1.3083in"}
+    ![Output of the Excel LINEST function. An arrow labeled "slope" is pointing to the first cell in the first column, and an arrow labeled "uncertainty in slope" is pointing to the second cell in the first column. ](ph212-designing-experiments-handout-media/excel-linest-output.png){width="2.8705in" height="1.3083in"}
 
 ### Part 5: Check the Validity of the Model
 

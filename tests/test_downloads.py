@@ -179,6 +179,29 @@ def word_equations(path):
         return check_unchanged.omml_equations(z.read("word/document.xml"))
 
 
+def without_report(path, dest):
+    """`dest`, a copy of a Word file without what a lab report adds to the
+    handout (D-0225): the name lines, the Tab line under them (D-0230) and
+    the answer prompts. Any other
+    file's copy is the same file."""
+    with zipfile.ZipFile(path) as z, zipfile.ZipFile(dest, "w") as out:
+        for name in z.namelist():
+            data = z.read(name)
+            if name == "word/document.xml":
+                text = re.sub(r"<w:tbl>(?:(?!</w:tbl>).)*?Lab Instructor</w:t>.*?</w:tbl>", "",
+                              data.decode("utf-8"), count=1, flags=re.S)
+                text = re.sub(r"<w:p>(?:(?!</w:p>).)*?Tab in an answer box.*?</w:p>", "", text, count=1, flags=re.S)
+                data = re.sub(r"<w:sdt>.*?</w:sdt>", "", text, flags=re.S).encode("utf-8")
+            out.writestr(name, data)
+    return str(dest)
+
+
+def one_box():
+    """The labs whose Word file draws each question as D-0082's one box: all
+    but the lab reports, which tests/test_word_report.py reads."""
+    return [(d, s) for d, s in converted() if d not in downloads.REPORTS]
+
+
 def same_equations(test, source_math, api, docx):
     want = check_unchanged.tex_equations(source_math, api)
     got = word_equations(docx)
@@ -245,7 +268,8 @@ class Word(unittest.TestCase):
         # notice anywhere in the file. Equations are compared apart (D-0113).
         for doc_id, source in converted():
             with self.subTest(doc=doc_id):
-                got, _, _ = read_words(str(self.docx(doc_id)))
+                with tempfile.TemporaryDirectory() as tmp:
+                    got, _, _ = read_words(without_report(self.docx(doc_id), Path(tmp) / "body.docx"))
                 want, math, api = read_words(str(source), "-f", render.FROM,
                                              "--lua-filter", str(FILTER), "--lua-filter", str(LABELS_FILTER),
                                              "-M", "theme=modern")
@@ -320,7 +344,7 @@ class Word(unittest.TestCase):
         # D-0082 (amends D-0057): each question is one table of one cell,
         # its Question Label paragraph ("Question N") first, in document
         # order, so a list or a bullet between parts sits inside the box.
-        for doc_id, source in converted():
+        for doc_id, source in one_box():
             text = source.read_text(encoding="utf-8")
             numbers = question_numbers(text)
             count = len(numbers)
@@ -354,7 +378,7 @@ class Word(unittest.TestCase):
         # Letter page; the label in capitals, kept with the question.
         accent, tint = (MODERN_ROOT[k].lstrip("#").upper() for k in ("--accent", "--tint"))
         rule, fill = (MODERN_ROOT[k].lstrip("#").upper() for k in ("--checkpoint-rule", "--checkpoint-fill"))
-        for doc_id, _ in converted():
+        for doc_id, _ in one_box():
             with self.subTest(doc=doc_id):
                 sect = re.search(r"<w:sectPr>.*?</w:sectPr>", self.part(doc_id, "word/document.xml"), re.S).group(0)
                 page = int(re.search(r'<w:pgSz\b[^>]*\bw:w="(\d+)"', sect).group(1))
@@ -507,7 +531,7 @@ class Word(unittest.TestCase):
     def test_word_label_levels_match_the_page(self):
         # D-0176: each Word label's level is its heading's level on the
         # page, label for label.
-        for doc_id, _ in converted():
+        for doc_id, _ in one_box():
             with self.subTest(doc=doc_id):
                 word = [int(b[1][0][-1]) for b in self.boxes(doc_id) if is_label(b[1][0])]
                 html = [int(h) for h in re.findall(
@@ -528,7 +552,7 @@ HTML_CAPS = {
     "ph211-hypothesis-testing-handout": 330_000,  # 295,331 bytes, pass 3
     "ph211-team-building-handout": 190_000,
     "ph211-uncertainty-handout": 320_000,  # 284,044 bytes, pass 3
-    "ph21x-lab-handbook": 380_000,  # 343,429 bytes, four screenshots embedded and its figure inline (D-0229)
+    "ph21x-lab-handbook": 380_000,  # 343,429 bytes, four screenshots embedded and its figure inline (D-0231)
     "ph21x-problem-solving-strategy": 190_000,  # 164,146 bytes, D-0160
     "ph212-capstone-handout": 390_000,  # 345,602 bytes, pass 4
     "ph212-data-analysis-handout": 210_000,  # 188,615 bytes, pass 4
@@ -703,7 +727,7 @@ class MediaDownloads(unittest.TestCase):
             media.build(doc, out, downloads.CHROME)
 
     def test_an_svg_written_by_hand_is_drawn_like_a_figure(self):
-        # D-0229 (5): committed and pinned like a picture; inline on a page,
+        # D-0231 (5): committed and pinned like a picture; inline on a page,
         # so its labels are text, and a PNG for Word.
         svg = ('<svg xmlns="http://www.w3.org/2000/svg" class="drawn-figure" viewBox="0 0 96 48"'
                ' width="96" height="48"><text x="4" y="20">Label words</text></svg>\n').encode("utf-8")
