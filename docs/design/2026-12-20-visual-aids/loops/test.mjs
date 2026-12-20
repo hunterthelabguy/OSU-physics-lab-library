@@ -40,6 +40,10 @@ check("four steps, and the description carries all of them", m.LIN_STEPS.length 
 // The points travel different distances: that is the difference between a power and a zoom.
 const moves = [...m.linearizeAnimated().matchAll(/--dx:(-?[\d.]+)px/g)].map((x) => Number(x[1]));
 check("five points move", moves.length === 5, moves.join(" "));
+// Corrected after critique.md (M-H2): the moves are symmetric about the middle of the axis, so the
+// first claim made here, that each point moves by its own amount, was false.
+check("the moves are not all equal, and the caption does not say each differs", new Set(moves.map((v) => v.toFixed(1))).size > 1 && new Set(moves.map((v) => v.toFixed(1))).size < moves.length && !m.LIN_STEPS.join(" ").includes("its own amount") && !m.linearizeAnimated().includes("its own amount"), moves.join(" "));
+check("even spacing before, widening spacing after", (() => { const d = m.tileData(); const gaps = (k) => d.slice(1).map((p, i) => p[k] - d[i][k]); return gaps("side").every((g) => g === 2) && gaps("sq").every((g, i, a) => i === 0 || g > a[i - 1]); })());
 check("no two neighbours share a ratio of new to old position (not a zoom)", (() => {
   const ratios = data.map((d) => (d.sq / 100) / (d.side / 10));
   return new Set(ratios.map((r) => r.toFixed(3))).size === ratios.length;

@@ -35,7 +35,8 @@ export function quadCase(ratio) {
   const extra = (total / large - 1) * 100;       // percent by which the total exceeds the larger source
   return {
     ratio, large, small, total, extra,
-    totalText: total.toFixed(total >= 10 ? 2 : 1),
+    // Two decimals in every panel, so the total shown beside its leg gives the percentage stated.
+    totalText: total.toFixed(2),
     extraText: extra >= 1 ? String(Math.round(extra)) : extra.toFixed(1),
     legX: QUAD.LEG_PX, legY: QUAD.LEG_PX / ratio,
   };

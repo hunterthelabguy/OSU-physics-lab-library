@@ -52,7 +52,10 @@ what a reader sees first, what prints, and what a Word or PDF copy carries.
 reader who cannot see the figure and for one who wants to check what they
 saw. Each SVG also carries a title and a description.
 
-**Linearization loop.** Every point slides sideways by a different amount.
+**Linearization loop.** The points slide sideways by unequal amounts, so
+the spacing between them changes (corrected after `critique.md`: the first
+wording, that every point moves by a different amount, was false; the
+moves are symmetric about the middle of the axis).
 That is the feature that separates "calculate a new column" from "zoom the
 axis": a zoom would move every point in proportion. The tiles and their
 masses are invented so the figure belongs to no lab.

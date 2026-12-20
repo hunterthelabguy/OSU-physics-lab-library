@@ -31,8 +31,8 @@ for (const name of names) {
 // ---------------------------------------------------------------------------
 section("2. quadrature");
 const [equal, three, ten] = m.QUAD.RATIOS.map(m.quadCase);
-check("legs of 1 and 1 give 1.4, 41% more", equal.totalText === "1.4" && equal.extraText === "41" && near(equal.total, Math.SQRT2, 1e-12));
-check("legs of 3 and 1 give 3.2, 5% more", three.totalText === "3.2" && three.extraText === "5" && near(three.total, Math.sqrt(10), 1e-12));
+check("legs of 1 and 1 give 1.41, 41% more", equal.totalText === "1.41" && equal.extraText === "41" && near(equal.total, Math.SQRT2, 1e-12));
+check("legs of 3 and 1 give 3.16, 5% more", three.totalText === "3.16" && three.extraText === "5" && near(three.total, Math.sqrt(10), 1e-12));
 check("legs of 10 and 1 give 10.05, 0.5% more", ten.totalText === "10.05" && ten.extraText === "0.5" && near(ten.total, Math.sqrt(101), 1e-12));
 check("the larger leg is drawn the same length in every panel; the smaller in proportion", [equal, three, ten].every((c) => c.legX === 240 && near(c.legY * c.ratio, 240, 1e-9)));
 for (let i = 0; i < 3; i++) {
@@ -42,6 +42,8 @@ for (let i = 0; i < 3; i++) {
   check(`panel ${i + 1}: the drawn long side has the stated ratio to the larger leg`, near(Math.hypot(240, c.legY) / 240, c.total / c.large, 1e-9));
   check(`panel ${i + 1}: says the total and both sentences`, svg.includes(`total ${c.totalText}`) && m.quadSay(c).every((line) => svg.includes(line)));
 }
+// Corrected after critique.md (M-H5): 3.2 beside 3.0 read as 7%, not the stated 5%.
+check("the total as displayed gives the percentage as displayed", [equal, three, ten].every((c) => { const shown = (Number(c.totalText) / c.large - 1) * 100; return (shown >= 1 ? String(Math.round(shown)) : shown.toFixed(1)) === c.extraText; }));
 check("the caption's 5% and half a percent are the computed ones", m.QUAD_STEPS[2].includes("5%") && three.extraText === "5" && m.QUAD_STEPS[3].includes("half a percent") && ten.extraText === "0.5");
 
 // ---------------------------------------------------------------------------

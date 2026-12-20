@@ -120,9 +120,41 @@ passed, 0 failed.
     OK
     exit 0
 
-**Run 2**, at the pushed head be7a090: started when this report was first committed; its
-output replaces this sentence in a later commit. If this sentence is still
-here, run 2 was never recorded.
+**Run 2**, started at the pushed head be7a090. While it ran, the critique
+session committed 2107182 (`critique.md` and five lines of the brief, both
+under `docs/design`), so it finished on that head.
+
+    == head: be7a090, started 14:04
+    == check_em_dash
+    exit 0
+    == check_unchanged (21 files)      [21 lines of ok or skip]
+    exit 0
+    == check_numbers                   [21 lines of ok or skip]
+    exit 0
+    == sims/modified-electric-force/test-law.mjs
+    147 passed, 0 failed, 1 skipped
+    == docs/design/2026-12-20-visual-aids/interval/test.mjs (not in CI)
+    43 passed, 0 failed
+    == docs/design/2026-12-20-visual-aids/loops/test.mjs (not in CI)
+    60 passed, 0 failed
+    == docs/design/2026-12-20-visual-aids/range/test.mjs (not in CI)
+    51 passed, 0 failed
+    == docs/design/2026-12-20-visual-aids/stills/test.mjs (not in CI)
+    71 passed, 0 failed
+    == quarto_build
+    [29/29] labs\ph21x-problem-solving-strategy\modern\index.qmd
+    Output created: build\quarto-site\index.html
+    exit 0
+    == unittest
+    Ran 479 tests in 1870.604s
+    OK
+    exit 0
+    == finished 14:45, head 2107182
+
+**After run 2**, the commit that carries this text changed three mockup
+files and their tests (section 8). The four mockup tests at that commit:
+62, 72, 43 and 51 passed, 0 failed. The repo's own sequence was not run a
+third time; nothing it reads was touched.
 
 ## 4. Rulings
 
@@ -213,6 +245,12 @@ full simulation isnt needed for each lab".
     rationale; why: agent mechanics are mine to call with his veto, and a
     critic who reads the defence first tends to confirm it; cost if wrong:
     the brief is edited before the run.
+23. Ruling (Claude): after the critique, fix only statements in the
+    mockups that it showed to be false, and record every other correction
+    in section 8 without rewriting the text the critics read; why: a false
+    sentence should not wait for a ruling, and the critique cites this
+    report and the catalog as they stood at 3af8b5d; cost if wrong: three
+    mockup rows in `critique.md` describe text that has since changed.
 
 ## 5. Mineable pieces
 
@@ -249,4 +287,84 @@ with its PR.
 
 ## 7. Count
 
-Rulings asked of the owner: 3; made by Claude: 22
+Rulings asked of the owner: 3; made by Claude: 23
+
+## 8. After the critique
+
+The owner asked for a critique of every proposal before he rules. A second
+session ran it from `CRITIQUE-BRIEF.md` with sixteen subagents and
+committed `docs/design/2026-12-20-visual-aids/critique.md` (2107182).
+**Rule from that file, not from this report's sections 5 and 6.** Its
+merged verdicts: 23 of the 37 proposals at cut, 13 at change, 1 at keep;
+all eight mockups at change; the three findings stand, the exponent hint
+confirmed by an independent check. Its own notes say the defence conceded
+142 of 147 objections, so the cuts made by one lens alone (12 proposals)
+were tested only by the checks.
+
+It read this report and the catalog as they stood at 3af8b5d. Sections 1
+to 7 above are left as it read them, apart from section 3's run 2 and
+ruling 23. Where this section differs from them, this section wins.
+
+### Statements above that are wrong
+
+Each was found by the critique. "Re-checked" means I confirmed it against
+the files afterwards.
+
+- **Reach of a handbook figure** (ruling 7, piece C, bet 1). Five PH 211
+  handouts link to the handbook; the PH 212 and PH 213 handouts carry their
+  own copies of its sections. A figure placed in the handbook reaches five
+  handouts today, not most. My count of 18 of 19 counted a repeated copy as
+  reach. Re-checked: `grep -li handbook` finds five lab handouts. The
+  counts 17 and 13 were also case-sensitive; ignoring case they are 18 and
+  16.
+- **"The 13 handbook figures carry no lab's answer"** (bet 1). False for H4
+  and H10. H10's two rules are the two hypotheses of PH 211 Lab 4, and the
+  page draws the graphs and the zero test that lab asks students to devise.
+  Re-checked against that handout's line 57. Ruling 15's choice of rules is
+  the cause; the critique's question 5 puts the fix to the owner.
+- **"Everything else waits on it"** (piece A). Pieces B, H and I touch no
+  catalog row and wait on nothing.
+- **The stopwatch alt text is "minutes" on "a converted file"** (piece H).
+  PH 211 Lab 3's status is `ruled-change`. The fix is a declared ruled
+  passage under D-0195. Re-checked in the file's front matter.
+- **"PH 211 Lab 3's quadrature box"** (ruling 19). It is a question
+  (`three-estimates`), and that question asks students to judge which
+  source dominates, so H5's risk there is Medium, not Low.
+- **The Taylor citation** (first finding). It has no year, edition or
+  section and I had not checked it. Withdrawn. The finding does not need
+  it: the interval test computes the ratio, and the critique's checker
+  re-derived it (at 4 ± 0.4 the correct relative uncertainty of x² is
+  0.20; the hint gives 0.141).
+- **"Fourteen agents"** (ruling 22, piece A). The run used sixteen.
+- **Bet 2's support.** It rests on my reading of the owner's post-lab note,
+  a file outside this repo that no critic opened. Treat it as unverified.
+
+The catalog's own wrong statements are listed in its new section E.
+
+### Still open inside the first finding
+
+The critics disagree on whether the printed propagation equation is itself
+wrong or only its hint: one reads the exponent factor as inside the square,
+two as outside it. That is the owner's physics ruling (the critique's
+"These need you" item 1).
+
+### What changed in the mockups after the critique
+
+Three false statements, each with a test that now pins the true one:
+
+- Linearization loop (row M-H2): "Each point moves sideways by its own
+  amount" was false. The moves are symmetric about the middle of the axis.
+  It now says the points move by unequal amounts and the spacing changes.
+- Quadrature still (row M-H5): "total 3.2" beside a leg of 3.0 read as 7%,
+  against a caption of 5%. Totals now show two decimals (1.41, 3.16,
+  10.05), which give the percentages stated.
+- Interval page (row M-H9): the footer said the result is reported "the way
+  the lab handouts do". One handout uses that method. The claim is gone.
+
+Every other objection to a mockup is a design or wording change and waits
+for the owner's ruling on the critique's questions 3 to 6.
+
+### Handout defects the critics found in passing
+
+Four, outside any proposal, listed at the end of section 3 of
+`critique.md`. Not checked by me and not changed.

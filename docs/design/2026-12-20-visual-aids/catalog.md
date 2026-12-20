@@ -5,6 +5,10 @@ Written by Claude, 2026-12-20, on the showcase branch
 ruled and no handout is changed. Sources: the 19 handouts, the Lab Handbook
 and the problem-solving page under `curriculum/` at 9569c6e, read in full.
 
+**Read `critique.md` beside this file before ruling.** It attacks every row
+here, and section E at the end lists the statements in this file that it
+showed to be wrong. Sections A to D are left as the critics read them.
+
 This file is written so it could be public: it says what each picture would
 show, and never what a lab's data turn out to say.
 
@@ -246,3 +250,45 @@ above so he can rule each: 211-3a, 211-5a, 212-3b, 212-5b, 213-2b, 213-3a.
 4 scrubbers and 1 sim. Eight are built as mockups in this folder (H1, H2, H3, H5, H7, H9,
 H10 and 213-2a). The two tools proposed on other branches and the sim
 already on the site are not counted.
+
+## E. Corrections after the critique (2026-12-20)
+
+`critique.md` read sections A to D as they stand above (commit 3af8b5d).
+These statements in them are wrong. Where this section differs from the
+rows above, this section wins. The verdict on each idea is in
+`critique.md`, not here.
+
+- **Section A's premise.** A figure placed in the handbook reaches the five
+  PH 211 handouts that link to it. The PH 212 and PH 213 handouts carry
+  their own copies of the handbook's sections. The counts 17 and 13 are
+  case-sensitive; ignoring case they are 18 and 16.
+- **H1** is not "the six-item list". The mockup draws five items and marks
+  four. One of its "four things missing" is a thing added.
+- **H2.** Each point does not move "by its own amount": the moves are
+  symmetric. The spacing between points changes. The mockup now says so.
+- **H3, H5, H7.** Each sits on a question in PH 211 Lab 3 that asks for
+  what the figure shows. Their risk there is Medium. H5's home is the
+  question `three-estimates`, which is not a box. H7's "stricter rule" is
+  not what the handouts say.
+- **H4.** The row itself says High for PH 211 Lab 3, which by section C's
+  own rule should have kept it off the list.
+- **H8** does not explain LINEST's second number: LINEST takes no error
+  bars, and no handout teaches steepest and shallowest lines. The PH 211
+  capstone's Analysis Methods box has no slope uncertainty.
+- **H10's risk is not None.** Its two rules are PH 211 Lab 4's two
+  hypotheses. At its opening range the line's value at zero decides, not
+  R².
+- **H11.** At least eight labs ask for the variables list, not four.
+- **H13.** The five-step box is in two capstones, not three.
+- **211-2b.** The handout says ten data sets, not ten groups.
+- **212-3a** names the wrong radius; **213-5a** draws a narrow pipe where
+  the handout's table says viscosity.
+- **Naming a lab beside a sim.** "Already on the site: the Modified Electric
+  Force sim" under PH 213 Lab 1, and the two proposed sims under PH 211
+  Lab 2, say which lab a sim serves. Ledger 52 keeps that off the site;
+  strike those lines before any of this text is published.
+- **The risk scale.** "Low to medium" is not a level, and section C's
+  medium-risk list omits rows that the critique rates Medium.
+- **The cost scale** prices the figure only. It leaves out the build path
+  for an inline animated SVG, the Word and PDF copies, the HTML download's
+  ban on script, and the ruled change each handout needs.

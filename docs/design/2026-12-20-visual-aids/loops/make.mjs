@@ -53,7 +53,7 @@ export const LIN_PERIOD_S = 12;
 export const LIN_STEPS = [
   "Mass against side: the points curve upward.",
   "Calculate a new column: side squared.",
-  "Plot mass against the new column. Each point moves sideways by its own amount.",
+  "Plot mass against the new column. The points do not all move by the same amount, so the spacing between them changes.",
   "Now the points lie along a straight line. Its slope is the constant in mass = constant × side squared.",
 ];
 
@@ -147,7 +147,7 @@ export function linearizeAnimated() {
 @keyframes lin-c4{0%,68%{opacity:0}70%,100%{opacity:1}}
 </style>\n`;
   // The caption strip: one line showing at a time.
-  const caps = [LIN_STEPS[0], LIN_STEPS[1], "Each point moves sideways by its own amount.", "A straight line. Its slope is the constant."];
+  const caps = [LIN_STEPS[0], LIN_STEPS[1], "The points move by unequal amounts: the spacing changes.", "A straight line. Its slope is the constant."];
   caps.forEach((c, i) => { s += `<text class="lin-a lin-c${i + 1}" x="20" y="28" font-size="16" font-weight="700">${esc(c)}</text>\n`; });
   s += tableSvg(data, 20, 70, 3, "lin-a lin-new");
   // Axes; the vertical one never changes.
