@@ -3,6 +3,8 @@
 Branch `showcase/2026-12-20-sim-ideas`, cut from `origin/main` at 9569c6e;
 the work is commit be7a090.
 Written by Claude, 2026-12-20. A showcase to mine, never to merge whole.
+**Read section 9 first: main moved under this branch, and parts of what
+follows, and of `critique.md`, describe handouts that main has replaced.**
 
 ## 1. Goal
 
@@ -287,7 +289,7 @@ with its PR.
 
 ## 7. Count
 
-Rulings asked of the owner: 3; made by Claude: 23
+Rulings asked of the owner: 3; made by Claude: 24 (ruling 24 is in section 9)
 
 ## 8. After the critique
 
@@ -368,3 +370,75 @@ for the owner's ruling on the critique's questions 3 to 6.
 
 Four, outside any proposal, listed at the end of section 3 of
 `critique.md`. Not checked by me and not changed.
+
+## 9. Main moved under this branch (found at close)
+
+The ground truth run for the closing block shows `origin/main` at 4b2142f,
+two merges past this branch's base, 9569c6e:
+
+- #135, D-0232: labs are named for their experiments, and the handout
+  files are renamed.
+- #133, D-0233: the Lab Handbook gains four uncertainty sections and 17
+  handouts change. It merged at 14:20 on 2026-12-20, while this session
+  and the critique session were both reading 9569c6e.
+
+The `uncertainty-text` branch was in the ground truth I ran at 13:06 and I
+did not look at what it changed. So the catalog, the mockups, sections 1 to
+8 of this report and all of `critique.md` describe handouts as they were
+two merges ago. What follows was checked against `origin/main` at 4b2142f
+with `git grep` and by reading the handbook's new sections.
+
+**Settled by main already**
+
+- **The exponent hint (first finding, piece B).** No handout on main
+  carries it. The handbook's new "Uncertainty in a Calculated Quantity"
+  prints the power rule with the exponent inside the square, and a worked
+  example with 2 × δv/v. The critique's "These need you" item 1 and the
+  hold in its question 4 are moot. The interval page now agrees with the
+  handbook, where at 9569c6e it contradicted the handouts.
+
+**Wrong against main**
+
+- **H7 and its mockup.** They teach that two results agree when their
+  error bars overlap. The handbook's new "Do Two Results Agree?" replaces
+  that with an agreement ratio in three ranges and says "Error bars alone
+  do not settle it". It also has a drawn figure, `agreement-ratio.svg`:
+  three rows with the same gap, where only the uncertainty changes. That is
+  H7's idea, already on main in the method main teaches.
+- **Notation and the meaning of ±.** Main writes an uncertainty as δ, keeps
+  Δ for a change, and defines δA as about one standard deviation, with
+  SD/√N for an average. Every mockup here writes Δx. H3's "the uncertainty
+  is half the range" and H6's half-range bracket must be re-read against
+  that; "half of the difference" survives on main in four handouts as "one
+  method for calculating the spread".
+- **Reach, again.** On main 16 lab handouts mention the handbook (5 in
+  PH 211, 6 in PH 212, 5 in PH 213). Section 8's "five" and catalog
+  section E's are right for 9569c6e only. The catalog's section A premise,
+  which section 8 withdrew, is close to true on main.
+- **Every handout path** in the catalog, this report and `critique.md` is
+  a file name from before D-0232.
+
+**Changed, not judged**
+
+- H5: the quadrature formula, and "if one source is much smaller than the
+  others, you can leave it out", are now in the handbook's "Sources of
+  Uncertainty". The figure has a handbook home.
+- H8: the handbook has "Finding Uncertainty in a Slope".
+- Piece C: the handbook on main already holds a drawn SVG figure, so the
+  build step that piece prices may exist. I did not read how it is built.
+
+**Not rechecked against main:** each of the 37 rows; the critique's 23
+cuts and their line citations; the stopwatch alt text; the power range of
+Stretch the Axis.
+
+24. Ruling (Claude): record the drift here and change nothing else: no
+    rebase, no rewrite of the catalog, no edit to `critique.md`; why: the
+    critique and both correction sections cite 9569c6e, and which rows to
+    redo against main is the owner's steer; cost if wrong: the owner opens
+    the critique's decision sheet without seeing this section and rules on
+    a question main has already answered.
+
+**Before ruling:** the decision sheet in `critique.md` needs one pass
+against main. At the least: drop its question 4 hold and "These need you"
+item 1, move H7 to cut, and re-read H3, H5, H6, H8 and H9 against the
+handbook's new sections.

@@ -5,6 +5,11 @@ Written by Claude, 2026-12-20, on the showcase branch
 ruled and no handout is changed. Sources: the 19 handouts, the Lab Handbook
 and the problem-solving page under `curriculum/` at 9569c6e, read in full.
 
+**Main has moved since this file was written** (D-0232 renamed the handout
+files; D-0233 rewrote the handbook's uncertainty sections). The branch
+report's section 9 says which rows that touches: at the least H3, H5, H6,
+H7, H8 and H9, and section E's count of five handouts.
+
 **Read `critique.md` beside this file before ruling.** It attacks every row
 here, and section E at the end lists the statements in this file that it
 showed to be wrong. Sections A to D are left as the critics read them.
