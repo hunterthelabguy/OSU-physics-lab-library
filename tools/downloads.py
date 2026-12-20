@@ -263,4 +263,4 @@ def build(out, docs):
         folder = os.path.join(out, "labs", doc_id)
         word(doc, os.path.join(folder, doc_id + ".docx"))
         html(doc, os.path.join(folder, doc_id + ".html"))
-        pdf(os.path.join(folder, THEME, "index.html"), os.path.join(folder, doc_id + ".pdf"))
+        pdf(os.path.join(folder, "index.html"), os.path.join(folder, doc_id + ".pdf"))

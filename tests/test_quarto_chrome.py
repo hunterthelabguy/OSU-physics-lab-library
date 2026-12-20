@@ -71,8 +71,7 @@ def meta(args):
 
 def lab_theme(rel):
     """The theme of a lab page's path, or None for a site page."""
-    m = re.fullmatch(r"labs/[^/]+/([^/]+)/index\.html", rel)
-    return m.group(1) if m else None
+    return "modern" if re.fullmatch(r"labs/[^/]+/index\.html", rel) else None
 
 
 def one_line(text):
@@ -140,13 +139,13 @@ class ChromePieces(unittest.TestCase):
             if not theme:
                 continue
             doc_id = rel.split("/")[1]
-            m = meta(render.document_extras(theme, 3, docs[doc_id]["meta"].get("course")))
+            m = meta(render.document_extras(theme, 2, docs[doc_id]["meta"].get("course")))
             nav = re.findall(r'<nav class="site-nav" aria-label="This page">.*?</nav>', text, re.S)
             with self.subTest(page=rel):
                 self.assertEqual(len(nav), 1)
                 links = [(html.unescape(a), one_line(html.unescape(t)))
                          for a, t in re.findall(r"<a ([^>]*)>(.*?)</a>", nav[0], re.S)]
-                for piece in (('href="{}"'.format(render.up(3)), home),
+                for piece in (('href="{}"'.format(render.up(2)), home),
                               ('href="{}"'.format(m["uphref"]), m["uplabel"])):
                     self.assertEqual(links.count(piece), 1, (piece, links))
                 self.assertNotIn('class="switch"', nav[0])  # D-0108
@@ -168,10 +167,9 @@ class ChromePieces(unittest.TestCase):
 
     def test_lab_nav_goes_to_its_course(self):
         # D-0170: a PH 211 lab's nav links its course page, one tap from the lab.
-        text = (QSITE / "labs" / "ph211-static-friction-handout" / "modern"
-                / "index.html").read_text(encoding="utf-8")
+        text = (QSITE / "labs" / "ph211-static-friction-handout" / "index.html").read_text(encoding="utf-8")
         nav = re.search(r'<nav class="site-nav" aria-label="This page">.*?</nav>', text, re.S).group(0)
-        self.assertIn('<a href="../../../courses/ph211/">PH 211 labs</a>', nav)
+        self.assertIn('<a href="../../courses/ph211/">PH 211 labs</a>', nav)
 
 
     def test_landing_footnote_not_carried(self):
@@ -265,7 +263,7 @@ class LabRows(unittest.TestCase):
                 rows = cells(tables[0])
                 self.assertEqual(len(rows), len(done))
                 for (num, title, skill, desc), lab in zip(rows, done):
-                    href = "../../labs/{}/modern/".format(lab["document"])
+                    href = "../../labs/{}/".format(lab["document"])
                     name = ("Lab " + lab["number"] + ": " if lab.get("number") else "") + lab["title"]
                     self.assertEqual(text_of(num), "Lab " + lab["number"] if lab.get("number") else "")
                     self.assertRegex(title, r'^<a href="{}">'.format(re.escape(href)))

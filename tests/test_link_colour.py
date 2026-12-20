@@ -22,7 +22,7 @@ from test_option_d import QSITE, SEAFOAM, SOURCES, STAR, measure  # noqa: E402
 
 FILES = {}
 for _id in sorted(SOURCES):
-    FILES[_id + " page"] = QSITE / "labs" / _id / "modern" / "index.html"
+    FILES[_id + " page"] = QSITE / "labs" / _id / "index.html"
     FILES[_id + " download"] = QSITE / "labs" / _id / (_id + ".html")
 
 LINKS = r"""(doc, win) => {

@@ -126,37 +126,35 @@ def generate():
         folder = media.folder_name(doc_id)
         built = downloads.media_dir(doc)
         published = doc["published"]
-        for theme in render.THEMES:
-            page = "labs/{}/{}/index.qmd".format(doc_id, theme)
-            up = rel_to_root(page)
-            front = {
-                "title": doc["meta"]["title"],
-                "theme-name": theme,
-                # media.lua runs before Quarto's own figures (pre-ast), so
-                # a lone picture never gets its alt text as a caption.
-                "filters": [{"path": up + "/tools/filters/media.lua", "at": "pre-ast"},
-                            up + "/tools/filters/questions.lua",
-                            up + "/tools/filters/labels.lua",
-                            up + "/tools/filters/equipment.lua"],
-                "css": [up + "/themes/" + theme + ".css"],
-                "library-url": render.LIBRARY_URL,
-            }
-            if carries_contents(doc_id):
-                front["filters"].append(up + "/tools/filters/contents.lua")
-                front["include-after-body"] = {
-                    "text": '<script src="{}/site/contents.js" defer></script>'.format(up)}
-            if published:
-                # The page sits one folder below the media; Quarto copies
-                # what `resources` lists, and nothing it is not told of.
-                front.update({"media-prefix": "../",
-                              "media-dir": built.replace(os.sep, "/"),
-                              "resources": ["../{}/{}".format(folder, f) for f in published]})
-            write(page, front, include(page, source))
-            pages.append({"html": "labs/{}/{}/index.html".format(doc_id, theme),
-                          "kind": "doc", "depth": 3, "theme": theme,
-                          "course": doc["meta"].get("course", ""),
-                          # D-0053: downloads come from modern only.
-                          "download_id": doc_id if theme == downloads.THEME else ""})
+        theme = downloads.THEME
+        page = "labs/{}/index.qmd".format(doc_id)
+        up = rel_to_root(page)
+        front = {
+            "title": doc["meta"]["title"],
+            "theme-name": theme,
+            # media.lua runs before Quarto's own figures (pre-ast), so
+            # a lone picture never gets its alt text as a caption.
+            "filters": [{"path": up + "/tools/filters/media.lua", "at": "pre-ast"},
+                        up + "/tools/filters/questions.lua",
+                        up + "/tools/filters/labels.lua",
+                        up + "/tools/filters/equipment.lua"],
+            "css": [up + "/themes/" + theme + ".css"],
+            "library-url": render.LIBRARY_URL,
+        }
+        if carries_contents(doc_id):
+            front["filters"].append(up + "/tools/filters/contents.lua")
+            front["include-after-body"] = {
+                "text": '<script src="{}/site/contents.js" defer></script>'.format(up)}
+        if published:
+            # Quarto copies what `resources` lists, and nothing it is
+            # not told of.
+            front.update({"media-dir": built.replace(os.sep, "/"),
+                          "resources": ["{}/{}".format(folder, f) for f in published]})
+        write(page, front, include(page, source))
+        pages.append({"html": "labs/{}/index.html".format(doc_id),
+                      "kind": "doc", "depth": 2, "theme": theme,
+                      "course": doc["meta"].get("course", ""),
+                      "download_id": doc_id})
     return pages
 
 
@@ -255,13 +253,9 @@ def post():
     """What Quarto does not make, written with render.py's own functions."""
     for sim_id, sim in render.sims().items():
         render.render_sim(sim_id, sim, OUT)
-    for doc_id in render.converted_documents():
-        render.redirect_page(os.path.join(OUT, "labs", doc_id, "index.html"),
-                             "modern/")
-    # The retired faithful page's address (D-0108).
-    for doc_id in render.converted_documents():
-        render.redirect_page(os.path.join(OUT, "labs", doc_id, "faithful", "index.html"),
-                             "../modern/")
+    # Word, HTML and PDF files saved before D-0232 link to the handbook here.
+    render.redirect_page(os.path.join(OUT, "labs", HANDBOOK, "modern", "index.html"),
+                         "../", "Continue to the Lab Handbook")
     # The page's old address (D-0072).
     render.redirect_page(os.path.join(OUT, "how-this-was-made", "index.html"),
                          "../" + render.METHOD_PATH, "Continue to How this site works")

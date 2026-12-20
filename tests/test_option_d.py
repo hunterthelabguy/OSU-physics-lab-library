@@ -188,7 +188,7 @@ MEASURE = r"""(doc, win) => {
 
 def measure(dark, height=800, script=MEASURE, files=None):
     """`script`'s findings for each of `files` (id to path; the lab pages)."""
-    files = files or {d: QSITE / "labs" / d / "modern" / "index.html" for d in PAGES}
+    files = files or {d: QSITE / "labs" / d / "index.html" for d in PAGES}
     frames = "\n".join(
         '<iframe data-id="{}" src="{}" style="width:1440px;height:{}px;border:0"></iframe>'.format(
             d, path.as_uri(), height) for d, path in files.items())

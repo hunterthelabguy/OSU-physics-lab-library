@@ -23,7 +23,7 @@ ADDRESSES = ["plot-elements", "linearization", "what-is-uncertainty", "sources-o
 
 # How many of ADDRESSES, from the first, each PH 211 handout's appendix list
 # links to (D-0190, D-0192).
-HANDBOOK_PAGE = "labs/ph21x-lab-handbook/modern/#"
+HANDBOOK_PAGE = "labs/ph21x-lab-handbook/#"
 HANDBOOK_LINKS = {doc_id: tuple(ADDRESSES)[:n] for doc_id, n in (
     ("ph211-projectile-time-of-flight-handout", 2), ("ph211-projectile-landing-distance-handout", 4),
     ("ph211-acceleration-on-a-ramp-handout", 5),
@@ -84,7 +84,7 @@ def bad_links(sources):
 
 class Links(unittest.TestCase):
     TEXT = "[Linearization](ph21x-lab-handbook#linearization) and [here](#local).\n"
-    URL = render.LIBRARY_URL + "labs/ph21x-lab-handbook/modern/#linearization"
+    URL = render.LIBRARY_URL + "labs/ph21x-lab-handbook/#linearization"
 
     def run_filter(self, to, out=None):
         args = [PANDOC, "-f", render.FROM, "--lua-filter", str(MEDIA),

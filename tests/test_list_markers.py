@@ -87,10 +87,10 @@ class Wiring(unittest.TestCase):
     matter) and the HTML download (tools/downloads.py); Word does not."""
 
     def test_lab_pages_list_the_filter(self):
-        pages = sorted((ROOT / "labs").glob("*/modern/index.qmd"))
+        pages = sorted((ROOT / "labs").glob("*/index.qmd"))
         self.assertTrue(pages, "run tools/quarto_build.py first")
         for page in pages:
-            with self.subTest(page=page.parent.parent.name):
+            with self.subTest(page=page.parent.name):
                 self.assertRegex(page.read_text(encoding="utf-8"), r'"[./]+/tools/filters/equipment\.lua"')
 
     def test_downloads_of_a_made_up_lab(self):

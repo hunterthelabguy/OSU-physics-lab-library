@@ -8,8 +8,7 @@ and the redirect stubs.
 
 One presentation, modern, renders the Markdown source (D-0108, amending
 ledger 28): it drops the original Word page settings and follows
-docs/presentation-evidence.md. The faithful presentation was retired, its
-address redirecting. Nothing is ever copied into a second file.
+docs/presentation-evidence.md. Nothing is ever copied into a second file.
 Output is plain static files with relative links, so any host serves them
 (ledger 39). Every page asks search engines not to index the site (ledger 37);
 no page carries a draft banner (D-0156).
@@ -27,7 +26,6 @@ import subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PANDOC = os.environ.get("PANDOC", "pandoc")
-THEMES = ("modern",)
 # How every step reads a source: no smart quotes, so words match the
 # originals, and no implicit figures, so a lone picture is not given its alt
 # text as a visible caption Word does not have (D-0118). _quarto.yml's
@@ -103,7 +101,7 @@ def up(depth):
     return "../" * depth if depth else ""
 
 
-def document_extras(theme, depth=3, course=None):
+def document_extras(theme, depth=2, course=None):
     """The document nav's metadata: the link up to the lab's own course page,
     "PH 211 labs" (D-0170), or the course index for a document no course
     page lists (a course-wide document, D-0160). `course` is the document's
@@ -228,7 +226,7 @@ def lab_table(labs, docs, depth):
         doc_id = lab.get("document")
         if doc_id in docs:
             title = '<a href="{}">{}</a>'.format(
-                e(up(depth) + "labs/" + doc_id + "/modern/"), title)
+                e(up(depth) + "labs/" + doc_id + "/"), title)
         rows.append('<tr><td class="lab-num">{}</td><td class="lab-title">{}</td>'
                     '<td class="lab-skill">{}</td><td class="lab-desc">{}</td></tr>'.format(
                         "Lab " + e(number) if number else "", title, e(lab.get("skill", "")),
@@ -332,7 +330,7 @@ def course_index_markdown(meta, docs):
     if shared:
         parts.append("## " + COURSE_WIDE_HEADING + "\n")
         parts.append("\n".join("- [{}]({})".format(
-            doc["meta"]["title"], up(1) + "labs/" + doc_id + "/modern/")
+            doc["meta"]["title"], up(1) + "labs/" + doc_id + "/")
             for doc_id, doc in shared) + "\n")
     return "\n".join(parts)
 
