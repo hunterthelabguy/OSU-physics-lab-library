@@ -1,6 +1,6 @@
 ---
-id: ph211-data-analysis-handout
-title: "Lab 2 – Fundamentals of Data Analysis"   # the original title text; see ledger 22
+id: ph211-motion-graphs-handout
+title: "Lab 2 – Motion Graphs"
 course: PH211
 sequence: 2
 audience: student
@@ -11,9 +11,11 @@ source_sha256: "3891e5de553bd94a641881ef64671a73949e8e68445b6150614558fc0e99fd40
 status: converted
 ---
 
-# Lab 2 – Fundamentals of Data Analysis
+# Lab 2 – Motion Graphs
 
 ## PH211 – General Physics with Calculus
+
+**Skill:** Data Analysis in Excel
 
 **Experimental goal:** **Analyze position vs time data for an object rolling down a ramp and determine an experimental value for the acceleration of gravity, *g*.**
 
@@ -95,7 +97,7 @@ While you can use visual inspection to make rough evaluations of each trendline,
 - If you need help, refer to the section on Plotting and Fitting Data in the *Excel Skills* document or talk with your Instructor.
 :::
 
-::: {.question #ph211-data-analysis:trendlines-tried}
+::: {.question #ph211-motion-graphs:trendlines-tried}
 **Which trendlines did you try to model the position vs. time data? Which type of mathematical relationship best describes the data? How did you decide? Justify your conclusion with evidence.**
 :::
 
@@ -103,7 +105,7 @@ While you can use visual inspection to make rough evaluations of each trendline,
 - **Try at least two fits. Use the above information about interpreting the R^2^ value to help decide which one is best.**
 :::
 
-::: {.question #ph211-data-analysis:plot-each-model}
+::: {.question #ph211-motion-graphs:plot-each-model}
 **Insert a separate plot with the trendline, equation, and R^2^ value for each model you tried.**
 :::
 
@@ -141,7 +143,7 @@ $$r = \frac{1}{2}{at}^{2}$$
 
 Note that this is a *nonlinear* (specifically quadratic) relationship between *r* and *t*. Another way to describe this model is that it states that *r* is proportional to $t^{2}$ ($r \propto t^{2}$). In order to check whether this model describes our data, follow these steps:
 
-::: {.question #ph211-data-analysis:linearize-position-time}
+::: {.question #ph211-motion-graphs:linearize-position-time}
 **Linearize and analyze the position vs. time data**
 
 a.  **Consider the plot of *r* vs*. t* that you made in Part 1. Check if the two variables have a linear relationship by fitting the data with a linear trendline and looking at the** $\mathbf{R}^{\mathbf{2}}$ **value. Based on the quality of the fit, is *r* directly proportional to *t*?**
@@ -167,7 +169,7 @@ e.  **Which relationship describes the data better,** $\mathbf{r\  \propto \ t}$
 
 Another benefit of linearizing data is that we can easily use the equations of our trendlines to find out what the constants (or *parameters*) are in our model. In the model above, there is some constant *a* that relates *t* to *x*. (This turns out to be acceleration, as you may have learned in lecture).
 
-::: {.question #ph211-data-analysis:find-constant-a}
+::: {.question #ph211-motion-graphs:find-constant-a}
 **Use your linearized data to find the constant *a*:**
 
 a.  **Compare the equation for a line:** $\mathbf{y = mx + b}$ **to the hypothesis:** $\mathbf{r =}\frac{\mathbf{1}}{\mathbf{2}}\mathbf{at}^{\mathbf{2}}$**. For your linearized data, what is graphed on the x-axis, and what is graphed on the y-axis?**
@@ -194,7 +196,7 @@ We will test this model by seeing if our data follows the expected behavior. Thi
 - **Copy the angle and slope data for the entire class into your own Excel spreadsheet. (Put the angle in the first column.)**
 :::
 
-::: {.question #ph211-data-analysis:acceleration-vs-angle}
+::: {.question #ph211-motion-graphs:acceleration-vs-angle}
 **Analyze the acceleration vs. angle data**
 
 a.  **What fit (relationship between the variables) could you use to support or refute the model expressed by the above equation?**
@@ -214,7 +216,7 @@ d.  **Linearize the data by creating a new, calculated column in your data table
 e.  **Include the plot in your report. Based on the quality of the fit, does the data support the model** $\mathbf{a = g\ sin\theta}$**?**
 :::
 
-::: {.question #ph211-data-analysis:experimental-g}
+::: {.question #ph211-motion-graphs:experimental-g}
 **Use your plot and fit to the linearized data to find the experimental value of the constant g from the model. (This is similar to how you used your fit to the** $\mathbf{r\ vs.\ }\mathbf{t}^{\mathbf{2}}$ **plot to find *a* in Part 3).**
 
 a.  **Show or describe how you found your experimental value of *g* and report the value you found.**
@@ -229,13 +231,13 @@ You should get two sets of points. Both will have the same x values (the time). 
 
 Now add a *legend* to your plot. (Look in the “Add Chart Element” dropdown in the “Chart Design” menu.) The legend should include separate entries for each data set as well as each trendline. Notice that you can edit the legend (double-click on it) if you’d like to remove any of the entries.
 
-::: {.question #ph211-data-analysis:multiple-data-sets-plot}
+::: {.question #ph211-motion-graphs:multiple-data-sets-plot}
 **Insert your plot or a cropped screenshot of the plot with multiple data sets you created into your report. Don’t forget to include a title and label your axes.**
 :::
 
 ## Part 6: Summarizing and Reflecting
 
-::: {.question #ph211-data-analysis:summarize-results}
+::: {.question #ph211-motion-graphs:summarize-results}
 **Briefly summarize your results and analysis by describing your procedure and the strategies you used. What did your group learn about the behavior of the system? Specifically touch on the following points:**
 
 - **What does linearization allow you to do?**
@@ -244,7 +246,7 @@ Now add a *legend* to your plot. (Look in the “Add Chart Element” dropdown i
 
 :::
 
-::: {.question #ph211-data-analysis:individual-reflection}
+::: {.question #ph211-motion-graphs:individual-reflection}
 **Each lab member should write an [individual]{.underline} concise paragraph reflecting on the lab. Identify each contribution by name. Each should specifically address the following:**
 
 - **One new thing you've learned about analyzing data.**

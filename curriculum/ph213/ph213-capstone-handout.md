@@ -1,6 +1,6 @@
 ---
 id: ph213-capstone-handout
-title: "PH 213 Capstone Project"   # the original title text; see ledger 22
+title: "Capstone: Your Own Lab"
 course: PH213
 sequence: 6
 audience: student
@@ -11,7 +11,7 @@ source_sha256: "85f3878c4886976fc096b3ec1feded06a52604d15e5630cdac18a6d247b41d2d
 status: ruled-change
 ---
 
-# PH 213 Capstone Project
+# Capstone: Your Own Lab
 
 ## PH213 – General Physics with Calculus
 

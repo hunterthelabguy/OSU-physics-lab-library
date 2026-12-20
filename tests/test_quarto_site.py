@@ -122,7 +122,7 @@ class Pages(unittest.TestCase):
             for rel in (f"labs/{doc_id}/modern/index.html", f"labs/{doc_id}/{doc_id}.html"):
                 with self.subTest(page=rel):
                     self.assertIsNone(apart.search((QSITE / rel).read_text(encoding="utf-8")))
-        for doc_id, name in (("ph212-capstone-handout", "cos"), ("ph213-data-analysis-handout", "sin")):
+        for doc_id, name in (("ph212-capstone-handout", "cos"), ("ph213-electrostatic-force-handout", "sin")):
             for rel in (f"labs/{doc_id}/modern/index.html", f"labs/{doc_id}/{doc_id}.html"):
                 with self.subTest(grouped=rel):
                     self.assertRegex((QSITE / rel).read_text(encoding="utf-8"),
@@ -217,10 +217,10 @@ class LabHandbook(unittest.TestCase):
         # D-0192: every handbook link on the page, in order: the main text's
         # (instructor ledger 60), then the appendix list's, one per item.
         agree = "do-two-results-agree"
-        main_text = {"ph211-uncertainty-handout": ("why-compare-results-this-way",),
-                     "ph211-hypothesis-testing-handout": ("linearization",),
-                     "ph211-designing-an-experiment-handout": ("sources-of-uncertainty", "what-is-uncertainty", "linearization", agree),
-                     "ph211-describing-an-experiment-handout": (agree,),
+        main_text = {"ph211-projectile-time-of-flight-handout": ("why-compare-results-this-way",),
+                     "ph211-projectile-landing-distance-handout": ("linearization",),
+                     "ph211-acceleration-on-a-ramp-handout": ("sources-of-uncertainty", "what-is-uncertainty", "linearization", agree),
+                     "ph211-static-friction-handout": (agree,),
                      "ph211-capstone-handout": (agree,)}
         for doc_id, addresses in HANDBOOK_LINKS.items():
             with self.subTest(doc=doc_id):

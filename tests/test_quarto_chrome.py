@@ -168,7 +168,7 @@ class ChromePieces(unittest.TestCase):
 
     def test_lab_nav_goes_to_its_course(self):
         # D-0170: a PH 211 lab's nav links its course page, one tap from the lab.
-        text = (QSITE / "labs" / "ph211-describing-an-experiment-handout" / "modern"
+        text = (QSITE / "labs" / "ph211-static-friction-handout" / "modern"
                 / "index.html").read_text(encoding="utf-8")
         nav = re.search(r'<nav class="site-nav" aria-label="This page">.*?</nav>', text, re.S).group(0)
         self.assertIn('<a href="../../../courses/ph211/">PH 211 labs</a>', nav)

@@ -22,7 +22,7 @@ from test_brand import contrast  # noqa: E402
 from test_link_colour import colours  # noqa: E402
 
 SHEETS = [ROOT / "themes" / "modern.css", ROOT / "site" / "site.css"]
-LAB = QSITE / "labs" / "ph212-data-analysis-handout" / "modern" / "index.html"
+LAB = QSITE / "labs" / "ph212-pendulum-period-handout" / "modern" / "index.html"
 HOME = QSITE / "index.html"
 # Every page that carries the OSU header, and no other, has the switch.
 HEADED = [p for p in sorted(QSITE.rglob("*.html")) if '<header class="osu-header">' in p.read_text(encoding="utf-8")]

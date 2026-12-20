@@ -1,6 +1,6 @@
 ---
 id: ph212-capstone-handout
-title: "Capstone – Design an Experiment"   # the original title text; see ledger 22
+title: "Capstone: Customize a Lab"
 course: PH212
 sequence: 6
 audience: student
@@ -14,7 +14,7 @@ files:
     sha256: "c17cea4946bccfacb9baafa92da45e3fff2adcaec731d39a064d4567a942ff89"
 ---
 
-# Capstone – Design an Experiment
+# Capstone: Customize a Lab
 
 ## PH212 – General Physics with Calculus
 

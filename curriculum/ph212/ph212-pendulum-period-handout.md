@@ -1,6 +1,6 @@
 ---
-id: ph212-data-analysis-handout
-title: "Lab 1 – Data Analysis"   # the original title text; see ledger 22
+id: ph212-pendulum-period-handout
+title: "Lab 1 – Pendulum Period"
 course: PH212
 sequence: 1
 audience: student
@@ -11,9 +11,11 @@ source_sha256: "2d28c22db05827a39bcf703ac8643750423a800ec99d8af7bc59f93f14b5f032
 status: ruled-change
 ---
 
-# Lab 1 – Data Analysis
+# Lab 1 – Pendulum Period
 
 ## PH 212 – General Physics with Calculus
+
+**Skill:** Data Analysis
 
 **Experimental goal: Determine the period *T* of a pendulum with a set length. Then investigate how the period of a pendulum depends on its length and compare to a given hypothesis.**
 
@@ -59,7 +61,7 @@ If you have trouble installing Excel, you may contact OSU help desk [[here]{.und
 
 We want to create an inclusive learning environment in the lab, where everyone is able to contribute their ideas and feel respected by their peers.
 
-::: {.question #ph212-data-analysis:group-member-qualities}
+::: {.question #ph212-pendulum-period:group-member-qualities}
 **In your lab group, list at least 3 qualities of a good group member. Choose one to share with the class. Keep the others as backup contributions in case your first idea gets suggested by another group.**
 :::
 
@@ -75,18 +77,18 @@ Your first task is to determine period the of a simple pendulum (how long it tak
   - When you have a class procedure, get the pendulum length that your group should measure from your instructor. Then proceed with the experiment.
 :::
 
-::: {.question #ph212-data-analysis:experimental-setup}
+::: {.question #ph212-pendulum-period:experimental-setup}
 **Describe your experimental set-up. Include a clearly labeled diagram that you can use to define the variables involved (such as *L* and *θ*). Make sure you represent all the important aspects of the experiment.**
 :::
 
-::: {.question #ph212-data-analysis:procedure}
+::: {.question #ph212-pendulum-period:procedure}
 **Describe your procedure.**
 
 a.  **List the steps in enough detail that someone familiar with the equipment could reproduce your experiment. Include a clear description of how you will measure the period.**
 b.  **List the members of your group and the responsibilities of each as you do the experiment.**
 :::
 
-:::: {.question #ph212-data-analysis:uncertainty-sources}
+:::: {.question #ph212-pendulum-period:uncertainty-sources}
 **Read the two boxes below on uncertainty and its sources.**
 
 ::: box
@@ -125,11 +127,11 @@ b.  **For each source, state specifically where the uncertainty comes from and e
 
 ## Part 3: Collect Data
 
-::: {.question #ph212-data-analysis:data-table}
+::: {.question #ph212-pendulum-period:data-table}
 **Collect your data and report it in a table with labeled columns, including units.**
 :::
 
-::: {.question #ph212-data-analysis:period-and-uncertainty}
+::: {.question #ph212-pendulum-period:period-and-uncertainty}
 **Determine the period at 5˚ and at 10˚.**
 
 a.  **Find the statistical uncertainty in your average period. First find the spread of your measurements using one of the two methods below. Then divide the spread by √N, where N is the number of measurements.**
@@ -152,7 +154,7 @@ c.  **Report the period you found for each angle and report in the A ± δA form
 - Once your group has a final determination of the period, share it with your classmates following the instructions given by your instructor. Do this before going on to the remaining questions so that your classmates have immediate access to your data (and you have immediate access to theirs).
 :::
 
-::: {.question #ph212-data-analysis:class-data-table}
+::: {.question #ph212-pendulum-period:class-data-table}
 **Create a data table of the class’s data with the length, period for each amplitude, and associated uncertainty. Include the data table here.**
 :::
 
@@ -193,7 +195,7 @@ Error bars are a way to visually represent the range of values that the measuran
 4.  Click “Specify Value” and highlight the uncertainty values for both the positive and negative error bar values
 5.  Repeat for each dataset that needs error bars
 
-::: {.question #ph212-data-analysis:plot-with-error-bars}
+::: {.question #ph212-pendulum-period:plot-with-error-bars}
 **Attach the plot of the** $5°$ **and the** $10°$ **data with the error bars to your report.**
 :::
 
@@ -222,7 +224,7 @@ Error bars alone do not settle it. Two results whose bars do not quite touch can
 To see why this works, read [Why Compare Results This Way?](ph21x-lab-handbook#why-compare-results-this-way) in the Lab Handbook.
 :::
 
-::: {.question #ph212-data-analysis:two-data-sets}
+::: {.question #ph212-pendulum-period:two-data-sets}
 **What do you notice about the two sets of data? Do they seem distinct? How can you tell? Your answer should use the error bars and the agreement ratio in the box.**
 :::
 
@@ -234,7 +236,7 @@ The coefficient of determination, *R^2^*, is one measure of how well the model f
 
 While you can use visual inspection to make rough evaluations of each trendline, *R^2^* is often useful for distinguishing among equally good-looking fits. Note that the *R^2^* value is just one of many ways to evaluate the quality of a fit. Other techniques include
 
-::: {.question #ph212-data-analysis:trendline-plot}
+::: {.question #ph212-pendulum-period:trendline-plot}
 **Create a new plot with just the** 5˚ **data. Use Excel's Trendline feature to try a few different trendlines (at least 2). Choose the one that fits best and remove the others before including the plot in your report. Be sure to include all of the elements of a complete plot listed in the box on the previous page.**
 :::
 
@@ -242,7 +244,7 @@ While you can use visual inspection to make rough evaluations of each trendline,
 - If you need help, refer to the section on *Plotting and Fitting Data in the Excel Skills document.*
 :::
 
-::: {.question #ph212-data-analysis:trendline-chosen}
+::: {.question #ph212-pendulum-period:trendline-chosen}
 **What type of trendline did you choose to model the data? Did it match the data well or not? Explain.**
 :::
 
@@ -282,7 +284,7 @@ In practice, **linearization is done by calculating a new column of data,** that
 :::
 :::
 
-::: {.question #ph212-data-analysis:linearized-plot}
+::: {.question #ph212-pendulum-period:linearized-plot}
 **The given model predicts that T is proportional to** $\sqrt{L}$ **. Create a linearized plot to test this relationship using the 5˚ data and an appropriate fit. Insert the plot into your report, with all the required elements.**
 :::
 
@@ -294,22 +296,22 @@ In practice, **linearization is done by calculating a new column of data,** that
 
 We can now compare the linearized fit to the best fit line that you first determined.
 
-::: {.question #ph212-data-analysis:y-intercepts}
+::: {.question #ph212-pendulum-period:y-intercepts}
 **Analyze the y-intercepts.**
 
 a.  **Based on your understanding of pendulums (not an equation), what should the period be when** $L = 0$**? In other words, what should the y-intercept be? Explain your physical reasoning.**
 b.  **What are the y-intercepts from the fits to your two plots of 5˚ data (general best fit and linearized)? Which more closely matches your physical expectations?**
 :::
 
-::: {.question #ph212-data-analysis:compare-r-squared}
+::: {.question #ph212-pendulum-period:compare-r-squared}
 **Compare the linearized fit to the best fit you chose for the non-linearized data in question 11. Which one has a higher *R^2^* value?**
 :::
 
-::: {.question #ph212-data-analysis:best-fit-conclusion}
+::: {.question #ph212-pendulum-period:best-fit-conclusion}
 **Considering both the R^2^ value and the y-intercepts, which fit seems to best represent the data, and why? What mathematical relationship does this indicate between T and L?**
 :::
 
-::: {.question #ph212-data-analysis:individual-reflection}
+::: {.question #ph212-pendulum-period:individual-reflection}
 **Each lab member should write an individual concise paragraph reflecting on the lab. Identify each contribution by name. Each should specifically address the following:**
 
 - **One new thing you've learned about analyzing data.**

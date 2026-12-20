@@ -1,6 +1,6 @@
 ---
-id: ph213-hypothesis-testing-handout
-title: "Lab 2 – Hypothesis Testing"   # the original title text; see ledger 22
+id: ph213-cathode-ray-tube-handout
+title: "Lab 2 – Cathode Ray Tube"
 course: PH213
 sequence: 2
 audience: student
@@ -10,14 +10,16 @@ source_file: "originals/PH213/Lab 2 - Hypothesis Testing - Handout.docx"
 source_sha256: "52bb40c81369f95310ee1de828b3f83d5f787e1c4c6b64dab4e05f43156130fc"
 status: ruled-change
 images:
-  - file: "ph213-hypothesis-testing-handout-media/crt-schematic.png"
+  - file: "ph213-cathode-ray-tube-handout-media/crt-schematic.png"
     source_part: "word/media/image1.png"
     sha256: "0e735c6862ec0e142c1d742e17136979947b6e3d73f42860eb2d894673bc0f74"
 ---
 
-# Lab 2 – Hypothesis Testing
+# Lab 2 – Cathode Ray Tube
 
 ## PH 213 – General Physics with Calculus
+
+**Skill:** Hypothesis Testing
 
 **Experimental goal: Test whether a given model equation describes the behavior of electrons in a cathode ray tube (CRT).**
 
@@ -58,7 +60,7 @@ A schematic of the tube is shown below. A disassembled tube is also available fo
 
 In this experiment, you will test a model describing the effects of the electric fields on the total deflection of the electron beam. The results of the model are below; your task is to design and perform an experiment that will test it.
 
-![Schematic diagram of a cathode ray tube. An electron beam is generated on the left hand side by a source, then passes through a horizontal accelerating region, labeled with a potential difference VA. The electron beam then passes through a vertical deflecting region, labeled with a potential difference VD, causing the beam to bend upwards. The electron beam ends on the right hand side at a screen. The difference between the height of the electron source and the height of where the beam ends is the total deflection.](ph213-hypothesis-testing-handout-media/crt-schematic.png){width="5.7507in" height="3.5819in"}
+![Schematic diagram of a cathode ray tube. An electron beam is generated on the left hand side by a source, then passes through a horizontal accelerating region, labeled with a potential difference VA. The electron beam then passes through a vertical deflecting region, labeled with a potential difference VD, causing the beam to bend upwards. The electron beam ends on the right hand side at a screen. The difference between the height of the electron source and the height of where the beam ends is the total deflection.](ph213-cathode-ray-tube-handout-media/crt-schematic.png){width="5.7507in" height="3.5819in"}
 
 ## Part 1: Explore a Model
 
@@ -108,7 +110,7 @@ Your objective is to find and test the relationship between the deflection of th
 
 When discussing the CRT in your write-up, refer to the figure given above.
 
-::: {.question #ph213-hypothesis-testing:sense-making}
+::: {.question #ph213-cathode-ray-tube:sense-making}
 **Use sense-making techniques to explain why the proposed dependence of** $\mathbf{\Delta}\mathbf{y}$ **on** ${\mathbf{\Delta}\mathbf{V}}_{\mathbf{A}}$ **and** $\mathbf{\Delta}\mathbf{V}_{\mathbf{D}}$ **is reasonable (just discussing units is not enough!). Describe your thinking.**
 :::
 
@@ -125,7 +127,7 @@ iv. The y-intercepts of both $\Delta y = a{*V}_{D}$ and $\Delta y = b*\frac{1}{V
 
 **Compare the expressions above to the model equation (2). What is** $\mathbf{a}$**? What is** $\mathbf{b}$**? How do they relate to** $\mathbf{\Psi}$**?** You don’t need to answer these questions in your report, but you should understand the answers before you proceed. If you’re not sure, check with your instructor.
 
-::: {.question #ph213-hypothesis-testing:predictive-graphs}
+::: {.question #ph213-cathode-ray-tube:predictive-graphs}
 **Next, use Equation (2) to sketch two linear predictive graphs:**
 
 a.  **The deflection** $\mathbf{\Delta}\mathbf{y}$ **as you change the deflection voltage** $\mathbf{V}_{\mathbf{D}}$ **while holding the accelerating voltage** $\mathbf{V}_{\mathbf{A}}$ **constant, and**
@@ -133,13 +135,13 @@ b.  **The deflection** $\mathbf{\Delta}\mathbf{y}$ **as you change the accelerat
 c.  **For each graph, discuss how you can use the graph and/or the fit equation to determine** $\mathbf{\Psi}$ **in terms of** $\mathbf{a,\ b,}$ **and / or known parameters**
 :::
 
-::: {.question #ph213-hypothesis-testing:measurement-plan}
+::: {.question #ph213-cathode-ray-tube:measurement-plan}
 **Discuss how you will make measurements using the available equipment. In your discussion, include an explanation of how you’ll find the zero point from which to measure** $\Delta y$ **in each of your two experiments.**
 :::
 
 Hint: Each time you change $V_{A}$ you will change the zero-point on the screen. Make sure you make each measurement from the new zero point.
 
-::: {.question #ph213-hypothesis-testing:testing-predictions}
+::: {.question #ph213-cathode-ray-tube:testing-predictions}
 **How will you use the measurements to test each of the four predictions? What will you look for to see if the data supports your predictions/predicted graphs?**
 :::
 
@@ -147,21 +149,21 @@ Hint: Each time you change $V_{A}$ you will change the zero-point on the screen.
 
 First, we will explore the system to understand it (and our equipment) better. *Don’t forget to read the box at the beginning of the lab for tips about using the CRT.*
 
-::: {.question #ph213-hypothesis-testing:nearby-devices}
+::: {.question #ph213-cathode-ray-tube:nearby-devices}
 **What happens to the electron beam if you move another electronic device (such as a phone, smartwatch, laptop, etc.) close to the CRT? Why might this occur? What does this mean for your experimental set up?**
 :::
 
-::: {.question #ph213-hypothesis-testing:reversed-wires}
+::: {.question #ph213-cathode-ray-tube:reversed-wires}
 **Discuss what you think would change in this experiment if you reversed the wires for the deflecting voltage. [(Don’t actually do this without checking with your instructor. If you change the wrong wires you can damage the equipment, which is difficult to replace.)]{.underline}**
 
-![Photograph of the front panel of the power supply, labeling the relevant dials and displays](ph213-hypothesis-testing-handout-media/power-supply-panel.svg){.drawn drawings="188406814"}
+![Photograph of the front panel of the power supply, labeling the relevant dials and displays](ph213-cathode-ray-tube-handout-media/power-supply-panel.svg){.drawn drawings="188406814"}
 :::
 
 ::: box
 **The maximum value for** $\mathbf{V}_{\mathbf{A}}$ **is 400 V!**
 :::
 
-::: {.question #ph213-hypothesis-testing:data-and-uncertainty}
+::: {.question #ph213-cathode-ray-tube:data-and-uncertainty}
 **Perform your experiments and record your data. Include in your report any data tables that you create.**
 
 a.  **Refer to the box below to refresh yourself on common sources of uncertainty. Quantify the measurement uncertainty in your data and identify the biggest source(s) (see the box below for help). Include any statistical uncertainty in your data. Combine the measurement and statistical uncertainties to determine and report the total uncertainty in your average measurements by combining all sources as described in the box.**
@@ -201,11 +203,11 @@ iv. and the y-intercepts of both $\Delta y = a{*V}_{D}$and $\Delta y = b*\frac{1
 
 You are now ready to go through each prediction and see if it is supported by your data.
 
-::: {.question #ph213-hypothesis-testing:graphs-and-fits}
+::: {.question #ph213-cathode-ray-tube:graphs-and-fits}
 **Use your data to create each of the graphs you described before. Include the uncertainty in your average measurements as error bars. Fit the data in each graph with the expected mathematical relationship between what’s plotted on the x- and y-axes. This will require linearizing the plot for** $\mathbf{V}_{\mathbf{A}}$**!**
 :::
 
-::: {.question #ph213-hypothesis-testing:compare-predictions}
+::: {.question #ph213-cathode-ray-tube:compare-predictions}
 **Compare the graphs to your predictions. Do your results support your relationship? That is, were your predictions for the graphs correct? Your answer should include a comparison to the expected graphs you sketched at the beginning of the lab.**
 :::
 
@@ -238,19 +240,19 @@ To see why this works, read [Why Compare Results This Way?](ph21x-lab-handbook#w
 - Each Ψ has about the same relative uncertainty as the slope it came from. Graphical Analysis shows a slope’s uncertainty under Fit Options.
 :::
 
-::: {.question #ph213-hypothesis-testing:psi-values}
+::: {.question #ph213-cathode-ray-tube:psi-values}
 **Use your fits to extract a value of the constant** $\Psi$ **from each graph. Show and/or explain how you found these values. Are the values you found for** $\Psi$ **consistent? Defend your answer.**
 :::
 
-::: {.question #ph213-hypothesis-testing:y-intercepts}
+::: {.question #ph213-cathode-ray-tube:y-intercepts}
 **Consider the y-intercepts of the two fits that you found. What does the y-intercept physically represent for each fit equation? If they do not align with your predictions, what can explain the discrepancy?**
 :::
 
-::: {.question #ph213-hypothesis-testing:model-verdict}
+::: {.question #ph213-cathode-ray-tube:model-verdict}
 **Based on your plots, do you think that the model introduced at the beginning of the lab (and thus the equations in the predictions) are a good representation of the CRTs? Be sure to justify your response with references to your data and analysis.**
 :::
 
-::: {.question #ph213-hypothesis-testing:difficulties}
+::: {.question #ph213-cathode-ray-tube:difficulties}
 **What was the most difficult step when collecting data and/or the most significant source of uncertainty? How that might have affected your conclusions?**
 :::
 

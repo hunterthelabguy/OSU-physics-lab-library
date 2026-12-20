@@ -1,6 +1,6 @@
 ---
-id: ph211-designing-an-experiment-handout
-title: "Lab 5 – Designing an Experiment"   # the original title text; see ledger 22
+id: ph211-acceleration-on-a-ramp-handout
+title: "Lab 5 – Acceleration on a Ramp"
 course: PH211
 sequence: 5
 audience: student
@@ -10,38 +10,40 @@ source_file: "originals/PH211/Lab 5 - Designing an Experiment - Handout.docx"
 source_sha256: "35a53b8948816cfc710ae22690f260b76228423bf5984792d2ccab4789a98e76"
 status: ruled-change
 images:
-  - file: "ph211-designing-an-experiment-handout-media/ga-view-icon.png"
+  - file: "ph211-acceleration-on-a-ramp-handout-media/ga-view-icon.png"
     source_part: "word/media/image1.png"
     sha256: "7a85a2239d2a80de52693e4df786a1a22c14eff78027951153a8b42bdf2c941a"
-  - file: "ph211-designing-an-experiment-handout-media/ga-graph-tools-icon.png"
+  - file: "ph211-acceleration-on-a-ramp-handout-media/ga-graph-tools-icon.png"
     source_part: "word/media/image2.png"
     sha256: "36df8e6bdf281576cc60c1e819bfc8b499fad38ed8027eaee5ca5e8dc9a32b4f"
-  - file: "ph211-designing-an-experiment-handout-media/ga-mode-button.png"
+  - file: "ph211-acceleration-on-a-ramp-handout-media/ga-mode-button.png"
     source_part: "word/media/image3.png"
     sha256: "f7459dc4a9416684d3abb03eb432a4cd4266ecdc8388f6b1e80bafcdceed5de0"
-  - file: "ph211-designing-an-experiment-handout-media/ga-connection-icon.png"
+  - file: "ph211-acceleration-on-a-ramp-handout-media/ga-connection-icon.png"
     source_part: "word/media/image4.png"
     sha256: "d71d2df031ec532d9a6da88703c2dc8b097733a7597076e05836fc65bc2c7541"
-  - file: "ph211-designing-an-experiment-handout-media/ga-zoom-icon.png"
+  - file: "ph211-acceleration-on-a-ramp-handout-media/ga-zoom-icon.png"
     source_part: "word/media/image5.png"
     sha256: "df83c5d30010337254effe925381a22b53f5fb1377c27667cd5bcf666bed5894"
-  - file: "ph211-designing-an-experiment-handout-media/ga-fit-options.png"
+  - file: "ph211-acceleration-on-a-ramp-handout-media/ga-fit-options.png"
     source_part: "word/media/image6.png"
     sha256: "e0e60732e68a0bb9b45fb4586b2751ade66d5ee81f944db2be61a77368582fd7"
-  - file: "ph211-designing-an-experiment-handout-media/ga-linear-fit-result.png"
+  - file: "ph211-acceleration-on-a-ramp-handout-media/ga-linear-fit-result.png"
     source_part: "word/media/image7.png"
     sha256: "6329f5bac4d2575adf516eefc293bfe3ca342ebea4a555f0f1573f90b53239f5"
-  - file: "ph211-designing-an-experiment-handout-media/excel-linest-entry.png"
+  - file: "ph211-acceleration-on-a-ramp-handout-media/excel-linest-entry.png"
     source_part: "word/media/image8.png"
     sha256: "c1780b525dfb75b82a35a2a45e8e329389f45c132621068f1f7d0bceb778e883"
-  - file: "ph211-designing-an-experiment-handout-media/excel-linest-output.png"
+  - file: "ph211-acceleration-on-a-ramp-handout-media/excel-linest-output.png"
     source_part: "word/media/image9.png"
     sha256: "fd741e1f619325033a14d34fdda0682abde6956a971f00bb528137f8b7b9724f"
 ---
 
-# Lab 5 – Designing an Experiment
+# Lab 5 – Acceleration on a Ramp
 
 ## PH211 – General Physics with Calculus
+
+**Skill:** Designing an Experiment
 
 **Experimental goal: Determine whether the given hypothesis is supported or refuted and find an experimental value for a parameter in the model (β).**
 
@@ -81,19 +83,19 @@ In this lab we will use Vernier motion carts to explore the motion of objects go
 ### Tips for using Graphical Analysis:
 
 ::: hint
-- Adjust what is displayed using *View* icon, ![Graphical Analysis view icon](ph211-designing-an-experiment-handout-media/ga-view-icon.png){width="0.1437in" height="0.1437in"} (top right corner). This will allow you to change the number of graphs displayed and to display the data tables.
-- Adjust the graph display and fit data using the *Graph Tools* ![Graphical Analysis graph tools icon](ph211-designing-an-experiment-handout-media/ga-graph-tools-icon.png){width="0.1437in" height="0.1437in"} .
+- Adjust what is displayed using *View* icon, ![Graphical Analysis view icon](ph211-acceleration-on-a-ramp-handout-media/ga-view-icon.png){width="0.1437in" height="0.1437in"} (top right corner). This will allow you to change the number of graphs displayed and to display the data tables.
+- Adjust the graph display and fit data using the *Graph Tools* ![Graphical Analysis graph tools icon](ph211-acceleration-on-a-ramp-handout-media/ga-graph-tools-icon.png){width="0.1437in" height="0.1437in"} .
 - Change what is shown on either axis of a graph by clicking on the axis label.
-- Change the data collection by clicking on *Mode* (bottom left) ![Graphical analysis mode button](ph211-designing-an-experiment-handout-media/ga-mode-button.png){width="1.6333in" height="0.2333in"}and choosing *Data Collection Settings*.
+- Change the data collection by clicking on *Mode* (bottom left) ![Graphical analysis mode button](ph211-acceleration-on-a-ramp-handout-media/ga-mode-button.png){width="1.6333in" height="0.2333in"}and choosing *Data Collection Settings*.
 - The sampling rate (how often the detector measures the position of an object) can also be adjusted in the *Mode* menu.
 :::
 ::::
 
-::: {.question #ph211-designing-an-experiment:get-familiar-with-data}
+::: {.question #ph211-acceleration-on-a-ramp:get-familiar-with-data}
 **Let’s get familiar with the data that the Go Direct carts generate and how it’s used in Graphical Analysis. First, connect the cart to the software.**
 
 ::: hint
-- When connecting wireless sensors in Graphical Analysis, do *not* connect using the computer’s Bluetooth settings. Connection should be done through the Graphical Analysis app either when it’s opened or by clicking on the connection icon ![Graphical Analysis connection icon](ph211-designing-an-experiment-handout-media/ga-connection-icon.png){width="0.3229in" height="0.2363in"} in the lower right corner.
+- When connecting wireless sensors in Graphical Analysis, do *not* connect using the computer’s Bluetooth settings. Connection should be done through the Graphical Analysis app either when it’s opened or by clicking on the connection icon ![Graphical Analysis connection icon](ph211-acceleration-on-a-ramp-handout-media/ga-connection-icon.png){width="0.3229in" height="0.2363in"} in the lower right corner.
 - The cart can be identified by the ID below the bar code.
 - Once GA successfully connects to the cart, the flashing red light on the cart will turn green.
 :::
@@ -101,19 +103,19 @@ In this lab we will use Vernier motion carts to explore the motion of objects go
 a.  **Open up Graphical Analysis and measure a trial run of the cart going down the ramp at a low angle. What data is shown in the software?**
 
 ::: hint
-- You can display the acceleration vs time graph by clicking the *View* ![Graphical Analysis view icon](ph211-designing-an-experiment-handout-media/ga-view-icon.png){width="0.1437in" height="0.1437in"} icon in the top right corner. You can also use this menu to display the raw data (a table of numbers) for position, velocity, and acceleration.
+- You can display the acceleration vs time graph by clicking the *View* ![Graphical Analysis view icon](ph211-acceleration-on-a-ramp-handout-media/ga-view-icon.png){width="0.1437in" height="0.1437in"} icon in the top right corner. You can also use this menu to display the raw data (a table of numbers) for position, velocity, and acceleration.
 :::
 
 b.  **Which part of the cart’s motion are you interested in analyzing? Describe how you can identify where in your plot that part of the motion is happening. (Note that depending on when you hit “Collect” and “Stop”, the detector might record data before the cart starts to move or after it bounces against the foam.)**
 
 ::: hint
-- You can use the *Zoom* ![Graphical Analysis zoom icon](ph211-designing-an-experiment-handout-media/ga-zoom-icon.png){width="0.2112in" height="0.2167in"} button at the bottom left of each graph to adjust the axes so the data is easier to see. It can be helpful to use the position vs time graph to identify what motion the cart is undergoing at a given time interval.
+- You can use the *Zoom* ![Graphical Analysis zoom icon](ph211-acceleration-on-a-ramp-handout-media/ga-zoom-icon.png){width="0.2112in" height="0.2167in"} button at the bottom left of each graph to adjust the axes so the data is easier to see. It can be helpful to use the position vs time graph to identify what motion the cart is undergoing at a given time interval.
 :::
 
 c.  **How can you extract a value for acceleration from this data for each ramp angle? (Read the hints below on analyzing data in Graphical Analysis.)**
 
 ::: hint
-- Useful tip: Clicking and dragging on a graph allows you to highlight portions of it. After highlighting a portion of the data, an options menu pops up (or you can click the *Graph Tools* ![Graphical Analysis graph tools icon](ph211-designing-an-experiment-handout-media/ga-graph-tools-icon.png){width="0.1437in" height="0.1437in"} button near the bottom of the graph.
+- Useful tip: Clicking and dragging on a graph allows you to highlight portions of it. After highlighting a portion of the data, an options menu pops up (or you can click the *Graph Tools* ![Graphical Analysis graph tools icon](ph211-acceleration-on-a-ramp-handout-media/ga-graph-tools-icon.png){width="0.1437in" height="0.1437in"} button near the bottom of the graph.
 - You can select “View Statistics” to get an info box that includes the average value and the standard deviation of the highlighted data.
 - You can also select “Apply Curve Fit” to fit the highlighted region of the data, then hit “Apply” to display the equation and $r$ value. Note that $r = √R^{2}$. The RMSE (root mean squared error) is also displayed – values closer to 0 indicate better agreement.
 :::
@@ -139,7 +141,7 @@ where $\beta$ is the acceleration due to gravity.
 
 Your task is to use your equipment to see if the relationship $a = \beta\ sin(\theta)$ accurately describes the effect of angle on the acceleration of the cart.
 
-::: {.question #ph211-designing-an-experiment:design-an-experiment}
+::: {.question #ph211-acceleration-on-a-ramp:design-an-experiment}
 **Design an experiment to test the given model.**
 
 a.  **Which quantities will you directly measure in each experiment, and how?**
@@ -160,7 +162,7 @@ It will help you when designing your experiment to think about the different typ
 **In short, parameters are fixed, and variables change.** The change is either under your control (independent) or a response to the experiment (dependent).
 ::::
 
-::: {.question #ph211-designing-an-experiment:list-important-quantities}
+::: {.question #ph211-acceleration-on-a-ramp:list-important-quantities}
 **Make a list of the important quantities in the experiment. These are the quantities that will affect or define the motion of the object.**
 
 a.  **Identify which you plan to change in a controlled manner. List that as the independent variable. Select a range of values to test in your experiment and make sure it’s part of your description.**
@@ -173,7 +175,7 @@ b.  **Identify the quantity or quantities that you expect to change as you vary 
 c.  **Finally, list those quantities that you expect to remain fixed throughout the experiment as your parameters. Focus on those that define your experiment - in other words, those which would change the results if you were to change them.**
 :::
 
-::: {.question #ph211-designing-an-experiment:estimate-measurement-uncertainty}
+::: {.question #ph211-acceleration-on-a-ramp:estimate-measurement-uncertainty}
 **Estimate the *measurement* uncertainty in the acceleration using the method described below.**
 :::
 
@@ -193,13 +195,13 @@ Take a look at the trial-run data you collected and estimate a value for the unc
 
 Find the acceleration by fitting a line to the velocity vs time data and using the slope from the fit equation. Graphical Analysis can tell you the uncertainty in the slope. After you click “Apply Fit”, select “Options” and check the box (there’s only one!) to show the uncertainty in the fit parameters.
 
-![Graphical Analysis menu labeled "Fit Options." Menu contains a single checkbox labeled "Show Uncertainty of Fit Parameters."](ph211-designing-an-experiment-handout-media/ga-fit-options.png){width="2.8097in" height="1.7194in"}![Graphical Analysis textbox with results of a linear curve fit. In the lower right corner is a green button with a gear icon. ](ph211-designing-an-experiment-handout-media/ga-linear-fit-result.png){width="1.7089in" height="1.6197in" crop="10822 9940 7992 10517"}
+![Graphical Analysis menu labeled "Fit Options." Menu contains a single checkbox labeled "Show Uncertainty of Fit Parameters."](ph211-acceleration-on-a-ramp-handout-media/ga-fit-options.png){width="2.8097in" height="1.7194in"}![Graphical Analysis textbox with results of a linear curve fit. In the lower right corner is a green button with a gear icon. ](ph211-acceleration-on-a-ramp-handout-media/ga-linear-fit-result.png){width="1.7089in" height="1.6197in" crop="10822 9940 7992 10517"}
 
 ::: hint
 - Keep in mind that when you do the experiment you should run multiple trials, and that **you will also have a statistical uncertainty due to the run-to-run variation**.
 :::
 
-::: {.question #ph211-designing-an-experiment:plan-your-analysis}
+::: {.question #ph211-acceleration-on-a-ramp:plan-your-analysis}
 **Plan your analysis. Don’t actually do the analysis now, but your plan should allow you to answer the following:**
 
 - Does the data follow $\mathbf{a\  = \ \beta\ sin(ϴ)}$? Is that the best relationship to explain your data?
@@ -219,7 +221,7 @@ c.  **How will you determine the acceleration of gravity from your data?**
 
 You should now be ready to run your experiment.
 
-::: {.question #ph211-designing-an-experiment:run-the-experiment}
+::: {.question #ph211-acceleration-on-a-ramp:run-the-experiment}
 **Run the experiment that you planned and record what you observe. Don’t try to explain the results, simply record your observations.**
 
 a.  **Describe in words what you observed, including any changes you made to your procedure.**
@@ -229,7 +231,7 @@ c.  **For each value of the independent variable that you test, calculate and re
 
 ## Part 4: Analyze the Data
 
-::: {.question #ph211-designing-an-experiment:analyze-your-data}
+::: {.question #ph211-acceleration-on-a-ramp:analyze-your-data}
 **Analyze your data using the method(s) you described above.**
 
 ::: hint
@@ -250,15 +252,15 @@ d.  **Find and report the uncertainty in *β* using the method below.**
 
     =LINEST(*y-data range*, *x-data range*, TRUE, TRUE)
 
-    ![Excel sheet with two columns of data on the left and the LINEST function on the right](ph211-designing-an-experiment-handout-media/excel-linest-entry.png){width="3.2028in" height="1.4833in" crop="0 3262 0 0"}
+    ![Excel sheet with two columns of data on the left and the LINEST function on the right](ph211-acceleration-on-a-ramp-handout-media/excel-linest-entry.png){width="3.2028in" height="1.4833in" crop="0 3262 0 0"}
 
     The function outputs two columns of values. The uncertainty in the slope is the second box down in the left column.
 
-    ![Output of the Excel LINEST function. An arrow labeled "slope" is pointing to the first cell in the first column, and an arrow labeled "uncertainty in slope" is pointing to the second cell in the first column.](ph211-designing-an-experiment-handout-media/excel-linest-output.png){width="2.8705in" height="1.3083in"}
+    ![Output of the Excel LINEST function. An arrow labeled "slope" is pointing to the first cell in the first column, and an arrow labeled "uncertainty in slope" is pointing to the second cell in the first column.](ph211-acceleration-on-a-ramp-handout-media/excel-linest-output.png){width="2.8705in" height="1.3083in"}
 
 ## Part 5: Draw Conclusions
 
-::: {.question #ph211-designing-an-experiment:results-follow-expected-relationship}
+::: {.question #ph211-acceleration-on-a-ramp:results-follow-expected-relationship}
 **Based on your analysis, including uncertainty, state whether your results follow the expected relationship between angle and acceleration as given by the equation for acceleration in the hypothesis. State your value for *β* (including uncertainty) and whether this agrees with the accepted acceleration of gravity. Defend your conclusions using evidence from your analysis.**
 :::
 
@@ -266,7 +268,7 @@ d.  **Find and report the uncertainty in *β* using the method below.**
 - Use the agreement ratio in [Do Two Results Agree?](ph21x-lab-handbook#do-two-results-agree). g is an accepted constant, so use zero for its uncertainty.
 :::
 
-::: {.question #ph211-designing-an-experiment:make-results-more-robust}
+::: {.question #ph211-acceleration-on-a-ramp:make-results-more-robust}
 **What are things you did to make your results more robust or reduce uncertainty? If you were to run the experiment again, what, if anything, would you do differently? If you have nothing you would change, explain why you feel your procedure was optimal.**
 :::
 

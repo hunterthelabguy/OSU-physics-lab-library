@@ -24,7 +24,7 @@ import downloads       # noqa: E402
 import render          # noqa: E402
 
 DOCS = render.converted_documents()
-PILOT = "ph212-data-analysis-handout"
+PILOT = "ph212-pendulum-period-handout"
 NAMES = ["Group member 1", "Group member 2", "Group member 3", "Date", "Lab Instructor"]
 ASKED = json.loads((ROOT / "tools" / "answer-prompts.json").read_text(encoding="utf-8"))
 PROMPTS = dict({"Lab" + k: v for k, v in ASKED["prompts"].items()}, LabName="Type a name", LabDate="Type the date")

@@ -29,7 +29,7 @@ import figure_fixture as fx  # noqa: E402
 PANDOC = os.environ.get("PANDOC", "pandoc")
 # D-0082 anchored the check on PH 211 Lab 1 until D-0218 made it a ruled
 # change; Lab 2 is the PH 211 handout still `converted`.
-PH211 = ROOT / "curriculum" / "ph211" / "ph211-data-analysis-handout.md"
+PH211 = ROOT / "curriculum" / "ph211" / "ph211-motion-graphs-handout.md"
 
 MATH = (r"Inline $v_{0} = \frac{d}{t}$ and $\vec{F}$, then"
         "\n\n$$x(t) = x_{0} + v_{0}t + \\frac{1}{2}at^{2}$$\n\n"
@@ -492,23 +492,23 @@ class Rebaselined(unittest.TestCase):
     # it edits this list in the same diff.
     REBASELINED = {
         "curriculum/ph211/ph211-capstone-handout.md": "D-0192",
-        "curriculum/ph211/ph211-describing-an-experiment-handout.md": "D-0169",
-        "curriculum/ph211/ph211-designing-an-experiment-handout.md": "D-0192",
-        "curriculum/ph211/ph211-hypothesis-testing-handout.md": "D-0192",
+        "curriculum/ph211/ph211-static-friction-handout.md": "D-0169",
+        "curriculum/ph211/ph211-acceleration-on-a-ramp-handout.md": "D-0192",
+        "curriculum/ph211/ph211-projectile-landing-distance-handout.md": "D-0192",
         "curriculum/ph211/ph211-team-building-handout.md": "D-0218",
-        "curriculum/ph211/ph211-uncertainty-handout.md": "D-0192",
-        "curriculum/ph212/ph212-data-analysis-handout.md": "D-0184",
+        "curriculum/ph211/ph211-projectile-time-of-flight-handout.md": "D-0192",
+        "curriculum/ph212/ph212-pendulum-period-handout.md": "D-0184",
         "curriculum/ph212/ph212-capstone-handout.md": "instructor ledger 59",
-        "curriculum/ph212/ph212-designing-experiments-handout.md": "instructor ledger 60",
-        "curriculum/ph212/ph212-extending-a-model-handout.md": "instructor ledger 60",
-        "curriculum/ph212/ph212-hypothesis-testing-handout.md": "instructor ledger 59",
-        "curriculum/ph212/ph212-sharing-and-comparing-handout.md": "instructor ledger 59",
-        "curriculum/ph213/ph213-data-analysis-handout.md": "D-0218",
-        "curriculum/ph213/ph213-analysis-and-testing-handout.md": "instructor ledger 60",
+        "curriculum/ph212/ph212-moment-of-inertia-handout.md": "instructor ledger 60",
+        "curriculum/ph212/ph212-pendulum-revisited-handout.md": "instructor ledger 60",
+        "curriculum/ph212/ph212-spring-oscillations-handout.md": "instructor ledger 59",
+        "curriculum/ph212/ph212-standing-waves-handout.md": "instructor ledger 59",
+        "curriculum/ph213/ph213-electrostatic-force-handout.md": "D-0218",
+        "curriculum/ph213/ph213-current-and-voltage-handout.md": "instructor ledger 60",
         "curriculum/ph213/ph213-capstone-handout.md": "instructor ledger 60",
-        "curriculum/ph213/ph213-data-taking-handout.md": "instructor ledger 60",
-        "curriculum/ph213/ph213-hypothesis-testing-handout.md": "instructor ledger 60",
-        "curriculum/ph213/ph213-model-building-handout.md": "instructor ledger 60",
+        "curriculum/ph213/ph213-electric-fields-handout.md": "instructor ledger 60",
+        "curriculum/ph213/ph213-cathode-ray-tube-handout.md": "instructor ledger 60",
+        "curriculum/ph213/ph213-resistance-handout.md": "instructor ledger 60",
         "curriculum/ph21x/ph21x-lab-handbook.md": "D-0197",
     }
 

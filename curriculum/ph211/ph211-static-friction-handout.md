@@ -1,6 +1,6 @@
 ---
-id: ph211-describing-an-experiment-handout
-title: "Lab 6 – Describing an Experiment"   # the original title text; see ledger 22
+id: ph211-static-friction-handout
+title: "Lab 6 – Static Friction"
 course: PH211
 sequence: 6
 audience: student
@@ -11,9 +11,11 @@ source_sha256: "cf18da95fc358c0c1006d8a9a42e2d027a27889363bc44a3fcdc8f5487754c19
 status: ruled-change
 ---
 
-# Lab 6 – Describing an Experiment
+# Lab 6 – Static Friction
 
 ## PH 211 – General Physics with Calculus
+
+**Skill:** Describing an Experiment
 
 **Experimental goal: Find the coefficient of static friction between a block and a whiteboard.**
 
@@ -94,7 +96,7 @@ While the general approach for your experiment is given above, there are many de
 
 Your description should be such that someone familiar with the physical principles around friction, but not familiar with your experiment, could reproduce your results.
 
-::: {.question #ph211-describing-an-experiment:describe-experiment}
+::: {.question #ph211-static-friction:describe-experiment}
 **Describe your experiment in enough detail that someone else could reproduce it.**
 
 a.  **Explicitly identify what you will vary and what you will measure. List the important parameters. (Hint: There are several parameters that should be the same each time the experiment is done.)**
@@ -105,11 +107,11 @@ b.  **Describe the procedure, including how to collect relevant data and what da
 - **If your experiment uses the force sensor, refer to the instructions below on how to set it up.**
 :::
 
-::: {.question #ph211-describing-an-experiment:statistical-uncertainty}
+::: {.question #ph211-static-friction:statistical-uncertainty}
 **For simplicity, we will assume that variation between seemingly identical measurements is the most significant source of uncertainty. Describe how you will determine this statistical uncertainty in your measurements.**
 :::
 
-::: {.question #ph211-describing-an-experiment:analysis-plan}
+::: {.question #ph211-static-friction:analysis-plan}
 **Describe *how* you’ll analyze your data to find the coefficient of static friction. Remember, it’s always preferable to use a plot of your data for analysis instead of repeating a calculation for every data point. Don’t include the actual analysis here, just how you plan to do it.**
 :::
 
@@ -135,7 +137,7 @@ b.  **Describe the procedure, including how to collect relevant data and what da
 - **If necessary, prepare the force sensor as described above.**
 :::
 
-::: {.question #ph211-describing-an-experiment:our-data}
+::: {.question #ph211-static-friction:our-data}
 **Create a heading that says, “Our Data”. Under this, record your data in a table with labeled columns, including units. Include a description or value for each parameter in your list. \*\*\* [This should *not* be part of your shared document.]{.underline} \*\*\***
 :::
 
@@ -178,11 +180,11 @@ Run the new experiment, record your data, and analyze the results as described i
 
 Ask the instructor for the report of the other group that repeated your experiment.
 
-::: {.question #ph211-describing-an-experiment:other-groups-report}
+::: {.question #ph211-static-friction:other-groups-report}
 **Create a heading in your report called “Other Group’s Report”. Under it, paste the data, analysis, and results from the other group that used your description. *Make sure this is clearly distinguished from the data and results of your own experiment (it can help to change the color of text written by the other group).***
 :::
 
-::: {.question #ph211-describing-an-experiment:our-analysis}
+::: {.question #ph211-static-friction:our-analysis}
 **Create a heading that says, “Our Analysis”. Analyze your data from your original experiment (the one that you described) using the method in your procedure.**
 
 a.  **Find the statistical uncertainty using the method you described in your procedure. Report your experimental value of the coefficient of friction in the A ± δA format.**
@@ -198,7 +200,7 @@ c.  **Comment on any differences, considering any problems the other group may h
 
 This activity is meant to help you understand the level of detail you need to include so that someone else can reproduce your work - an important part of reporting an experiment.
 
-::: {.question #ph211-describing-an-experiment:better-explanation}
+::: {.question #ph211-static-friction:better-explanation}
 **As a group, choose one thing that you wish the other group had explained better, or some important or helpful detail that was missing. In addition, choose one thing your group could have explained better.**
 
 a.  **For each item, explain how a better explanation would improve your ability to find a value for the coefficient of static friction. This might be improved consistency (less ambiguity in what to do), reduced uncertainty, or something else that gives you more confidence in your result.**

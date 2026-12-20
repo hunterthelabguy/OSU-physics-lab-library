@@ -28,10 +28,10 @@ ADDRESSES = ["plot-elements", "linearization", "what-is-uncertainty", "sources-o
 HANDBOOK_PAGE = "labs/ph21x-lab-handbook/modern/#"
 PH211_ALL = tuple(a for a in ADDRESSES if a not in ("why-compare-results-this-way", "uncertainty-in-a-calculated-quantity"))
 HANDBOOK_LINKS = {
-    "ph211-uncertainty-handout": PH211_ALL[:2],
-    "ph211-hypothesis-testing-handout": PH211_ALL[:5],
-    "ph211-designing-an-experiment-handout": PH211_ALL[:5] + ("predictions-hypotheses-models",),
-    "ph211-describing-an-experiment-handout": PH211_ALL,
+    "ph211-projectile-time-of-flight-handout": PH211_ALL[:2],
+    "ph211-projectile-landing-distance-handout": PH211_ALL[:5],
+    "ph211-acceleration-on-a-ramp-handout": PH211_ALL[:5] + ("predictions-hypotheses-models",),
+    "ph211-static-friction-handout": PH211_ALL,
     "ph211-capstone-handout": PH211_ALL}
 # media.lua's own pattern, `^([%w%-]+)#([%w%-_]+)$`, so every link it
 # rewrites is one this test validates, whatever its case, title or brackets.

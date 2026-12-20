@@ -1,6 +1,6 @@
 ---
 id: ph211-capstone-handout
-title: "Capstone – Putting it All Together"   # the original title text; see ledger 22
+title: "Capstone: Improve a Lab"
 course: PH211
 sequence: 7
 audience: student
@@ -11,7 +11,7 @@ source_sha256: "b8f38b5a04e1a01304f7ec7b71e7e54c2e13e46af80f5fe91f58cf76c8722ea6
 status: ruled-change
 ---
 
-# Capstone – Putting it All Together
+# Capstone: Improve a Lab
 
 ### PH211 – General Physics with Calculus
 

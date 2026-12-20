@@ -1,6 +1,6 @@
 ---
-id: ph213-data-taking-handout
-title: "Lab 3 – Data Collection"   # the original title text; see ledger 22
+id: ph213-electric-fields-handout
+title: "Lab 3 – Electric Fields"
 course: PH213
 sequence: 3
 audience: student
@@ -10,14 +10,16 @@ source_file: "originals/PH213/Lab 3 - Data Taking - Handout.docx"
 source_sha256: "d1b09d299bcc9fc9fdbc48c06cb7949eb5b82dc9f230fd382adfd4f5588ac6d2"
 status: ruled-change
 images:
-  - file: "ph213-data-taking-handout-media/electrode-configurations.png"
+  - file: "ph213-electric-fields-handout-media/electrode-configurations.png"
     source_part: "word/media/image1.png"
     sha256: "f15bbbfb170a7cbe5807e12a20a0bea3b75f8df3b9456f31c9f8403c62026a26"
 ---
 
-# Lab 3 – Data Collection
+# Lab 3 – Electric Fields
 
 ## PH 213 – General Physics with Calculus
+
+**Skill:** Data Collection
 
 **Experimental goal: Use equipment to determine and draw equipotential lines and vector fields for different electrode configurations.**
 
@@ -101,11 +103,11 @@ Using the meter probes, measure the potential difference between two points in t
 - **Turn on the power supply and set the output to 10 V.**
 :::
 
-::: {.question #ph213-data-taking:probe-sweep}
+::: {.question #ph213-electric-fields:probe-sweep}
 **Place the red probe in various spots on the paper and swing the black probe in a circle around it using the holder. On your sketch of the point charge electric field, mark roughly where you placed the red probe and the position of the black probe that gave the largest potential difference. Mark the placement of the black probe that gives you the smallest potential difference. After repeating this process for multiple points on the paper, include your sketch in the report.**
 :::
 
-::: {.question #ph213-data-taking:compare-prediction}
+::: {.question #ph213-electric-fields:compare-prediction}
 **Compare your prediction of the electric field to the directions of maximum and minimum** $\mathbf{\Delta}\mathbf{V}$**. How are they related?**
 :::
 
@@ -113,7 +115,7 @@ Using the meter probes, measure the potential difference between two points in t
 
 You should have two more sheets of conductive paper, one with each of the configurations shown in the diagram below. *Choose one to use for the rest of the lab.* Put the other aside.
 
-![Two possible configurations of electrodes. The configuration on the left has two bars creating a 90 degree angle, with a 5 cm gap between the bottom bar and the bar on the right. The configuration on the right has a vertical bar on the left, and a circle 10 cm to the right.](ph213-data-taking-handout-media/electrode-configurations.png){width="5.4938in" height="3.5944in"}
+![Two possible configurations of electrodes. The configuration on the left has two bars creating a 90 degree angle, with a 5 cm gap between the bottom bar and the bar on the right. The configuration on the right has a vertical bar on the left, and a circle 10 cm to the right.](ph213-electric-fields-handout-media/electrode-configurations.png){width="5.4938in" height="3.5944in"}
 
 ::: action
 - Connect one lead to each of the electrodes in your chosen configuration. Again, using an existing hole will minimize damage to the electrode. Have your instructor check your set up.
@@ -126,7 +128,7 @@ $$\left| E \right| = \ \frac{\Delta V}{\Delta r}$$
 
 But the electric field is a vector and needs a direction in addition to the magnitude!
 
-::: {.question #ph213-data-taking:field-direction-method}
+::: {.question #ph213-electric-fields:field-direction-method}
 **Describe how you can use the probe holder and multimeter to find the magnitude *and* direction of the electric field for an arbitrary point in the region of interest. (Hint: The field is in the direction of the largest slope in the potential, i.e., the direction in which it changes fastest.)**
 :::
 
@@ -141,15 +143,15 @@ Calculate the electric field magnitude for one point in your diagram. Estimate t
 
 The choice of representation is up to you. If you do this for a large number of points, you end up with the *electric field vector map* of your configuration.
 
-::: {.question #ph213-data-taking:vector-map}
+::: {.question #ph213-electric-fields:vector-map}
 **Now that you have a process for determining the electric field, calculate and mark the field for reasonably spaced points throughout the region of interest. You get to decide what is reasonably spaced, but remember that your goal is to create an accurate vector map of the electric field. When you’re done, include your diagram of the vector field (either a photo or screenshot) in your report.**
 :::
 
-::: {.question #ph213-data-taking:measurement-uncertainties}
+::: {.question #ph213-electric-fields:measurement-uncertainties}
 **Pick one of your electric field calculations and estimate the measurement uncertainties in the potential difference and in the displacement. Find the statistical uncertainty in each. Combine the measurement and statistical uncertainties to determine and report the total uncertainty in each quantity, potential difference and displacement. (Remember, these should be combined in quadrature, as described in [Sources of Uncertainty](ph21x-lab-handbook#sources-of-uncertainty) in the Lab Handbook.)**
 :::
 
-::: {.question #ph213-data-taking:field-uncertainty}
+::: {.question #ph213-electric-fields:field-uncertainty}
 **Use the general equation for uncertainty propagation (shown in the box below) to determine an expression for the uncertainty in the electric field magnitude. Use your expression to find the uncertainty in your calculated magnitude. Which part of the electric field seems like it has more uncertainty, the magnitude or the direction? Comment on why you believe this.**
 :::
 
@@ -209,17 +211,17 @@ The negative probe of the multimeter should be attached to one electrode. The po
 
 When you’re done you should have a two-dimensional map of the electric potential throughout the region of interest.
 
-::: {.question #ph213-data-taking:equipotential-lines}
+::: {.question #ph213-electric-fields:equipotential-lines}
 **Follow the bullet points above to take data throughout the entire region of interest, on the same drawing as your vector field. Use your values to sketch the equipotential lines (connect all the dots that have the same potential) and label each line with the potential of that line. Include your updated diagram (either a photo or screenshot) in your report.**
 :::
 
 ## Part 4: Conclude and Reflect
 
-::: {.question #ph213-data-taking:geometric-relationship}
+::: {.question #ph213-electric-fields:geometric-relationship}
 **Based on your diagram, what is the geometric relationship between the direction of the electric field and the equipotential lines? Does this align with what you found when considering a single point charge?**
 :::
 
-::: {.question #ph213-data-taking:individual-responses}
+::: {.question #ph213-electric-fields:individual-responses}
 **Each group member should write an individual, concise response to the following questions.**
 
 - **One new thing you’ve learned about collecting data to learn about relationships between variables.**

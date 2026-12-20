@@ -1,6 +1,6 @@
 ---
-id: ph212-sharing-and-comparing-handout
-title: "Lab 5 – Sharing & Comparing"   # the original title text; see ledger 22
+id: ph212-standing-waves-handout
+title: "Lab 5 – Standing Waves"
 course: PH212
 sequence: 5
 audience: student
@@ -11,9 +11,11 @@ source_sha256: "2d9802178887e6ea3f89062cf750e105e725872ab35dfd790f2b025951862cd7
 status: ruled-change
 ---
 
-# Lab 5 – Sharing & Comparing
+# Lab 5 – Standing Waves
 
 ## PH212 – General Physics with Calculus
+
+**Skill:** Sharing & Comparing
 
 **Experimental goal: Find the linear mass density of a string using standing waves on the string.**
 
@@ -52,7 +54,7 @@ Create a model with the equation you will use to find the linear mass density of
 - Speed has the same relationship to the frequency and wavelength for standing waves as for traveling waves: ***v = f~n~** **λ~n~***.
 :::
 
-::: {.question #ph212-sharing-and-comparing:combine-wave-equations}
+::: {.question #ph212-standing-waves:combine-wave-equations}
 **Start by combining the equations above to find one equation that relates string density, frequency, and wavelength. Your equation should depend only on easily measurable quantities based on the given lab equipment. You may have to apply multiple ideas about waves and waves on strings to find a suitable expression.**
 :::
 
@@ -76,7 +78,7 @@ You will change the independent variable to create a standing wave, and then rec
 
 Note that you will need to determine the measurement and statistical uncertainties in whatever you choose for the dependent variable.
 
-::: {.question #ph212-sharing-and-comparing:identify-variables}
+::: {.question #ph212-standing-waves:identify-variables}
 **Decide what you want to vary and record, that is, identify the independent and dependent variables. Also identify the parameters in the system, those quantities which will be constant throughout your experiments?**
 :::
 
@@ -101,7 +103,7 @@ Note that the mass density will be one of the parameters in your equation.
 - Hint: Graphing the dependent vs. independent variable such that the expected curve is linear can be a useful method for extracting the mass density.
 :::
 
-::: {.question #ph212-sharing-and-comparing:rearranged-equation}
+::: {.question #ph212-standing-waves:rearranged-equation}
 **Record the rearranged equation in your report. Describe the experiment you will do.**
 
 a.  **The description should include how you will vary your independent variable and measure your dependent variable.**
@@ -114,7 +116,7 @@ b.  **Describe your proposed analysis. This will be based on your rearranged equ
 
 Remember that good experiments involve many trials, not just one or two.
 
-::: {.question #ph212-sharing-and-comparing:perform-experiment}
+::: {.question #ph212-standing-waves:perform-experiment}
 **Perform your experiment, recording your data in an organized and easily understandable form. Include a sketch of each mode that you find. If you change the mode, find as many as possible. If you work with one mode, find a wide range of frequency and mass pairs that make a standing wave. While taking data, make sure you are also considering uncertainty, outlined in the question below.**
 :::
 
@@ -126,7 +128,7 @@ Remember that good experiments involve many trials, not just one or two.
 - Once you find one standing wave, let its parameters guide you to others.
 :::
 
-::: {.question #ph212-sharing-and-comparing:measurement-uncertainty}
+::: {.question #ph212-standing-waves:measurement-uncertainty}
 **We also want to consider the uncertainty in our measurements. One way that we can estimate the measurement uncertainty is by looking at the range of values of the variables that still reasonably give the same standing wave pattern. (You should be doing this while recording data, outlined in the question above.)**
 
 a.  **Using this method, what is the uncertainty in your dependent variable? (If your dependent variable is the mode number *n*, state this and go on to the next part.)**
@@ -137,7 +139,7 @@ b.  **What is the uncertainty in your other measured values, including measured 
 
 You should now be ready to use your data to determine the quantity of interest – the linear mass density of your string. Remember, when finding the value of a quantity, it is usually better to find a single value that takes into account all of your data, instead of finding many values and averaging them. Graphing is often the best way to do this.
 
-::: {.question #ph212-sharing-and-comparing:mass-density-analysis}
+::: {.question #ph212-standing-waves:mass-density-analysis}
 **Perform your analysis to find the mass density of the string. If you use a graph, attach it here, describe what it shows, and explain how you used it to find the mass density.**
 :::
 
@@ -181,7 +183,7 @@ $$\delta a = (8.0\ \text{m/s}^2)\sqrt{\left(2 \times \frac{0.06\ \text{m/s}}{2.0
 The result is $a = 8.0 \pm 0.6$ m/s².
 :::
 
-::: {.question #ph212-sharing-and-comparing:uncertainty-expression}
+::: {.question #ph212-standing-waves:uncertainty-expression}
 **Starting from the expression you used to find the mass density, write a symbolic expression for the uncertainty in the mass density using either equation in the box above. Use this equation to calculate the uncertainty in the mass density of the string.**
 :::
 
@@ -200,7 +202,7 @@ Your instructor will give you some time to prepare a whiteboard. They may also c
 
 Be ready to answer the following question in your lab report after the discussion:
 
-::: {.question #ph212-sharing-and-comparing:groups-agree}
+::: {.question #ph212-standing-waves:groups-agree}
 **Did the results from every group agree? How might you explain any significant differences between results? (Think about what is meant by significant.)**
 :::
 

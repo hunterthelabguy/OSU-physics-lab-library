@@ -1,6 +1,6 @@
 ---
-id: ph212-hypothesis-testing-handout
-title: "Lab 4 – Hypothesis Testing"   # the original title text; see ledger 22
+id: ph212-spring-oscillations-handout
+title: "Lab 4 – Spring Oscillations"
 course: PH212
 sequence: 4
 audience: student
@@ -10,14 +10,16 @@ source_file: "originals/PH212/Lab 4 - Hypothesis Testing - Handout.docx"
 source_sha256: "8bdb32d3f8eb751bdd6f8d795bcce11247addb395a283e0c34447c1d7f9fc42a"
 status: ruled-change
 images:
-  - file: "ph212-hypothesis-testing-handout-media/connection-icon.png"
+  - file: "ph212-spring-oscillations-handout-media/connection-icon.png"
     source_part: "word/media/image1.png"
     sha256: "d71d2df031ec532d9a6da88703c2dc8b097733a7597076e05836fc65bc2c7541"
 ---
 
-# Lab 4 – Hypothesis Testing
+# Lab 4 – Spring Oscillations
 
 ## PH212 – General Physics with Calculus
+
+**Skill:** Hypothesis Testing
 
 **Experimental goal: Develop and test a model of the relationship between the oscillation period of a cart on a ramp and the ramp angle.**
 
@@ -65,20 +67,20 @@ For this lab, you’ll keep the time scales short enough that friction isn’t s
 ::: box
 ### How to connect carts to Graphical Analysis
 
-When connecting wireless sensors in Graphical Analysis, do *not* connect using the computer’s Bluetooth settings. Connection should be done through the Graphical Analysis app either when it’s opened or by clicking on the Connection icon ![](ph212-hypothesis-testing-handout-media/connection-icon.png){width="0.3229in" height="0.2363in"} in the lower right corner.
+When connecting wireless sensors in Graphical Analysis, do *not* connect using the computer’s Bluetooth settings. Connection should be done through the Graphical Analysis app either when it’s opened or by clicking on the Connection icon ![](ph212-spring-oscillations-handout-media/connection-icon.png){width="0.3229in" height="0.2363in"} in the lower right corner.
 :::
 
 Before we can conduct any experiments, we want to make sure we fully understand the system that we are working with. This includes determining the values of any important physical parameters. For any spring-based oscillator that includes the spring constant.
 
-::: {.question #ph212-hypothesis-testing:spring-constant-method}
+::: {.question #ph212-spring-oscillations:spring-constant-method}
 **Describe a method to find the spring constant of the spring that you are using. We don’t want to make any assumptions about periodic motion (yet), so the method that you use should rely on physical principles other than oscillations.**
 :::
 
-::: {.question #ph212-hypothesis-testing:spring-constant-value}
+::: {.question #ph212-spring-oscillations:spring-constant-value}
 **Collect and analyze the data using the method you outlined. What is the spring constant?**
 :::
 
-::: {.question #ph212-hypothesis-testing:ideal-spring}
+::: {.question #ph212-spring-oscillations:ideal-spring}
 **One of the assumptions in our model for oscillating springs is that the spring is ideal. That is, we assume force is directly proportional to displacement and the spring constant does not depend on displacement (Hooke’s law). Does this appear to be true for your spring? Support your answer with evidence.**
 :::
 
@@ -86,7 +88,7 @@ Before we can conduct any experiments, we want to make sure we fully understand 
 
 Using the spring and cart, make an oscillator on an inclined plane. Discuss with your lab group the physics principles related to the problem. In particular, we are interested in how the oscillation period depends on the angle of the ramp.
 
-::: {.question #ph212-hypothesis-testing:sketch-and-hypothesis}
+::: {.question #ph212-spring-oscillations:sketch-and-hypothesis}
 **Sketch a mass connected to a spring on an inclined plane. Use your sketch and your understanding of the relevant physical principles to predict whether and how the oscillation period will depend on the angle of the track. This is your hypothesis, or model.**
 :::
 
@@ -94,7 +96,7 @@ Using the spring and cart, make an oscillator on an inclined plane. Discuss with
 
 Now design a reliable experiment using the available equipment to check your prediction. Remember that a good experiment repeats a test many times and explores a wide range of values for the independent variable.
 
-::: {.question #ph212-hypothesis-testing:describe-experiment}
+::: {.question #ph212-spring-oscillations:describe-experiment}
 **Describe your experiment.**
 
 a.  **Include a clearly labeled diagram of your experimental set-up.**
@@ -102,33 +104,33 @@ b.  **Identify the independent and dependent variables, as well as any quantitie
 c.  **Describe your procedure for data collection.**
 :::
 
-::: {.question #ph212-hypothesis-testing:analysis-plan}
+::: {.question #ph212-spring-oscillations:analysis-plan}
 **Describe how you will analyze your data. Make sure you address how you will be able to tell if the data supports your prediction about the dependence of period on angle.**
 :::
 
 ## Part 3: Collect Data
 
-::: {.question #ph212-hypothesis-testing:record-observations}
+::: {.question #ph212-spring-oscillations:record-observations}
 **Perform the experiment and record your observations in a clear form. If there are any significant sources of measurement uncertainty in the dependent variable, estimate and record those values as well and state the sources.**
 :::
 
-::: {.question #ph212-hypothesis-testing:statistical-uncertainty}
+::: {.question #ph212-spring-oscillations:statistical-uncertainty}
 **Find the statistical uncertainty in your measurement for each value of the dependent variable. If you identified other significant sources in the previous question, add all of these in quadrature to find the total uncertainty.**
 :::
 
 ## Part 4: Analyze the Data
 
-::: {.question #ph212-hypothesis-testing:analyze-results}
+::: {.question #ph212-spring-oscillations:analyze-results}
 **Analyze your results to check your prediction. Include any plots that you create and describe what the plots show.**
 :::
 
 ## Part 5: Conclude and Reflect
 
-::: {.question #ph212-hypothesis-testing:conclusion}
+::: {.question #ph212-spring-oscillations:conclusion}
 **Draw a conclusion about the dependence of period on angle. Support your conclusion using your data and compare it to your prediction. If your prediction wasn’t correct, discuss where you think your reasoning may have gone astray and propose a revised explanation.**
 :::
 
-::: {.question #ph212-hypothesis-testing:applies-universally}
+::: {.question #ph212-spring-oscillations:applies-universally}
 **Can the conclusions you drew from this experiment be applied universally? That is, do all oscillating objects on a spring follow the model or prediction you discussed in the previous question? If not, give an example of a case that may not be described by your model.**
 :::
 

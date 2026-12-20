@@ -1,6 +1,6 @@
 ---
-id: ph212-extending-a-model-handout
-title: "Lab 2 – Extending a Model"   # the original title text; see ledger 22
+id: ph212-pendulum-revisited-handout
+title: "Lab 2 – Pendulum Revisited"
 course: PH212
 sequence: 2
 audience: student
@@ -10,14 +10,16 @@ source_file: "originals/PH212/Lab 2 - Extending a Model - Handout.docx"
 source_sha256: "11bfff3e11b12fc77bbe359c06d94e21e4f6a63aec9ea151cf67101dde738170"
 status: ruled-change
 images:
-  - file: "ph212-extending-a-model-handout-media/graphical-analysis-graph-tools-icon.png"
+  - file: "ph212-pendulum-revisited-handout-media/graphical-analysis-graph-tools-icon.png"
     source_part: "word/media/image1.png"
     sha256: "36df8e6bdf281576cc60c1e819bfc8b499fad38ed8027eaee5ca5e8dc9a32b4f"
 ---
 
-# Lab 2 – Extending a Model
+# Lab 2 – Pendulum Revisited
 
 ## PH 212 – General Physics with Calculus
+
+**Skill:** Extending a Model
 
 **Experimental goal: Determine whether the model for the period of a pendulum, which you tested last week, applies to large-amplitude oscillations.**
 
@@ -97,11 +99,11 @@ If your results agree with your prediction, then we say that the experiment supp
 - As a group, plan an experiment that allows you to test whether the model is valid across a wide range of angles.
 :::
 
-::: {.question #ph212-extending-a-model:experimental-setup}
+::: {.question #ph212-pendulum-revisited:experimental-setup}
 **Describe your experimental set-up. Include a clearly labeled diagram that you can use to define the variables involved. Make sure you represent the important aspects of the experiment, including angles.**
 :::
 
-::: {.question #ph212-extending-a-model:assumptions}
+::: {.question #ph212-pendulum-revisited:assumptions}
 **Read the box below about assumptions.**
 
 a.  **Identify at least two important assumptions required to state that your apparatus in this experiment models the real-world problem described in the introduction.**
@@ -143,13 +145,13 @@ For each trial, you will make one measurement of the period, which will have an 
 ::: action
 - If you allow the pendulum to swing more than once during a single trial, will that increase or decrease your measurement uncertainty?
 - Based on this, decide how many times you’ll let the pendulum swing during each trial. If you decide to let it swing more than once, the tips below will be helpful.
-  - Clicking and dragging on a graph allows you to highlight portions of it. After highlighting a portion of the data, an options menu pops up (or you can click the *Graph Tools* ![](ph212-extending-a-model-handout-media/graphical-analysis-graph-tools-icon.png){width="0.1437in" height="0.1437in"} button near the bottom of the graph.
+  - Clicking and dragging on a graph allows you to highlight portions of it. After highlighting a portion of the data, an options menu pops up (or you can click the *Graph Tools* ![](ph212-pendulum-revisited-handout-media/graphical-analysis-graph-tools-icon.png){width="0.1437in" height="0.1437in"} button near the bottom of the graph.
   - You can select “View Statistics” to get an info box that includes the average value of the highlighted data.
 - Estimate the size of the measurement uncertainty and write it down for later use.
 - To produce a reliable result, you should repeat the measurement at the same angle multiple times. The collection of results at one angle allows you to find the *statistical uncertainty* at each angle.
 :::
 
-::: {.question #ph212-extending-a-model:procedure}
+::: {.question #ph212-pendulum-revisited:procedure}
 **Read the information above, then describe your experimental procedure.**
 
 a.  **List the steps in enough detail that someone else could collect their data exactly as you did.**
@@ -167,7 +169,7 @@ Recall from the previous lab that we can never know the “true value” of a me
 
 The error bars show about one standard deviation either way. Two points whose bars do not quite touch may still have the same value. To decide, calculate the agreement ratio in [Do Two Results Agree?](ph21x-lab-handbook#do-two-results-agree) from the Lab Handbook: above 3 is likely a real difference, and from 1 to 3 you cannot tell. To check whether the period changes with angle, compare each point with your smallest angle.
 
-::: {.question #ph212-extending-a-model:analysis-plan}
+::: {.question #ph212-pendulum-revisited:analysis-plan}
 **Read the paragraph above about error bars. Then plan your analysis. Describe how you will use your data to check if there is a relationship between starting amplitude and period.**
 :::
 
@@ -183,7 +185,7 @@ Perform your experiment and record your data. This should include the value and 
 - Hint: If you use the photogate, set the mode to “Timer or Period” in Graphical Analysis. Check with your instructor if you need help.
 :::
 
-::: {.question #ph212-extending-a-model:report-data}
+::: {.question #ph212-pendulum-revisited:report-data}
 **Report your data:**
 
 a.  **Calculate the total uncertainty at each angle $\delta T_{\text{total}}$ by adding the measurement and statistical uncertainties in quadrature.**
@@ -195,7 +197,7 @@ b.  **Include a data table representing your entire experiment, with column labe
 
 ## Part 4: Analyze the Data
 
-::: {.question #ph212-extending-a-model:perform-analysis}
+::: {.question #ph212-pendulum-revisited:perform-analysis}
 **Perform the analysis that you planned previously. Include any graphs you make, with all the required elements. Add the total uncertainty to your plot as error bars – make sure to adjust the size to match the actual values of uncertainty you found.**
 :::
 
@@ -209,18 +211,18 @@ This activity is meant to show how an experiment tests a hypothesis or model by 
 
 Discuss the questions below with your group and provide a single answer you all agree on. Making a recommendation is the ultimate goal of your experiment!
 
-::: {.question #ph212-extending-a-model:conclusions}
+::: {.question #ph212-pendulum-revisited:conclusions}
 **Draw conclusions from your analysis:**
 
 a.  **Based on this experiment, state your conclusion about whether the period is in fact independent of angle. Justify it using quantitative evidence from your analysis, including uncertainty.**
 b.  **If you’re claiming that period *is* dependent on angle, propose a mathematical model (equation) that describes the relationship well. Justify your proposed model using quantitative evidence.**
 :::
 
-::: {.question #ph212-extending-a-model:range-and-precision}
+::: {.question #ph212-pendulum-revisited:range-and-precision}
 **How did the range over which you collected your measurements and the precision of your data collection methods impact the conclusions you were able to draw? Reflect on limitations you encountered (if any) and how different approaches might have altered your results.**
 :::
 
-::: {.question #ph212-extending-a-model:recommendation}
+::: {.question #ph212-pendulum-revisited:recommendation}
 **In the act, the performer plans to swing at a maximum amplitude of 60º. Based on your results, would you recommend they use the model given by Eq. (1) or should they use a different one to ensure their safety? Justify your recommendation.**
 :::
 

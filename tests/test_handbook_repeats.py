@@ -27,29 +27,29 @@ FLOOR = 6   # words: a shorter handbook sentence may appear anywhere
 
 # (course, handbook section): the lab that holds the section word for word.
 FULL = {
-    ("PH211", "plot-elements"): "ph211-data-analysis-handout",
-    ("PH211", "linearization"): "ph211-data-analysis-handout",
-    ("PH211", "what-is-uncertainty"): "ph211-uncertainty-handout",
-    ("PH211", "sources-of-uncertainty"): "ph211-uncertainty-handout",
-    ("PH211", "do-two-results-agree"): "ph211-uncertainty-handout",
-    ("PH211", "uncertainty-in-a-slope"): "ph211-designing-an-experiment-handout",
-    ("PH211", "predictions-hypotheses-models"): "ph211-hypothesis-testing-handout",
-    ("PH211", "graphical-analysis-tips"): "ph211-designing-an-experiment-handout",
-    ("PH211", "variables-and-parameters"): "ph211-designing-an-experiment-handout",
-    ("PH212", "plot-elements"): "ph212-data-analysis-handout",
-    ("PH212", "linearization"): "ph212-data-analysis-handout",
-    ("PH212", "what-is-uncertainty"): "ph212-data-analysis-handout",
-    ("PH212", "sources-of-uncertainty"): "ph212-data-analysis-handout",
-    ("PH212", "do-two-results-agree"): "ph212-data-analysis-handout",
-    ("PH212", "uncertainty-in-a-calculated-quantity"): "ph212-sharing-and-comparing-handout",
-    ("PH212", "uncertainty-in-a-slope"): "ph212-designing-experiments-handout",
-    ("PH213", "plot-elements"): "ph213-data-analysis-handout",
-    ("PH213", "linearization"): "ph213-data-analysis-handout",
-    ("PH213", "what-is-uncertainty"): "ph213-data-analysis-handout",
-    ("PH213", "sources-of-uncertainty"): "ph213-hypothesis-testing-handout",
-    ("PH213", "do-two-results-agree"): "ph213-hypothesis-testing-handout",
-    ("PH213", "uncertainty-in-a-calculated-quantity"): "ph213-data-taking-handout",
-    ("PH213", "uncertainty-in-a-slope"): "ph213-model-building-handout",
+    ("PH211", "plot-elements"): "ph211-motion-graphs-handout",
+    ("PH211", "linearization"): "ph211-motion-graphs-handout",
+    ("PH211", "what-is-uncertainty"): "ph211-projectile-time-of-flight-handout",
+    ("PH211", "sources-of-uncertainty"): "ph211-projectile-time-of-flight-handout",
+    ("PH211", "do-two-results-agree"): "ph211-projectile-time-of-flight-handout",
+    ("PH211", "uncertainty-in-a-slope"): "ph211-acceleration-on-a-ramp-handout",
+    ("PH211", "predictions-hypotheses-models"): "ph211-projectile-landing-distance-handout",
+    ("PH211", "graphical-analysis-tips"): "ph211-acceleration-on-a-ramp-handout",
+    ("PH211", "variables-and-parameters"): "ph211-acceleration-on-a-ramp-handout",
+    ("PH212", "plot-elements"): "ph212-pendulum-period-handout",
+    ("PH212", "linearization"): "ph212-pendulum-period-handout",
+    ("PH212", "what-is-uncertainty"): "ph212-pendulum-period-handout",
+    ("PH212", "sources-of-uncertainty"): "ph212-pendulum-period-handout",
+    ("PH212", "do-two-results-agree"): "ph212-pendulum-period-handout",
+    ("PH212", "uncertainty-in-a-calculated-quantity"): "ph212-standing-waves-handout",
+    ("PH212", "uncertainty-in-a-slope"): "ph212-moment-of-inertia-handout",
+    ("PH213", "plot-elements"): "ph213-electrostatic-force-handout",
+    ("PH213", "linearization"): "ph213-electrostatic-force-handout",
+    ("PH213", "what-is-uncertainty"): "ph213-electrostatic-force-handout",
+    ("PH213", "sources-of-uncertainty"): "ph213-cathode-ray-tube-handout",
+    ("PH213", "do-two-results-agree"): "ph213-cathode-ray-tube-handout",
+    ("PH213", "uncertainty-in-a-calculated-quantity"): "ph213-electric-fields-handout",
+    ("PH213", "uncertainty-in-a-slope"): "ph213-resistance-handout",
     ("PH213", "variables-and-parameters"): "ph213-capstone-handout",
 }
 
@@ -59,22 +59,22 @@ HANDBOOK_ONLY = {"why-compare-results-this-way"}
 # (handout, section): "pending", waiting for its course's review, or the
 # number of the ruling that keeps it. An entry that is no longer needed fails.
 EXCEPTIONS = {(doc_id, section): "pending" for doc_id, sections in {
-    "ph211-data-analysis-handout": ["plot-elements"],
-    "ph211-hypothesis-testing-handout": ["sources-of-uncertainty"],
-    "ph211-designing-an-experiment-handout": ["predictions-hypotheses-models"],
-    "ph212-data-analysis-handout": ["plot-elements"],
-    **dict.fromkeys(["ph212-extending-a-model-handout", "ph212-designing-experiments-handout",
-                     "ph212-hypothesis-testing-handout", "ph212-sharing-and-comparing-handout",
+    "ph211-motion-graphs-handout": ["plot-elements"],
+    "ph211-projectile-landing-distance-handout": ["sources-of-uncertainty"],
+    "ph211-acceleration-on-a-ramp-handout": ["predictions-hypotheses-models"],
+    "ph212-pendulum-period-handout": ["plot-elements"],
+    **dict.fromkeys(["ph212-pendulum-revisited-handout", "ph212-moment-of-inertia-handout",
+                     "ph212-spring-oscillations-handout", "ph212-standing-waves-handout",
                      "ph212-capstone-handout"],
                     ["plot-elements", "linearization"]),
-    **dict.fromkeys(["ph213-data-analysis-handout", "ph213-hypothesis-testing-handout",
-                     "ph213-data-taking-handout", "ph213-model-building-handout",
-                     "ph213-analysis-and-testing-handout"],
+    **dict.fromkeys(["ph213-electrostatic-force-handout", "ph213-cathode-ray-tube-handout",
+                     "ph213-electric-fields-handout", "ph213-resistance-handout",
+                     "ph213-current-and-voltage-handout"],
                     ["plot-elements", "linearization"]),
     "ph213-capstone-handout": ["plot-elements", "linearization", "variables-and-parameters"],
 }.items() for section in sections}
 # Its short "two main kinds of uncertainty" paragraph stays.
-EXCEPTIONS["ph213-data-analysis-handout", "sources-of-uncertainty"] = "instructor ledger 67"
+EXCEPTIONS["ph213-electrostatic-force-handout", "sources-of-uncertainty"] = "instructor ledger 67"
 
 
 def words(text):
