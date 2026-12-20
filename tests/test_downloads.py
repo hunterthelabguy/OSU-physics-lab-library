@@ -16,6 +16,7 @@ import unittest
 import zipfile
 from html.parser import HTMLParser
 from pathlib import Path
+from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parent.parent
 QSITE = ROOT / "build" / "quarto-site"
@@ -277,6 +278,31 @@ class Word(unittest.TestCase):
                     self.assertIn("Question", got)
                 self.assertNotIn("license pending", flat(" ".join(got)).lower())
                 same_equations(self, math, api, self.docx(doc_id))
+
+    def test_word_file_names_its_lab_and_course(self):
+        """WCAG 2.4.2: every Word file's title property is the handout's
+        title and course, and no two files share one."""
+        titles = {}
+        docs = render.converted_documents()
+        for doc_id, doc in docs.items():
+            core = ElementTree.fromstring(self.part(doc_id, "docProps/core.xml"))
+            titles[doc_id] = core.findtext("{http://purl.org/dc/elements/1.1/}title")
+            self.assertTrue(titles[doc_id].startswith(doc["meta"]["title"]), doc_id)
+        self.assertEqual(len(set(titles.values())), len(docs), titles)
+        self.assertEqual(titles["ph212-data-analysis-handout"], "Lab 1 \u2013 Data Analysis \u2013 PH 212")
+        self.assertEqual(titles["ph213-capstone-handout"], "PH 213 Capstone Project")
+        self.assertEqual(titles["ph21x-lab-handbook"], "Lab Handbook")
+
+    def test_word_title_is_escaped(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "a.docx")
+            with zipfile.ZipFile(path, "w") as z:
+                z.writestr("docProps/core.xml", "<dc:title></dc:title>")
+            downloads.set_word_title(path, "Sharing & Comparing")
+            with zipfile.ZipFile(path) as z:
+                self.assertEqual(z.read("docProps/core.xml"), b"<dc:title>Sharing &amp; Comparing</dc:title>")
+            with self.assertRaises(SystemExit):
+                downloads.set_word_title(path, "again")
 
     def test_word_has_no_draft_header(self):
         # D-0156: the page header that carried the draft notice (D-0057) is

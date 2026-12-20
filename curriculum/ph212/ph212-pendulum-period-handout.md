@@ -174,7 +174,7 @@ In order to represent the uncertainty in the measurements graphically, we can in
 :::
 :::
 
-**[Error bars]{.underline}**
+### Error bars
 
 Error bars are a way to visually represent the range of values that the measurand (measured quantity) is likely to have. Recall from the “What is Uncertainty?” box above that there is not a “true” value of a measurand, all we can do is collect more information to improve our knowledge of the quantity. Error bars allow us to convey the information we have about the measurand more fully.
 

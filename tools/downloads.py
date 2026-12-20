@@ -24,6 +24,7 @@ import re
 import shutil
 import subprocess
 import zipfile
+from html import escape as html_escape
 
 import media
 import render
@@ -341,10 +342,38 @@ def pdf(page_path, dest):
         raise SystemExit("Chrome did not print {}:\n{}".format(page_path, proc.stderr[-2000:]))
 
 
+def word_title(meta):
+    """The document title a screen reader announces (WCAG 2.4.2): the
+    handout's title and its course, since the courses share lab titles. A
+    course-wide document, and a title that names its course, stand alone."""
+    course = re.sub(r"^PH", "PH ", meta["course"])
+    if meta["course"] == render.COURSE_WIDE or course in meta["title"]:
+        return meta["title"]
+    return meta["title"] + " \u2013 " + course
+
+
+def set_word_title(path, title):
+    """The title in the file's properties only: as Pandoc metadata it would
+    also print a title line above the handout's own."""
+    with zipfile.ZipFile(path) as z:
+        infos = z.infolist()
+        parts = {i.filename: z.read(i.filename) for i in infos}
+    core = parts["docProps/core.xml"].decode("utf-8")
+    empty = "<dc:title></dc:title>"
+    if core.count(empty) != 1:
+        raise SystemExit("{}: expected one empty title in docProps/core.xml".format(path))
+    core = core.replace(empty, "<dc:title>{}</dc:title>".format(html_escape(title, quote=False)))
+    parts["docProps/core.xml"] = core.encode("utf-8")
+    with zipfile.ZipFile(path, "w") as z:
+        for i in infos:
+            z.writestr(i, parts[i.filename])
+
+
 def build(out, docs):
     """Write every lab's downloads into out/labs/<id>/."""
     for doc_id, doc in docs.items():
         folder = os.path.join(out, "labs", doc_id)
         word(doc, os.path.join(folder, doc_id + ".docx"))
+        set_word_title(os.path.join(folder, doc_id + ".docx"), word_title(doc["meta"]))
         html(doc, os.path.join(folder, doc_id + ".html"))
         pdf(os.path.join(folder, "index.html"), os.path.join(folder, doc_id + ".pdf"))
