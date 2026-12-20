@@ -6,9 +6,9 @@
     "diagram": "Paste your diagram here"
   },
   "questions": {
-    "ph212-data-analysis:experimental-setup": ["text", "diagram"],
-    "ph212-data-analysis:plot-with-error-bars": ["plot"],
-    "ph212-data-analysis:trendline-plot": ["plot"],
-    "ph212-data-analysis:linearized-plot": ["plot"]
+    "ph212-pendulum-period:experimental-setup": ["text", "diagram"],
+    "ph212-pendulum-period:plot-with-error-bars": ["plot"],
+    "ph212-pendulum-period:trendline-plot": ["plot"],
+    "ph212-pendulum-period:linearized-plot": ["plot"]
   }
 }

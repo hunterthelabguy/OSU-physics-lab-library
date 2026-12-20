@@ -293,18 +293,22 @@ body.site-page .course-tile:focus-visible { outline: 3px solid var(--chrome-head
    when the rows stack. */
 body.site-page .lab-table { table-layout: fixed; }
 body.site-page .lab-table .lab-num { width: 5.5rem; white-space: nowrap; font-weight: 700; }
-body.site-page .lab-table .lab-title { width: 18rem; }
+body.site-page .lab-table .lab-title { width: 14rem; }
+body.site-page .lab-table .lab-skill { width: 12rem; }
 body.site-page .lab-table .lab-prefix {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip-path: inset(50%); white-space: nowrap;
 }
 /* Below 48rem the rows stack: "Lab N: Title" as the link, the description
-   under it, the Lab column and the header row hidden. The title cell is
-   named on its own, or its 18rem above (0,3,1) outranks the cells' reset. */
+   under it, the Lab column and the header row hidden. The title and skill
+   cells are named on their own, or their widths above (0,3,1) outrank the
+   cells' reset. With no header row, the skill says what it is. */
 @media (max-width: 48rem) {
   body.site-page .lab-table, body.site-page .lab-table tbody,
   body.site-page .lab-table tr, body.site-page .lab-table td,
-  body.site-page .lab-table .lab-title { display: block; width: auto; }
+  body.site-page .lab-table .lab-title, body.site-page .lab-table .lab-skill { display: block; width: auto; }
+  body.site-page .lab-table .lab-skill:empty { display: none; }
+  body.site-page .lab-table .lab-skill::before { content: "Skill: "; }
   body.site-page .lab-table thead, body.site-page .lab-table .lab-num { display: none; }
   body.site-page .lab-table tr { padding: var(--space-1) 0; border-bottom: 1px solid var(--chrome-rule); }
   body.site-page .lab-table td { padding: 0; border: 0; }

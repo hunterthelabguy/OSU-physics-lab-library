@@ -105,7 +105,7 @@ class Pages(unittest.TestCase):
         want += ["courses/{}/index.html".format(render.course_slug(c))
                  for c in render.courses_meta()["courses"]]
         for doc_id, _ in converted():
-            want += [f"labs/{doc_id}/modern/index.html"]
+            want += [f"labs/{doc_id}/index.html"]
         for rel in want:
             with self.subTest(page=rel):
                 self.assertTrue((QSITE / rel).is_file())
@@ -119,11 +119,11 @@ class Pages(unittest.TestCase):
         apart = re.compile(r'<mrow><mi[^>]*>[^<]+</mi><mo>' + apply + r'</mo></mrow>'
                            r'(?:<mrow>)?<mo[^>]*>\(</mo>')
         for doc_id, _ in converted():
-            for rel in (f"labs/{doc_id}/modern/index.html", f"labs/{doc_id}/{doc_id}.html"):
+            for rel in (f"labs/{doc_id}/index.html", f"labs/{doc_id}/{doc_id}.html"):
                 with self.subTest(page=rel):
                     self.assertIsNone(apart.search((QSITE / rel).read_text(encoding="utf-8")))
-        for doc_id, name in (("ph212-capstone-handout", "cos"), ("ph213-data-analysis-handout", "sin")):
-            for rel in (f"labs/{doc_id}/modern/index.html", f"labs/{doc_id}/{doc_id}.html"):
+        for doc_id, name in (("ph212-capstone-handout", "cos"), ("ph213-electrostatic-force-handout", "sin")):
+            for rel in (f"labs/{doc_id}/index.html", f"labs/{doc_id}/{doc_id}.html"):
                 with self.subTest(grouped=rel):
                     self.assertRegex((QSITE / rel).read_text(encoding="utf-8"),
                                      '<mi mathvariant="normal">' + name + '</mi><mo>' + apply
@@ -138,7 +138,7 @@ class Pages(unittest.TestCase):
         self.assertIn(render.COURSE_WIDE_HEADING + "</h2>", page)
         for doc_id, doc in shared:
             with self.subTest(doc=doc_id):
-                self.assertIn('href="../labs/{}/modern/">{}</a>'.format(
+                self.assertIn('href="../labs/{}/">{}</a>'.format(
                     doc_id, doc["meta"]["title"]), page)
 
     def test_404_page_resolves_links_from_the_root(self):
@@ -201,7 +201,7 @@ class LabHandbook(unittest.TestCase):
     ADDRESSES = test_lab_handbook.ADDRESSES   # one list (spec 4.3)
 
     def page(self):
-        return (QSITE / "labs" / "ph21x-lab-handbook" / "modern" / "index.html").read_text(encoding="utf-8")
+        return (QSITE / "labs" / "ph21x-lab-handbook" / "index.html").read_text(encoding="utf-8")
 
     def test_addresses_on_its_sections(self):
         found = re.findall(r'<h2[^>]*\bid="([^"]+)"', self.page())
@@ -216,11 +216,11 @@ class LabHandbook(unittest.TestCase):
     def test_handouts_link_to_the_handbook(self):
         # D-0192: every handbook link on the page, in order: the main text's
         # (instructor ledger 60), then the appendix list's, one per item.
-        main_text = {"ph211-hypothesis-testing-handout": ("linearization",),
-                     "ph211-designing-an-experiment-handout": ("what-is-uncertainty", "linearization")}
+        main_text = {"ph211-projectile-landing-distance-handout": ("linearization",),
+                     "ph211-acceleration-on-a-ramp-handout": ("what-is-uncertainty", "linearization")}
         for doc_id, addresses in HANDBOOK_LINKS.items():
             with self.subTest(doc=doc_id):
-                page = (QSITE / "labs" / doc_id / "modern" / "index.html").read_text(encoding="utf-8")
+                page = (QSITE / "labs" / doc_id / "index.html").read_text(encoding="utf-8")
                 self.assertEqual(
                     tuple(re.findall('href="' + re.escape(render.LIBRARY_URL + HANDBOOK_PAGE) + '([^"]+)"', page)),
                     main_text.get(doc_id, ()) + addresses)
@@ -262,7 +262,7 @@ class Documents(unittest.TestCase):
         for doc_id, source in converted():
             for theme in ("modern",):
                 with self.subTest(doc=doc_id, theme=theme):
-                    page = (QSITE / "labs" / doc_id / theme / "index.html").read_text(encoding="utf-8")
+                    page = (QSITE / "labs" / doc_id / "index.html").read_text(encoding="utf-8")
                     # The contents list repeats headings; it is chrome
                     # (D-0210), taken out exactly.
                     main, _ = split_figures(without_contents(
@@ -278,7 +278,7 @@ class Documents(unittest.TestCase):
             want = question_numbers(source.read_text(encoding="utf-8"))
             # A course-wide document is no lab and may have none (D-0160).
             self.assertTrue(want or doc_id in shared)
-            modern = (QSITE / "labs" / doc_id / "modern" / "index.html").read_text(encoding="utf-8")
+            modern = (QSITE / "labs" / doc_id / "index.html").read_text(encoding="utf-8")
             with self.subTest(doc=doc_id):
                 self.assertEqual([int(k) for k in re.findall(r"Question (\d+)<", modern)], want)
 
@@ -318,17 +318,20 @@ class SimsAndStubs(unittest.TestCase):
         self.assertIn("# Shared by link, not indexed (D-0156).\n", text)
         self.assertNotIn("Sitemap", text)
 
-    def test_faithful_address_redirects_to_modern(self):
-        # D-0108: the faithful page is retired; its address lands on modern,
-        # and no lab page is built in its place.
+    def test_one_address_per_document(self):
+        # D-0232: a document's page is labs/<id>/. The folders under it are
+        # its media, and for the handbook the old address, which files saved
+        # before link to.
         for doc_id, _ in converted():
             with self.subTest(doc=doc_id):
-                text = (QSITE / "labs" / doc_id / "faithful" / "index.html").read_text(encoding="utf-8")
-                self.assertTrue(is_redirect(text))
-                self.assertIn("url=../modern/", text)
-                self.assertNotIn("<main", text)
-        self.assertFalse((ROOT / "themes" / "faithful.css").exists())
-        self.assertFalse((QSITE / "themes" / "faithful.css").exists())
+                folder = QSITE / "labs" / doc_id
+                self.assertFalse(is_redirect((folder / "index.html").read_text(encoding="utf-8")))
+                pages = sorted(p.relative_to(folder).as_posix() for p in folder.rglob("index.html"))
+                old = ["modern/index.html"] if doc_id == "ph21x-lab-handbook" else []
+                self.assertEqual(pages, ["index.html"] + old)
+        text = (QSITE / "labs" / "ph21x-lab-handbook" / "modern" / "index.html").read_text(encoding="utf-8")
+        self.assertTrue(is_redirect(text))
+        self.assertIn("url=../", text)
 
     def test_old_method_address_redirects(self):
         # D-0072: /how-this-was-made/ became /how-this-site-works/.
@@ -348,13 +351,6 @@ class SimsAndStubs(unittest.TestCase):
                 self.assertIn(heading, " ".join(html.unescape(main).split()))
         self.assertIn("Claude, an AI model from Anthropic", " ".join(words(main)))
         self.assertNotIn("Wispr", main)
-
-    def test_trimmed_lab_url_redirects_to_modern(self):
-        for doc_id, _ in converted():
-            with self.subTest(doc=doc_id):
-                text = (QSITE / "labs" / doc_id / "index.html").read_text(encoding="utf-8")
-                self.assertTrue(is_redirect(text))
-                self.assertIn('url=modern/', text)
 
 
 if __name__ == "__main__":

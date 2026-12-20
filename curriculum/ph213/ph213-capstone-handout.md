@@ -1,6 +1,6 @@
 ---
 id: ph213-capstone-handout
-title: "PH 213 Capstone Project"   # the original title text; see ledger 22
+title: "Capstone: Your Own Lab"
 course: PH213
 sequence: 6
 audience: student
@@ -24,7 +24,7 @@ images:
     sha256: "e0e60732e68a0bb9b45fb4586b2751ade66d5ee81f944db2be61a77368582fd7"
 ---
 
-# PH 213 Capstone Project
+# Capstone: Your Own Lab
 
 ## PH213 – General Physics with Calculus
 
@@ -322,11 +322,11 @@ PH 211
 | Lab | Title | Description |
 |:-----|:-------------------|:-------------------------------------------------------------------------|
 | 1 | Team Building | Discussion around inclusion; Build spaghetti towers |
-| 2 | Data Analysis | Analyze data on velocity to determine position and acceleration |
-| 3 | Uncertainty | Measure time of flight of a ball off a ramp and estimate uncertainties in data and results |
-| 4 | Hypothesis Testing | Measure distance of a ball off a ramp to test two different hypotheses |
-| 5 | Designing an Experiment | Measure acceleration vs. angle down a ramp |
-| 6 | Describing an Experiment | Perform two experiments to measure static friction, one using a force sensor on a horizontal track, and one using a ramp |
+| 2 | Motion Graphs | Analyze data on velocity to determine position and acceleration |
+| 3 | Projectile Time of Flight | Measure time of flight of a ball off a ramp and estimate uncertainties in data and results |
+| 4 | Projectile Landing Distance | Measure distance of a ball off a ramp to test two different hypotheses |
+| 5 | Acceleration on a Ramp | Measure acceleration vs. angle down a ramp |
+| 6 | Static Friction | Perform two experiments to measure static friction, one using a force sensor on a horizontal track, and one using a ramp |
 | 7-8 | Capstone | Experiment to measure either a) spring force of combined objects, or b) drag force. Although you only did one of these, neither should be used for the PH 213 Capstone. |
 
 PH 212
@@ -334,19 +334,19 @@ PH 212
 +------------+-------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------+
 | Lab        | Title                                     | Description                                                                                                                                    |
 +:===========+:==========================================+:===============================================================================================================================================+
-| 1          | Data Analysis                             | Fit the period of a pendulum for small-angle oscillations; test a square-root dependence by linearizing data.                                  |
+| 1          | Pendulum Period                           | Fit the period of a pendulum for small-angle oscillations; test a square-root dependence by linearizing data.                                  |
 +------------+-------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------+
-| 2          | Data Taking                               | Check the small-angle model for the period of a pendulum at large oscillations.                                                                |
+| 2          | Pendulum Revisited                        | Check the small-angle model for the period of a pendulum at large oscillations.                                                                |
 +------------+-------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------+
-| 3          | Designing Experiments                     | Determine the moment of inertia for a flywheel by measuring connected linear and rotational motion. Uses both automated to manual data taking. |
+| 3          | Moment of Inertia                         | Determine the moment of inertia for a flywheel by measuring connected linear and rotational motion. Uses both automated to manual data taking. |
 |            |                                           |                                                                                                                                                |
 |            | (Two weeks)                               |                                                                                                                                                |
 +------------+-------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------+
-| 4          | Hypothesis Testing                        | Measure oscillations for a cart and spring on a ramp. Check angle dependence on frequency and damping. Look at energy.                         |
+| 4          | Spring Oscillations                       | Measure oscillations for a cart and spring on a ramp. Check angle dependence on frequency and damping. Look at energy.                         |
 |            |                                           |                                                                                                                                                |
 |            | (Two weeks)                               |                                                                                                                                                |
 +------------+-------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------+
-| 5          | Sharing & Comparing                       | Determine the mass density of a string using standing waves by varying either frequency or mass hanging from the string.                       |
+| 5          | Standing Waves                            | Determine the mass density of a string using standing waves by varying either frequency or mass hanging from the string.                       |
 +------------+-------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------+
 | 6          | Measurement & Uncertainty                 | Use interference to determine the wavelength of a laser.                                                                                       |
 +------------+-------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -355,10 +355,10 @@ PH 213
 
 | Lab | Title | Description (Details below) |
 |:-----|:--------------------|:------------------------------------------------------------------------|
-| 1 | Data Analysis | Use a “Force calculator” to explore a new form of Coulomb’s law |
-| 2 | Hypothesis Testing | Determine the dependence of electron path on electric force in a CRT |
-| 3 | Data Taking | Measure potential and use it to determine electric field |
-| 4 | Analysis and Testing | Use resistors and bulbs to determine the relationship between resistance and voltage in a circuit. |
+| 1 | Electrostatic Force | Use a “Force calculator” to explore a new form of Coulomb’s law |
+| 2 | Cathode Ray Tube | Determine the dependence of electron path on electric force in a CRT |
+| 3 | Electric Fields | Measure potential and use it to determine electric field |
+| 4 | Current and Voltage | Use resistors and bulbs to determine the relationship between resistance and voltage in a circuit. |
 | 6-8 | Capstone | This lab. |
 
 **[What makes two experiments different?]{.underline}**

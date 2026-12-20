@@ -74,7 +74,7 @@ class StripFolder(unittest.TestCase):
 
     def test_every_page_stripped_and_search_json_removed(self):
         a = self.write("index.html", page())
-        b = self.write("labs/x/modern/index.html", page())
+        b = self.write("labs/x/index.html", page())
         j = self.write("search.json", "[]\n")
         quarto_build.strip_search(str(self.out))
         for p in (a, b):

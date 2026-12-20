@@ -170,8 +170,8 @@ Quarto internals.
   downloads; never copy content into a second file (D-0191's
   exception for the Lab Handbook ended with PH 211 Labs 3 to 7's appendix
   cuts, D-0192, D-0201). D-0108 retired the
-  faithful page (amending ledger 28): each `labs/<id>/faithful/` address is
-  a redirect stub to `../modern/`, and `render.THEMES` is `("modern",)`.
+  faithful page (amending ledger 28). A document's page is `labs/<id>/`, and
+  only the handbook's old `/modern/` address redirects (D-0232).
   `render.pandoc_meta` returns plain text, so every caller escapes what it
   writes, once (D-0099). Question numbers come from
   `tools/filters/questions.lua` at render time; none is stored in the

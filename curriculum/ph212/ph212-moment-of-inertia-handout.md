@@ -1,6 +1,6 @@
 ---
-id: ph212-designing-experiments-handout
-title: "Lab 3 – Designing Experiments (2 weeks)"   # the original title text; see ledger 22
+id: ph212-moment-of-inertia-handout
+title: "Lab 3 – Moment of Inertia"
 course: PH212
 sequence: 3
 audience: student
@@ -10,17 +10,19 @@ source_file: "originals/PH212/Lab 3 - Designing Experiments - Handout.docx"
 source_sha256: "4713cbfe3ebb4e3cdb2fe2ef80534268122710295b65c9b56ae18a87418ac76f"
 status: ruled-change
 images:
-  - file: "ph212-designing-experiments-handout-media/excel-linest-entry.png"
+  - file: "ph212-moment-of-inertia-handout-media/excel-linest-entry.png"
     source_part: "word/media/image3.png"
     sha256: "c1780b525dfb75b82a35a2a45e8e329389f45c132621068f1f7d0bceb778e883"
-  - file: "ph212-designing-experiments-handout-media/excel-linest-output.png"
+  - file: "ph212-moment-of-inertia-handout-media/excel-linest-output.png"
     source_part: "word/media/image4.png"
     sha256: "fd741e1f619325033a14d34fdda0682abde6956a971f00bb528137f8b7b9724f"
 ---
 
-# Lab 3 – Designing Experiments (2 weeks)
+# Lab 3 – Moment of Inertia
 
 ## PH212 – General Physics with Calculus
+
+**Skill:** Designing Experiments
 
 **[Experimental goals]{.underline}**
 
@@ -85,18 +87,18 @@ $a = \alpha r$
 
 \[The general form of this equation includes a factor of *sin(θ)*. Since we defined *r* as the perpendicular distance from the axis to the string, *sin(θ) = 1*.\]
 
-::: {.question #ph212-designing-experiments:model-variables}
+::: {.question #ph212-moment-of-inertia:model-variables}
 **In the model equation**
 
 a.  **Which quantity might be used as the independent variable in an experiment to find the moment of inertia? That is, what can you change in a controlled way?**
 b.  **Which two quantities might be the dependent variable in an experiment? That is, what could you measure as you change the independent variable?**
 :::
 
-::: {.question #ph212-designing-experiments:dependent-variables-relation}
+::: {.question #ph212-moment-of-inertia:dependent-variables-relation}
 **How are the dependent variables that you identified related to each other – what is the equation that expresses one in terms of the other?**
 :::
 
-::: {.question #ph212-designing-experiments:implicit-assumption}
+::: {.question #ph212-moment-of-inertia:implicit-assumption}
 **There is a physical assumption implicit in our model equation. What is it? (Look for a physical quantity you would expect to affect the system, but that is not in the equation.)**
 :::
 
@@ -128,7 +130,7 @@ We will be estimating uncertainty in linear and angular accelerations measured b
 
 **[Measuring linear motion]{.underline}** – by hand and with a motion detector
 
-::: {.question #ph212-designing-experiments:linear-by-hand}
+::: {.question #ph212-moment-of-inertia:linear-by-hand}
 **Using your knowledge of linear kinematics, find the acceleration of the hanging mass as it falls using only hand-based measurement tools (*no computer-related data collection equipment*).**
 
 a.  **What quantities will you measure and how will you calculate acceleration?**
@@ -136,7 +138,7 @@ b.  **What sources do you expect to contribute significantly to the uncertainty 
 c.  **Use the method described above (under Estimating Uncertainty) to estimate the uncertainty in the acceleration. Note that because you are only doing a single measurement, there is no statistical uncertainty. Report the average acceleration you found in the $A \pm \Delta A$ format.**
 :::
 
-::: {.question #ph212-designing-experiments:linear-motion-detector}
+::: {.question #ph212-moment-of-inertia:linear-motion-detector}
 **Now connect the motion detector to the computer. Set the switch on the detector to the cart. Use the motion detector to determine the acceleration of the mass as it falls.**
 
 a.  **What quantity is the motion detector measuring directly and what quantities are being calculated in Graphical Analysis? How will you find a value for the average acceleration from the data it records?**
@@ -146,7 +148,7 @@ c.  **Report the average acceleration you found in the $A \pm \Delta A$ format.*
 
 Now compare the measurements you got using each method to determine which is more reliable – which is more consistent over time and more consistent from run to run. Don’t get caught up in the number of digits provided by the measuring instrument. Focus on the precision to which you believe the results.
 
-::: {.question #ph212-designing-experiments:compare-linear}
+::: {.question #ph212-moment-of-inertia:compare-linear}
 **Compare the two linear accelerations that you found. What are the total uncertainties in the two measurements? Which method seems like the better choice for your experiment and why?**
 :::
 
@@ -162,7 +164,7 @@ Before going on, save any data you may want to access later.
 - If Graphical Analysis doesn’t recognize the photogate, close the application and restart it.
 :::
 
-::: {.question #ph212-designing-experiments:rotational-by-hand}
+::: {.question #ph212-moment-of-inertia:rotational-by-hand}
 **Using your knowledge of rotational kinematics, find the angular acceleration of the flywheel while the mass is falling using only hand-based measurement tools (*again, nothing computer-related*).**
 
 a.  **What quantities will you measure and how will you calculate the angular acceleration?**
@@ -170,7 +172,7 @@ b.  **What sources do you expect to contribute to the uncertainty in a single me
 c.  **Use the method described above (under Estimating Uncertainty) to estimate the uncertainty in the acceleration, including statistical uncertainty. Then report the average acceleration you found in the $A \pm \Delta A$ format.**
 :::
 
-::: {.question #ph212-designing-experiments:rotational-photogate}
+::: {.question #ph212-moment-of-inertia:rotational-photogate}
 **Now connect the photogate to the computer. In Graphical Analysis, set the mode to “Angular Motion”. Check that the number of spokes is set to one. Use the photogate to determine the angular acceleration of the flywheel.**
 
 a.  **What quantity is the photogate measuring directly and what quantities are being calculated in Graphical Analysis? How will you find a value for the average angular acceleration from the data it records?**
@@ -180,7 +182,7 @@ c.  **Report the average acceleration you found in the $A \pm \Delta A$ format.*
 
 Compare the two measurement methods using the same ideas as before.
 
-::: {.question #ph212-designing-experiments:compare-rotational}
+::: {.question #ph212-moment-of-inertia:compare-rotational}
 **Compare the two rotational accelerations that you found. What are the total uncertainties in the two measurements? Which method seems like the better choice for your experiment and why?**
 :::
 
@@ -196,7 +198,7 @@ You should now be ready to select a dependent variable for your experiment.
 
 Start by making sure your model equation is written in a form that expresses the dependent variable in terms of the other quantities of the experiment (the independent variable and constants). *There should only be one dependent variable left in your equation!* This means we will need to use the expression $a = \alpha r$ to eliminate either *α* or *a* from the model equation.
 
-::: {.question #ph212-designing-experiments:rearranged-model}
+::: {.question #ph212-moment-of-inertia:rearranged-model}
 **Choose whether to measure linear or angular acceleration and rearrange the model equation to isolate the dependent variable you chose. This should be the only quantity on the left side of the equation, and it should not appear on the right side of the equation. When you’re done, you should have an equation of the form:**
 
 **dependent variable = function of (independent variable and parameters)**
@@ -223,7 +225,7 @@ A good description includes all the details needed for someone reading your repo
 Describing your experiment well is part of all the labs in this course, not to mention all well-documented scientific experiments.
 :::
 
-::: {.question #ph212-designing-experiments:procedure}
+::: {.question #ph212-moment-of-inertia:procedure}
 **Read the box above on how to describe an experiment. Then, write a procedure for your experiment. Be sure to include:**
 
 - **What will you hold constant and their values, if you determine them.**
@@ -257,7 +259,7 @@ Your model equation is likely *not* linear in the independent variable. While yo
 3.  By eliminating these terms, you are making an approximation. What should be true physically in order for you to justify this approximation (i.e., for the approximation to be a good one)? Consider the value of masses, radii, distances, etc. in your system. Do you think the approximation you identified is physically valid for the system you’re investigating?
 4.  If so, you can eliminate some terms to make your model linear.
 
-::: {.question .restart #ph212-designing-experiments:simplified-model}
+::: {.question .restart #ph212-moment-of-inertia:simplified-model}
 **Rewrite your model equation from the end of last week using the approximation(s) needed to simplify it. Explain the approximation that you made.**
 :::
 
@@ -271,7 +273,7 @@ Now consider your simplified model equation. It should contain the moment of ine
 - Hint: If your system is linear as expressed by your model, it means a plot of the dependent vs. independent variable will be a straight line.
 :::
 
-::: {.question #ph212-designing-experiments:inertia-method}
+::: {.question #ph212-moment-of-inertia:inertia-method}
 **Describe how you can use your simplified equation to determine the moment of inertia of the flywheel. What graph(s) will you need to make? What part of the graph(s) will allow you to calculate the moment of inertia? How?**
 :::
 
@@ -281,7 +283,7 @@ You have made two assumptions about the system. We should check their validity.
 
 Our model is based on an assumption that the (slowing) acceleration due to friction in the flywheel is negligible. This needs to be checked.
 
-::: {.question #ph212-designing-experiments:friction-check}
+::: {.question #ph212-moment-of-inertia:friction-check}
 **Start the flywheel spinning slowly. Check if you can measure any (slowing) acceleration due to friction. Describe what you found and how. Compare the size of any acceleration due to friction to the acceleration from the hanging mass. What values of the independent variable (mass) will allow you to neglect friction? What *quantitative* criteria did you use to make this decision?**
 :::
 
@@ -289,23 +291,23 @@ Our model is based on an assumption that the (slowing) acceleration due to frict
 - **The mass hanger itself is 50 g.**
 :::
 
-::: {.question #ph212-designing-experiments:other-assumption}
+::: {.question #ph212-moment-of-inertia:other-assumption}
 **What other assumption did you make today to simplify the model equation? Comment on its validity in your experiment. . What values of the independent variable (mass) are necessary for this assumption to be valid? What *quantitative* criteria did you use to make this decision?**
 :::
 
-::: {.question #ph212-designing-experiments:mass-range}
+::: {.question #ph212-moment-of-inertia:mass-range}
 **Use the above to choose a range of values you will test when you perform the full experiment. Explain how you made this decision by referencing your previous answers about assumptions**
 :::
 
 ### Part 3: Collect Data
 
-::: {.question #ph212-designing-experiments:data-table}
+::: {.question #ph212-moment-of-inertia:data-table}
 **Perform your experiment and record the data in a table that you include in your report. At this point you should be reporting only data that you measure, not calculated data. All data should be from this week, not your exploratory activities last week. Be sure to include the uncertainty for each measurement. (Refer to last week for a reminder of the uncertainty associated with the methods you chose.)**
 :::
 
 NOTE: You should be varying the mass as your independent variable. You chose a range of masses to use so that you could neglect friction but not significantly affect the moment of inertia of your system. Make sure the masses you use masses in this range.
 
-::: {.question #ph212-designing-experiments:procedure-review}
+::: {.question #ph212-moment-of-inertia:procedure-review}
 **Now that you have run your experiment, was any part of your description unclear? Are there additional details that you think should have been included? If so, discuss them here.**
 :::
 
@@ -313,15 +315,15 @@ NOTE: You should be varying the mass as your independent variable. You chose a r
 
 Analyze your data. Here is where you calculate quantities and create plots useful for exploring the model.
 
-::: {.question #ph212-designing-experiments:plot}
+::: {.question #ph212-moment-of-inertia:plot}
 **Create a plot of the independent variable vs. dependent variable, complete with any fits you will use, and add it to your report.**
 :::
 
-::: {.question #ph212-designing-experiments:graph-description}
+::: {.question #ph212-moment-of-inertia:graph-description}
 **Give a written description of your graph. What does it show? Does your data follow your model? In particular, is your data linear? How do you know?**
 :::
 
-::: {.question #ph212-designing-experiments:moment-of-inertia}
+::: {.question #ph212-moment-of-inertia:moment-of-inertia}
 **Find moment of inertia:**
 
 a.  **Use your graph to determine a single, final [result for the moment of inertia based on *all* your data.]{.underline} Explain and/or show how you found this result.**
@@ -337,34 +339,34 @@ c.  **Because the slope is equal to the moment of inertia multiplied by constant
 
 1.  Using Graphical Analysis: Highlight the data on the plot and select “Apply Fit”, then hit the options button and select the “Display Fit Parameters” box.
 
-    ![](ph212-designing-experiments-handout-media/fit-options.svg){.drawn drawings="484604076 2090172472 475339996 389621496" label="Two Graphical Analysis screenshots. Left, a linear fit's results box, with an arrow pointing to the gear button in its lower right corner. Right, the Fit Options dialog that button opens, with an arrow pointing to its checkbox, Show Uncertainty of Fit Parameters."}
+    ![](ph212-moment-of-inertia-handout-media/fit-options.svg){.drawn drawings="484604076 2090172472 475339996 389621496" label="Two Graphical Analysis screenshots. Left, a linear fit's results box, with an arrow pointing to the gear button in its lower right corner. Right, the Fit Options dialog that button opens, with an arrow pointing to its checkbox, Show Uncertainty of Fit Parameters."}
 
 2.  Using Excel: Type the function shown below into a cell in your Excel spreadsheet.
 
 =LINEST(*y-data range*, *x-data range*, TRUE, TRUE)
 
-![Excel sheet with two columns of data on the left and the LINEST function on the right](ph212-designing-experiments-handout-media/excel-linest-entry.png){width="3.2028in" height="1.4833in" crop="0 3262 0 0"}
+![Excel sheet with two columns of data on the left and the LINEST function on the right](ph212-moment-of-inertia-handout-media/excel-linest-entry.png){width="3.2028in" height="1.4833in" crop="0 3262 0 0"}
 
 The function outputs two columns of values. The uncertainty in the slope is the second box down in the left column.
 
-![Output of the Excel LINEST function. An arrow labeled "slope" is pointing to the first cell in the first column, and an arrow labeled "uncertainty in slope" is pointing to the second cell in the first column. ](ph212-designing-experiments-handout-media/excel-linest-output.png){width="2.8705in" height="1.3083in"}
+![Output of the Excel LINEST function. An arrow labeled "slope" is pointing to the first cell in the first column, and an arrow labeled "uncertainty in slope" is pointing to the second cell in the first column. ](ph212-moment-of-inertia-handout-media/excel-linest-output.png){width="2.8705in" height="1.3083in"}
 
 ### Part 5: Check the Validity of the Model
 
 We can’t measure the moment of inertia of the flywheel directly, but we would still like to validate our results. Using results to make predictions is one way of doing so. Once again, we use the hypothesis to make a prediction, this time in our new situation, and then take data to see if the prediction is correct. If it does, we’ve extended the reach of our model. If it doesn’t, we have found limits to our model.
 
-::: {.question #ph212-designing-experiments:prediction}
+::: {.question #ph212-moment-of-inertia:prediction}
 **Pick a value of accelerating mass that you *did not* use when taking data in Part 1. Think about whether you want this mass to be within the range of values you tested or outside the range.**
 
 a.  **Calculate an expected acceleration for that mass using your experimental value for the flywheel’s moment of inertia. Show symbolically the equation you used to do so and report your answer.**
 b.  **Calculate the range of possible accelerations for the minimum expected moment of inertia ($I - \Delta I$) and the maximum expected moment of inertia ($I + \Delta I$). Use this to write down your prediction in $A \pm \Delta A$ format.**
 :::
 
-::: {.question #ph212-designing-experiments:prediction-test}
+::: {.question #ph212-moment-of-inertia:prediction-test}
 **Perform your experiment with the new mass and measure the acceleration of the system. Include the uncertainty in your measurement. How does the result compare to your prediction? Are they similar? How did you decide? If the result differs from the prediction, what does that suggest, i.e., what might explain the difference?**
 :::
 
-::: {.question #ph212-designing-experiments:experimental-value}
+::: {.question #ph212-moment-of-inertia:experimental-value}
 **The value you found for moment of inertia is called an experimental value because you found it by doing measurements and analysis. How is this different from a theoretical value that you could find by using a formula? Which value would you trust more, and why?**
 :::
 

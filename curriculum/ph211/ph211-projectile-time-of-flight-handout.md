@@ -1,6 +1,6 @@
 ---
-id: ph211-uncertainty-handout
-title: "Lab 3 – Uncertainty"   # the original title text; see ledger 22
+id: ph211-projectile-time-of-flight-handout
+title: "Lab 3 – Projectile Time of Flight"
 course: PH211
 sequence: 3
 audience: student
@@ -10,23 +10,25 @@ source_file: "originals/PH211/Lab 3 - Uncertainty - Handout.docx"
 source_sha256: "bfc0d03a8df8b718c7fafa075ec9740a3bb0e3001465df7c27d2da983d0078c5"
 status: ruled-change
 images:
-  - file: "ph211-uncertainty-handout-media/ball-on-ramp-with-meter-stick.jpg"
+  - file: "ph211-projectile-time-of-flight-handout-media/ball-on-ramp-with-meter-stick.jpg"
     source_part: "word/media/image1.jpg"
     sha256: "310c0f5fa7d24b3aa2f88e0c185383d93027d0ef0eb96e33128b071122b1b22f"
-  - file: "ph211-uncertainty-handout-media/stopwatch-display-0-16.png"
+  - file: "ph211-projectile-time-of-flight-handout-media/stopwatch-display-0-16.png"
     source_part: "word/media/image2.png"
     sha256: "ddb7e59e11997f2fb579daf1359d4042663527154245511f56d1e414c7004fde"
-  - file: "ph211-uncertainty-handout-media/stopwatch-display-01-64.png"
+  - file: "ph211-projectile-time-of-flight-handout-media/stopwatch-display-01-64.png"
     source_part: "word/media/image3.png"
     sha256: "25948fec7fb448c3e922f7b84a656218b8888e892d2a618c09fce8a23296b11d"
-  - file: "ph211-uncertainty-handout-media/stopwatch-display-01-642.png"
+  - file: "ph211-projectile-time-of-flight-handout-media/stopwatch-display-01-642.png"
     source_part: "word/media/image4.png"
     sha256: "cda5d24bdcf9a881f2703d9ec8d38f5fe2dccea6fc127307b662aba847ac6135"
 ---
 
-# Lab 3 – Uncertainty
+# Lab 3 – Projectile Time of Flight
 
 ### PH211 – General Physics with Calculus
+
+**Skill:** Uncertainty
 
 **Experimental goal: Quantify the uncertainty in the time of flight for a ball bearing. Use error bars to compare class results.**
 
@@ -60,11 +62,11 @@ This lab activity is designed to help you practice the following objectives:
 
 Consider the image given below in Figure 1. It is a picture of a metal ball just before it is rolled down a ramp.
 
-![A picture depicting a measuring stick in front of a steel ball on a ramp. The ball is somewhere between 40 centimeters and 43 centimeters on the measuring stick.](ph211-uncertainty-handout-media/ball-on-ramp-with-meter-stick.jpg){width="3.4528in" height="3.2049in"}
+![A picture depicting a measuring stick in front of a steel ball on a ramp. The ball is somewhere between 40 centimeters and 43 centimeters on the measuring stick.](ph211-projectile-time-of-flight-handout-media/ball-on-ramp-with-meter-stick.jpg){width="3.4528in" height="3.2049in"}
 
 **Figure 1:** Measuring Height
 
-::: {.question #ph211-uncertainty:determine-height}
+::: {.question #ph211-projectile-time-of-flight:determine-height}
 **Discuss with your lab partners how each of you would determine the height of this ball. (For example, which part of the ball do you measure to?) Come to a consensus on how you should do this. What did you decide, and why did you choose this method?**
 :::
 
@@ -76,11 +78,11 @@ Consider the image given below in Figure 1. It is a picture of a metal ball just
 When including uncertainty in a value, we report it as **A ± Δ~A~**. We believe the value is **A**, but we’re unable to rule out the possibility that it’s higher or lower by an amount **Δ~A~**. (Sometimes it’s written +Δ~1~ / -Δ~2~ if the higher and lower ranges are different.) For example, if we’re confident a time is between 2.42 and 2.48 s, it would be reported as 2.45 s ± 0.03 s.
 :::
 
-::: {.question #ph211-uncertainty:height-determined}
+::: {.question #ph211-projectile-time-of-flight:height-determined}
 **What height did you determine for the ball?**
 :::
 
-::: {.question #ph211-uncertainty:lowest-highest-probable}
+::: {.question #ph211-projectile-time-of-flight:lowest-highest-probable}
 **Read the box above about uncertainty. Discuss with your group what you think the lowest probable value is for the height of the ball in the picture. What about the highest probable value? Record your answers here.**
 :::
 
@@ -99,11 +101,11 @@ f)  variations in repeated readings made under apparently identical conditions (
 
 A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you notice a mistake, fix it and redo the measurements it affected. “Human error” is not a valid source of uncertainty.
 
-::: {.question #ph211-uncertainty:flat-surface-humid-air}
+::: {.question #ph211-projectile-time-of-flight:flat-surface-humid-air}
 **How might your estimate of the height of the ball change if it were on a flat surface instead of a ramp? What might your uncertainty be in that case? What if the air were very humid, causing your wooden meter stick to expand slightly? (These are examples of the effects of environmental conditions on your measurement.)**
 :::
 
-::: {.question #ph211-uncertainty:centimeter-markings}
+::: {.question #ph211-projectile-time-of-flight:centimeter-markings}
 **How might your estimate of the height of the ball change if the meter stick only had markings for each centimeter, instead of each millimeter? What might your uncertainty be in that case? (This is an example of the sensitivity of your instruments and your judgement in reading it.)**
 :::
 
@@ -115,27 +117,27 @@ In order to measure the time, we will be using a digital stopwatch. Digital meas
 
 Below is a table showing a digital readout of a stopwatch with different levels of sensitivity. The sensitivity of the digital instrument will determine what we estimate the uncertainty *associated with the instrument* to be.
 
-::: {.question #ph211-uncertainty:fill-in-blanks-rule}
+::: {.question #ph211-projectile-time-of-flight:fill-in-blanks-rule}
 **Fill in the blanks in the last two rows of the table. Write a description of the general rule for estimating the uncertainty in a digital instrument based on the information in the table.**
 :::
 
 +------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------+
 | **The stopwatch display reads:**                                                                                                               | **Inference about the time in the air, based only on the reading:**                                                                         |
 +:==============================================================================================================================================:+:===========================================================================================================================================:+
-| ![The numbers 0.16 in a stopwatch display](ph211-uncertainty-handout-media/stopwatch-display-0-16.png){width="1.7766in" height="0.9993in"}     | **The time on the stopwatch lies between**                                                                                                  |
+| ![The numbers 0.16 in a stopwatch display](ph211-projectile-time-of-flight-handout-media/stopwatch-display-0-16.png){width="1.7766in" height="0.9993in"}     | **The time on the stopwatch lies between**                                                                                                  |
 |                                                                                                                                                |                                                                                                                                             |
 |                                                                                                                                                | **1.55 sec and 1.65 sec**                                                                                                                   |
 +------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------+
-| ![The numbers 01.64 in a stopwatch display](ph211-uncertainty-handout-media/stopwatch-display-01-64.png){width="1.7766in" height="0.9993in"}   | **The time on the stopwatch lies between**                                                                                                  |
+| ![The numbers 01.64 in a stopwatch display](ph211-projectile-time-of-flight-handout-media/stopwatch-display-01-64.png){width="1.7766in" height="0.9993in"}   | **The time on the stopwatch lies between**                                                                                                  |
 |                                                                                                                                                |                                                                                                                                             |
 |                                                                                                                                                | **\_\_\_\_\_\_\_\_ sec and \_\_\_\_\_\_\_\_ sec**                                                                                           |
 +------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------+
-| ![The numbers 01.642 in a stopwatch display](ph211-uncertainty-handout-media/stopwatch-display-01-642.png){width="1.7778in" height="1.0000in"} | **The time on the stopwatch lies between**                                                                                                  |
+| ![The numbers 01.642 in a stopwatch display](ph211-projectile-time-of-flight-handout-media/stopwatch-display-01-642.png){width="1.7778in" height="1.0000in"} | **The time on the stopwatch lies between**                                                                                                  |
 |                                                                                                                                                |                                                                                                                                             |
 |                                                                                                                                                | **\_\_\_\_\_\_\_\_ sec and \_\_\_\_\_\_\_\_ sec**                                                                                           |
 +------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------+
 
-::: {.question #ph211-uncertainty:other-factors}
+::: {.question #ph211-projectile-time-of-flight:other-factors}
 **What are some other factors that might affect the value that you measure for the length of time the ball is in the air? Identify at least two possible factors. For each factor that you identify, state whether you think it affects your measurement in a large way or a small way.**
 :::
 
@@ -145,7 +147,7 @@ Below is a table showing a digital readout of a stopwatch with different levels 
 
 One example of a factor that can affect our measurements is the *reaction time* of the person operating the stopwatch.
 
-::: {.question #ph211-uncertainty:reaction-time}
+::: {.question #ph211-projectile-time-of-flight:reaction-time}
 **Determine and describe a way to find your reaction time with the stopwatch. Report the value that you decide on here. This should be a reaction to an *external* event, not something you initiate yourself. You may want to discuss your idea with your instructor.**
 :::
 
@@ -156,7 +158,7 @@ One example of a factor that can affect our measurements is the *reaction time* 
 - Next release the ball from this point. Make sure it is oriented to roll off the ramp without hitting the table and has enough space to hit the floor.
 :::
 
-::: {.question #ph211-uncertainty:record-trials}
+::: {.question #ph211-projectile-time-of-flight:record-trials}
 **Record both the starting height of the ball and the time it was in the air. Do a minimum of five trials – that is, drop the ball at least five times from the same height (as closely as possible) and take a time measurement for each drop. Use a table with labeled columns to neatly report your results.**
 
 a.  **Are all of these numbers the same? Does this mean the ball actually took a different amount of time for each trial?**
@@ -164,7 +166,7 @@ a.  **Are all of these numbers the same? Does this mean the ball actually took a
 
 When we have multiple measurements of a single value, we want to report a single value that captures all of the information we have about that value. We can also use the spread of the measurements to provide another contribution to the uncertainty.
 
-::: {.question #ph211-uncertainty:average-statistical-uncertainty}
+::: {.question #ph211-projectile-time-of-flight:average-statistical-uncertainty}
 **Calculate the average time from all of your trials. Now calculate the *statistical uncertainty*, the uncertainty associated with the spread of all of the measurements you made, using one of the two methods below.**
 
 a.  **One method for calculating this uncertainty is to take half of the difference between the largest and smallest measurement you made.**
@@ -175,7 +177,7 @@ We now want to quantify the total uncertainty in the average measurement. Rememb
 
 > “From my data (and other information that I might have), what do I know about the measurand?”
 
-::: {.question #ph211-uncertainty:three-estimates}
+::: {.question #ph211-projectile-time-of-flight:three-estimates}
 **You should now have (at least) three estimates of the uncertainty in your measurement of the fall time of the ball, from three different sources – the stopwatch reading, the reaction time, and the statistical uncertainty from multiple measurements.**
 
 a.  **Are all three values similar in size? Is there one that is much smaller or much larger than the others? If there is one source that is much larger than the others, we say that source *dominates* the uncertainty. If there is one source that is much smaller than the others, we say that source of uncertainty is *negligible*.**
@@ -190,11 +192,11 @@ b.  **Combine the three values of uncertainty into a single value of the total u
 
 ### Part 4: Analyze the Data
 
-::: {.question #ph211-uncertainty:plot-time-vs-height}
+::: {.question #ph211-projectile-time-of-flight:plot-time-vs-height}
 **Make a plot of time vs. starting height using the class data. Include the uncertainty for each value as error bars on your plot. (You’ll need the desktop version of Excel; instructions are in the Excel Skills document and in the appendix of this lab handout.) Include the plot in your report.**
 :::
 
-::: {.question #ph211-uncertainty:analyze-class-results}
+::: {.question #ph211-projectile-time-of-flight:analyze-class-results}
 **Analyze the class results:**
 
 a.  **If the uncertainties of two measurements overlap, we say that those measurements agree. That is, as far as we are able to tell, there is a reasonable likelihood that the measurements represent the same data. Based on the class data, are there any measurements that agree?**
@@ -206,7 +208,7 @@ When each group has had a chance to complete their measurements, your instructor
 
 ### Part 5: Reflect and Conclude
 
-:::: {.question #ph211-uncertainty:individual-reflection}
+:::: {.question #ph211-projectile-time-of-flight:individual-reflection}
 **Each lab member should write an individual concise paragraph reflecting on the lab. Identify each contribution by name. Each should specifically address the following:**
 
 - **Is the outcome of a successful measurement a single value or an interval?**

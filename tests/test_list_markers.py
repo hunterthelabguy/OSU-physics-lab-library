@@ -87,10 +87,10 @@ class Wiring(unittest.TestCase):
     matter) and the HTML download (tools/downloads.py); Word does not."""
 
     def test_lab_pages_list_the_filter(self):
-        pages = sorted((ROOT / "labs").glob("*/modern/index.qmd"))
+        pages = sorted((ROOT / "labs").glob("*/index.qmd"))
         self.assertTrue(pages, "run tools/quarto_build.py first")
         for page in pages:
-            with self.subTest(page=page.parent.parent.name):
+            with self.subTest(page=page.parent.name):
                 self.assertRegex(page.read_text(encoding="utf-8"), r'"[./]+/tools/filters/equipment\.lua"')
 
     def test_downloads_of_a_made_up_lab(self):
@@ -117,24 +117,24 @@ class Wiring(unittest.TestCase):
 # (D-0218), one each from PH 211, PH 212 and PH 213 Lab 1.
 RECLASSIFIED = {
     "ph211-capstone-handout": (2, 4),
-    "ph211-data-analysis-handout": (3, 1),
-    "ph211-describing-an-experiment-handout": (5, 2),
-    "ph211-designing-an-experiment-handout": (0, 1),
-    "ph211-hypothesis-testing-handout": (0, 1),
+    "ph211-motion-graphs-handout": (3, 1),
+    "ph211-static-friction-handout": (5, 2),
+    "ph211-acceleration-on-a-ramp-handout": (0, 1),
+    "ph211-projectile-landing-distance-handout": (0, 1),
     "ph211-team-building-handout": (4, 1),
-    "ph211-uncertainty-handout": (1, 1),
+    "ph211-projectile-time-of-flight-handout": (1, 1),
     "ph212-capstone-handout": (0, 0),
-    "ph212-data-analysis-handout": (3, 1),
-    "ph212-designing-experiments-handout": (2, 1),
-    "ph212-extending-a-model-handout": (3, 1),
-    "ph212-hypothesis-testing-handout": (0, 1),
-    "ph212-sharing-and-comparing-handout": (1, 1),
-    "ph213-analysis-and-testing-handout": (1, 1),
+    "ph212-pendulum-period-handout": (3, 1),
+    "ph212-moment-of-inertia-handout": (2, 1),
+    "ph212-pendulum-revisited-handout": (3, 1),
+    "ph212-spring-oscillations-handout": (0, 1),
+    "ph212-standing-waves-handout": (1, 1),
+    "ph213-current-and-voltage-handout": (1, 1),
     "ph213-capstone-handout": (2, 5),
-    "ph213-data-analysis-handout": (1, 1),
-    "ph213-data-taking-handout": (5, 1),
-    "ph213-hypothesis-testing-handout": (0, 1),
-    "ph213-model-building-handout": (0, 1),
+    "ph213-electrostatic-force-handout": (1, 1),
+    "ph213-electric-fields-handout": (5, 1),
+    "ph213-cathode-ray-tube-handout": (0, 1),
+    "ph213-resistance-handout": (0, 1),
     "ph21x-lab-handbook": (0, 0),
 }
 

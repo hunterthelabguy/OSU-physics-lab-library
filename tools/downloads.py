@@ -43,7 +43,7 @@ LABELS_FILTER = os.path.join(render.ROOT, "tools", "filters", "labels.lua")
 REPORT_FILTER = os.path.join(render.ROOT, "tools", "filters", "report.lua")
 # The labs whose Word file is also the group's lab report (D-0225): one, until
 # the owner has checked it and tried it with TAs.
-REPORTS = ("ph212-data-analysis-handout",)
+REPORTS = ("ph212-pendulum-period-handout",)
 # The section-break markers tools/filters/landscape.lua writes in Word.
 SECTION_MARKER = re.compile(r"<w:sectPr><!--section:(portrait|landscape)--></w:sectPr>")
 
@@ -376,4 +376,4 @@ def build(out, docs):
         word(doc, os.path.join(folder, doc_id + ".docx"))
         set_word_title(os.path.join(folder, doc_id + ".docx"), word_title(doc["meta"]))
         html(doc, os.path.join(folder, doc_id + ".html"))
-        pdf(os.path.join(folder, THEME, "index.html"), os.path.join(folder, doc_id + ".pdf"))
+        pdf(os.path.join(folder, "index.html"), os.path.join(folder, doc_id + ".pdf"))

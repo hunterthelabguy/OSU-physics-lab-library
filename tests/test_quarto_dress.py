@@ -64,13 +64,13 @@ class OldChrome(unittest.TestCase):
 
     def test_document_page(self):
         body_class, top, bottom = quarto_chrome.old_chrome(
-            {"html": "labs/x/modern/index.html", "kind": "doc", "depth": 3,
+            {"html": "labs/x/index.html", "kind": "doc", "depth": 2,
              "theme": "modern"})
         self.assertEqual(body_class, "theme-modern")
         for piece in ('<header class="osu-header">',
                       '<nav class="site-nav" aria-label="This page">',
                       '<a class="skip-link" href="#content">Skip to main content</a>',
-                      'src="../../../site/brand/OSU_horizontal_2C_W_over_B.png"'):
+                      'src="../../site/brand/OSU_horizontal_2C_W_over_B.png"'):
             self.assertIn(piece, top)
         self.assertNotIn("draft-banner", top)  # D-0156
         self.assertNotIn("license pending", " ".join(top.split()).lower())

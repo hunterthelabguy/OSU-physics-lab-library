@@ -62,8 +62,8 @@ def setUpModule():
         raise RuntimeError("build/quarto-site is missing: run tools/quarto_build.py first")
 
 
-def page(doc_id, theme):
-    return (QSITE / "labs" / doc_id / theme / "index.html").read_text(encoding="utf-8")
+def page(doc_id):
+    return (QSITE / "labs" / doc_id / "index.html").read_text(encoding="utf-8")
 
 
 def flat(text):
@@ -121,10 +121,10 @@ class Links(unittest.TestCase):
 
     def test_modern_page_links_every_download(self):
         for doc_id, _ in converted():
-            nav = self.site_nav(page(doc_id, "modern"))
+            nav = self.site_nav(page(doc_id))
             for ext in downloads.EXTENSIONS:
                 with self.subTest(doc=doc_id, ext=ext):
-                    self.assertIn('<a class="download-button" href="../{0}.{1}" download="{0}.{1}">{2}</a>'.format(
+                    self.assertIn('<a class="download-button" href="{0}.{1}" download="{0}.{1}">{2}</a>'.format(
                         doc_id, ext, LABELS[ext]), nav)
 
     def test_approved_wording(self):
@@ -132,7 +132,7 @@ class Links(unittest.TestCase):
         # buttons' gaps replace the middots.
         for doc_id, _ in converted():
             row = re.search(r'<span class="download-row">.*?</a></span>',
-                            self.site_nav(page(doc_id, "modern")), re.S)
+                            self.site_nav(page(doc_id)), re.S)
             with self.subTest(doc=doc_id):
                 self.assertIsNotNone(row, "no download-row")
                 text = flat(re.sub(r"<[^>]+>", " ", row.group(0)))
@@ -142,19 +142,18 @@ class Links(unittest.TestCase):
 
     def test_links_outside_main(self):
         for doc_id, _ in converted():
-            main = re.search(r"<main id=\"content\">.*?</main>", page(doc_id, "modern"), re.S).group(0)
+            main = re.search(r"<main id=\"content\">.*?</main>", page(doc_id), re.S).group(0)
             with self.subTest(doc=doc_id):
                 self.assertNotIn(" download=", main)
 
     def test_footer_sentence(self):
         for doc_id, _ in converted():
-            for theme in ("modern",):
-                text = flat(page(doc_id, theme))
-                with self.subTest(doc=doc_id, theme=theme):
-                    self.assertNotIn(FOOTER_GONE, text)
-                    self.assertNotIn(FOOTER_OLD, text)
-                    # D-0116: the one-source point lives on "How this site works" only.
-                    self.assertNotIn("drift apart", text)
+            text = flat(page(doc_id))
+            with self.subTest(doc=doc_id):
+                self.assertNotIn(FOOTER_GONE, text)
+                self.assertNotIn(FOOTER_OLD, text)
+                # D-0116: the one-source point lives on "How this site works" only.
+                self.assertNotIn("drift apart", text)
 
 
 def words(text):
@@ -290,8 +289,8 @@ class Word(unittest.TestCase):
             titles[doc_id] = core.findtext("{http://purl.org/dc/elements/1.1/}title")
             self.assertTrue(titles[doc_id].startswith(doc["meta"]["title"]), doc_id)
         self.assertEqual(len(set(titles.values())), len(docs), titles)
-        self.assertEqual(titles["ph212-data-analysis-handout"], "Lab 1 \u2013 Data Analysis \u2013 PH 212")
-        self.assertEqual(titles["ph213-capstone-handout"], "PH 213 Capstone Project")
+        self.assertEqual(titles["ph212-pendulum-period-handout"], "Lab 1 \u2013 Pendulum Period \u2013 PH 212")
+        self.assertEqual(titles["ph213-capstone-handout"], "Capstone: Your Own Lab \u2013 PH 213")
         self.assertEqual(titles["ph21x-lab-handbook"], "Lab Handbook")
 
     def test_word_title_is_escaped(self):
@@ -561,7 +560,7 @@ class Word(unittest.TestCase):
             with self.subTest(doc=doc_id):
                 word = [int(b[1][0][-1]) for b in self.boxes(doc_id) if is_label(b[1][0])]
                 html = [int(h) for h in re.findall(
-                    r'<h([2-6]) class="(?:question|checkpoint)-label">', page(doc_id, "modern"))]
+                    r'<h([2-6]) class="(?:question|checkpoint)-label">', page(doc_id))]
                 self.assertEqual(word, html)
 
 
@@ -572,26 +571,26 @@ class Word(unittest.TestCase):
 # remeasured in pass 2b (2026-10-08).
 HTML_CAPS = {
     "ph211-capstone-handout": 210_000,  # 187,181 bytes, pass 3
-    "ph211-data-analysis-handout": 230_000,  # 201,354 bytes, pass 3
-    "ph211-describing-an-experiment-handout": 210_000,  # 189,015 bytes, pass 3
-    "ph211-designing-an-experiment-handout": 370_000,  # 335,643 bytes, pass 3
-    "ph211-hypothesis-testing-handout": 330_000,  # 295,331 bytes, pass 3
+    "ph211-motion-graphs-handout": 230_000,  # 201,354 bytes, pass 3
+    "ph211-static-friction-handout": 210_000,  # 189,015 bytes, pass 3
+    "ph211-acceleration-on-a-ramp-handout": 370_000,  # 335,643 bytes, pass 3
+    "ph211-projectile-landing-distance-handout": 330_000,  # 295,331 bytes, pass 3
     "ph211-team-building-handout": 190_000,
-    "ph211-uncertainty-handout": 320_000,  # 284,044 bytes, pass 3
+    "ph211-projectile-time-of-flight-handout": 320_000,  # 284,044 bytes, pass 3
     "ph21x-lab-handbook": 190_000,  # 169,306 bytes, D-0188
     "ph21x-problem-solving-strategy": 190_000,  # 164,146 bytes, D-0160
     "ph212-capstone-handout": 390_000,  # 345,602 bytes, pass 4
-    "ph212-data-analysis-handout": 210_000,  # 188,615 bytes, pass 4
-    "ph212-designing-experiments-handout": 380_000,  # 343,116 bytes, pass 3
-    "ph212-extending-a-model-handout": 210_000,  # 185,980 bytes, pass 4
-    "ph212-hypothesis-testing-handout": 200_000,  # 179,126 bytes, pass 4
-    "ph212-sharing-and-comparing-handout": 360_000,  # 324,578 bytes, pass 4
-    "ph213-analysis-and-testing-handout": 490_000,  # 438,893 bytes, pass 5
+    "ph212-pendulum-period-handout": 210_000,  # 188,615 bytes, pass 4
+    "ph212-moment-of-inertia-handout": 380_000,  # 343,116 bytes, pass 3
+    "ph212-pendulum-revisited-handout": 210_000,  # 185,980 bytes, pass 4
+    "ph212-spring-oscillations-handout": 200_000,  # 179,126 bytes, pass 4
+    "ph212-standing-waves-handout": 360_000,  # 324,578 bytes, pass 4
+    "ph213-current-and-voltage-handout": 490_000,  # 438,893 bytes, pass 5
     "ph213-capstone-handout": 390_000,  # 346,500 bytes, pass 5
-    "ph213-data-analysis-handout": 200_000,  # 179,609 bytes, pass 5
-    "ph213-data-taking-handout": 240_000,  # 211,252 bytes, pass 5
-    "ph213-hypothesis-testing-handout": 1_820_000,  # 1,650,026 bytes, its photograph embedded (D-0092)
-    "ph213-model-building-handout": 420_000,  # 380,830 bytes, pass 5
+    "ph213-electrostatic-force-handout": 200_000,  # 179,609 bytes, pass 5
+    "ph213-electric-fields-handout": 240_000,  # 211,252 bytes, pass 5
+    "ph213-cathode-ray-tube-handout": 1_820_000,  # 1,650,026 bytes, its photograph embedded (D-0092)
+    "ph213-resistance-handout": 420_000,  # 380,830 bytes, pass 5
 }
 
 
@@ -657,7 +656,7 @@ class Html(unittest.TestCase):
             # The page's contents list is chrome the download never has
             # (D-0210); taken out exactly, nothing else.
             want, want_figures = split_figures(without_contents(
-                re.search(r"<main id=\"content\">\n(.*?)</main>", page(doc_id, "modern"), re.S).group(1)))
+                re.search(r"<main id=\"content\">\n(.*?)</main>", page(doc_id), re.S).group(1)))
             got, got_figures = split_figures(
                 re.search(r"<main id=\"content\">\n(.*?)</main>", self.download(doc_id), re.S).group(1))
             with self.subTest(doc=doc_id):
@@ -676,7 +675,7 @@ class Html(unittest.TestCase):
         # D-0176: the label headings carry no id, so a week restart's
         # second "Question 1" adds none; every id on a page is unique.
         for doc_id, _ in converted():
-            for text in (page(doc_id, "modern"), self.download(doc_id)):
+            for text in (page(doc_id), self.download(doc_id)):
                 with self.subTest(doc=doc_id):
                     ids = re.findall(r'\sid="([^"]+)"', text)
                     self.assertEqual(len(ids), len(set(ids)))
@@ -830,15 +829,6 @@ class MediaDownloads(unittest.TestCase):
         # Word shows 85 % of the width from 10 % in, 80 % of the height
         # from 20 % down.
         self.assertEqual(img["style"], "width:117.6471%;height:125.0000%;left:-11.7647%;top:-25.0000%")
-
-    def test_page_picture_prefix(self):
-        # The lab page sits one folder below the media (labs/<id>/modern/).
-        out = subprocess.run([PANDOC, str(self.source), "-f", render.FROM, "-t", "html",
-                              "--lua-filter", str(downloads.MEDIA_FILTER), "-M", "media-prefix=../",
-                              "-M", "library-url=" + render.LIBRARY_URL,
-                              "-M", "media-dir=" + downloads.media_dir(self.doc).replace(os.sep, "/")],
-                             check=True, capture_output=True, encoding="utf-8").stdout
-        self.assertIn('src="../fixture-lab-media/square.png"', out)
 
     def test_figure_label_names_the_group(self):
         # D-0166: a figure's label names the inline SVG as a group, so a
@@ -1105,13 +1095,13 @@ class PrintKeeps(unittest.TestCase):
     # as it adds its HTML cap: (doc id, the question's label number).
     TALLER_THAN_A_PAGE = {
         # The "What is Uncertainty?" box sits inside it, between stem and parts (S14).
-        ("ph212-data-analysis-handout", "4"),
+        ("ph212-pendulum-period-handout", "4"),
     }
     RULES_OFF = ("<style>@media print { .question, .box { break-inside: auto !important; }"
                  " h1, h2, h3, h4 { break-after: auto !important; } }</style>")
 
     def printed(self, doc_id, spacer, rules_off):
-        folder = QSITE / "labs" / doc_id / "modern"
+        folder = QSITE / "labs" / doc_id
         text = (folder / "index.html").read_text(encoding="utf-8")
         text = text.replace("<head>", '<head><base href="{}">'.format(folder.as_uri() + "/"), 1)
         extra = (self.RULES_OFF if rules_off else "") + '<div style="height:{}px"></div>'.format(spacer)
@@ -1127,7 +1117,7 @@ class PrintKeeps(unittest.TestCase):
 
     def splits(self, doc_id, raw):
         """Headings that end a page and question blocks broken over two."""
-        built = page(doc_id, "modern")
+        built = page(doc_id)
         main = re.search(r"<main id=\"content\">(.*?)</main>", built, re.S).group(1)
         headings = [flat(html.unescape(re.sub(r"<[^>]+>", "", h))) for h in re.findall(r"<h[1-4]\b[^>]*>(.*?)</h[1-4]>", main, re.S)]
         pages = raw.split("\f")[:-1]

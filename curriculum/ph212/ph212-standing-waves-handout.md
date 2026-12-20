@@ -1,6 +1,6 @@
 ---
-id: ph212-sharing-and-comparing-handout
-title: "Lab 5 – Sharing & Comparing"   # the original title text; see ledger 22
+id: ph212-standing-waves-handout
+title: "Lab 5 – Standing Waves"
 course: PH212
 sequence: 5
 audience: student
@@ -10,23 +10,25 @@ source_file: "originals/PH212/Lab 5 - Sharing & Comparing - Handout.docx"
 source_sha256: "2d9802178887e6ea3f89062cf750e105e725872ab35dfd790f2b025951862cd7"
 status: ruled-change
 images:
-  - file: "ph212-sharing-and-comparing-handout-media/excel-linest-entry.png"
+  - file: "ph212-standing-waves-handout-media/excel-linest-entry.png"
     source_part: "word/media/image1.png"
     sha256: "c1780b525dfb75b82a35a2a45e8e329389f45c132621068f1f7d0bceb778e883"
-  - file: "ph212-sharing-and-comparing-handout-media/excel-linest-output.png"
+  - file: "ph212-standing-waves-handout-media/excel-linest-output.png"
     source_part: "word/media/image2.png"
     sha256: "fd741e1f619325033a14d34fdda0682abde6956a971f00bb528137f8b7b9724f"
-  - file: "ph212-sharing-and-comparing-handout-media/ga-fit-options.png"
+  - file: "ph212-standing-waves-handout-media/ga-fit-options.png"
     source_part: "word/media/image3.png"
     sha256: "e0e60732e68a0bb9b45fb4586b2751ade66d5ee81f944db2be61a77368582fd7"
-  - file: "ph212-sharing-and-comparing-handout-media/ga-linear-fit-result.png"
+  - file: "ph212-standing-waves-handout-media/ga-linear-fit-result.png"
     source_part: "word/media/image4.png"
     sha256: "6329f5bac4d2575adf516eefc293bfe3ca342ebea4a555f0f1573f90b53239f5"
 ---
 
-# Lab 5 – Sharing & Comparing
+# Lab 5 – Standing Waves
 
 ## PH212 – General Physics with Calculus
+
+**Skill:** Sharing & Comparing
 
 **Experimental goal: Find the linear mass density of a string using standing waves on the string.**
 
@@ -65,7 +67,7 @@ Create a model with the equation you will use to find the linear mass density of
 - Speed has the same relationship to the frequency and wavelength for standing waves as for traveling waves: ***v = f~n~** **λ~n~***.
 :::
 
-::: {.question #ph212-sharing-and-comparing:combine-wave-equations}
+::: {.question #ph212-standing-waves:combine-wave-equations}
 **Start by combining the equations above to find one equation that relates string density, frequency, and wavelength. Your equation should depend only on easily measurable quantities based on the given lab equipment. You may have to apply multiple ideas about waves and waves on strings to find a suitable expression.**
 :::
 
@@ -89,7 +91,7 @@ You will change the independent variable to create a standing wave, and then rec
 
 Note that you will need to determine the measurement and statistical uncertainties in whatever you choose for the dependent variable.
 
-::: {.question #ph212-sharing-and-comparing:identify-variables}
+::: {.question #ph212-standing-waves:identify-variables}
 **Decide what you want to vary and record, that is, identify the independent and dependent variables. Also identify the parameters in the system, those quantities which will be constant throughout your experiments?**
 :::
 
@@ -114,7 +116,7 @@ Note that the mass density will be one of the parameters in your equation.
 - Hint: Graphing the dependent vs. independent variable such that the expected curve is linear can be a useful method for extracting the mass density.
 :::
 
-::: {.question #ph212-sharing-and-comparing:rearranged-equation}
+::: {.question #ph212-standing-waves:rearranged-equation}
 **Record the rearranged equation in your report. Describe the experiment you will do.**
 
 a.  **The description should include how you will vary your independent variable and measure your dependent variable.**
@@ -127,7 +129,7 @@ b.  **Describe your proposed analysis. This will be based on your rearranged equ
 
 Remember that good experiments involve many trials, not just one or two.
 
-::: {.question #ph212-sharing-and-comparing:perform-experiment}
+::: {.question #ph212-standing-waves:perform-experiment}
 **Perform your experiment, recording your data in an organized and easily understandable form. Include a sketch of each mode that you find. If you change the mode, find as many as possible. If you work with one mode, find a wide range of frequency and mass pairs that make a standing wave. While taking data, make sure you are also considering uncertainty, outlined in the question below.**
 :::
 
@@ -139,7 +141,7 @@ Remember that good experiments involve many trials, not just one or two.
 - Once you find one standing wave, let its parameters guide you to others.
 :::
 
-::: {.question #ph212-sharing-and-comparing:measurement-uncertainty}
+::: {.question #ph212-standing-waves:measurement-uncertainty}
 **We also want to consider the uncertainty in our measurements. One way that we can estimate the measurement uncertainty is by looking at the range of values of the variables that still reasonably give the same standing wave pattern. (You should be doing this while recording data, outlined in the question above.)**
 
 a.  **Using this method, what is the uncertainty in your dependent variable? (If your dependent variable is the mode number *n*, state this and go on to the next part.)**
@@ -150,7 +152,7 @@ b.  **What is the uncertainty in your other measured values, including measured 
 
 You should now be ready to use your data to determine the quantity of interest – the linear mass density of your string. Remember, when finding the value of a quantity, it is usually better to find a single value that takes into account all of your data, instead of finding many values and averaging them. Graphing is often the best way to do this.
 
-::: {.question #ph212-sharing-and-comparing:mass-density-analysis}
+::: {.question #ph212-standing-waves:mass-density-analysis}
 **Perform your analysis to find the mass density of the string. If you use a graph, attach it here, describe what it shows, and explain how you used it to find the mass density.**
 :::
 
@@ -171,7 +173,7 @@ You might notice that this looks very similar to the equation you have been usin
 :::
 :::
 
-::: {.question #ph212-sharing-and-comparing:uncertainty-expression}
+::: {.question #ph212-standing-waves:uncertainty-expression}
 **Starting from the expression you used to find the mass density, write a symbolic expression for the uncertainty in the mass density in the form of the equation above. Use this equation to calculate the uncertainty in the mass density of the string.**
 :::
 
@@ -186,7 +188,7 @@ Your instructor will give you some time to prepare a whiteboard. They may also c
 
 Be ready to answer the following question in your lab report after the discussion:
 
-::: {.question #ph212-sharing-and-comparing:groups-agree}
+::: {.question #ph212-standing-waves:groups-agree}
 **Did the results from every group agree? How might you explain any significant differences between results? (Think about what is meant by significant.)**
 :::
 
@@ -289,10 +291,10 @@ Identifying, justifying, and checking assumptions is an important part of an exp
 
 =LINEST(*y-data range*, *x-data range*, TRUE, TRUE)
 
-![Excel sheet with two columns of data on the left and the LINEST function on the right](ph212-sharing-and-comparing-handout-media/excel-linest-entry.png){width="3.2028in" height="1.4833in" crop="0 3262 0 0"}
+![Excel sheet with two columns of data on the left and the LINEST function on the right](ph212-standing-waves-handout-media/excel-linest-entry.png){width="3.2028in" height="1.4833in" crop="0 3262 0 0"}
 
 The function outputs two columns of values. The uncertainty in the slope is the second box down in the left column.
 
-![Output of the Excel LINEST function. An arrow labeled "slope" is pointing to the first cell in the first column, and an arrow labeled "uncertainty in slope" is pointing to the second cell in the first column. ](ph212-sharing-and-comparing-handout-media/excel-linest-output.png){width="2.8705in" height="1.3083in"}
+![Output of the Excel LINEST function. An arrow labeled "slope" is pointing to the first cell in the first column, and an arrow labeled "uncertainty in slope" is pointing to the second cell in the first column. ](ph212-standing-waves-handout-media/excel-linest-output.png){width="2.8705in" height="1.3083in"}
 
-5.  Using Graphical Analysis: Highlight the data on the plot and select “Apply Fit”, then hit the options button and select the “Display Fit Parameters” box.![Graphical Analysis menu labeled "Fit Options." Menu contains a single checkbox labeled "Show Uncertainty of Fit Parameters."](ph212-sharing-and-comparing-handout-media/ga-fit-options.png){width="2.8097in" height="1.7194in"}![Graphical Analysis textbox with results of a linear curve fit. In the lower right corner is a green button with a gear icon. ](ph212-sharing-and-comparing-handout-media/ga-linear-fit-result.png){width="1.7089in" height="1.6197in" crop="10822 9940 7992 10517"}
+5.  Using Graphical Analysis: Highlight the data on the plot and select “Apply Fit”, then hit the options button and select the “Display Fit Parameters” box.![Graphical Analysis menu labeled "Fit Options." Menu contains a single checkbox labeled "Show Uncertainty of Fit Parameters."](ph212-standing-waves-handout-media/ga-fit-options.png){width="2.8097in" height="1.7194in"}![Graphical Analysis textbox with results of a linear curve fit. In the lower right corner is a green button with a gear icon. ](ph212-standing-waves-handout-media/ga-linear-fit-result.png){width="1.7089in" height="1.6197in" crop="10822 9940 7992 10517"}

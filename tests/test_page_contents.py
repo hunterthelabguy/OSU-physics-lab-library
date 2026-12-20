@@ -118,16 +118,16 @@ class Built(unittest.TestCase):
                 with self.subTest(page=rel):
                     self.assertEqual(text.count('<nav class="page-contents"'), 1)
                     self.assertIn("site/contents.js", text)
-        want = sorted("labs/{}/modern/index.html".format(d)
+        want = sorted("labs/{}/index.html".format(d)
                       for d in render.converted_documents() if quarto_build.carries_contents(d))
         self.assertEqual(carrying, want)
         self.assertEqual(len(want), 20)
-        self.assertIn("labs/ph21x-lab-handbook/modern/index.html", want)
+        self.assertIn("labs/ph21x-lab-handbook/index.html", want)
 
     def test_lab6_own_list_is_kept_for_downloads_only(self):
         """D-0210: PH 213 Lab 6's in-body contents list is wrapped, hidden on
         the site page on screen, and not an entry of the column."""
-        text = (QSITE / "labs" / "ph213-capstone-handout" / "modern" / "index.html").read_text(encoding="utf-8")
+        text = (QSITE / "labs" / "ph213-capstone-handout" / "index.html").read_text(encoding="utf-8")
         self.assertEqual(text.count('class="downloads-only"'), 1)
         nav = re.search(r'<nav class="page-contents".*?</nav>', text, re.S).group(0)
         self.assertNotIn("Ctrl-click", nav)

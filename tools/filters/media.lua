@@ -35,9 +35,7 @@
 -- fails on a link to an unknown document or identifier.
 --
 -- Metadata: `media-dir`, the folder holding the lab's built media (needed
--- for a figure), `media-prefix`, put before a picture's path on a page
--- that sits below the media folder's parent ("../" on labs/<id>/modern/),
--- and `library-url`, the library's address (render.LIBRARY_URL).
+-- for a figure), and `library-url`, the library's address (render.LIBRARY_URL).
 --
 -- No Word file names the folder it was built in (D-0177): `media-dir` is
 -- an absolute path, so a Word file drops it once read (Pandoc writes a
@@ -45,7 +43,7 @@
 -- keeps the source's relative path, found through `--resource-path` like
 -- a picture's (Pandoc writes an image's path into its inner `descr`).
 
-local prefix, dir, url = "", nil, nil
+local dir, url = nil, nil
 
 local function escape(s)
   return (s:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;"):gsub('"', "&quot;"))
@@ -76,7 +74,7 @@ end
 
 local function picture_html(el)
   local alt = escape(pandoc.utils.stringify(el.caption))
-  local src = escape(prefix .. el.src)
+  local src = escape(el.src)
   local w = inches(el.attributes.width, "width") * 96
   local h = inches(el.attributes.height, "height") * 96
   local crop = el.attributes.crop
@@ -113,7 +111,6 @@ end
 return {
   {
     Meta = function(meta)
-      if meta["media-prefix"] then prefix = pandoc.utils.stringify(meta["media-prefix"]) end
       if meta["media-dir"] then dir = pandoc.utils.stringify(meta["media-dir"]) end
       if meta["library-url"] then url = pandoc.utils.stringify(meta["library-url"]) end
       if FORMAT == "docx" then
@@ -149,7 +146,7 @@ return {
       local doc, ident = el.target:match("^([%w%-]+)#([%w%-_]+)$")
       if doc then
         if not url then error("media.lua: a link to a document needs library-url: " .. el.target) end
-        el.target = url .. "labs/" .. doc .. "/modern/#" .. ident
+        el.target = url .. "labs/" .. doc .. "/#" .. ident
         return el
       end
     end,

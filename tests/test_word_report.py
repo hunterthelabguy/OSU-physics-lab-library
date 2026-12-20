@@ -24,7 +24,7 @@ import downloads       # noqa: E402
 import render          # noqa: E402
 
 DOCS = render.converted_documents()
-PILOT = "ph212-data-analysis-handout"
+PILOT = "ph212-pendulum-period-handout"
 NAMES = ["Group member 1", "Group member 2", "Group member 3", "Date", "Lab Instructor"]
 ASKED = json.loads((ROOT / "tools" / "answer-prompts.json").read_text(encoding="utf-8"))
 PROMPTS = dict({"Lab" + k: v for k, v in ASKED["prompts"].items()}, LabName="Type a name", LabDate="Type the date")
@@ -170,7 +170,7 @@ class Pilot(unittest.TestCase):
 
     def test_each_label_has_its_headings_level(self):
         # D-0176: label for label with the page.
-        html = (QSITE / "labs" / PILOT / "modern" / "index.html").read_text(encoding="utf-8")
+        html = (QSITE / "labs" / PILOT / "index.html").read_text(encoding="utf-8")
         levels = re.findall(r'<h([2-6]) class="(?:question|checkpoint)-label">', html)
         self.assertEqual(len(levels), 16)
         self.assertEqual(re.findall(r'<w:pStyle w:val="QuestionLabel(\d)"/>', self.doc), levels)
