@@ -64,7 +64,10 @@ Quarto internals.
   section in full and later labs link to it; `tests/test_handbook_repeats.py`
   names the lab and lists what still waits. It matches exact words, so review
   every handout PR for one more thing: does this change restate a handbook
-  passage in other words?
+  passage in other words? A handout change that adds a handbook link, a
+  box or a box title also moves pinned lists and counts: `main_text` in
+  `tests/test_quarto_site.py`, the box counts in `tests/test_option_d.py`
+  and `HTML_CAPS`.
 - **Commit trailer:** none. Identity `hunterthelabguy` with the noreply email.
 - **Remote:** `git@github-hunterthelabguy:hunterthelabguy/OSU-physics-lab-library.git`
 
@@ -120,7 +123,11 @@ Quarto internals.
   figures"): `tools/media.py` fills the generated `labs/<id>/<id>-media/`
   with a lab's pictures and each figure's SVG (`tools/figures.py`, from the
   original) and PNG (headless Chrome, so the build needs `CHROME`); the page
-  lists them under `resources`. `tools/filters/media.lua` places them and
+  lists them under `resources`. A figure with no `drawings` is an SVG
+  written by hand (D-0233 (5): the name means committed, not made
+  from a Word drawing): committed, pinned in `images:`, and it must
+  open with `<svg ... width=".." height=".."` and carry
+  `class="drawn-figure"`. `tools/filters/media.lua` places them and
   must run at Quarto's `pre-ast`: later, Quarto turns a lone picture into a
   figure captioned with its alt text. Every step reads sources as
   `render.FROM` (`markdown-smart-implicit_figures`). The figure's layout

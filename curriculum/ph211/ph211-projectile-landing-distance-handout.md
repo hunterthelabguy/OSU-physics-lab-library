@@ -122,7 +122,7 @@ b.  **For each source you said was significant, estimate a value for the uncerta
 ::: hint
 - Remember, independent uncertainties for any quantity *x* add in quadrature using the formula
 
-$$\mathbf{\Delta}\mathbf{x}_{\mathbf{total}}\mathbf{=}\sqrt{\left( \mathbf{\Delta}\mathbf{x}_{\mathbf{1}} \right)^{\mathbf{2}}\mathbf{+ \ }\left( \mathbf{x}_{\mathbf{2}} \right)^{\mathbf{2}}\mathbf{+ \ldots}}$$
+$$\delta x_{\text{total}} = \sqrt{(\delta x_1)^2 + (\delta x_2)^2 + \ldots}$$
 :::
 ::::
 
@@ -143,7 +143,7 @@ b.  **Discuss how you will use them to check the hypotheses, stating explicitly 
 ## Part 3: Collect Data
 
 ::: {.question #ph211-projectile-landing-distance:data-table}
-**For each run that you do, record your measurements in the form of a data table with labeled columns, including units. This should include only what you measured (no analysis/calculations). It should also include the uncertainty in each measurement, which you estimated for one of the questions in Part 2. You can report each value in** $\mathbf{A \pm \mathrm{\Delta}A}$ **format, or you can use separate columns with your measurement in one column and the uncertainty in another.**
+**For each run that you do, record your measurements in the form of a data table with labeled columns, including units. This should include only what you measured (no analysis/calculations). It should also include the uncertainty in each measurement, which you estimated for one of the questions in Part 2. You can report each value in A ± δA format, or you can use separate columns with your measurement in one column and the uncertainty in another.**
 :::
 
 ## Part 4: Analyze the Data
@@ -154,8 +154,8 @@ Now that you have made repeated measurements, item f) from the list of uncertain
 **Incorporate statistical uncertainty.**
 
 a.  **For each height, what was the range (difference between highest and lowest value) of your measured values of d?**
-b.  **Does this spread represent a significant source of uncertainty? Compare the value to the values you estimated for other significant sources to justify your response.**
-c.  **If the answer to part b was yes, incorporate this value by taking half of the range and adding it in quadrature with the other uncertainties you identified.**
+b.  **Take half of the range and divide it by √N, where N is the number of trials. This is the statistical uncertainty in your average. Is it a significant source of uncertainty? Compare it to the values you estimated for other significant sources to justify your response.**
+c.  **If your answer to part b is yes, add it in quadrature with the other uncertainties you identified.**
 :::
 
 ::: {.question #ph211-projectile-landing-distance:analyze-data}
@@ -224,3 +224,4 @@ Read the Lab Handbook. It holds the key information from previous labs:
 2.  [Linearization](ph21x-lab-handbook#linearization)
 3.  [What is Uncertainty?](ph21x-lab-handbook#what-is-uncertainty)
 4.  [Sources of Uncertainty](ph21x-lab-handbook#sources-of-uncertainty)
+5.  [Do Two Results Agree?](ph21x-lab-handbook#do-two-results-agree)

@@ -75,7 +75,11 @@ Consider the image given below in Figure 1. It is a picture of a metal ball just
 
 *Uncertainty* is the acknowledgement that we cannot measure things exactly, and so any conclusion based on measurements will always include a range of possible answers. When making a measurement, there is no single “true value” of the measurand (measured quantity) that we can determine. Instead, we can define an interval that defines the range of values that we think are *probable* for the measurand. The narrower the interval, the more precisely we can approximate the measurand.
 
-When including uncertainty in a value, we report it as **A ± Δ~A~**. We believe the value is **A**, but we’re unable to rule out the possibility that it’s higher or lower by an amount **Δ~A~**. (Sometimes it’s written +Δ~1~ / -Δ~2~ if the higher and lower ranges are different.) For example, if we’re confident a time is between 2.42 and 2.48 s, it would be reported as 2.45 s ± 0.03 s.
+When including uncertainty in a value, we report it as **A ± δA**. **A** is our best value. **δA** is about one standard deviation of the result: if we repeated the whole measurement many times, about two-thirds of the results would land within δA of their average. About one in three would land farther away, so A ± δA is a likely range, not a limit. (Sometimes it’s written +δ~+~ / −δ~−~ if the uncertainty is larger on one side.) For example, a time might be reported as 2.45 s ± 0.03 s.
+
+A lowercase δ means “the uncertainty in”. A capital Δ means “the change in”.
+
+**The uncertainty in an average.** When you repeat a measurement N times, the standard deviation (SD) of your readings tells you how far a single reading typically lands from the average. The average is known better than any single reading: its statistical uncertainty is SD/√N. For example, nine timings with an SD of 0.06 s give an average with a statistical uncertainty of 0.06 s/√9 = 0.02 s. More readings shrink the uncertainty in the average, but not an offset that repeats every trial.
 :::
 
 ::: {.question #ph211-projectile-time-of-flight:height-determined}
@@ -83,11 +87,7 @@ When including uncertainty in a value, we report it as **A ± Δ~A~**. We believ
 :::
 
 ::: {.question #ph211-projectile-time-of-flight:lowest-highest-probable}
-**Read the box above about uncertainty. Discuss with your group what you think the lowest probable value is for the height of the ball in the picture. What about the highest probable value? Record your answers here.**
-:::
-
-::: hint
-- **One way of quantifying the *uncertainty* in your measurement is by taking it as half of the range between these two estimates.**
+**Read the box above about uncertainty. What is the smallest increment marked on the meter stick in the picture? Take half of that increment as the uncertainty in your reading, and report the height of the ball with its uncertainty.**
 :::
 
 The uncertainty in a measurement can be due to a combination of several factors. A crucial aspect of experimentation is to identify all such sources of uncertainty and to numerically estimate their effect on your measurement result. Common sources of uncertainty include:
@@ -97,9 +97,9 @@ b)  the effects of environmental conditions on the measurement; (see Question 4)
 c)  the sensitivity of your instruments (e.g. a digital scale, a meter stick); (see Question 5)
 d)  the rating or stated calibration of the instrument; (see Part 2)
 e)  approximations and assumptions that you make while doing the experiment; and
-f)  variations in repeated readings made under apparently identical conditions (see Part 2).
+f)  variations in repeated readings made under apparently identical conditions (statistical uncertainty) (see Part 3).
 
-A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you notice a mistake, fix it and redo the measurements it affected. “Human error” is not a valid source of uncertainty.
+A mistake is not an uncertainty. If you notice a mistake, fix it and redo the measurements it affected. A person’s limits are a source: for example, the reaction time of whoever runs the stopwatch. To put a number on a limit like this, test it: repeat the action several times on something you can check, and use your results to estimate rather than guessing. “Human error” is too vague to be a source.
 
 ::: {.question #ph211-projectile-time-of-flight:flat-surface-humid-air}
 **How might your estimate of the height of the ball change if it were on a flat surface instead of a ramp? What might your uncertainty be in that case? What if the air were very humid, causing your wooden meter stick to expand slightly? (These are examples of the effects of environmental conditions on your measurement.)**
@@ -148,7 +148,7 @@ Below is a table showing a digital readout of a stopwatch with different levels 
 One example of a factor that can affect our measurements is the *reaction time* of the person operating the stopwatch.
 
 ::: {.question #ph211-projectile-time-of-flight:reaction-time}
-**Determine and describe a way to find your reaction time with the stopwatch. Report the value that you decide on here. This should be a reaction to an *external* event, not something you initiate yourself. You may want to discuss your idea with your instructor.**
+**Determine and describe a way to find your reaction time with the stopwatch. Report the value that you decide on here. This should be a reaction to an *external* event that you can see coming, as you can with the ball, not something you initiate yourself. You may want to discuss your idea with your instructor.**
 :::
 
 ### Part 3: Collect Data
@@ -167,9 +167,9 @@ a.  **Are all of these numbers the same? Does this mean the ball actually took a
 When we have multiple measurements of a single value, we want to report a single value that captures all of the information we have about that value. We can also use the spread of the measurements to provide another contribution to the uncertainty.
 
 ::: {.question #ph211-projectile-time-of-flight:average-statistical-uncertainty}
-**Calculate the average time from all of your trials. Now calculate the *statistical uncertainty*, the uncertainty associated with the spread of all of the measurements you made, using one of the two methods below.**
+**Calculate the average time from all of your trials. Now find the *statistical uncertainty* in your average time. First find the spread of your measurements using one of the two methods below. Then divide the spread by √N, where N is the number of measurements.**
 
-a.  **One method for calculating this uncertainty is to take half of the difference between the largest and smallest measurement you made.**
+a.  **One method for calculating the spread is to take half of the difference between the largest and smallest measurement you made. With three to five measurements this is close to the standard deviation. With more, use the other method.**
 b.  **Another method is to calculate the standard deviation of your measurements.**
 :::
 
@@ -181,11 +181,11 @@ We now want to quantify the total uncertainty in the average measurement. Rememb
 **You should now have (at least) three estimates of the uncertainty in your measurement of the fall time of the ball, from three different sources – the stopwatch reading, the reaction time, and the statistical uncertainty from multiple measurements.**
 
 a.  **Are all three values similar in size? Is there one that is much smaller or much larger than the others? If there is one source that is much larger than the others, we say that source *dominates* the uncertainty. If there is one source that is much smaller than the others, we say that source of uncertainty is *negligible*.**
-b.  **Combine the three values of uncertainty into a single value of the total uncertainty with the following formula:**
+b.  **Combine the three values of uncertainty into a single value of the total uncertainty.** When a measurement has several sources of uncertainty that do not depend on each other, combine them with:
 
-    $$\mathbf{\Delta}\mathbf{t}_{\mathbf{total}}\mathbf{=}\sqrt{\left( \mathbf{\Delta}\mathbf{t}_{\mathbf{1}} \right)^{\mathbf{2}}\mathbf{+ \ }\left( \mathbf{\Delta}\mathbf{t}_{\mathbf{2}} \right)^{\mathbf{2}}\mathbf{+ \ }\left( \mathbf{\Delta}\mathbf{t}_{\mathbf{3}} \right)^{\mathbf{2}}}$$
+    $$\delta t_{\text{total}} = \sqrt{(\delta t_1)^2 + (\delta t_2)^2 + (\delta t_3)^2 + \ldots}$$
 
-    **This is called *adding in quadrature*. This same formula can be extended and used for any number of sources by changing how many terms are under the square root. If a source is negligible, you can omit it from the formula.**
+    This is called *adding in quadrature*. If one source is much smaller than the others, you can leave it out. When you average repeated trials, divide only the spread by √N, and add the other sources at full size. If the same thing is off in the same direction every time, such as a timer who is always a little late, repeating the trials cannot show it.
 :::
 
 **Share your result with the class. (Your instructor should tell you how.) Make sure to report your starting height, your average time, and your total uncertainty in the time.**
@@ -196,10 +196,35 @@ b.  **Combine the three values of uncertainty into a single value of the total u
 **Make a plot of time vs. starting height using the class data. Include the uncertainty for each value as error bars on your plot. (You’ll need the desktop version of Excel; instructions are in the Excel Skills document and in the appendix of this lab handout.) Include the plot in your report.**
 :::
 
+::: box
+#### Do Two Results Agree?
+
+Two measurements of the same quantity almost never come out exactly equal. To decide whether they agree, compare the gap between them with the total uncertainty in that gap. For results A ± δA and B ± δB, calculate:
+
+$$\frac{|A - B|}{\sqrt{(\delta A)^2 + (\delta B)^2}}$$
+
+The top is the gap. The bottom is the total uncertainty in the gap: both results are uncertain, so their uncertainties are added in quadrature, the same way you combine several sources in one measurement. This is the *agreement ratio*. It counts how many total uncertainties apart the two results are.
+
+- **Below 1:** no evidence of a difference. Check that your uncertainties are not larger than they should be.
+- **Between 1 and 3:** you cannot tell. Improve the measurement.
+- **Above 3:** likely a real difference.
+
+**What a real difference means depends on what you compared.**
+
+- **Two measurements:** look for a mistake, or an offset that repeats every trial, in either one.
+- **A measurement and a prediction:** look for those in your measurement first. If you find none, the model may leave something out. For δB, use the prediction’s own uncertainty if you calculated it from measured values. Use zero if it is exact or an accepted constant like g.
+
+The agreement ratio is not percent error, which measures the distance from an accepted value and ignores the uncertainties.
+
+Error bars alone do not settle it. Two results whose bars do not quite touch can still be in the “cannot tell” range.
+
+To see why this works, read [Why Compare Results This Way?](ph21x-lab-handbook#why-compare-results-this-way) in the Lab Handbook.
+:::
+
 ::: {.question #ph211-projectile-time-of-flight:analyze-class-results}
 **Analyze the class results:**
 
-a.  **If the uncertainties of two measurements overlap, we say that those measurements agree. That is, as far as we are able to tell, there is a reasonable likelihood that the measurements represent the same data. Based on the class data, are there any measurements that agree?**
+a.  **Look at the error bars on the class plot. Calculate the agreement ratio in the box above for your group’s result and the result that looks farthest from yours. Which range is it in, and what does that tell you about those two results?**
 b.  **What can you conclude about the relationship between height and time? How do those conclusions depend on the uncertainties?**
 c.  **Is this what you expected?**
 :::

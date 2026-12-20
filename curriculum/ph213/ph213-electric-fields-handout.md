@@ -148,30 +148,53 @@ The choice of representation is up to you. If you do this for a large number of 
 :::
 
 ::: {.question #ph213-electric-fields:measurement-uncertainties}
-**Pick one of your electric field calculations and estimate the measurement uncertainties in the potential difference and in the displacement. Find the statistical uncertainty in each. Combine the measurement and statistical uncertainties to determine and report the total uncertainty in each quantity, potential difference and displacement. (Remember, these should be combined in quadrature, as described in the reminders at the end of the handout.)**
+**Pick one of your electric field calculations and estimate the measurement uncertainties in the potential difference and in the displacement. Find the statistical uncertainty in each. Combine the measurement and statistical uncertainties to determine and report the total uncertainty in each quantity, potential difference and displacement. (Remember, these should be combined in quadrature, as described in [Sources of Uncertainty](ph21x-lab-handbook#sources-of-uncertainty) in the Lab Handbook.)**
 :::
 
 ::: {.question #ph213-electric-fields:field-uncertainty}
 **Use the general equation for uncertainty propagation (shown in the box below) to determine an expression for the uncertainty in the electric field magnitude. Use your expression to find the uncertainty in your calculated magnitude. Which part of the electric field seems like it has more uncertainty, the magnitude or the direction? Comment on why you believe this.**
 :::
 
-::::: box
-### Uncertainty in a Calculated Quantity (Propagating Uncertainty)
-
-Suppose we have a quantity $w$ that depends on three other quantities $x,\ y,\ z$, such that
-
-$w = \frac{x^{\alpha}y^{\beta}}{z^{\gamma}}$.
-
-Each measured quantity has its own uncertainty, $\Delta x,\ \Delta y,\ \Delta z$. Then the uncertainty in $w$ is given by the equation:
-
-$$\Delta w = w*\sqrt{{\alpha\left( \frac{\Delta x}{x} \right)}^{2} + {\beta\left( \frac{\Delta y}{y} \right)}^{2} + {\gamma\left( \frac{\Delta z}{z} \right)}^{2}\ }$$
-
-This is very similar to the equation used to find total uncertainty from multiple sources, with a few important changes.
-
 ::: hint
-- Each quantity likely has different units, so by dividing each uncertainty by the measured value, everything in the square root is unitless. You can also think of this as adding the percent uncertainties together (also called relative uncertainty), instead of the uncertainties themselves.
-- Exponents are just repeated multiplication – for example, $x^{2} = x*x$. In this case, the uncertainty in $x$ would come up twice in the square root, so we would add $\left( \frac{\Delta x}{x} \right)^{2} + \left( \frac{\Delta x}{x} \right)^{2} = 2\left( \frac{\Delta x}{x} \right)^{2}$, which is why exponents become multiplication factors.
+- Here Δ means “the change in”, so ΔV is one measured quantity. Write its uncertainty as δ(ΔV).
 :::
+
+::::: box
+### Uncertainty in a Calculated Quantity
+
+Suppose you calculate a quantity $w$ from measured quantities $x$, $y$ and $z$. Each has its own uncertainty, and these do not depend on each other. If each uncertainty is small compared with its value, the uncertainty in $w$ is:
+
+$$\delta w = \sqrt{\left(\frac{\partial w}{\partial x}\,\delta x\right)^2 + \left(\frac{\partial w}{\partial y}\,\delta y\right)^2 + \left(\frac{\partial w}{\partial z}\,\delta z\right)^2}$$
+
+$\partial w/\partial x$ is a *partial derivative*: the ordinary derivative of $w$ with respect to $x$, treating everything else as a constant. It says how fast $w$ changes as $x$ changes. Multiplied by $\delta x$, it says how far $w$ moves when $x$ moves by its uncertainty. So each term is the uncertainty in $w$ caused by one measurement, and the terms are added in quadrature.
+
+**When $w$ is only multiplied and divided.** If $w = \frac{x^{\alpha}y^{\beta}}{z^{\gamma}}$, the equation above becomes:
+
+$$\frac{\delta w}{|w|} = \sqrt{\left(\alpha\frac{\delta x}{x}\right)^2 + \left(\beta\frac{\delta y}{y}\right)^2 + \left(\gamma\frac{\delta z}{z}\right)^2}$$
+
+Each $\delta x/x$ is a *relative uncertainty*, often written as a percent. A constant multiplier, such as 2 or π, does not change $\delta w/|w|$.
+
+**Example.** A ball moves in a circle with speed $v = 2.00 \pm 0.06$ m/s and radius $r = 0.50 \pm 0.02$ m. What is its acceleration, $a = v^2/r$, with its uncertainty?
+
+*Solve with symbols first.* The two partial derivatives are:
+
+$$\frac{\partial a}{\partial v} = \frac{2v}{r} \qquad \frac{\partial a}{\partial r} = -\frac{v^2}{r^2}$$
+
+Put them in the general equation, then factor out $v^2/r$:
+
+$$\delta a = \sqrt{\left(\frac{2v}{r}\,\delta v\right)^2 + \left(-\frac{v^2}{r^2}\,\delta r\right)^2} = \frac{v^2}{r}\sqrt{\left(2\,\frac{\delta v}{v}\right)^2 + \left(\frac{\delta r}{r}\right)^2}$$
+
+This is the second equation above, with exponent 2 on $v$ and 1 on $r$.
+
+*Check the units.* $\delta v/v$ and $\delta r/r$ have no units, so $\delta a$ has the units of $v^2/r$: (m/s)²/m = m/s², an acceleration.
+
+*Then put in the numbers.*
+
+$$a = \frac{(2.00\ \text{m/s})^2}{0.50\ \text{m}} = 8.0\ \text{m/s}^2$$
+
+$$\delta a = (8.0\ \text{m/s}^2)\sqrt{\left(2 \times \frac{0.06\ \text{m/s}}{2.00\ \text{m/s}}\right)^2 + \left(\frac{0.02\ \text{m}}{0.50\ \text{m}}\right)^2} = 0.6\ \text{m/s}^2$$
+
+The result is $a = 8.0 \pm 0.6$ m/s².
 :::::
 
 ## Part 3: Map the Electric Potential
@@ -212,11 +235,13 @@ Make sure everyone’s name is on your group’s lab report. If you submit throu
 
 ## Appendix – Reference Information
 
-This section contains key information from previous labs:
+This section contains key information from previous labs. The linked items are in the Lab Handbook.
 
 1.  Required Elements in a Plot
 2.  Linearization
-3.  Uncertainty
+3.  [What is Uncertainty?](ph21x-lab-handbook#what-is-uncertainty)
+4.  [Sources of Uncertainty](ph21x-lab-handbook#sources-of-uncertainty)
+5.  [Do Two Results Agree?](ph21x-lab-handbook#do-two-results-agree)
 
 **[Required Elements in a Plot]{.underline}**
 
@@ -246,27 +271,3 @@ In practice, **linearization is done by calculating a new column of data** that 
 - Linear data is typically easier to understand and analyze.
 - There are analysis methods we can apply to linear data that don’t work as well (or at all) with nonlinear data.
 - It is relatively easy to fit a line to data - there are just two important values to determine: the slope and intercept of the data.
-
-**[Sources of Uncertainty:]{.underline}**
-
-The uncertainty in a measurement can be due to a combination of several factors. A crucial aspect of experimentation is to identify all such sources of uncertainty and to numerically estimate their effect on your measurement result.
-
-Common sources of uncertainty include:
-
-1.  your judgement in reading analogue instruments
-
-<!-- -->
-
-1.  the effects of environmental conditions on the measurement
-2.  the sensitivity of your instruments (e.g. a digital scale, a meter stick)
-3.  the rating or stated calibration of the instrument
-4.  approximations and assumptions that you make while doing the experiment
-5.  variations in repeated readings made under apparently identical conditions (statistical uncertainty)
-
-A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you notice a mistake, fix it and redo the measurements it affected. **“Human error” is not a valid source of uncertainty**.
-
-When a measurement has multiple sources of uncertainty, we can combine them by:
-
-$$\Delta t_{total} = \sqrt{\left( \Delta t_{1} \right)^{2} + \ \left( \Delta t_{2} \right)^{2} + \ \left( \Delta t_{3} \right)^{2} + \ldots}$$
-
-This is called *adding in quadrature*.

@@ -1,7 +1,9 @@
 """The handbook repeats check (D-0228): in each course one lab holds a Lab
 Handbook section in full, and later labs link to it.
 
-`FULL` names that lab; `EXCEPTIONS` names the known repeats and mismatches.
+`FULL` names that lab; `HANDBOOK_ONLY` names the sections no lab holds, which
+any lab may link to (D-0233); `EXCEPTIONS` names the known repeats and
+mismatches.
 Spec: docs/superpowers/specs/2026-12-15-handbook-repeats-check.md. It matches
 words, so a reworded copy passes; review covers that.
 """
@@ -29,6 +31,8 @@ FULL = {
     ("PH211", "linearization"): "ph211-motion-graphs-handout",
     ("PH211", "what-is-uncertainty"): "ph211-projectile-time-of-flight-handout",
     ("PH211", "sources-of-uncertainty"): "ph211-projectile-time-of-flight-handout",
+    ("PH211", "do-two-results-agree"): "ph211-projectile-time-of-flight-handout",
+    ("PH211", "uncertainty-in-a-slope"): "ph211-acceleration-on-a-ramp-handout",
     ("PH211", "predictions-hypotheses-models"): "ph211-projectile-landing-distance-handout",
     ("PH211", "graphical-analysis-tips"): "ph211-acceleration-on-a-ramp-handout",
     ("PH211", "variables-and-parameters"): "ph211-acceleration-on-a-ramp-handout",
@@ -36,32 +40,41 @@ FULL = {
     ("PH212", "linearization"): "ph212-pendulum-period-handout",
     ("PH212", "what-is-uncertainty"): "ph212-pendulum-period-handout",
     ("PH212", "sources-of-uncertainty"): "ph212-pendulum-period-handout",
+    ("PH212", "do-two-results-agree"): "ph212-pendulum-period-handout",
+    ("PH212", "uncertainty-in-a-calculated-quantity"): "ph212-standing-waves-handout",
+    ("PH212", "uncertainty-in-a-slope"): "ph212-moment-of-inertia-handout",
     ("PH213", "plot-elements"): "ph213-electrostatic-force-handout",
     ("PH213", "linearization"): "ph213-electrostatic-force-handout",
     ("PH213", "what-is-uncertainty"): "ph213-electrostatic-force-handout",
-    ("PH213", "sources-of-uncertainty"): "ph213-electrostatic-force-handout",
+    ("PH213", "sources-of-uncertainty"): "ph213-cathode-ray-tube-handout",
+    ("PH213", "do-two-results-agree"): "ph213-cathode-ray-tube-handout",
+    ("PH213", "uncertainty-in-a-calculated-quantity"): "ph213-electric-fields-handout",
+    ("PH213", "uncertainty-in-a-slope"): "ph213-resistance-handout",
     ("PH213", "variables-and-parameters"): "ph213-capstone-handout",
 }
+
+# Sections the handbook alone holds (D-0233): labs may link, never repeat.
+HANDBOOK_ONLY = {"why-compare-results-this-way"}
 
 # (handout, section): "pending", waiting for its course's review, or the
 # number of the ruling that keeps it. An entry that is no longer needed fails.
 EXCEPTIONS = {(doc_id, section): "pending" for doc_id, sections in {
     "ph211-motion-graphs-handout": ["plot-elements"],
-    "ph211-projectile-time-of-flight-handout": ["what-is-uncertainty", "sources-of-uncertainty"],
     "ph211-projectile-landing-distance-handout": ["sources-of-uncertainty"],
     "ph211-acceleration-on-a-ramp-handout": ["predictions-hypotheses-models"],
-    "ph212-pendulum-period-handout": ["plot-elements", "sources-of-uncertainty"],
+    "ph212-pendulum-period-handout": ["plot-elements"],
     **dict.fromkeys(["ph212-pendulum-revisited-handout", "ph212-moment-of-inertia-handout",
                      "ph212-spring-oscillations-handout", "ph212-standing-waves-handout",
                      "ph212-capstone-handout"],
-                    ["plot-elements", "linearization", "what-is-uncertainty", "sources-of-uncertainty"]),
+                    ["plot-elements", "linearization"]),
     **dict.fromkeys(["ph213-electrostatic-force-handout", "ph213-cathode-ray-tube-handout",
                      "ph213-electric-fields-handout", "ph213-resistance-handout",
                      "ph213-current-and-voltage-handout"],
-                    ["plot-elements", "linearization", "sources-of-uncertainty"]),
-    "ph213-capstone-handout": ["plot-elements", "linearization", "sources-of-uncertainty",
-                               "variables-and-parameters"],
+                    ["plot-elements", "linearization"]),
+    "ph213-capstone-handout": ["plot-elements", "linearization", "variables-and-parameters"],
 }.items() for section in sections}
+# Its short "two main kinds of uncertainty" paragraph stays.
+EXCEPTIONS["ph213-electrostatic-force-handout", "sources-of-uncertainty"] = "instructor ledger 67"
 
 
 def words(text):
@@ -126,9 +139,9 @@ def handbook_sections(markdown):
     return sections
 
 
-def problems(handbook, handouts, full, exceptions):
+def problems(handbook, handouts, full, exceptions, only=()):
     """Every break of D-0228, one sentence each. `handouts` is
-    {id: (course, sequence, markdown)}."""
+    {id: (course, sequence, markdown)}; `only` is HANDBOOK_ONLY."""
     sections = handbook_sections(handbook)
     found, needed = [], set()
     read = {}
@@ -141,6 +154,10 @@ def problems(handbook, handouts, full, exceptions):
         if section not in sections or doc_id not in handouts or handouts[doc_id][0] != course:
             found.append(f"FULL names {doc_id} for {course} {section}, which is not a {course} handout "
                          "and a handbook section")
+
+    for section in only:
+        if section not in sections or any(s == section for _, s in full):
+            found.append(f"HANDBOOK_ONLY names {section}, which is not a handbook section that no lab holds")
 
     for doc_id, (course, sequence, _) in handouts.items():
         held, links = read[doc_id]
@@ -157,6 +174,8 @@ def problems(handbook, handouts, full, exceptions):
             else:
                 found += wrong
         for section in dict.fromkeys(links):
+            if section in only:
+                continue
             first = full.get((course, section))
             if first not in handouts:
                 found.append(f"{doc_id} links to the handbook's {section}, which no {course} lab holds in full")
@@ -175,7 +194,7 @@ class Handouts(unittest.TestCase):
         source = {i: Path(d["path"]).read_text(encoding="utf-8") for i, d in docs.items()}
         handouts = {i: (d["meta"]["course"], int(d["meta"]["sequence"]), source[i])
                     for i, d in docs.items() if i.endswith("-handout")}
-        found = problems(source[HANDBOOK], handouts, FULL, EXCEPTIONS)
+        found = problems(source[HANDBOOK], handouts, FULL, EXCEPTIONS, HANDBOOK_ONLY)
         self.assertEqual(found, [], "\n" + "\n".join(found))
 
     def test_lab_order_is_the_course_pages_order(self):
@@ -200,9 +219,10 @@ class Rules(unittest.TestCase):
     LINK = f"See [plots]({HANDBOOK}#plots).\n"
     FULL = {("PH1", "plots"): "a"}
 
-    def check(self, a=PLOTS, b=LINK, full=None, exceptions=(), order=(1, 2), courses=("PH1", "PH1")):
+    def check(self, a=PLOTS, b=LINK, full=None, exceptions=(), order=(1, 2), courses=("PH1", "PH1"),
+              only=()):
         return problems(self.BOOK, {"a": (courses[0], order[0], a), "b": (courses[1], order[1], b)},
-                        full or self.FULL, dict.fromkeys(exceptions, "pending"))
+                        full or self.FULL, dict.fromkeys(exceptions, "pending"), only)
 
     def one(self, found, *parts):
         self.assertEqual(len(found), 1, found)
@@ -249,6 +269,15 @@ class Rules(unittest.TestCase):
 
     def test_link_to_a_section_no_lab_holds_fails(self):
         self.one(self.check(b=f"[lines]({HANDBOOK}#lines)\n"), "b links", "no PH1 lab")
+
+    def test_handbook_only_section_may_be_linked_never_repeated(self):
+        link = f"[lines]({HANDBOOK}#lines)\n"
+        self.assertEqual(self.check(b=link, only={"lines"}), [])
+        self.one(self.check(b="A straight line has one slope and one intercept.\n", only={"lines"}), "b repeats")
+
+    def test_handbook_only_row_that_is_wrong_fails(self):
+        self.one(self.check(only={"line"}), "HANDBOOK_ONLY names line")
+        self.one(self.check(only={"plots"}), "HANDBOOK_ONLY names plots")
 
     def test_exception_is_allowed_then_stale(self):
         self.assertEqual(self.check(b=self.PLOTS, exceptions=[("b", "plots")]), [])

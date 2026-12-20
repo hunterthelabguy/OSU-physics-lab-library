@@ -256,9 +256,10 @@ class Built(unittest.TestCase):
                             untitled += 1
                         else:
                             self.assertEqual(card["band"], band)
-        # Five boxes open with a paragraph, not a title, so carry no band:
-        # six on main, less the PH 211 Lab 1 legend (D-0218); light and dark.
-        self.assertEqual(untitled, 10)
+        # Four boxes open with a paragraph, not a title, so carry no band: six
+        # once, less the PH 211 Lab 1 legend (D-0218) and PH 212 Lab 5's
+        # uncertainty box, which has a title now (D-0233); light and dark.
+        self.assertEqual(untitled, 8)
 
     def test_a_box_inside_a_card_takes_the_light_form(self):
         seen = 0
@@ -272,7 +273,7 @@ class Built(unittest.TestCase):
                         self.assertEqual((card["body"], card["top"], card["left"], card["leftColor"]),
                                          (CLEAR, "0px", "4px", SEAFOAM if dark else STAR))
                         self.assertEqual(card["band"][0], CLEAR)
-        self.assertEqual(seen, 4)  # two boxes inside questions, light and dark
+        self.assertEqual(seen, 6)  # three boxes inside questions, light and dark
 
     def test_tips_and_step_lists_are_an_edge_and_a_labelled_tab(self):
         counts = {"hint": 0, "action": 0}

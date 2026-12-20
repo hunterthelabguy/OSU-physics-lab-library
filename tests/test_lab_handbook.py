@@ -19,15 +19,20 @@ PANDOC = os.environ.get("PANDOC", "pandoc")
 MEDIA = ROOT / "tools" / "filters" / "media.lua"
 HANDBOOK = "ph21x-lab-handbook"
 ADDRESSES = ["plot-elements", "linearization", "what-is-uncertainty", "sources-of-uncertainty",
-             "predictions-hypotheses-models", "graphical-analysis-tips", "variables-and-parameters"]
+             "do-two-results-agree", "why-compare-results-this-way", "uncertainty-in-a-calculated-quantity",
+             "uncertainty-in-a-slope", "predictions-hypotheses-models", "graphical-analysis-tips", "variables-and-parameters"]
 
-# How many of ADDRESSES, from the first, each PH 211 handout's appendix list
-# links to (D-0190, D-0192).
+# Which of ADDRESSES, in order, each PH 211 handout's appendix list links to
+# (D-0190, D-0192): the first four, the ratio after the lab that teaches it,
+# and so on. No PH 211 lab teaches the calculated quantity yet.
 HANDBOOK_PAGE = "labs/ph21x-lab-handbook/#"
-HANDBOOK_LINKS = {doc_id: tuple(ADDRESSES)[:n] for doc_id, n in (
-    ("ph211-projectile-time-of-flight-handout", 2), ("ph211-projectile-landing-distance-handout", 4),
-    ("ph211-acceleration-on-a-ramp-handout", 5),
-    ("ph211-static-friction-handout", 7), ("ph211-capstone-handout", 7))}
+PH211_ALL = tuple(a for a in ADDRESSES if a not in ("why-compare-results-this-way", "uncertainty-in-a-calculated-quantity"))
+HANDBOOK_LINKS = {
+    "ph211-projectile-time-of-flight-handout": PH211_ALL[:2],
+    "ph211-projectile-landing-distance-handout": PH211_ALL[:5],
+    "ph211-acceleration-on-a-ramp-handout": PH211_ALL[:5] + ("predictions-hypotheses-models",),
+    "ph211-static-friction-handout": PH211_ALL,
+    "ph211-capstone-handout": PH211_ALL}
 # media.lua's own pattern, `^([%w%-]+)#([%w%-_]+)$`, so every link it
 # rewrites is one this test validates, whatever its case, title or brackets.
 DOC_LINK = re.compile(r"^([A-Za-z0-9-]+)#([A-Za-z0-9_-]+)$")
@@ -125,7 +130,7 @@ class Links(unittest.TestCase):
 
 class Addresses(unittest.TestCase):
 
-    def test_seven_fixed_addresses(self):
+    def test_fixed_addresses(self):
         source = sources()[HANDBOOK].read_text(encoding="utf-8")
         found = re.findall(r"^## .*\{#([A-Za-z0-9_-]+)\}$", source, re.M)
         self.assertEqual(found, ADDRESSES)

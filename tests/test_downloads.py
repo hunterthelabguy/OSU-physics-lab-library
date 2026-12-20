@@ -577,7 +577,7 @@ HTML_CAPS = {
     "ph211-projectile-landing-distance-handout": 330_000,  # 295,331 bytes, pass 3
     "ph211-team-building-handout": 190_000,
     "ph211-projectile-time-of-flight-handout": 320_000,  # 284,044 bytes, pass 3
-    "ph21x-lab-handbook": 190_000,  # 169,306 bytes, D-0188
+    "ph21x-lab-handbook": 380_000,  # 343,429 bytes, four screenshots embedded and its figure inline (D-0233)
     "ph21x-problem-solving-strategy": 190_000,  # 164,146 bytes, D-0160
     "ph212-capstone-handout": 390_000,  # 345,602 bytes, pass 4
     "ph212-pendulum-period-handout": 210_000,  # 188,615 bytes, pass 4
@@ -750,6 +750,38 @@ class MediaDownloads(unittest.TestCase):
             {"file": "fixture-lab-media/data.gambl", "sha256": "0" * 64}]))
         with tempfile.TemporaryDirectory() as out, self.assertRaises(SystemExit):
             media.build(doc, out, downloads.CHROME)
+
+    def test_an_svg_written_by_hand_is_drawn_like_a_figure(self):
+        # D-0233 (5): committed and pinned like a picture; inline on a page,
+        # so its labels are text, and a PNG for Word.
+        svg = ('<svg xmlns="http://www.w3.org/2000/svg" class="drawn-figure" viewBox="0 0 96 48"'
+               ' width="96" height="48"><text x="4" y="20">Label words</text></svg>\n').encode("utf-8")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "hand-lab-media").mkdir()
+            (root / "hand-lab-media" / "sketch.svg").write_bytes(svg)
+            source = root / "hand-lab.md"
+            text = ('---\nid: "hand-lab"\ntitle: "Hand"\nsource_file: "none.docx"\nstatus: ruled-change\n'
+                    'images:\n  - file: "hand-lab-media/sketch.svg"\n    sha256: "{}"\n---\n\n# Hand\n\n'
+                    '![](hand-lab-media/sketch.svg){{.drawn label="What it shows"}}\n')
+            source.write_text(text.format(hashlib.sha256(svg).hexdigest()), encoding="utf-8", newline="\n")
+            doc = {"path": str(source), "meta": render.pandoc_meta(str(source)),
+                   "lab_dir": str(root / "labs" / "hand-lab")}
+            folder = Path(downloads.media_dir(doc))
+            self.assertEqual(media.build(doc, str(folder), downloads.CHROME), ["sketch.svg"])
+            self.assertEqual((folder / "sketch.svg").read_bytes(), svg)
+            self.assertTrue((folder / "sketch.png").read_bytes().startswith(b"\x89PNG"))
+            downloads.html(doc, str(root / "hand-lab.html"))
+            page = (root / "hand-lab.html").read_text(encoding="utf-8")
+            self.assertIn('role="group" aria-label="What it shows"', page)
+            self.assertIn(">Label words</text>", page)
+            downloads.word(doc, str(root / "hand-lab.docx"))
+            with zipfile.ZipFile(root / "hand-lab.docx") as z:
+                self.assertIn('descr="What it shows"', z.read("word/document.xml").decode("utf-8"))
+            # Not named in `images:`, so nothing pins its bytes.
+            unpinned = dict(doc, meta=dict(doc["meta"], images=[]))
+            with self.assertRaises(SystemExit):
+                media.build(unpinned, str(root / "out"), downloads.CHROME)
 
     def test_a_changed_image_stops_the_build(self):
         # D-0198 (4): a picture's bytes are pinned too, since the word check
@@ -1191,8 +1223,9 @@ class PrintKeeps(unittest.TestCase):
         them: after its last equation if words follow it, else before it,
         since MathML's text and its TeX annotation print otherwise or not at
         all; a drawn figure's labels are left out (their order in the PDF is
-        the figure's)."""
+        the figure's). A superscript prints joined to its word: R2."""
         block, _ = split_figures(block)
+        block = re.sub(r"</?su[bp]>", "", block)
         parts = re.split(r"<math\b.*?</math>", block, flags=re.S)
         tail = words(re.sub(r"<[^>]+>", " ", parts[-1]))
         if not tail and len(parts) > 1:
@@ -1250,6 +1283,7 @@ class PrintKeeps(unittest.TestCase):
 
     def test_last_words_skip_math_and_figures(self):
         last = self.last_words
+        self.assertEqual(last("<p>a higher <em>R<sup>2</sup></em> value?</p>"), ["higher", "R2", "value"])
         self.assertEqual(last("<p>in the <math><mi>A</mi><annotation>A</annotation></math> format.</p>"),
                          ["format"])
         self.assertEqual(last("<p>one two three four <math><mi>x</mi></math></p>"), ["two", "three", "four"])

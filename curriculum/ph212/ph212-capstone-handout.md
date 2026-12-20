@@ -12,19 +12,6 @@ status: ruled-change
 files:
   - file: "ph212-capstone-handout-media/ga-custom-fit-practice-data.gambl"
     sha256: "c17cea4946bccfacb9baafa92da45e3fff2adcaec731d39a064d4567a942ff89"
-images:
-  - file: "ph212-capstone-handout-media/excel-linest-function.png"
-    source_part: "word/media/image1.png"
-    sha256: "c1780b525dfb75b82a35a2a45e8e329389f45c132621068f1f7d0bceb778e883"
-  - file: "ph212-capstone-handout-media/excel-linest-output.png"
-    source_part: "word/media/image2.png"
-    sha256: "fd741e1f619325033a14d34fdda0682abde6956a971f00bb528137f8b7b9724f"
-  - file: "ph212-capstone-handout-media/graphical-analysis-fit-options.png"
-    source_part: "word/media/image3.png"
-    sha256: "e0e60732e68a0bb9b45fb4586b2751ade66d5ee81f944db2be61a77368582fd7"
-  - file: "ph212-capstone-handout-media/graphical-analysis-fit-results.png"
-    source_part: "word/media/image4.png"
-    sha256: "6329f5bac4d2575adf516eefc293bfe3ca342ebea4a555f0f1573f90b53239f5"
 ---
 
 # Capstone: Customize a Lab
@@ -342,16 +329,17 @@ Make sure everyone’s name is on your group’s lab report. If you submit throu
 
 ## Appendix – Reference Information
 
-This section contains key information from previous labs.
+This section contains key information from previous labs. The linked items are in the Lab Handbook.
 
 1.  Required Plot Elements
-2.  What Is Uncertainty?
-3.  Sources of Uncertainty
-4.  Linearization
-5.  Assumptions
-6.  Designing a Reliable Experiment
-7.  Finding uncertainty in a slope
-8.  Propagation of Uncertainty
+2.  [What is Uncertainty?](ph21x-lab-handbook#what-is-uncertainty)
+3.  [Sources of Uncertainty](ph21x-lab-handbook#sources-of-uncertainty)
+4.  [Do Two Results Agree?](ph21x-lab-handbook#do-two-results-agree)
+5.  [Uncertainty in a Calculated Quantity](ph21x-lab-handbook#uncertainty-in-a-calculated-quantity)
+6.  [Finding Uncertainty in a Slope](ph21x-lab-handbook#uncertainty-in-a-slope)
+7.  Linearization
+8.  Assumptions
+9.  Designing a Reliable Experiment
 
 ### Required Plot Elements
 
@@ -361,27 +349,6 @@ This section contains key information from previous labs.
 - Include a descriptive title and labels on each axis, always including physical units.
 - Add a legend, unless you only have one set of data and the title describes it.
 - Display the equation and R^2^ value for any trendline you include.
-
-### What is Uncertainty?
-
-*Uncertainty* is the acknowledgement that we cannot measure things exactly, and so any conclusion based on measurements will always include a range of possible answers. When making a measurement, there is no single “true value” of the measurand (measured quantity) that we can determine. Instead, we can define an interval that defines the range of values that we think are *probable* for the measurand. The narrower the interval, the more precisely we can approximate the measurand.
-
-When including uncertainty in a value, we report it as **A ± Δ~A~**. We believe the value is **A**, but we’re unable to rule out the possibility that it’s higher or lower by an amount **Δ~A~**. (Sometimes it’s written +Δ~1~ / -Δ~2~ if the higher and lower ranges are different.) For example, a time might be reported as 2.45 s ± 0.03 s.
-
-### Sources of Uncertainty
-
-The uncertainty in a measurement can be due to a combination of several factors. A crucial aspect of experimentation is to identify all such sources of uncertainty and to numerically estimate their effect on your measurement result.
-
-Common sources of uncertainty include:
-
-1.  your judgement in reading analogue instruments
-2.  the effects of environmental conditions on the measurement
-3.  the sensitivity of your instruments (e.g., a digital scale, a meter stick)
-4.  the rating or stated calibration of the instrument
-5.  approximations and assumptions that you make while doing the experiment
-6.  variations in repeated readings made under apparently identical conditions (statistical uncertainty)
-
-A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you notice a mistake, fix it and redo the measurements it affected. **“Human error” is not a valid source of uncertainty**.
 
 ### Linearization
 
@@ -430,32 +397,3 @@ Identifying, justifying, and checking assumptions is an important part of an exp
 - Identify the quantities to be held constant. These are the things that shouldn’t be changed from trial to trial so that you can expect the same outcome each time. While your outcome will in fact vary, if you’ve done a good job here the variations should be small. (Large variations are often a sign of something unexpected.)
 
 Describe your experimental set-up, explaining what is held constant, how you’ll vary the independent variable, and what dependent variable(s) you’ll measure. Often, this will include a well-labeled diagram.
-
-### Finding uncertainty in a slope:
-
-1.  Using Excel: Type the function shown below into a cell in your Excel spreadsheet.
-
-=LINEST(*y-data range*, *x-data range*, TRUE, TRUE)
-
-![Excel sheet with two columns of data on the left and the LINEST function on the right](ph212-capstone-handout-media/excel-linest-function.png){width="3.2028in" height="1.4833in" crop="0 3262 0 0"}
-
-The function outputs two columns of values. The uncertainty in the slope is the second box down in the left column.
-
-![Output of the Excel LINEST function. An arrow labeled "slope" is pointing to the first cell in the first column, and an arrow labeled "uncertainty in slope" is pointing to the second cell in the first column. ](ph212-capstone-handout-media/excel-linest-output.png){width="2.8705in" height="1.3083in"}
-
-6.  Using Graphical Analysis: Highlight the data on the plot and select “Apply Fit”, then hit the options button and select the “Display Fit Parameters” box.![Graphical Analysis menu labeled "Fit Options." Menu contains a single checkbox labeled "Show Uncertainty of Fit Parameters."](ph212-capstone-handout-media/graphical-analysis-fit-options.png){width="2.8097in" height="1.7194in"}![Graphical Analysis textbox with results of a linear curve fit. In the lower right corner is a green button with a gear icon. ](ph212-capstone-handout-media/graphical-analysis-fit-results.png){width="1.7089in" height="1.6197in" crop="10822 9940 7992 10517"}
-
-### Propagation of Uncertainty:
-
-There is an equation that we can use to calculate the total uncertainty in a quantity that depends on several other quantities, each with their own uncertainty.
-
-Suppose we have a quantity $w$ that depends on three other quantities $x,\ y,\ z$, such that $w = \frac{x^{\alpha}y^{\beta}}{z^{\gamma}}$. Each measured quantity has its own uncertainty, $\Delta x,\ \Delta y,\ \Delta z$. Then the uncertainty in $w$ is given by the equation:
-
-$$\Delta w = w \times \sqrt{{\alpha\left( \frac{\Delta x}{x} \right)}^{2} + {\beta\left( \frac{\Delta y}{y} \right)}^{2} + {\gamma\left( \frac{\Delta z}{z} \right)}^{2}\ }$$
-
-You might notice that this looks similar to the equation you have been using to find total uncertainty from multiple sources, with a few important changes.
-
-::: hint
-- Each quantity likely has different units, so by dividing each uncertainty by the measured value, everything in the square root is unitless. You can also think of this as adding the percent uncertainties together (also called relative uncertainty), instead of the uncertainties themselves.
-- Exponents are just repeated multiplication – for example, $x^{2} = x \times x$. In this case, the uncertainty in $x$ would come up twice in the square root, so we would add $\left( \frac{\Delta x}{x} \right)^{2} + \left( \frac{\Delta x}{x} \right)^{2} = 2\left( \frac{\Delta x}{x} \right)^{2}$, which is why exponents become multiplication factors.
-:::
