@@ -289,8 +289,8 @@ class Word(unittest.TestCase):
             titles[doc_id] = core.findtext("{http://purl.org/dc/elements/1.1/}title")
             self.assertTrue(titles[doc_id].startswith(doc["meta"]["title"]), doc_id)
         self.assertEqual(len(set(titles.values())), len(docs), titles)
-        self.assertEqual(titles["ph212-data-analysis-handout"], "Lab 1 \u2013 Data Analysis \u2013 PH 212")
-        self.assertEqual(titles["ph213-capstone-handout"], "PH 213 Capstone Project")
+        self.assertEqual(titles["ph212-pendulum-period-handout"], "Lab 1 \u2013 Pendulum Period \u2013 PH 212")
+        self.assertEqual(titles["ph213-capstone-handout"], "Capstone: Your Own Lab \u2013 PH 213")
         self.assertEqual(titles["ph21x-lab-handbook"], "Lab Handbook")
 
     def test_word_title_is_escaped(self):

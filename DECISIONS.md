@@ -2437,6 +2437,17 @@ sandbox, supplied by the owner 2026-09-21, PNG only.
 - binds: D-0229; tools/filters/report.lua; tests/test_word_report.py; tests/test_downloads.py
 - test: tests/test_word_report.py: the line once in the pilot's Word file, after the name lines and before the handout's first paragraph; in no other Word file and no HTML.
 
+### D-0231  Every Word download has a document title; "Error bars" in PH 212 Lab 1 is a heading
+- status: ruled
+- ruled-by: owner, 2026-12-20: "Let's fix these.", then "Merge PR 134"
+- proposed-by: claude, from reading PH 212 Lab 1's Word file against WCAG 2.2 AA at the owner's question
+- date: 2026-12-20
+- decision: WCAG effect: meets 2.4.2 and 1.3.1 where the Word files and one handout failed them. (1) `tools/downloads.py` writes each Word file's title property (`docProps/core.xml`) after the build: the handout's title and its course ("Lab 1 – Pendulum Period – PH 212" since D-0232), the title alone where it names its course or the document is course-wide. As Pandoc metadata it would also print a title line. (2) "Error bars" in PH 212 Lab 1's Part 4.1, bold underlined text, is a level 3 heading beside the one after it, so no question label changes level. Format only. Landed in #134; recorded here because #132, #133 and #134 were all appending to this file.
+- rationale: Read 2026-12-20 from the preview of #132: every Word file's title was empty, the live ones too, and "Error bars" looked like a heading but was not one. Other underlined stand-in headings remain in eleven handouts; most sit in appendices the handout review may turn into links.
+- alternatives: the title as Pandoc metadata (prints a second title); the title alone (three courses share lab titles); fixing every stand-in heading now (some are in appendices about to change).
+- binds: D-0053; D-0168; D-0177; tools/downloads.py; tests/test_downloads.py
+- test: tests/test_downloads.py: every Word file's title is its handout's title and course, all different, and "&" is escaped
+
 ### D-0232  A lab is named for its experiment, with the science skill on its own line; its files and web address follow the name, without `/modern/`
 - status: ruled
 - ruled-by: owner, 2026-12-20: "List approved.", to the list of names pasted in chat; on the addresses, "why not? people only bookmark the main page." and "this will remove "/modern" from the URLs yeah?"
