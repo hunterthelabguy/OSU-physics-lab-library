@@ -188,7 +188,7 @@ MEASURE = r"""(doc, win) => {
 
 def measure(dark, height=800, script=MEASURE, files=None):
     """`script`'s findings for each of `files` (id to path; the lab pages)."""
-    files = files or {d: QSITE / "labs" / d / "modern" / "index.html" for d in PAGES}
+    files = files or {d: QSITE / "labs" / d / "index.html" for d in PAGES}
     frames = "\n".join(
         '<iframe data-id="{}" src="{}" style="width:1440px;height:{}px;border:0"></iframe>'.format(
             d, path.as_uri(), height) for d, path in files.items())
@@ -258,7 +258,7 @@ class Built(unittest.TestCase):
                             self.assertEqual(card["band"], band)
         # Four boxes open with a paragraph, not a title, so carry no band: six
         # once, less the PH 211 Lab 1 legend (D-0218) and PH 212 Lab 5's
-        # uncertainty box, which has a title now (D-0231); light and dark.
+        # uncertainty box, which has a title now (D-0233); light and dark.
         self.assertEqual(untitled, 8)
 
     def test_a_box_inside_a_card_takes_the_light_form(self):

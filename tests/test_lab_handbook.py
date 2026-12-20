@@ -25,7 +25,7 @@ ADDRESSES = ["plot-elements", "linearization", "what-is-uncertainty", "sources-o
 # Which of ADDRESSES, in order, each PH 211 handout's appendix list links to
 # (D-0190, D-0192): the first four, the ratio after the lab that teaches it,
 # and so on. No PH 211 lab teaches the calculated quantity yet.
-HANDBOOK_PAGE = "labs/ph21x-lab-handbook/modern/#"
+HANDBOOK_PAGE = "labs/ph21x-lab-handbook/#"
 PH211_ALL = tuple(a for a in ADDRESSES if a not in ("why-compare-results-this-way", "uncertainty-in-a-calculated-quantity"))
 HANDBOOK_LINKS = {
     "ph211-projectile-time-of-flight-handout": PH211_ALL[:2],
@@ -89,7 +89,7 @@ def bad_links(sources):
 
 class Links(unittest.TestCase):
     TEXT = "[Linearization](ph21x-lab-handbook#linearization) and [here](#local).\n"
-    URL = render.LIBRARY_URL + "labs/ph21x-lab-handbook/modern/#linearization"
+    URL = render.LIBRARY_URL + "labs/ph21x-lab-handbook/#linearization"
 
     def run_filter(self, to, out=None):
         args = [PANDOC, "-f", render.FROM, "--lua-filter", str(MEDIA),

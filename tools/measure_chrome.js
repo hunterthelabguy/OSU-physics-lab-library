@@ -23,7 +23,7 @@ await (async () => {
   const COURSES = ["courses/index.html", "courses/ph211/index.html",
     "courses/ph212/index.html", "courses/ph213/index.html"];
   const PAGES = ["index.html", "how-this-site-works/index.html", "sims/index.html",
-    LAB + "modern/index.html"].concat(COURSES);
+    LAB + "index.html"].concat(COURSES);
   const SIM = "sims/modified-electric-force/index.html";
   const frame = (src, w, h) => new Promise(done => {
     const f = document.createElement("iframe");
@@ -105,7 +105,7 @@ await (async () => {
       const f = await frame("/quarto-site/" + page, w, h), q = f.contentDocument;
       const root = q.documentElement;
       if (w === 375) out.scroll375[page] = {scrollWidth: root.scrollWidth, clientWidth: root.clientWidth};
-      if (COURSES.includes(page) || page === LAB + "modern/index.html")
+      if (COURSES.includes(page) || page === LAB + "index.html")
         out.courses[page + " @" + w] = Object.assign({clientWidth: root.clientWidth}, course(q));
       if (w === 1440) {
         out.contrast[page] = {

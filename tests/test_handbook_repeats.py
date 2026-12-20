@@ -2,7 +2,7 @@
 Handbook section in full, and later labs link to it.
 
 `FULL` names that lab; `HANDBOOK_ONLY` names the sections no lab holds, which
-any lab may link to (D-0231); `EXCEPTIONS` names the known repeats and
+any lab may link to (D-0233); `EXCEPTIONS` names the known repeats and
 mismatches.
 Spec: docs/superpowers/specs/2026-12-15-handbook-repeats-check.md. It matches
 words, so a reworded copy passes; review covers that.
@@ -53,7 +53,7 @@ FULL = {
     ("PH213", "variables-and-parameters"): "ph213-capstone-handout",
 }
 
-# Sections the handbook alone holds (D-0231): labs may link, never repeat.
+# Sections the handbook alone holds (D-0233): labs may link, never repeat.
 HANDBOOK_ONLY = {"why-compare-results-this-way"}
 
 # (handout, section): "pending", waiting for its course's review, or the

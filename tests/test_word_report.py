@@ -170,7 +170,7 @@ class Pilot(unittest.TestCase):
 
     def test_each_label_has_its_headings_level(self):
         # D-0176: label for label with the page.
-        html = (QSITE / "labs" / PILOT / "modern" / "index.html").read_text(encoding="utf-8")
+        html = (QSITE / "labs" / PILOT / "index.html").read_text(encoding="utf-8")
         levels = re.findall(r'<h([2-6]) class="(?:question|checkpoint)-label">', html)
         self.assertEqual(len(levels), 16)
         self.assertEqual(re.findall(r'<w:pStyle w:val="QuestionLabel(\d)"/>', self.doc), levels)

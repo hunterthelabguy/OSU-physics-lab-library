@@ -125,7 +125,7 @@ Make sure to ask your TA if you have any questions or concerns about how the car
 
 ## Part 1: Explore a model
 
-Recall from the Hypothesis Testing lab that experiments are designed to check our understanding of the physical world. An idea about how the world works is a **hypothesis**. It is often represented by a **model** that quantifies this idea. In physics, a model is usually an equation. Based on a hypothesis, scientists make specific **predictions** about what will happen in their experiment.
+Recall from the Projectile Landing Distance lab that experiments are designed to check our understanding of the physical world. An idea about how the world works is a **hypothesis**. It is often represented by a **model** that quantifies this idea. In physics, a model is usually an equation. Based on a hypothesis, scientists make specific **predictions** about what will happen in their experiment.
 
 If the data agree with predictions based on the hypothesis, then we say the hypothesis is **supported** by the data, if not, it is refuted. We do not refer to hypotheses as “correct” or “incorrect”, rather we discuss the degree to which data support our hypotheses.
 
@@ -180,7 +180,7 @@ c.  **Finally, list those quantities that you expect to remain fixed throughout 
 :::
 
 ::: hint
-- Remember that “human error” is too vague to count as a source of uncertainty: see [Sources of Uncertainty](ph21x-lab-handbook#sources-of-uncertainty) in the Lab Handbook. Use the uncertainty accounting ideas you learned in the Uncertainty lab earlier this term (you can refer to the [Lab Handbook](ph21x-lab-handbook#what-is-uncertainty) for a reminder.)
+- Remember that “human error” is too vague to count as a source of uncertainty: see [Sources of Uncertainty](ph21x-lab-handbook#sources-of-uncertainty) in the Lab Handbook. Use the uncertainty accounting ideas you learned in the Projectile Time of Flight lab (you can refer to the [Lab Handbook](ph21x-lab-handbook#what-is-uncertainty) for a reminder.)
 :::
 
 ### Finding measurement uncertainty using Graphical Analysis

@@ -43,11 +43,11 @@ class LabPages(unittest.TestCase):
     2026-10-08). Reads the pages tools/quarto_build.py generated."""
 
     def test_media_filter_runs_before_quartos_figures(self):
-        pages = sorted((ROOT / "labs").glob("*/modern/index.qmd"))
+        pages = sorted((ROOT / "labs").glob("*/index.qmd"))
         self.assertTrue(pages, "run tools/quarto_build.py first")
         for page in pages:
             text = page.read_text(encoding="utf-8")
-            with self.subTest(page=page.parent.parent.name):
+            with self.subTest(page=page.parent.name):
                 self.assertRegex(text, r'\{"path": "[./]+/tools/filters/media\.lua", "at": "pre-ast"\}')
 
 
@@ -58,11 +58,11 @@ class LabPages(unittest.TestCase):
         # px once Bootstrap's vertical-align is reverted, because Quarto
         # makes no figure of them. A figure or Bootstrap's image classes on
         # a lab page would mean that no longer holds.
-        pages = sorted((ROOT / "build" / "quarto-site" / "labs").glob("*/modern/index.html"))
+        pages = sorted((ROOT / "build" / "quarto-site" / "labs").glob("*/index.html"))
         self.assertTrue(pages, "run tools/quarto_build.py first")
         for page in pages:
             main = page.read_text(encoding="utf-8").split("<main id=\"content\">", 1)[1].split("</main>", 1)[0]
-            with self.subTest(page=page.parent.parent.name):
+            with self.subTest(page=page.parent.name):
                 for found in ("<figure", "<figcaption", "img-fluid", "figure-img", "quarto-float"):
                     self.assertNotIn(found, main)
 

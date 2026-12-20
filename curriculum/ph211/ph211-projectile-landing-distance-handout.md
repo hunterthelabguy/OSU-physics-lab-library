@@ -130,7 +130,7 @@ In addition to planning how you will collect data, it’s useful to consider how
 
 ::: hint
 - In physics, graphs are most often scatter plots. Convention is to put the variable you control on the x-axis and the result that you measure on the y-axis.
-- **[Strong Recommendation for this experiment]{.underline}**: One of the hypotheses is *nonlinear*. You can check the validity of the hypothesis by *linearizing* the data. (You learned how to do this in the Data Analysis lab, refer to the Lab Handbook for a [reminder on how to linearize](ph21x-lab-handbook#linearization).)
+- **[Strong Recommendation for this experiment]{.underline}**: One of the hypotheses is *nonlinear*. You can check the validity of the hypothesis by *linearizing* the data. (You learned how to do this in the Motion Graphs lab, refer to the Lab Handbook for a [reminder on how to linearize](ph21x-lab-handbook#linearization).)
 :::
 
 ::: {.question #ph211-projectile-landing-distance:analysis-plan}

@@ -8,7 +8,7 @@ visibility: public
 layer: curriculum
 source_file: "originals/PH211/Lab 2 - Data Analysis - Handout.docx"
 source_sha256: "3891e5de553bd94a641881ef64671a73949e8e68445b6150614558fc0e99fd40"
-status: converted
+status: ruled-change
 ---
 
 # Lab 2 – Motion Graphs
