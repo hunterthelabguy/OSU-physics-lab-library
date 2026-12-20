@@ -33,8 +33,8 @@ check waived, D-0214) and #87 strip tool (D-0213), 2026-12-03.
 D-0225: the Word handout is the lab report: website look, name, date and
 Lab Instructor lines, an answer space per lettered part (or per question
 without parts), Word only. It supersedes the separate template of D-0074
-to D-0076. Pilot PH 212 Lab 1; the owner checks Word and Google Docs and
-tries it with a few TAs before the other 18.
+to D-0076. Pilot PH 212 Lab 1; the owner checks Word and Google Docs before
+the other 18 (D-0234 retired the TA trial).
 
 **Ledger triage, 2026-12-08:** 29
 ruled, 5 superseded, D-0063 and D-0207 declined; D-0219 ruled (page breaks

@@ -102,7 +102,7 @@ class Pilot(unittest.TestCase):
         cls.doc = part(cls.path)
 
     def test_one_lab_is_a_report(self):
-        # D-0225 (6): the others wait for the owner's check and the TAs' try.
+        # D-0225 (6): the others wait for the owner's check (D-0234 retired the TAs' try).
         self.assertEqual(downloads.REPORTS, (PILOT,))
 
     def test_name_lines_then_an_answer_space_per_part(self):

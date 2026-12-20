@@ -27,7 +27,12 @@ Starts from Pandoc's own default reference document and adds:
 - the modern page's spacing in Pandoc's Body Text and Compact styles: lines
   at least 1.6 times the body size, and the paragraph and list item gaps in
   the page's proportions (the owner found the first build's spacing tighter
-  than the page, 2026-10-01).
+  than the page, 2026-10-01);
+- Word 2013's compatibility mode (15) in the settings, so that Word opens
+  every download as a current document rather than in Compatibility Mode:
+  Pandoc's default settings carry no compatibility mode, which Word reads as
+  a file from an older Word. Pandoc copies the setting into every file it
+  writes with this reference (D-0234).
 Every other part is copied byte for byte, so the Word file otherwise keeps
 Pandoc's default styles.
 """
@@ -118,6 +123,9 @@ FOOTER = XML + '<w:ftr {}>'.format(W) + paragraph(
 PAGE = ('<w:pgSz w:w="{}" w:h="{}" />'.format(*(round(i * TWIPS_PER_INCH) for i in LETTER))
         + '<w:pgMar w:top="{0}" w:right="{0}" w:bottom="{0}" w:left="{0}" w:header="720" '
           'w:footer="720" w:gutter="0" />'.format(round(MARGIN * TWIPS_PER_INCH)))
+# Word 2013 and later; Word reads a file without it as an older Word's.
+COMPAT = ('<w:compat><w:compatSetting w:name="compatibilityMode" '
+          'w:uri="http://schemas.microsoft.com/office/word" w:val="15" /></w:compat>')
 PARTS = {"word/footer1.xml": ("footer", FOOTER_ID, FOOTER)}
 
 
@@ -178,6 +186,11 @@ def edit(name, data):
             text = respace(text, style_id, new)
         text = grid(text)
         text = once(r"</w:styles>", text, STYLES + "</w:styles>")
+    elif name == "word/settings.xml":
+        if "<w:compat" in text:
+            raise SystemExit("Pandoc's default already has compatibility settings; review this tool")
+        # The schema puts compat before rsids.
+        text = once(r"<w:rsids>", text, COMPAT + "<w:rsids>")
     elif name == "word/_rels/document.xml.rels":
         rels = ''.join('<Relationship Type="http://schemas.openxmlformats.org/officeDocument/'
                        '2006/relationships/{}" Id="{}" Target="{}" />'.format(kind, rid, part[len("word/"):])

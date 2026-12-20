@@ -42,7 +42,7 @@ EQUIPMENT_FILTER = os.path.join(render.ROOT, "tools", "filters", "equipment.lua"
 LABELS_FILTER = os.path.join(render.ROOT, "tools", "filters", "labels.lua")
 REPORT_FILTER = os.path.join(render.ROOT, "tools", "filters", "report.lua")
 # The labs whose Word file is also the group's lab report (D-0225): one, until
-# the owner has checked it and tried it with TAs.
+# the owner has checked it (D-0234 retired the TAs' try).
 REPORTS = ("ph212-pendulum-period-handout",)
 # The section-break markers tools/filters/landscape.lua writes in Word.
 SECTION_MARKER = re.compile(r"<w:sectPr><!--section:(portrait|landscape)--></w:sectPr>")
