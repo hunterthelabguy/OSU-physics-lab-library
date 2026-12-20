@@ -2,12 +2,13 @@
 fields, and opens in Word as a current document (D-0229 (7), D-0234).
 
 Safe: no macros, no embedded or linked objects, no external template, no
-field but the footer's PAGE and NUMPAGES. The lab reports in
-downloads.REPORTS may also hold their content controls and the glossary part
-that stores the prompts' words (tools/filters/report.lua,
+link but to a web page, no field but the footer's PAGE and NUMPAGES. The
+lab reports in downloads.REPORTS may also hold their content controls and
+the glossary part that stores the prompts' words (tools/filters/report.lua,
 downloads.report_parts). Each rule is an allowlist: a part, relationship,
-content type or field the list does not name fails. The made-up files at the
-end break each rule once, to show it fails.
+content type or field the list does not name fails, and every allowance is
+one a real file uses. The made-up files at the end break each rule, to show
+it fails.
 
 A missing build is an error, never a skip (LEDGER 53). Reads
 build/quarto-site/; run tools/quarto_build.py first.
@@ -38,7 +39,7 @@ PARTS = re.compile(
     r"\[Content_Types\]\.xml|_rels/\.rels|docProps/(core|app|custom)\.xml"
     r"|word/(document|styles|settings|webSettings|fontTable|numbering|footnotes|comments)\.xml"
     r"|word/(footer\d+|theme/theme\d+)\.xml|word/_rels/(document|footnotes)\.xml\.rels"
-    r"|word/media/[\w.-]+\.(png|jpe?g|gif)")
+    r"|word/media/[\w.-]+\.(png|jpe?g)")
 REPORT_PARTS = re.compile(r"word/glossary/(document|styles)\.xml|word/glossary/_rels/document\.xml\.rels")
 
 RELATIONSHIPS = {OFFICE + kind for kind in (
@@ -48,28 +49,38 @@ RELATIONSHIPS.add(PACKAGE + "core-properties")
 REPORT_RELATIONSHIPS = {OFFICE + "glossaryDocument"}
 
 CONTENT_TYPES = {
-    "application/vnd.openxmlformats-package.relationships+xml", "application/xml",
+    "application/vnd.openxmlformats-package.relationships+xml",
     "application/vnd.openxmlformats-package.core-properties+xml",
     "application/vnd.openxmlformats-officedocument.extended-properties+xml",
     "application/vnd.openxmlformats-officedocument.custom-properties+xml",
     "application/vnd.openxmlformats-officedocument.theme+xml",
-    "image/png", "image/jpeg", "image/gif"} | {ML + kind + "+xml" for kind in (
+    "image/png", "image/jpeg"} | {ML + kind + "+xml" for kind in (
         "document.main", "styles", "settings", "webSettings", "fontTable", "numbering", "footnotes",
         "comments", "footer")}
 REPORT_CONTENT_TYPES = {ML + "document.glossary+xml"}
 
-# Fields: the page footer's two (tools/make_reference_docx.py).
+# A hyperlink may lead only to a web page (a file:// or UNC link would send
+# the student's Windows sign-in to that host).
+SCHEMES = ("http://", "https://")
+# Fields: the page footer's two (tools/make_reference_docx.py). A field split
+# over several instrText runs is read run by run: every run's first word must
+# be one of these, so a split can only add words after PAGE or NUMPAGES.
 FIELDS = {"PAGE", "NUMPAGES"}
 # Elements that carry code, objects, other files or form fields.
 FORBIDDEN = ("object", "control", "altChunk", "subDoc", "ffData", "fldData", "attachedTemplate",
-             "dataBinding", "docVars", "embedRegular", "embedBold", "embedItalic", "embedBoldItalic")
+             "dataBinding", "docVars", "mailMerge", "embedRegular", "embedBold", "embedItalic", "embedBoldItalic")
 REPORT_ELEMENTS = ("sdt",)
 
 
-def problems(data, report=False):
+def problems(data, report=False, seen=None):
     """What in a Word file, given as bytes, is not text, a picture, a
-    hyperlink or a page field (plus a report's content controls)."""
+    hyperlink or a page field (plus a report's content controls). `seen`,
+    a dict of sets, collects the content types, relationships and fields
+    the file uses."""
     found = []
+    seen = seen if seen is not None else {}
+    for key in ("types", "relationships", "fields"):
+        seen.setdefault(key, set())
     z = zipfile.ZipFile(io.BytesIO(data))
     names = z.namelist()
     for name in names:
@@ -84,6 +95,7 @@ def problems(data, report=False):
         if name == "[Content_Types].xml":
             continue
         kind = overrides.get("/" + name, defaults.get(name.rsplit(".", 1)[-1].lower()))
+        seen["types"].add(kind)
         if not (kind in CONTENT_TYPES or report and kind in REPORT_CONTENT_TYPES):
             found.append("content type {} of {}".format(kind, name))
     for name, kind in overrides.items():
@@ -92,10 +104,12 @@ def problems(data, report=False):
     for name in (n for n in names if n.endswith(".rels")):
         for rel in ElementTree.fromstring(z.read(name)):
             kind = rel.get("Type")
+            seen["relationships"].add(kind)
             if not (kind in RELATIONSHIPS or report and kind in REPORT_RELATIONSHIPS):
                 found.append("relationship {} in {}".format(kind, name))
-            if rel.get("TargetMode") == "External" and kind != OFFICE + "hyperlink":
-                found.append("external {} in {}".format(rel.get("Target"), name))
+            if rel.get("TargetMode") == "External" and not (
+                    kind == OFFICE + "hyperlink" and rel.get("Target", "").lower().startswith(SCHEMES)):
+                found.append("external {} {} in {}".format(kind.rsplit("/", 1)[-1], rel.get("Target"), name))
     allowed_elements = REPORT_ELEMENTS if report else ()
     for name in (n for n in names if n.endswith(".xml") and n.startswith("word/")):
         root = ElementTree.fromstring(z.read(name))
@@ -104,6 +118,8 @@ def problems(data, report=False):
             if local in FORBIDDEN or local in REPORT_ELEMENTS and local not in allowed_elements:
                 found.append("element w:{} in {}".format(local, name))
             instr = el.get(W + "instr") if local == "fldSimple" else el.text if local == "instrText" else None
+            if instr is not None:
+                seen["fields"].add((instr.split() or [""])[0])
             if instr is not None and (instr.split() or [""])[0] not in FIELDS:
                 found.append("field {!r} in {}".format(instr.strip(), name))
             if el.tag.startswith("{urn:schemas-microsoft-com:office:office}OLEObject"):
@@ -141,6 +157,19 @@ class Built(unittest.TestCase):
         for path in word_files():
             with self.subTest(file=path.name):
                 self.assertEqual(compatibility_mode(path.read_bytes()), ["15"])
+
+    def test_every_allowance_is_used(self):
+        # No allowance is there "just in case": each is something a real
+        # file holds, so removing any one fails a real file.
+        seen = {}
+        for path in word_files():
+            problems(path.read_bytes(), path.stem in downloads.REPORTS, seen)
+        self.assertEqual(seen["types"], CONTENT_TYPES | REPORT_CONTENT_TYPES)
+        self.assertEqual(seen["relationships"], RELATIONSHIPS | REPORT_RELATIONSHIPS)
+        self.assertEqual(seen["fields"], FIELDS)
+        pictures = {p.rsplit(".", 1)[-1] for f in word_files() for p in zipfile.ZipFile(f).namelist()
+                    if p.startswith("word/media/")}
+        self.assertEqual(pictures, {"png", "jpg"})
 
     def test_the_report_needs_its_allowance(self):
         # Without its allowance the pilot fails, so the allowance does a job.
@@ -190,7 +219,14 @@ class MadeUp(unittest.TestCase):
              b'office/2006/relationships/vbaProject" Target="vbaProject.bin"/></Relationships>'),
             ("[Content_Types].xml", b"</Types>", b'<Override PartName="/word/vbaProject.bin" '
              b'ContentType="application/vnd.ms-office.vbaProject"/></Types>')],
-            [("word/vbaProject.bin", b"\0")]), "vbaProject")
+            [("word/vbaProject.bin", b"\0")]), "part word/vbaProject.bin")
+        self.fails(changed(self.data, [(rels, b"</Relationships>", b'<Relationship Id="rIdVba" Type="http://'
+                                        b'schemas.microsoft.com/office/2006/relationships/vbaProject" '
+                                        b'Target="vbaProject.bin"/></Relationships>')]),
+                   "relationship http://schemas.microsoft.com/office/2006/relationships/vbaProject")
+        self.fails(changed(self.data, [("[Content_Types].xml", b"</Types>", b'<Override PartName="/word/'
+                                        b'vbaProject.bin" ContentType="application/vnd.ms-office.vbaProject"/>'
+                                        b'</Types>')]), "content type application/vnd.ms-office.vbaProject")
 
     def test_a_macro_enabled_document(self):
         main = ML.encode() + b"document.main+xml"
@@ -229,6 +265,26 @@ class MadeUp(unittest.TestCase):
                                         b'<Relationship Id="rIdX" Type="' + OFFICE.encode()
                                         + b'image" Target="https://example.com/x.png" TargetMode="External"/>'
                                         b"</Relationships>")]), "external")
+
+    def test_a_link_to_a_file_share(self):
+        rels = "word/_rels/document.xml.rels"
+        for target in (b"file://///host/share/x.docx", b"\\\\host\\share", b"ms-msdt:x"):
+            with self.subTest(target=target):
+                self.fails(changed(self.data, [(rels, b"</Relationships>",
+                                                b'<Relationship Id="rIdX" Type="' + OFFICE.encode()
+                                                + b'hyperlink" Target="' + target + b'" TargetMode="External"/>'
+                                                b"</Relationships>")]), "external hyperlink")
+
+    def test_mail_merge(self):
+        self.fails(changed(self.data, [("word/settings.xml", b"<w:compat>",
+                                        b'<w:mailMerge><w:mainDocumentType w:val="formLetters"/>'
+                                        b'<w:query w:val="SELECT * FROM x"/></w:mailMerge><w:compat>')]),
+                   "w:mailMerge")
+
+    def test_an_ole_object_in_vml(self):
+        self.fails(changed(self.data, [("word/document.xml", b"</w:body>",
+                                        b'<w:p><w:r><o:OLEObject xmlns:o="urn:schemas-microsoft-com:office:office"'
+                                        b' ProgID="Package"/></w:r></w:p></w:body>')]), "OLE object")
 
     def test_a_content_control_outside_a_report(self):
         self.fails(changed(self.data, [("word/document.xml", b"</w:body>",
