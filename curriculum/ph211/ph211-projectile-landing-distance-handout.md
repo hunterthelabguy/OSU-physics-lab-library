@@ -1,6 +1,6 @@
 ---
-id: ph211-hypothesis-testing-handout
-title: "Lab 4 – Hypothesis Testing"   # the original title text; see ledger 22
+id: ph211-projectile-landing-distance-handout
+title: "Lab 4 – Projectile Landing Distance"
 course: PH211
 sequence: 4
 audience: student
@@ -10,14 +10,16 @@ source_file: "originals/PH211/Lab 4 - Hypothesis Testing - Handout.docx"
 source_sha256: "ced38c004f3745e17a4850ab223519960a67b79659e95783b44d0f14d5b61d18"
 status: ruled-change
 images:
-  - file: "ph211-hypothesis-testing-handout-media/cliff-river-town-diagram.png"
+  - file: "ph211-projectile-landing-distance-handout-media/cliff-river-town-diagram.png"
     source_part: "word/media/image1.png"
     sha256: "67125ffe2526ba417e45d31b4293f3592cec69d9bda15a37725dc80dad21473d"
 ---
 
-# Lab 4 – Hypothesis Testing
+# Lab 4 – Projectile Landing Distance
 
 ## PH211 – General Physics with Calculus
+
+**Skill:** Hypothesis Testing
 
 **Experimental goal: Determine which hypothesis is supported and make a recommendation based on your conclusion.**
 
@@ -58,7 +60,7 @@ The union reaches out to a group of engineers and a group of geologists for thei
 
 **Your goal is to determine how the distance *d* depends on the height *h*, whether either of the two hypotheses are correct, and if any boulders could present a danger to the town.**
 
-![A diagram showing the cliff on the left, a river in the center, and a town on the right. Above the cliff there is a hill with four boulders and the height between the boulders and the ledge of the cliff is labeled h. Two dotted lines extend from the cliff, one ends in the river and is labeled "h proportional to d squared" and the second ends on the town and is labeled "h proportional to d". The distance between the cliff and the end of the dotted line is labeled d.](ph211-hypothesis-testing-handout-media/cliff-river-town-diagram.png){width="6.5000in" height="3.3056in"}
+![A diagram showing the cliff on the left, a river in the center, and a town on the right. Above the cliff there is a hill with four boulders and the height between the boulders and the ledge of the cliff is labeled h. Two dotted lines extend from the cliff, one ends in the river and is labeled "h proportional to d squared" and the second ends on the town and is labeled "h proportional to d". The distance between the cliff and the end of the dotted line is labeled d.](ph211-projectile-landing-distance-handout-media/cliff-river-town-diagram.png){width="6.5000in" height="3.3056in"}
 
 Figure 1: The York River.
 
@@ -86,11 +88,11 @@ The experiment to run has also been described, though you still need to determin
 
 ## Part 2: Plan the Experiment
 
-::: {.question #ph211-hypothesis-testing:experimental-setup}
+::: {.question #ph211-projectile-landing-distance:experimental-setup}
 **Describe your experimental set-up. Include a clearly labeled diagram that defines the relevant variables (such as *h* and *d*) and represents all important aspects of the experiment, including angles.**
 :::
 
-::: {.question #ph211-hypothesis-testing:data-to-collect}
+::: {.question #ph211-projectile-landing-distance:data-to-collect}
 **What data do you need to collect in order to choose between the different hypotheses – or in other words, what quantities will you need to measure and what range of values will you test? List the steps you will follow to collect your data.**
 :::
 
@@ -111,7 +113,7 @@ d)  the rating or stated calibration of the instrument
 e)  approximations and assumptions that you make while doing the experiment
 f)  variations in repeated readings made under apparently identical conditions (statistical uncertainty)
 
-:::: {.question #ph211-hypothesis-testing:uncertainty-sources}
+:::: {.question #ph211-projectile-landing-distance:uncertainty-sources}
 **Consider sources of uncertainty in your planned experiment. For now, don’t include statistical uncertainty (item f). We’ll look at that later.**
 
 a.  **You will be measuring the distance *d* that the ball travels. Which items from the list above are likely to be a significant source of uncertainty in your individual measurements?**
@@ -128,10 +130,10 @@ In addition to planning how you will collect data, it’s useful to consider how
 
 ::: hint
 - In physics, graphs are most often scatter plots. Convention is to put the variable you control on the x-axis and the result that you measure on the y-axis.
-- **[Strong Recommendation for this experiment]{.underline}**: One of the hypotheses is *nonlinear*. You can check the validity of the hypothesis by *linearizing* the data. (You learned how to do this in the Data Analysis lab, refer to the Lab Handbook for a [reminder on how to linearize](ph21x-lab-handbook#linearization).)
+- **[Strong Recommendation for this experiment]{.underline}**: One of the hypotheses is *nonlinear*. You can check the validity of the hypothesis by *linearizing* the data. (You learned how to do this in the Motion Graphs lab, refer to the Lab Handbook for a [reminder on how to linearize](ph21x-lab-handbook#linearization).)
 :::
 
-::: {.question #ph211-hypothesis-testing:analysis-plan}
+::: {.question #ph211-projectile-landing-distance:analysis-plan}
 **Plan your analysis, taking the suggestions above into account. Your analysis should allow you to make a conclusion about which hypothesis is most supported by your data.**
 
 a.  **Describe the graphs you will use (state what quantities go on each axis) to analyze your data to check each of the two predictions.**
@@ -140,7 +142,7 @@ b.  **Discuss how you will use them to check the hypotheses, stating explicitly 
 
 ## Part 3: Collect Data
 
-::: {.question #ph211-hypothesis-testing:data-table}
+::: {.question #ph211-projectile-landing-distance:data-table}
 **For each run that you do, record your measurements in the form of a data table with labeled columns, including units. This should include only what you measured (no analysis/calculations). It should also include the uncertainty in each measurement, which you estimated for one of the questions in Part 2. You can report each value in** $\mathbf{A \pm \mathrm{\Delta}A}$ **format, or you can use separate columns with your measurement in one column and the uncertainty in another.**
 :::
 
@@ -148,7 +150,7 @@ b.  **Discuss how you will use them to check the hypotheses, stating explicitly 
 
 Now that you have made repeated measurements, item f) from the list of uncertainty sources may be relevant.
 
-::: {.question #ph211-hypothesis-testing:statistical-uncertainty}
+::: {.question #ph211-projectile-landing-distance:statistical-uncertainty}
 **Incorporate statistical uncertainty.**
 
 a.  **For each height, what was the range (difference between highest and lowest value) of your measured values of d?**
@@ -156,7 +158,7 @@ b.  **Does this spread represent a significant source of uncertainty? Compare th
 c.  **If the answer to part b was yes, incorporate this value by taking half of the range and adding it in quadrature with the other uncertainties you identified.**
 :::
 
-::: {.question #ph211-hypothesis-testing:analyze-data}
+::: {.question #ph211-projectile-landing-distance:analyze-data}
 **Analyze your data:**
 
 a.  **Analyze each set of data using the graphs and procedure you described above. Report your results in a way that will most clearly help you justify your conclusion about which relationship is more likely to be correct.**
@@ -166,7 +168,7 @@ c.  **Your analysis should include at least two graphs. Attach them to this ques
 
 ## Part 5: Draw Conclusions
 
-::: {.question #ph211-hypothesis-testing:conclusion}
+::: {.question #ph211-projectile-landing-distance:conclusion}
 **Make a conclusion: In light of what you found for zero height, along with the quality of the fits in your graphs, does your data support either of the hypotheses? If so, which one? If not, what does the data suggest for the relationship between height and distance? Support your conclusion using specific evidence from your analysis such as the R^2^ value and/or y-intercept for a particular fit.**
 :::
 
@@ -182,7 +184,7 @@ A)  The cliff at the bottom of the hill is 20 m above the town.
 B)  The highest boulders on the hill are *h* = 13 m above the bottom of the hill.
 C)  The river at the bottom of the hill is 20 m wide.
 
-::: {.question #ph211-hypothesis-testing:recommendation}
+::: {.question #ph211-projectile-landing-distance:recommendation}
 **Make a recommendation.**
 
 a.  **Determine the scaling factor that relates your experimental results in cm to real-world distances in m. Do this by dividing the height of the cliff in the actual real-world situation (A) by the height from the floor to the bottom of the ramp in your experiment. What is the scaling factor? You can now use this to translate distances from your experiment to the real world, and vice versa.**
@@ -194,7 +196,7 @@ c.  **Are the workers and the development in danger of being hit by a boulder? (
 
 Finally, test your calculations above using your apparatus. What is the starting height of a ball that corresponds to 13 m? According to your calculations, what is the distance it should travel? Mark your predicted spot on the floor with tape or some other removable method.
 
-::: {.question #ph211-hypothesis-testing:catching-cup}
+::: {.question #ph211-projectile-landing-distance:catching-cup}
 **Ask your instructor to bring you the “catching cup.” Place a ball at the height you calculated. Then place the cup where you predicted it should land. With your instructor watching, launch the steel ball from the given height. Your goal is to have the ball land in the cup. (It might help to tilt it forward.) See how many adjustments it takes for you to successfully catch the ball. Did you catch it on the first try?**
 :::
 
@@ -202,7 +204,7 @@ Finally, test your calculations above using your apparatus. What is the starting
 
 This activity is meant to show how an experiment tests a hypothesis or model by checking a prediction.
 
-:::: {.question #ph211-hypothesis-testing:reflection}
+:::: {.question #ph211-projectile-landing-distance:reflection}
 **Each lab member should write an individual concise paragraph reflecting on the lab. Identify each contribution by name. Each should specifically address the following:**
 
 - **What is one thing you learned about hypothesis testing during this activity?**

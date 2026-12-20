@@ -10,7 +10,7 @@ it will never be reused, even after the item is retired. File names follow
 the `id`. Position lives in a separate field that can change freely.
 
 ```yaml
-id: ph211-team-building-handout   # permanent, never reused
+id: ph211-team-building-handout   # never reused; changed once, with the labs' names (D-0232)
 course: PH211
 sequence: 1                       # current position in the term; editable
 audience: student                 # student | instructor | public

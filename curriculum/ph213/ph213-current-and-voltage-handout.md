@@ -1,6 +1,6 @@
 ---
-id: ph213-analysis-and-testing-handout
-title: "Lab 5 – Analysis and Testing"   # the original title text; see ledger 22
+id: ph213-current-and-voltage-handout
+title: "Lab 5 – Current and Voltage"
 course: PH213
 sequence: 5
 audience: student
@@ -10,26 +10,28 @@ source_file: "originals/PH213/Lab 5 - Analysis and Testing - Handout.docx"
 source_sha256: "bfb7ea415becb8a754a6d714a78b93c5ff1f63e52976a6c746dc519d043a511f"
 status: ruled-change
 images:
-  - file: "ph213-analysis-and-testing-handout-media/circuit-component-symbols.jpg"
+  - file: "ph213-current-and-voltage-handout-media/circuit-component-symbols.jpg"
     source_part: "word/media/image1.jpg"
     sha256: "aca8cfcd9a7b19600fe106551026ab5968b31976dead69c9d6ee7de7b1664310"
-  - file: "ph213-analysis-and-testing-handout-media/linest-function-cell.png"
+  - file: "ph213-current-and-voltage-handout-media/linest-function-cell.png"
     source_part: "word/media/image2.png"
     sha256: "c1780b525dfb75b82a35a2a45e8e329389f45c132621068f1f7d0bceb778e883"
-  - file: "ph213-analysis-and-testing-handout-media/slope-and-uncertainty-cells.png"
+  - file: "ph213-current-and-voltage-handout-media/slope-and-uncertainty-cells.png"
     source_part: "word/media/image3.png"
     sha256: "fd741e1f619325033a14d34fdda0682abde6956a971f00bb528137f8b7b9724f"
-  - file: "ph213-analysis-and-testing-handout-media/graphical-analysis-curve-fit-results.png"
+  - file: "ph213-current-and-voltage-handout-media/graphical-analysis-curve-fit-results.png"
     source_part: "word/media/image4.png"
     sha256: "a83eb0fb82ba851d802df6d2d723954efd2b4a3a9d64a2fb73e1cb7c12e2a55b"
-  - file: "ph213-analysis-and-testing-handout-media/graphical-analysis-fit-options-menu.png"
+  - file: "ph213-current-and-voltage-handout-media/graphical-analysis-fit-options-menu.png"
     source_part: "word/media/image5.png"
     sha256: "cf5b54260f2a732cde11b8d8c992389dd3f80b1eabcd4fd67930fd77431541ff"
 ---
 
-# Lab 5 – Analysis and Testing
+# Lab 5 – Current and Voltage
 
 ## PH 213 – General Physics with Calculus
+
+**Skill:** Analysis and Testing
 
 **Experimental goal: Determine the resistance of components over a range of currents and voltages to see whether or not they’re ohmic.**
 
@@ -77,7 +79,7 @@ This activity will require you to work with electrical circuits. Rather than mak
 
 In circuit diagrams, the components are represented by standard symbols. Examples are shown below. The symbols are laid out on a grid (usually rectangular). Wire connections are shown as straight lines that make turns at right angles. Lines that meet indicate a connection between wires, or a junction.
 
-![A list of circuit components: battery, wire, resistor, bulb, junction, capacitor, and switch. For each component, there is a realistic drawing and a schematic symbol.](ph213-analysis-and-testing-handout-media/circuit-component-symbols.jpg){width="6.4043in" height="1.3750in"}
+![A list of circuit components: battery, wire, resistor, bulb, junction, capacitor, and switch. For each component, there is a realistic drawing and a schematic symbol.](ph213-current-and-voltage-handout-media/circuit-component-symbols.jpg){width="6.4043in" height="1.3750in"}
 
 ## Helpful Hints
 
@@ -126,7 +128,7 @@ Helpful notes about creating circuits:
 - If you unscrew the post slightly, you’ll see a hole in the post. You can attach a wire to the post by inserting a wire in the hole. Running that wire to spring terminal allows you to connect the power supply to other components.
 :::
 
-::: {.question #ph213-analysis-and-testing:circuit-diagram}
+::: {.question #ph213-current-and-voltage:circuit-diagram}
 **Draw a clearly labeled *circuit* diagram of your configuration using the symbols in Figure 1. The power supply can be represented as a battery. Be clear about the positive and negative orientations of each item. Add the probes to measure voltage across the resistor and current through the resistor to your circuit diagram, and then add the diagram to your report.**
 :::
 
@@ -147,13 +149,13 @@ Once you are confident that your circuit is correctly constructed (you can check
 
 Turn off the power and reset the voltage to zero. You can now apply power and take data using the method you chose. Your goal is to explore the relationship between voltage and current for the resistor.
 
-::: {.question #ph213-analysis-and-testing:data-table}
+::: {.question #ph213-current-and-voltage:data-table}
 **Create a clearly labeled data table of your current and voltage data. This can be a screenshot of Graphical Analysis. Include the data table in your report.**
 
 a.  **Estimate the measurement uncertainty for the current and voltage data. Be sure to explain the source(s) of measurement uncertainty.**
 :::
 
-::: {.question #ph213-analysis-and-testing:voltage-current-relationship}
+::: {.question #ph213-current-and-voltage:voltage-current-relationship}
 **Based on the plot of your data, what is the relationship between voltage and current? Fit your data and use the result to write an equation giving voltage in terms of current. What feature of the graph allows you to find the resistance?**
 :::
 
@@ -161,7 +163,7 @@ a.  **Estimate the measurement uncertainty for the current and voltage data. Be 
 - Graphical Analysis can provide uncertainty in the fit parameters. On the window with the results of your curve fit, click on the gear icon in the lower right corner to open the settings and select “Show Uncertainty of Fit Parameters.” Graphical Analysis Pro must be activated in order to use this feature.
 :::
 
-::: {.question #ph213-analysis-and-testing:resistor-resistance}
+::: {.question #ph213-current-and-voltage:resistor-resistance}
 **Based on your data, what is the resistance of your resistor? Compare your result to the stated resistance. Is your measured value for the resistor within the range of acceptable resistance?**
 :::
 
@@ -176,7 +178,7 @@ a.  **Estimate the measurement uncertainty for the current and voltage data. Be 
 
 Replace the resistor in your circuit with one that has a different value. Take measurements of voltage and current. See if the results you found for the first resistor apply in this case.
 
-::: {.question #ph213-analysis-and-testing:second-resistor}
+::: {.question #ph213-current-and-voltage:second-resistor}
 **Based on your data, what is the resistance of your second resistor? Compare your result to the stated resistance. Is your measured value for the resistor within the range of acceptable resistance? What does this say about the validity of your results in general?**
 :::
 
@@ -186,19 +188,19 @@ Replace the resistor in your circuit with the incandescent bulb. Collect data on
 
 [Important:]{.underline} Be sure to record several points **below 1 V (low voltage)**, and several **above 12 volts (high voltage)**. (Several means at least three, but more is better.)
 
-::: {.question #ph213-analysis-and-testing:turn-up-voltage}
+::: {.question #ph213-current-and-voltage:turn-up-voltage}
 **What happens as you turn up the voltage? Focus not only on your data, but also on the circuit itself.**
 :::
 
-::: {.question #ph213-analysis-and-testing:bulb-versus-resistor}
+::: {.question #ph213-current-and-voltage:bulb-versus-resistor}
 **How does the graph for the bulb differ from that for the resistor? What does this tell you about the resistance of the bulb? Would you say that the lightbulb is Ohmic? Attach your graph(s) for the bulb to your report.**
 :::
 
-::: {.question #ph213-analysis-and-testing:bulb-resistance}
+::: {.question #ph213-current-and-voltage:bulb-resistance}
 **Determine the resistance of the bulb at a low voltage and at a high voltage. What was the resistance at low voltage, and what were the voltage and current at that point? What was the resistance at high voltage, and what were the voltage and current at that point?**
 :::
 
-::: {.question #ph213-analysis-and-testing:resistance-behavior}
+::: {.question #ph213-current-and-voltage:resistance-behavior}
 **Propose a possible reason for the observed behavior of the resistance as you changed the voltage. You will likely be speculating about the cause of an observed behavior. Base your speculations as much as possible on your knowledge of resistance, materials, circuits, etc.**
 :::
 
@@ -287,10 +289,10 @@ Exponents are just repeated multiplication – for example, $x^{2} = x*x$. In th
 
 Type the function shown below into a cell in your Excel spreadsheet.
 
-![A spreadsheet with one cell showing the function "=LINEST(B2:B10,A2:A10, TRUE,TRUE)" where the cells B2 to B10 contain the y-axis values and A2:A10 contain the x-axis values.](ph213-analysis-and-testing-handout-media/linest-function-cell.png){width="3.2076in" height="1.4812in" crop="0 3262 0 0"}
+![A spreadsheet with one cell showing the function "=LINEST(B2:B10,A2:A10, TRUE,TRUE)" where the cells B2 to B10 contain the y-axis values and A2:A10 contain the x-axis values.](ph213-current-and-voltage-handout-media/linest-function-cell.png){width="3.2076in" height="1.4812in" crop="0 3262 0 0"}
 
 The function outputs two columns of values. The uncertainty in the slope is the second box down in the left column.
 
-![Data cells in which the slope is in the first row and the uncertainty in the slope is in the second row.](ph213-analysis-and-testing-handout-media/slope-and-uncertainty-cells.png){width="2.8771in" height="1.3111in"}
+![Data cells in which the slope is in the first row and the uncertainty in the slope is in the second row.](ph213-current-and-voltage-handout-media/slope-and-uncertainty-cells.png){width="2.8771in" height="1.3111in"}
 
-When using Graphical Analysis, adding uncertainty to fit parameters is an option after performing a curve fit. Clicking on the gear icon on the curve fit opens the Fit Options menu, where uncertainty in fit parameters can be added.![Graphical Analysis textbox with results of a linear curve fit. In the lower right corner is a green button with a gear icon. ](ph213-analysis-and-testing-handout-media/graphical-analysis-curve-fit-results.png){width="1.7090in" height="1.6194in" crop="10822 9940 7993 10516"}![Graphical Analysis menu labeled "Fit Options." Menu contains a single checkbox labeled "Show Uncertainty of Fit Parameters."](ph213-analysis-and-testing-handout-media/graphical-analysis-fit-options-menu.png){width="2.8097in" height="1.7201in"}
+When using Graphical Analysis, adding uncertainty to fit parameters is an option after performing a curve fit. Clicking on the gear icon on the curve fit opens the Fit Options menu, where uncertainty in fit parameters can be added.![Graphical Analysis textbox with results of a linear curve fit. In the lower right corner is a green button with a gear icon. ](ph213-current-and-voltage-handout-media/graphical-analysis-curve-fit-results.png){width="1.7090in" height="1.6194in" crop="10822 9940 7993 10516"}![Graphical Analysis menu labeled "Fit Options." Menu contains a single checkbox labeled "Show Uncertainty of Fit Parameters."](ph213-current-and-voltage-handout-media/graphical-analysis-fit-options-menu.png){width="2.8097in" height="1.7201in"}

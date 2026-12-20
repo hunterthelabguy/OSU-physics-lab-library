@@ -20,8 +20,8 @@ import check_numbers  # noqa: E402
 
 KNOWN_SKIPS = {
     "ph211-capstone-handout",
-    "ph211-uncertainty-handout",
-    "ph213-data-analysis-handout",
+    "ph211-projectile-time-of-flight-handout",
+    "ph213-electrostatic-force-handout",
 }
 LABELS = ("question-label", "checkpoint-label")
 

@@ -168,7 +168,7 @@ class ChromePieces(unittest.TestCase):
 
     def test_lab_nav_goes_to_its_course(self):
         # D-0170: a PH 211 lab's nav links its course page, one tap from the lab.
-        text = (QSITE / "labs" / "ph211-describing-an-experiment-handout" / "modern"
+        text = (QSITE / "labs" / "ph211-static-friction-handout" / "modern"
                 / "index.html").read_text(encoding="utf-8")
         nav = re.search(r'<nav class="site-nav" aria-label="This page">.*?</nav>', text, re.S).group(0)
         self.assertIn('<a href="../../../courses/ph211/">PH 211 labs</a>', nav)
@@ -200,10 +200,10 @@ TABLE = re.compile(r'<table class="lab-table">.*?</table>', re.S)
 
 
 def cells(table):
-    """[(lab cell, title cell, description cell)] of a lab table's body rows."""
+    """[(lab cell, title cell, skill cell, description cell)] of a lab table's body rows."""
     body = re.search(r"<tbody>(.*?)</tbody>", table, re.S).group(1)
     return re.findall(r'<tr><td class="lab-num">(.*?)</td><td class="lab-title">(.*?)</td>'
-                      r'<td class="lab-desc">(.*?)</td></tr>', body, re.S)
+                      r'<td class="lab-skill">(.*?)</td><td class="lab-desc">(.*?)</td></tr>', body, re.S)
 
 
 class LabRows(unittest.TestCase):
@@ -233,14 +233,16 @@ class LabRows(unittest.TestCase):
         self.assertIn("grid-column: full", "".join(css_rules("body.site-page main > .lab-table")))
         self.assertIn("table-layout: fixed", "".join(css_rules("body.site-page .lab-table")))
         self.assertIn("width: 5.5rem", "".join(css_rules("body.site-page .lab-table .lab-num")))
-        self.assertIn("width: 18rem", "".join(css_rules("body.site-page .lab-table .lab-title")))
+        self.assertIn("width: 14rem", "".join(css_rules("body.site-page .lab-table .lab-title")))
+        self.assertIn("width: 12rem", "".join(css_rules("body.site-page .lab-table .lab-skill")))
         self.assertEqual(css_rules("body.site-page .lab-table .lab-desc"), [])
 
     def test_rows_stack_below_48rem(self):
-        # The title cell is reset by name: its 18rem (0,3,1) outranked the
+        # The title cell is reset by name: its width, then 18rem, (0,3,1) outranked the
         # cells' reset (0,2,2) and wrapped titles at 288 px (measured 2026-10-06).
         phone = media_css("(max-width: 48rem)")
-        for selector in ("body.site-page .lab-table td", "body.site-page .lab-table .lab-title"):
+        for selector in ("body.site-page .lab-table td", "body.site-page .lab-table .lab-title",
+                         "body.site-page .lab-table .lab-skill"):
             with self.subTest(selector=selector):
                 rule = "".join(css_rules(selector, phone))
                 self.assertIn("display: block", rule)
@@ -259,16 +261,23 @@ class LabRows(unittest.TestCase):
                 if not done:
                     continue
                 self.assertEqual(re.findall(r'<th scope="col"[^>]*>([^<]*)</th>', tables[0]),
-                                 ["Lab", "Title", "Description"])
+                                 ["Lab", "Title", "Skill", "Description"])
                 rows = cells(tables[0])
                 self.assertEqual(len(rows), len(done))
-                for (num, title, desc), lab in zip(rows, done):
+                for (num, title, skill, desc), lab in zip(rows, done):
                     href = "../../labs/{}/modern/".format(lab["document"])
                     name = ("Lab " + lab["number"] + ": " if lab.get("number") else "") + lab["title"]
                     self.assertEqual(text_of(num), "Lab " + lab["number"] if lab.get("number") else "")
                     self.assertRegex(title, r'^<a href="{}">'.format(re.escape(href)))
                     self.assertEqual(text_of(title), name, "the link reads Lab N: Title")
                     self.assertEqual(html.unescape(desc), lab["description"], "quoted whole")
+                    # D-0232: the course page and the handout name a lab alike.
+                    meta = docs[lab["document"]]
+                    self.assertIn(meta["meta"]["title"], (lab["title"], "Lab {number} \u2013 {title}".format(**lab)))
+                    body = render.body_after_front_matter(meta["path"])
+                    self.assertIn("# " + meta["meta"]["title"] + "\n", body)
+                    self.assertEqual(html.unescape(skill), lab.get("skill", ""))
+                    self.assertEqual(re.findall(r"(?m)^\*\*Skill:\*\* (.+)$", body), [lab["skill"]] if lab.get("skill") else [])
 
     def test_no_state_line_and_no_converted_heading(self):
         for course in courses()[0]:

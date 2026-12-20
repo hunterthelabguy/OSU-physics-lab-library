@@ -522,26 +522,26 @@ class Word(unittest.TestCase):
 # remeasured in pass 2b (2026-10-08).
 HTML_CAPS = {
     "ph211-capstone-handout": 210_000,  # 187,181 bytes, pass 3
-    "ph211-data-analysis-handout": 230_000,  # 201,354 bytes, pass 3
-    "ph211-describing-an-experiment-handout": 210_000,  # 189,015 bytes, pass 3
-    "ph211-designing-an-experiment-handout": 370_000,  # 335,643 bytes, pass 3
-    "ph211-hypothesis-testing-handout": 330_000,  # 295,331 bytes, pass 3
+    "ph211-motion-graphs-handout": 230_000,  # 201,354 bytes, pass 3
+    "ph211-static-friction-handout": 210_000,  # 189,015 bytes, pass 3
+    "ph211-acceleration-on-a-ramp-handout": 370_000,  # 335,643 bytes, pass 3
+    "ph211-projectile-landing-distance-handout": 330_000,  # 295,331 bytes, pass 3
     "ph211-team-building-handout": 190_000,
-    "ph211-uncertainty-handout": 320_000,  # 284,044 bytes, pass 3
+    "ph211-projectile-time-of-flight-handout": 320_000,  # 284,044 bytes, pass 3
     "ph21x-lab-handbook": 190_000,  # 169,306 bytes, D-0188
     "ph21x-problem-solving-strategy": 190_000,  # 164,146 bytes, D-0160
     "ph212-capstone-handout": 390_000,  # 345,602 bytes, pass 4
-    "ph212-data-analysis-handout": 210_000,  # 188,615 bytes, pass 4
-    "ph212-designing-experiments-handout": 380_000,  # 343,116 bytes, pass 3
-    "ph212-extending-a-model-handout": 210_000,  # 185,980 bytes, pass 4
-    "ph212-hypothesis-testing-handout": 200_000,  # 179,126 bytes, pass 4
-    "ph212-sharing-and-comparing-handout": 360_000,  # 324,578 bytes, pass 4
-    "ph213-analysis-and-testing-handout": 490_000,  # 438,893 bytes, pass 5
+    "ph212-pendulum-period-handout": 210_000,  # 188,615 bytes, pass 4
+    "ph212-moment-of-inertia-handout": 380_000,  # 343,116 bytes, pass 3
+    "ph212-pendulum-revisited-handout": 210_000,  # 185,980 bytes, pass 4
+    "ph212-spring-oscillations-handout": 200_000,  # 179,126 bytes, pass 4
+    "ph212-standing-waves-handout": 360_000,  # 324,578 bytes, pass 4
+    "ph213-current-and-voltage-handout": 490_000,  # 438,893 bytes, pass 5
     "ph213-capstone-handout": 390_000,  # 346,500 bytes, pass 5
-    "ph213-data-analysis-handout": 200_000,  # 179,609 bytes, pass 5
-    "ph213-data-taking-handout": 240_000,  # 211,252 bytes, pass 5
-    "ph213-hypothesis-testing-handout": 1_820_000,  # 1,650,026 bytes, its photograph embedded (D-0092)
-    "ph213-model-building-handout": 420_000,  # 380,830 bytes, pass 5
+    "ph213-electrostatic-force-handout": 200_000,  # 179,609 bytes, pass 5
+    "ph213-electric-fields-handout": 240_000,  # 211,252 bytes, pass 5
+    "ph213-cathode-ray-tube-handout": 1_820_000,  # 1,650,026 bytes, its photograph embedded (D-0092)
+    "ph213-resistance-handout": 420_000,  # 380,830 bytes, pass 5
 }
 
 
@@ -1055,7 +1055,7 @@ class PrintKeeps(unittest.TestCase):
     # as it adds its HTML cap: (doc id, the question's label number).
     TALLER_THAN_A_PAGE = {
         # The "What is Uncertainty?" box sits inside it, between stem and parts (S14).
-        ("ph212-data-analysis-handout", "4"),
+        ("ph212-pendulum-period-handout", "4"),
     }
     RULES_OFF = ("<style>@media print { .question, .box { break-inside: auto !important; }"
                  " h1, h2, h3, h4 { break-after: auto !important; } }</style>")

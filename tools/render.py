@@ -204,17 +204,19 @@ def course_tabs(courses, current):
 
 
 # A course page's lab table (D-0070), its column names in order.
-LAB_COLUMNS = (("lab-num", "Lab"), ("lab-title", "Title"), ("lab-desc", "Description"))
+LAB_COLUMNS = (("lab-num", "Lab"), ("lab-title", "Title"),
+               ("lab-skill", "Skill"), ("lab-desc", "Description"))
 
 
 def lab_table(labs, docs, depth):
-    """Labs as one table: Lab, Title, Description, in curriculum order.
+    """Labs as one table: Lab, Title, Skill, Description, in curriculum order.
 
     A converted lab's title links to its modern page. The title cell also
     holds "Lab N: ", hidden from sight on wide screens and read by screen
     readers as part of the link; at phone width the rows stack, the Lab
     cell is hidden and the prefix shows, so the link reads "Lab N: Title"
-    (D-0070). Descriptions are quoted whole.
+    (D-0070). Descriptions are quoted whole. The skill cell (D-0232) is empty
+    for a lab that names none.
     """
     e = html.escape
     rows = []
@@ -228,8 +230,8 @@ def lab_table(labs, docs, depth):
             title = '<a href="{}">{}</a>'.format(
                 e(up(depth) + "labs/" + doc_id + "/modern/"), title)
         rows.append('<tr><td class="lab-num">{}</td><td class="lab-title">{}</td>'
-                    '<td class="lab-desc">{}</td></tr>'.format(
-                        "Lab " + e(number) if number else "", title,
+                    '<td class="lab-skill">{}</td><td class="lab-desc">{}</td></tr>'.format(
+                        "Lab " + e(number) if number else "", title, e(lab.get("skill", "")),
                         e(lab.get("description", ""))))
     head = "".join('<th scope="col" class="{}">{}</th>'.format(c, e(name))
                    for c, name in LAB_COLUMNS)

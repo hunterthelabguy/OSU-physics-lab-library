@@ -1,6 +1,6 @@
 ---
-id: ph213-data-analysis-handout
-title: "Lab 1 – Data Analysis"   # the original title text; see ledger 22
+id: ph213-electrostatic-force-handout
+title: "Lab 1 – Electrostatic Force"
 course: PH213
 sequence: 1
 audience: student
@@ -11,9 +11,11 @@ source_sha256: "d634444391c35b3afc8bfe7808e19a5b73f69261c1d139779a240dd6c4ec3356
 status: ruled-change
 ---
 
-# Lab 1 – Data Analysis
+# Lab 1 – Electrostatic Force
 
 ### PH213 – General Physics with Calculus
+
+**Skill:** Data Analysis
 
 **Experimental goal: Determine an equation that describes the electrostatic force using data from alternate universe.**
 
@@ -58,7 +60,7 @@ If no one in your group can install a version of Excel, we recommend instead tha
 
 We want to create an inclusive learning environment in lab, where everyone is able to contribute their ideas and feel respected by their peers.
 
-::: {.question #ph213-data-analysis:group-member-qualities}
+::: {.question #ph213-electrostatic-force:group-member-qualities}
 **In your lab group, list at least 3 qualities of a good group member. Put these in your lab report. Choose one to share with the class. Keep the others as backup contributions in case your first idea gets suggested by another group.**
 :::
 
@@ -92,7 +94,7 @@ Although your data is supplied electronically, you should design your experiment
 
 ### Part 2: Collect Data
 
-::: {.question #ph213-data-analysis:experiments-to-run}
+::: {.question #ph213-electrostatic-force:experiments-to-run}
 **Describe the experiments you will run. Since you have a data generator, you don’t need to describe the experimental setup. But your description should list the independent variable(s) you will examine, what you will keep constant in each case, and why you’ve made these choices.**
 :::
 
@@ -108,7 +110,7 @@ There are two main kinds of uncertainty: *measurement uncertainty* (from sources
 
 When recording data, we also want to keep track of the uncertainty in our measurements. In this lab, our data is being provided by a force generator, so we have no way of knowing what the measurement uncertainty is. However, we can still take repeated measurements and use this to find the statistical uncertainty.
 
-::: {.question #ph213-data-analysis:data-tables}
+::: {.question #ph213-electrostatic-force:data-tables}
 **Create a data table for each run. (A run is a set of values for one independent variable.) Included with each table should be the values of other parameters that you hold constant. You'll need multiple runs to get an idea of the statistical uncertainty in the results. Include your data tables in your report.**
 
 ::: hint
@@ -135,7 +137,7 @@ One way to see which function fits best is to check the correlation coefficient,
 
 If you need help working with Excel refer to the section on Plotting and Fitting Data in the *Excel Skills* document or talk with your Instructor.
 
-::: {.question #ph213-data-analysis:analysis-plots}
+::: {.question #ph213-electrostatic-force:analysis-plots}
 **Create plots to analyze your data. For each plot, be clear what is plotted, which fits you tried, which fit you ultimately chose, and why.**
 
 - **When possible, add error bars to your plots to represent the uncertainty. Error bars are not required for linearized plots.**
@@ -156,7 +158,7 @@ If you need help working with Excel refer to the section on Plotting and Fitting
 
 ### Part 4: Conclude and Reflect
 
-::: {.question #ph213-data-analysis:force-conclusions}
+::: {.question #ph213-electrostatic-force:force-conclusions}
 **Report your conclusions about the electric force in this universe. Include an equation that can be used to calculate the force for any given pair of charges *Q~1~* and *Q~2~* at a known distance *d* from each other, with a specified value for the force constant *k*. The equation should indicate direction, or you should state the direction of the force. Explain how your analysis led you to this equation.**
 :::
 
@@ -164,7 +166,7 @@ If you need help working with Excel refer to the section on Plotting and Fitting
 **Think about your result:** What does it say about Newton’s laws in this universe? Does your result seem to violate any of Newton’s laws?
 :::
 
-::: {.question #ph213-data-analysis:individual-reflection}
+::: {.question #ph213-electrostatic-force:individual-reflection}
 **Each lab member should write an individual concise paragraph reflecting on the lab. Identify each contribution by name. Each should specifically address the following:**
 
 - **One new thing you've learned about analyzing data.**
