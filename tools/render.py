@@ -125,7 +125,7 @@ def site_vars(depth):
 
 
 def converted_documents():
-    """Every converted file under curriculum/, keyed by its permanent id."""
+    """Every converted file under curriculum/, keyed by its id."""
     docs = {}
     pattern = os.path.join(ROOT, "curriculum", "**", "*.md")
     for path in sorted(glob.glob(pattern, recursive=True)):

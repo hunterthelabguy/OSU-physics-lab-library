@@ -12,8 +12,7 @@ is moved, not rewritten.
 - One converted file on its own, no site chrome, is the lab's HTML
   download, `build/quarto-site/labs/<id>/<id>.html` (D-0054). Phase 4
   deleted `tools/render.py`'s file mode with the old build (D-0061, call 2).
-- Themes: `themes/faithful.css` (original page settings) and
-  `themes/modern.css` (evidence review plus WCAG 1.4.8).
+- Theme: `themes/modern.css` (evidence review plus WCAG 1.4.8).
 
 ## Course pages
 

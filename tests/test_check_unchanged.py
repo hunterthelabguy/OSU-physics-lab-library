@@ -28,7 +28,8 @@ import figure_fixture as fx  # noqa: E402
 
 PANDOC = os.environ.get("PANDOC", "pandoc")
 # D-0082 anchored the check on PH 211 Lab 1 until D-0218 made it a ruled
-# change; Lab 2 is the PH 211 handout still `converted`.
+# change. Lab 2's only ruled change is its name (D-0232), which the test
+# puts back.
 PH211 = ROOT / "curriculum" / "ph211" / "ph211-motion-graphs-handout.md"
 
 MATH = (r"Inline $v_{0} = \frac{d}{t}$ and $\vec{F}$, then"
@@ -124,7 +125,14 @@ class WordCheck(unittest.TestCase):
     def test_ph211_unchanged(self):
         # D-0082's test, on PH 211 Lab 2 since D-0218: words, bold and
         # equations identical, counted 2026-12-14 (Lab 1 held 989 and 943).
-        n, problems = check_unchanged.check(str(PH211), str(ROOT))
+        text = PH211.read_text(encoding="utf-8")
+        for new, old in (("# Lab 2 \u2013 Motion Graphs\n", "# Lab 2 \u2013 Fundamentals of Data Analysis\n"),
+                         ("**Skill:** Data Analysis in Excel\n\n", "")):
+            self.assertEqual(text.count(new), 1, new)
+            text = text.replace(new, old)
+        md = self.root / "lab2.md"
+        md.write_text(text, encoding="utf-8", newline="\n")
+        n, problems = check_unchanged.check(str(md), str(ROOT))
         self.assertEqual(problems, [])
         self.assertEqual((n["words"], n["bold"], n["equations"], n["pictures"]),
                          (2698, 2622, 29, 0))

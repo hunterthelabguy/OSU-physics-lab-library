@@ -39,6 +39,10 @@ MEDIA_FILTER = os.path.join(render.ROOT, "tools", "filters", "media.lua")
 LANDSCAPE_FILTER = os.path.join(render.ROOT, "tools", "filters", "landscape.lua")
 EQUIPMENT_FILTER = os.path.join(render.ROOT, "tools", "filters", "equipment.lua")
 LABELS_FILTER = os.path.join(render.ROOT, "tools", "filters", "labels.lua")
+REPORT_FILTER = os.path.join(render.ROOT, "tools", "filters", "report.lua")
+# The labs whose Word file is also the group's lab report (D-0225): one, until
+# the owner has checked it and tried it with TAs.
+REPORTS = ("ph212-pendulum-period-handout",)
 # The section-break markers tools/filters/landscape.lua writes in Word.
 SECTION_MARKER = re.compile(r"<w:sectPr><!--section:(portrait|landscape)--></w:sectPr>")
 
@@ -74,16 +78,19 @@ def pandoc(doc, text, args):
         raise SystemExit("Pandoc failed on {}:\n{}".format(doc["path"], proc.stderr))
 
 
-def box_colours():
+def box_colours(report=False):
     """The Word boxes' rules and fills, from the light :root block of
     themes/modern.css, as Pandoc metadata for tools/filters/questions.lua: a
     question's --accent and --tint (D-0057, D-0082), a checkpoint's
-    --checkpoint-rule and --checkpoint-fill (D-0115)."""
+    --checkpoint-rule and --checkpoint-fill (D-0115); and, for a lab report,
+    the edges of its other cards (D-0225)."""
     with open(os.path.join(render.ROOT, "themes", THEME + ".css"), encoding="utf-8") as fh:
         root = re.search(r":root\s*\{(.*?)\}", fh.read(), re.S).group(1)
     tokens = dict(re.findall(r"(--[\w-]+):\s*#([0-9a-fA-F]{6})\b", root))
     meta = {"box-rule": "--accent", "box-fill": "--tint",
             "checkpoint-rule": "--checkpoint-rule", "checkpoint-fill": "--checkpoint-fill"}
+    if report:
+        meta.update({"box-edge": "--box-edge", "tip": "--tip", "steps": "--steps"})
     args = []
     for key, token in meta.items():
         args += ["-M", key + "=" + tokens[token].upper()]
@@ -93,12 +100,89 @@ def box_colours():
 def word(doc, dest):
     """The source alone in the body; tools/reference.docx supplies the
     department line and page count as the page footer, the page, and the question label's style (D-0057); the
-    filter draws each question as a one-cell table (D-0082)."""
+    filter draws each question as a one-cell table (D-0082), or, for a lab in
+    REPORTS, the whole file as the group's lab report (D-0225)."""
+    report = doc["meta"]["id"] in REPORTS
     pandoc(doc, render.body_after_front_matter(doc["path"]),
            ["-t", "docx", "--reference-doc", REFERENCE_DOCX, "-M", "lang=en"]
-           + box_colours() + ["-o", dest])
+           + (["--lua-filter", REPORT_FILTER, "-M", "report=true"] if report else [])
+           + box_colours(report) + ["-o", dest])
+    if report:
+        report_parts(dest)
     crop_pictures(dest, media.lab_media(doc)["crops"])
     landscape_sections(dest)
+
+
+WORD_XML = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+WORD_2013 = "http://schemas.microsoft.com/office/word/2012/wordml"
+# The prompts' gray, 7:1 on white (WCAG 1.4.3).
+PROMPT_STYLE = ('<w:style w:type="character" w:styleId="PlaceholderText"><w:name w:val="Placeholder Text"/>'
+                '<w:basedOn w:val="DefaultParagraphFont"/><w:uiPriority w:val="99"/>'
+                '<w:rPr><w:color w:val="595959"/></w:rPr></w:style>')
+PROMPT = re.compile(r'<w:docPart w:val="(\w+)"/></w:placeholder>.*?(<w:r>.*?</w:r>)', re.S)
+
+
+def report_parts(path):
+    """Finish a lab report's Word file (tools/filters/report.lua). Word
+    clears a prompt on typing when the file also stores its words, in a
+    glossary part, as Word's own files do. And the line before an answer
+    space stays on its page."""
+    with zipfile.ZipFile(path) as z:
+        infos = z.infolist()
+        parts = {i.filename: z.read(i.filename) for i in infos}
+
+    def put(name, old, new):
+        text = parts[name].decode("utf-8")
+        if text.count(old) != 1:
+            raise SystemExit("{}: expected one {} in {}".format(path, old, name))
+        parts[name] = text.replace(old, new).encode("utf-8")
+
+    doc = keep_with_answers(parts["word/document.xml"].decode("utf-8"))
+    parts["word/document.xml"] = doc.encode("utf-8")
+    root = re.search(r"<w:document\b[^>]*>", doc).group(0)
+    put("word/document.xml", root, root[:-1] + ' xmlns:w15="{}" xmlns:mc="http://schemas.openxmlformats.org/'
+        'markup-compatibility/2006" mc:Ignorable="w15">'.format(WORD_2013))
+    put("word/styles.xml", "</w:styles>", PROMPT_STYLE + "</w:styles>")
+    office = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/"
+    put("word/_rels/document.xml.rels", "</Relationships>", '<Relationship Id="rIdGlossary" Type="' + office
+        + 'glossaryDocument" Target="glossary/document.xml"/></Relationships>')
+    kind = "application/vnd.openxmlformats-officedocument.wordprocessingml."
+    put("[Content_Types].xml", "</Types>",
+        '<Override PartName="/word/glossary/document.xml" ContentType="{0}document.glossary+xml"/>'
+        '<Override PartName="/word/glossary/styles.xml" ContentType="{0}styles+xml"/></Types>'.format(kind))
+    stored = "".join(
+        '<w:docPart><w:docPartPr><w:name w:val="{}"/><w:category><w:name w:val="General"/>'
+        '<w:gallery w:val="placeholder"/></w:category><w:types><w:type w:val="bbPlcHdr"/></w:types>'
+        '<w:behaviors><w:behavior w:val="content"/></w:behaviors></w:docPartPr>'
+        '<w:docPartBody><w:p>{}</w:p></w:docPartBody></w:docPart>'.format(name, words)
+        for name, words in sorted(set(PROMPT.findall(doc))))
+    head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+    glossary = {
+        "document.xml": head + '<w:glossaryDocument xmlns:w="{}"><w:docParts>{}</w:docParts></w:glossaryDocument>'
+                        .format(WORD_XML, stored),
+        "_rels/document.xml.rels": head + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/'
+                                   'relationships"><Relationship Id="rId1" Type="' + office
+                                   + 'styles" Target="styles.xml"/></Relationships>',
+        "styles.xml": parts["word/styles.xml"].decode("utf-8")}
+    with zipfile.ZipFile(path, "w") as z:
+        for i in infos:
+            z.writestr(i, parts[i.filename])
+        for name, text in glossary.items():
+            entry = zipfile.ZipInfo("word/glossary/" + name, infos[0].date_time)
+            entry.compress_type = zipfile.ZIP_DEFLATED
+            z.writestr(entry, text.encode("utf-8"))
+
+
+def keep_with_answers(doc):
+    """`doc`, a Word file's XML, with the paragraph before each answer space
+    kept on the space's page. Word ignores this in a card longer than a page."""
+    for m in reversed(list(re.finditer(r'<w:sdt><w:sdtPr><w:alias w:val="Answer to ', doc))):
+        start = doc.rindex("<w:p>", 0, m.start()) + len("<w:p>")
+        found = re.compile(r"\s*<w:pPr>(?:\s*<w:pStyle\b[^>]*/>)?").match(doc, start)
+        at, keep = (found.end(), "<w:keepNext/>") if found else (start, "<w:pPr><w:keepNext/></w:pPr>")
+        if not doc.startswith("<w:keepNext", at):
+            doc = doc[:at] + keep + doc[at:]
+    return doc
 
 
 def landscape_sections(path):
