@@ -168,7 +168,7 @@ Run the new experiment, record your data, and analyze the results as described i
 ::: report-item
 1.  **Your data, neatly reported in a table with labeled columns.**
 2.  **Your analysis.**
-3.  **Your results including uncertainty, reported in** $\mathbf{A \pm \mathrm{\Delta}A}$ **format.**
+3.  **Your results including uncertainty, reported in A ± δA format.**
 4.  **Any confusion you had about what to do, assumptions you had to make, and any other problems you may have had. Be specific about any steps you had to improvise due to lack of information.**
 :::
 
@@ -187,9 +187,13 @@ Ask the instructor for the report of the other group that repeated your experime
 ::: {.question #ph211-static-friction:our-analysis}
 **Create a heading that says, “Our Analysis”. Analyze your data from your original experiment (the one that you described) using the method in your procedure.**
 
-a.  **Find the statistical uncertainty using the method you described in your procedure. Report your experimental value of the coefficient of friction in the** $\mathbf{A \pm \mathrm{\Delta}A}$ **format.**
+a.  **Find the statistical uncertainty using the method you described in your procedure. Report your experimental value of the coefficient of friction in the A ± δA format.**
 b.  **Compare your results to the results of the group that repeated your experiment. Report the other group’s experimental value and uncertainty. Do your results agree? Defend your response using a quantitative comparison.**
 c.  **Comment on any differences, considering any problems the other group may have had when repeating your experiment.**
+:::
+
+::: hint
+- For part b, use the agreement ratio in [Do Two Results Agree?](ph21x-lab-handbook#do-two-results-agree).
 :::
 
 ## Part 6: Reflect and Conclude
@@ -215,6 +219,8 @@ Read the Lab Handbook. It holds the key information from previous labs:
 2.  [Linearization](ph21x-lab-handbook#linearization)
 3.  [What is Uncertainty?](ph21x-lab-handbook#what-is-uncertainty)
 4.  [Sources of Uncertainty](ph21x-lab-handbook#sources-of-uncertainty)
-5.  [Predictions, Hypotheses, and Models](ph21x-lab-handbook#predictions-hypotheses-models)
-6.  [Tips for Using Graphical Analysis](ph21x-lab-handbook#graphical-analysis-tips)
-7.  [Variables and Parameters](ph21x-lab-handbook#variables-and-parameters)
+5.  [Do Two Results Agree?](ph21x-lab-handbook#do-two-results-agree)
+6.  [Finding Uncertainty in a Slope](ph21x-lab-handbook#uncertainty-in-a-slope)
+7.  [Predictions, Hypotheses, and Models](ph21x-lab-handbook#predictions-hypotheses-models)
+8.  [Tips for Using Graphical Analysis](ph21x-lab-handbook#graphical-analysis-tips)
+9.  [Variables and Parameters](ph21x-lab-handbook#variables-and-parameters)

@@ -183,13 +183,13 @@ Common sources of uncertainty include:
 5.  approximations and assumptions that you make while doing the experiment
 6.  variations in repeated readings made under apparently identical conditions (statistical uncertainty)
 
-A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you notice a mistake, fix it and redo the measurements it affected. **“Human error” is not a valid source of uncertainty**.
+A mistake is not an uncertainty. If you notice a mistake, fix it and redo the measurements it affected. A person’s limits are a source: for example, the reaction time of whoever runs the stopwatch. To put a number on a limit like this, test it: repeat the action several times on something you can check, and use your results to estimate rather than guessing. “Human error” is too vague to be a source.
 
-When a measurement has multiple sources of uncertainty, we can combine them by:
+When a measurement has several sources of uncertainty that do not depend on each other, combine them with:
 
-$$\Delta t_{total} = \sqrt{\left( \Delta t_{1} \right)^{2} + \ \left( \Delta t_{2} \right)^{2} + \ \left( \Delta t_{3} \right)^{2} + \ldots}$$
+$$\delta t_{\text{total}} = \sqrt{(\delta t_1)^2 + (\delta t_2)^2 + (\delta t_3)^2 + \ldots}$$
 
-This is called *adding in quadrature*.
+This is called *adding in quadrature*. If one source is much smaller than the others, you can leave it out. When you average repeated trials, divide only the spread by √N, and add the other sources at full size. If the same thing is off in the same direction every time, such as a timer who is always a little late, repeating the trials cannot show it.
 :::
 
 ## Part 4: Analyze the Data and Draw Conclusions
@@ -209,6 +209,35 @@ You are now ready to go through each prediction and see if it is supported by yo
 
 ::: {.question #ph213-cathode-ray-tube:compare-predictions}
 **Compare the graphs to your predictions. Do your results support your relationship? That is, were your predictions for the graphs correct? Your answer should include a comparison to the expected graphs you sketched at the beginning of the lab.**
+:::
+
+::: box
+#### Do Two Results Agree?
+
+Two measurements of the same quantity almost never come out exactly equal. To decide whether they agree, compare the gap between them with the total uncertainty in that gap. For results A ± δA and B ± δB, calculate:
+
+$$\frac{|A - B|}{\sqrt{(\delta A)^2 + (\delta B)^2}}$$
+
+The top is the gap. The bottom is the total uncertainty in the gap: both results are uncertain, so their uncertainties are added in quadrature, the same way you combine several sources in one measurement. This is the *agreement ratio*. It counts how many total uncertainties apart the two results are.
+
+- **Below 1:** no evidence of a difference. Check that your uncertainties are not larger than they should be.
+- **Between 1 and 3:** you cannot tell. Improve the measurement.
+- **Above 3:** likely a real difference.
+
+**What a real difference means depends on what you compared.**
+
+- **Two measurements:** look for a mistake, or an offset that repeats every trial, in either one.
+- **A measurement and a prediction:** look for those in your measurement first. If you find none, the model may leave something out. For δB, use the prediction’s own uncertainty if you calculated it from measured values. Use zero if it is exact or an accepted constant like g.
+
+The agreement ratio is not percent error, which measures the distance from an accepted value and ignores the uncertainties.
+
+Error bars alone do not settle it. Two results whose bars do not quite touch can still be in the “cannot tell” range.
+
+To see why this works, read [Why Compare Results This Way?](ph21x-lab-handbook#why-compare-results-this-way) in the Lab Handbook.
+:::
+
+::: hint
+- Each Ψ has about the same relative uncertainty as the slope it came from. Graphical Analysis shows a slope’s uncertainty under Fit Options.
 :::
 
 ::: {.question #ph213-cathode-ray-tube:psi-values}

@@ -13,18 +13,6 @@ images:
   - file: "ph213-current-and-voltage-handout-media/circuit-component-symbols.jpg"
     source_part: "word/media/image1.jpg"
     sha256: "aca8cfcd9a7b19600fe106551026ab5968b31976dead69c9d6ee7de7b1664310"
-  - file: "ph213-current-and-voltage-handout-media/linest-function-cell.png"
-    source_part: "word/media/image2.png"
-    sha256: "c1780b525dfb75b82a35a2a45e8e329389f45c132621068f1f7d0bceb778e883"
-  - file: "ph213-current-and-voltage-handout-media/slope-and-uncertainty-cells.png"
-    source_part: "word/media/image3.png"
-    sha256: "fd741e1f619325033a14d34fdda0682abde6956a971f00bb528137f8b7b9724f"
-  - file: "ph213-current-and-voltage-handout-media/graphical-analysis-curve-fit-results.png"
-    source_part: "word/media/image4.png"
-    sha256: "a83eb0fb82ba851d802df6d2d723954efd2b4a3a9d64a2fb73e1cb7c12e2a55b"
-  - file: "ph213-current-and-voltage-handout-media/graphical-analysis-fit-options-menu.png"
-    source_part: "word/media/image5.png"
-    sha256: "cf5b54260f2a732cde11b8d8c992389dd3f80b1eabcd4fd67930fd77431541ff"
 ---
 
 # Lab 5 – Current and Voltage
@@ -45,7 +33,7 @@ This activity was designed to help you practice the following skills:
 
 1.  Identify independent and dependent variables and choose parameters to hold constant.
 2.  Fit simple functions to data sets and extract physical parameters from the fit.
-3.  Use uncertainty ranges to determine if two or more values agree.
+3.  Use uncertainties to decide whether two or more values agree.
 4.  Use a model and experimental results to predict an outcome.
 
 ## Equipment
@@ -212,13 +200,15 @@ Make sure everyone’s name is on your group’s lab report. If you submit throu
 
 ## Appendix – Reference Information
 
-This section contains key information from previous labs:
+This section contains key information from previous labs. The linked items are in the Lab Handbook.
 
 1.  Required Plot Elements
 2.  Linearization
-3.  Uncertainty
-4.  Propagating Uncertainty
-5.  Finding Uncertainty in a Slope
+3.  [What is Uncertainty?](ph21x-lab-handbook#what-is-uncertainty)
+4.  [Sources of Uncertainty](ph21x-lab-handbook#sources-of-uncertainty)
+5.  [Do Two Results Agree?](ph21x-lab-handbook#do-two-results-agree)
+6.  [Uncertainty in a Calculated Quantity](ph21x-lab-handbook#uncertainty-in-a-calculated-quantity)
+7.  [Finding Uncertainty in a Slope](ph21x-lab-handbook#uncertainty-in-a-slope)
 
 **[Required Plot Elements]{.underline}**
 
@@ -248,51 +238,3 @@ In practice, **linearization is done by calculating a new column of data** that 
 - Linear data is typically easier to understand and analyze.
 - There are analysis methods we can apply to linear data that don’t work as well (or at all) with nonlinear data.
 - It is relatively easy to fit a line to data - there are just two important values to determine: the slope and intercept of the data.
-
-**[Sources of Uncertainty:]{.underline}**
-
-The uncertainty in a measurement can be due to a combination of several factors. A crucial aspect of experimentation is to identify all such sources of uncertainty and to numerically estimate their effect on your measurement result.
-
-Common sources of uncertainty include:
-
-1.  your judgement in reading analogue instruments
-
-<!-- -->
-
-1.  the effects of environmental conditions on the measurement
-2.  the sensitivity of your instruments (e.g. a digital scale, a meter stick)
-3.  the rating or stated calibration of the instrument
-4.  approximations and assumptions that you make while doing the experiment
-5.  variations in repeated readings made under apparently identical conditions (statistical uncertainty)
-
-A measurement uncertainty is not meant to be an indication of “mistakes” that you might make in an experiment. If you notice a mistake, fix it and redo the measurements it affected. **“Human error” is not a valid source of uncertainty**.
-
-When a measurement has multiple sources of uncertainty, we can combine them by:
-
-$$\Delta t_{total} = \sqrt{\left( \Delta t_{1} \right)^{2} + \ \left( \Delta t_{2} \right)^{2} + \ \left( \Delta t_{3} \right)^{2} + \ldots}$$
-
-This is called *adding in quadrature*.
-
-**[Uncertainty in a Calculated Quantity (Propagating Uncertainty)]{.underline}**
-
-Suppose we have a quantity $w\ $that depends on three other quantities $x,\ y,\ z$, such that $w = \frac{x^{\alpha}y^{\beta}}{z^{\gamma}}$. Each measured quantity has its own uncertainty, $\Delta x,\ \Delta y,\ \Delta z$. Then the uncertainty in $w$ is given by the equation:
-
-$$\Delta w = w*\sqrt{{\alpha\left( \frac{\Delta x}{x} \right)}^{2} + {\beta\left( \frac{\Delta y}{y} \right)}^{2} + {\gamma\left( \frac{\Delta z}{z} \right)}^{2}\ }$$
-
-This is very similar to the equation used to find total uncertainty from multiple sources, with a few important changes.
-
-Each quantity likely has different units, so by dividing each uncertainty by the measured value, everything in the square root is unitless. You can also think of this as adding the percent uncertainties together (also called relative uncertainty), instead of the uncertainties themselves.
-
-Exponents are just repeated multiplication – for example, $x^{2} = x*x$. In this case, the uncertainty in $x$ would come up twice in the square root, so we would add $\left( \frac{\Delta x}{x} \right)^{2} + \left( \frac{\Delta x}{x} \right)^{2} = 2\left( \frac{\Delta x}{x} \right)^{2}$, which is why exponents become multiplication factors.
-
-### Finding uncertainty in a slope:
-
-Type the function shown below into a cell in your Excel spreadsheet.
-
-![A spreadsheet with one cell showing the function "=LINEST(B2:B10,A2:A10, TRUE,TRUE)" where the cells B2 to B10 contain the y-axis values and A2:A10 contain the x-axis values.](ph213-current-and-voltage-handout-media/linest-function-cell.png){width="3.2076in" height="1.4812in" crop="0 3262 0 0"}
-
-The function outputs two columns of values. The uncertainty in the slope is the second box down in the left column.
-
-![Data cells in which the slope is in the first row and the uncertainty in the slope is in the second row.](ph213-current-and-voltage-handout-media/slope-and-uncertainty-cells.png){width="2.8771in" height="1.3111in"}
-
-When using Graphical Analysis, adding uncertainty to fit parameters is an option after performing a curve fit. Clicking on the gear icon on the curve fit opens the Fit Options menu, where uncertainty in fit parameters can be added.![Graphical Analysis textbox with results of a linear curve fit. In the lower right corner is a green button with a gear icon. ](ph213-current-and-voltage-handout-media/graphical-analysis-curve-fit-results.png){width="1.7090in" height="1.6194in" crop="10822 9940 7993 10516"}![Graphical Analysis menu labeled "Fit Options." Menu contains a single checkbox labeled "Show Uncertainty of Fit Parameters."](ph213-current-and-voltage-handout-media/graphical-analysis-fit-options-menu.png){width="2.8097in" height="1.7201in"}

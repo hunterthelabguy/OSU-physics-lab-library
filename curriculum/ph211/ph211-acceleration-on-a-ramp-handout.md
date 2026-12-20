@@ -115,9 +115,8 @@ b.  **Which part of the cart’s motion are you interested in analyzing? Describ
 c.  **How can you extract a value for acceleration from this data for each ramp angle? (Read the hints below on analyzing data in Graphical Analysis.)**
 
 ::: hint
-- There is more than one way to do this!
 - Useful tip: Clicking and dragging on a graph allows you to highlight portions of it. After highlighting a portion of the data, an options menu pops up (or you can click the *Graph Tools* ![Graphical Analysis graph tools icon](ph211-acceleration-on-a-ramp-handout-media/ga-graph-tools-icon.png){width="0.1437in" height="0.1437in"} button near the bottom of the graph.
-- You can select “View Statistics” to get an info box that includes the average value and the standard deviation (uncertainty) of the highlighted data.
+- You can select “View Statistics” to get an info box that includes the average value and the standard deviation of the highlighted data.
 - You can also select “Apply Curve Fit” to fit the highlighted region of the data, then hit “Apply” to display the equation and $r$ value. Note that $r = √R^{2}$. The RMSE (root mean squared error) is also displayed – values closer to 0 indicate better agreement.
 :::
 :::
@@ -181,21 +180,20 @@ c.  **Finally, list those quantities that you expect to remain fixed throughout 
 :::
 
 ::: hint
-- Remember that **human error is not a valid source of uncertainty!** Use the uncertainty accounting ideas you learned in the Projectile Time of Flight lab earlier this term (you can refer to the [Lab Handbook](ph21x-lab-handbook#what-is-uncertainty) for a reminder.)
+- Remember that “human error” is too vague to count as a source of uncertainty: see [Sources of Uncertainty](ph21x-lab-handbook#sources-of-uncertainty) in the Lab Handbook. Use the uncertainty accounting ideas you learned in the Projectile Time of Flight lab (you can refer to the [Lab Handbook](ph21x-lab-handbook#what-is-uncertainty) for a reminder.)
 :::
 
 ### Finding measurement uncertainty using Graphical Analysis
 
 For simplicity, we’ll assume that the most significant source of measurement uncertainty comes from fluctuations as the cart records position (and hence velocity and acceleration) over time.
 
-Take a look at the trial-run data you collected and estimate a value for the uncertainty in the acceleration using one of the methods below.
+Take a look at the trial-run data you collected and estimate a value for the uncertainty in the acceleration using the method below.
 
 ::: hint
 - Make sure you only evaluate data taken during the time the cart was rolling down the ramp, by highlighting only that portion of the graph. You may want to ask your instructor to check that you’re choosing this data correctly.
 :::
 
-1.  If you chose to find the acceleration by taking an average value of the calculated accelerations throughout the trial, you can use standard deviation as your uncertainty. This statistic is shown in the info that pops up when you click “View Statistics” after highlighting a portion of data.
-2.  If you chose to find acceleration by fitting a line to the velocity vs time data and using the slope from the fit equation, Graphical Analysis can tell you the uncertainty in the slope. After you click “Apply Fit”, select “Options” and check the box (there’s only one!) to show the uncertainty in the fit parameters.
+Find the acceleration by fitting a line to the velocity vs time data and using the slope from the fit equation. Graphical Analysis can tell you the uncertainty in the slope. After you click “Apply Fit”, select “Options” and check the box (there’s only one!) to show the uncertainty in the fit parameters.
 
 ![Graphical Analysis menu labeled "Fit Options." Menu contains a single checkbox labeled "Show Uncertainty of Fit Parameters."](ph211-acceleration-on-a-ramp-handout-media/ga-fit-options.png){width="2.8097in" height="1.7194in"}![Graphical Analysis textbox with results of a linear curve fit. In the lower right corner is a green button with a gear icon. ](ph211-acceleration-on-a-ramp-handout-media/ga-linear-fit-result.png){width="1.7089in" height="1.6197in" crop="10822 9940 7992 10517"}
 
@@ -241,29 +239,33 @@ c.  **For each value of the independent variable that you test, calculate and re
 :::
 
 a.  **Add any graphs you created to your lab report. Remember, all graphs need a title, axis labels with units, and an equation and R^2^ value for any trendlines.**
-b.  **Does your fit fall within the error bars?**
+b.  **Does your fit pass through most of the error bars (about two-thirds or more), with misses on both sides?**
 c.  **Report your value for *β* and briefly show or describe how you found it.**
 d.  **Find and report the uncertainty in *β* using the method below.**
 :::
 
 ### Finding uncertainty in a slope:
 
-1.  Type the function shown below into a cell in your Excel spreadsheet.
+1.  Using Graphical Analysis: Highlight the data on the plot and select “Apply Fit”, then hit the options button and select the “Show Uncertainty of Fit Parameters” box.
 
-=LINEST(*y-data range*, *x-data range*, TRUE, TRUE)
+2.  Using Excel: Type the function shown below into a cell in your Excel spreadsheet.
 
-![An example of the LINESET function typed into an Excel cell](ph211-acceleration-on-a-ramp-handout-media/excel-linest-entry.png){width="3.2028in" height="1.4833in" crop="0 3262 0 0"}
+    =LINEST(*y-data range*, *x-data range*, TRUE, TRUE)
 
-3.  The function outputs two columns of values. The uncertainty in the slope is the second box down in the left column.
+    ![Excel sheet with two columns of data on the left and the LINEST function on the right](ph211-acceleration-on-a-ramp-handout-media/excel-linest-entry.png){width="3.2028in" height="1.4833in" crop="0 3262 0 0"}
 
-![An example of the output from the LINESET function, including the slope in the first cell and representations of the uncertainty in the four cells below that.](ph211-acceleration-on-a-ramp-handout-media/excel-linest-output.png){width="2.8705in" height="1.3083in"}
+    The function outputs two columns of values. The uncertainty in the slope is the second box down in the left column.
 
-4.  You can also use Graphical Analysis to find the uncertainty in a slope using the “Display Fit Parameters” option described earlier in the lab.
+    ![Output of the Excel LINEST function. An arrow labeled "slope" is pointing to the first cell in the first column, and an arrow labeled "uncertainty in slope" is pointing to the second cell in the first column.](ph211-acceleration-on-a-ramp-handout-media/excel-linest-output.png){width="2.8705in" height="1.3083in"}
 
 ## Part 5: Draw Conclusions
 
 ::: {.question #ph211-acceleration-on-a-ramp:results-follow-expected-relationship}
 **Based on your analysis, including uncertainty, state whether your results follow the expected relationship between angle and acceleration as given by the equation for acceleration in the hypothesis. State your value for *β* (including uncertainty) and whether this agrees with the accepted acceleration of gravity. Defend your conclusions using evidence from your analysis.**
+:::
+
+::: hint
+- Use the agreement ratio in [Do Two Results Agree?](ph21x-lab-handbook#do-two-results-agree). g is an accepted constant, so use zero for its uncertainty.
 :::
 
 ::: {.question #ph211-acceleration-on-a-ramp:make-results-more-robust}
@@ -282,4 +284,5 @@ Read the Lab Handbook. It holds the key information from previous labs:
 2.  [Linearization](ph21x-lab-handbook#linearization)
 3.  [What is Uncertainty?](ph21x-lab-handbook#what-is-uncertainty)
 4.  [Sources of Uncertainty](ph21x-lab-handbook#sources-of-uncertainty)
-5.  [Predictions, Hypotheses, and Models](ph21x-lab-handbook#predictions-hypotheses-models)
+5.  [Do Two Results Agree?](ph21x-lab-handbook#do-two-results-agree)
+6.  [Predictions, Hypotheses, and Models](ph21x-lab-handbook#predictions-hypotheses-models)
