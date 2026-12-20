@@ -65,6 +65,11 @@ applied them as follows; the reason for each is under "Changes from round
   Lenses 4 and 5 read only the handout passages their rows cite.
 - **A14. Handout first.** For each row a critic reads the handout passage
   it cites and drafts the objection before reading the row's rationale.
+- **A15. A sixteenth agent (added during the run).** Eight lens 3 cuts
+  came back with no deciding question and the one contested row fell past
+  the cap, so a second Opus checker answered nine neutral questions the
+  orchestrator wrote. Its answers are in `critique.md`, in the
+  orchestrator's notes and the appendix.
 
 ## What is under critique
 
