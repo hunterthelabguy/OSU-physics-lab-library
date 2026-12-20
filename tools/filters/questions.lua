@@ -25,6 +25,9 @@
 
 local questions, checkpoints = 0, 0
 local colours = {}
+-- A Word file that is also the lab report (D-0225): tools/filters/report.lua
+-- draws its cards, so each is handed on with its label and level.
+local report = false
 -- The level of the last heading before a label, outside any question box
 -- (D-0176). The page's H1 is its title, so a label is never above H2.
 local section = 1
@@ -74,6 +77,7 @@ end
 return {
   {
     Meta = function(meta)
+      report = meta.report ~= nil
       for _, key in ipairs({ "box-rule", "box-fill", "checkpoint-rule", "checkpoint-fill" }) do
         if meta[key] then colours[key] = pandoc.utils.stringify(meta[key]) end
       end
@@ -121,6 +125,10 @@ return {
         if level < 3 or level > 5 then
           error(kind .. " " .. name .. "'s label would be h" .. level
             .. "; tools/reference.docx has Question Label 3 to 5 only (D-0176)")
+        end
+        if report then
+          el.attributes.label, el.attributes.level = text, tostring(level)
+          return el, false
         end
         local label = pandoc.Div({ pandoc.Para({ pandoc.Str(text) }) },
           pandoc.Attr("", { kind .. "-label" }, { ["custom-style"] = "Question Label " .. level }))

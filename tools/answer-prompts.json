@@ -1,0 +1,14 @@
+{
+  "about": "The prompts in a lab report's answer spaces (D-0225; tools/filters/report.lua). A question listed here gets one answer space per kind, in order, each with that kind's words; every other question keeps one `text` space per lettered part, or one in all. A question listed here has no lettered parts. Keys are the questions' ids in curriculum/.",
+  "prompts": {
+    "text": "Type your answer here",
+    "plot": "Paste your plot here",
+    "diagram": "Paste your diagram here"
+  },
+  "questions": {
+    "ph212-data-analysis:experimental-setup": ["text", "diagram"],
+    "ph212-data-analysis:plot-with-error-bars": ["plot"],
+    "ph212-data-analysis:trendline-plot": ["plot"],
+    "ph212-data-analysis:linearized-plot": ["plot"]
+  }
+}
